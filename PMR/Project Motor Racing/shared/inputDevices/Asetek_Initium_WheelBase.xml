@@ -1,0 +1,32 @@
+<deviceMapping backends="rawInput;macosXSdl" >
+    <productKey productId="F304" vendorId="2433" />
+    <productName vendorId="2433">
+        <keyword text="Asetek" />
+        <keyword text="Initium" />
+		<keyword text="WheelBase" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+		<buttonMapping physical="29" logical="6" label="DownShift" /> <!-- Left Shift Paddle/L1/LB -->
+        <buttonMapping physical="31" logical="7" label="UpShift" /> <!-- Right Shift Paddle/R1/RB -->
+		<buttonMapping physical="0" logical="15" label="1" /> <!-- DRS -->
+		<buttonMapping physical="1" logical="3" label="Y" /> <!-- Push Button 1 -->
+		<buttonMapping physical="2" logical="2" label="B" /> <!-- Push Button 2 -->
+		<buttonMapping physical="3" logical="1" label="A" /> <!-- Push Button 3 -->
+		<buttonMapping physical="4" logical="0" label="X" /> <!-- Push Button 4 -->
+		<buttonMapping physical="5" logical="11" label="5" /> <!-- Push Button 5 (truck icon) -->
+		<buttonMapping physical="8" logical="14" label="8" /> <!-- RAD -->
+        <buttonMapping physical="9" logical="5" label="9" /> <!-- Push Button 9 -->
+        <buttonMapping physical="10" logical="8" label="10" /> <!-- Push Button 10 -->
+		<buttonMapping physical="11" logical="10" label="11" /> <!-- Push Button 11 headlights -->	
+		<buttonMapping physical="12" logical="4" label="12" /> <!-- Push Button 12 -->	
+		<buttonMapping physical="13" logical="9" label="Start" /> <!-- Start/Stop -->	
+    </buttonMappings>
+	
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="5.5" /> 
+		<axisMapping physical="Rx" logical="10" scale="-1" offset="0" label="RZ-Axis" />
+		<axisMapping physical="Ry" logical="11" scale="-1" offset="0" label="RY-Axis" />
+		<axisMapping physical="Rz" logical="12" scale="-1" offset="0" label="RZ-Axis" />
+    </axisMappings>
+</deviceMapping>

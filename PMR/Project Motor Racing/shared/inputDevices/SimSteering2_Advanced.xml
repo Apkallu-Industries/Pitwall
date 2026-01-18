@@ -1,0 +1,14 @@
+<deviceMapping backends="rawInput;macosXSdl" mergeWithPrevious="true">
+    <productKey productId="2233" vendorId="1DD2" />
+    <productName vendorId="1DD2">
+        <keyword text="Leo Bodnar" />
+        <keyword text="SimSteering FFB System 2" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="20.5" />
+    </axisMappings>
+</deviceMapping>

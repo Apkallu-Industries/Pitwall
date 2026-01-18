@@ -1,0 +1,2 @@
+C:\Users\danym\OneDrive\Documents\GitHub\DDRE\electron\sidecars\iRacingSidecar\iRacingSidecar\bin\Release\net10.0\win-x64\publish\iRacingSidecar.pdb
+C:\Users\danym\OneDrive\Documents\GitHub\DDRE\electron\sidecars\iRacingSidecar\iRacingSidecar\bin\Release\net10.0\win-x64\publish\iRacingSidecar.exe

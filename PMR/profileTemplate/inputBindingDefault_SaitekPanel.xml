@@ -1,0 +1,559 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<inputBinding version="15" bindingVersion="1" mouseSensitivityScaleX="1" mouseSensitivityScaleY="1">
+    <actionBinding action="JUMP">
+    </actionBinding>
+
+    <actionBinding action="ACTIVATE_HANDTOOL">
+        <binding device="PANEL_DEFAULT" input="BUTTON_28" />
+    </actionBinding>
+
+    <actionBinding action="INTERACT">
+        <binding device="PANEL_DEFAULT" input="BUTTON_28" />
+    </actionBinding>
+
+    <actionBinding action="THROW_OBJECT">
+    </actionBinding>
+
+    <actionBinding action="ROTATE_OBJECT_LEFT_RIGHT">
+        <binding device="PANEL_DEFAULT" input="AXIS_3" inputComponent="-" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_3" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="ROTATE_OBJECT_UP_DOWN">
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="ENTER">
+        <binding device="PANEL_DEFAULT" input="BUTTON_17" />
+    </actionBinding>
+
+    <actionBinding action="CROUCH">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_LIGHTS_FPS">
+        <binding device="PANEL_DEFAULT" input="BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="CAMERA_SWITCH">
+    </actionBinding>
+
+    <actionBinding action="ACTIVATE_OBJECT">
+    </actionBinding>
+
+
+    <actionBinding action="SKIP_MESSAGE_BOX">
+    </actionBinding>
+
+    <actionBinding action="CAMERA_ZOOM_IN">
+    </actionBinding>
+
+    <actionBinding action="CAMERA_ZOOM_OUT">
+    </actionBinding>
+
+    <actionBinding action="SWITCH_VEHICLE">
+    </actionBinding>
+
+    <actionBinding action="SWITCH_VEHICLE_BACK">
+    </actionBinding>
+
+    <actionBinding action="MENU">
+        <binding device="PANEL_DEFAULT" input="BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_STORE">
+        <binding device="PANEL_DEFAULT" input="BUTTON_6" />
+    </actionBinding>
+
+    <actionBinding action="ATTACH">
+        <binding device="PANEL_DEFAULT" input="BUTTON_19" />
+    </actionBinding>
+
+    <actionBinding action="SWITCH_IMPLEMENT">
+        <binding device="PANEL_DEFAULT" input="BUTTON_21" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_AI">
+        <binding device="PANEL_DEFAULT" input="BUTTON_18" />
+    </actionBinding>
+
+    <actionBinding action="HONK">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_MOTOR_STATE">
+    </actionBinding>
+
+    <actionBinding action="SHIFT_GEAR_UP" >
+    </actionBinding>
+
+   <actionBinding action="SHIFT_GEAR_DOWN" >
+    </actionBinding>
+
+    <actionBinding action="SHIFT_GROUP_UP" >
+    </actionBinding>
+
+    <actionBinding action="SHIFT_GROUP_DOWN" >
+    </actionBinding>
+
+    <actionBinding action="DIRECTION_CHANGE" >
+    </actionBinding>
+
+    <actionBinding action="DIRECTION_CHANGE_POS" >
+    </actionBinding>
+
+    <actionBinding action="DIRECTION_CHANGE_NEG" >
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TIPSTATE">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_LIGHTS">
+        <binding device="PANEL_DEFAULT" input="BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_BEACON_LIGHTS">
+        <binding device="PANEL_DEFAULT" input="BUTTON_13" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TIPSIDE">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TURNLIGHT_LEFT">
+        <binding device="PANEL_DEFAULT" input="BUTTON_12" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TURNLIGHT_RIGHT">
+        <binding device="PANEL_DEFAULT" input="BUTTON_16" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_CRABSTEERING">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_WORKMODE">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TENSION_BELTS">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_BALE_TYPES">
+    </actionBinding>
+
+    <actionBinding action="BALE_COUNTER_RESET">
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_ACTION_CONTROL">
+        <binding device="PANEL_DEFAULT" input="BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="LOWER_IMPLEMENT">
+        <binding device="PANEL_DEFAULT" input="BUTTON_20" />
+    </actionBinding>
+
+    <actionBinding action="IMPLEMENT_EXTRA">
+        <binding device="PANEL_DEFAULT" input="BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="IMPLEMENT_EXTRA2">
+        <binding device="PANEL_DEFAULT" input="BUTTON_5" />
+    </actionBinding>
+
+    <actionBinding action="IMPLEMENT_EXTRA3">
+        <binding device="PANEL_DEFAULT" input="BUTTON_9" />
+    </actionBinding>
+
+    <actionBinding action="IMPLEMENT_EXTRA4">
+        <binding device="PANEL_DEFAULT" input="BUTTON_10" />
+    </actionBinding>
+
+    <actionBinding action="FOLDABLESTEPS_NEXT_POS">
+    </actionBinding>
+
+    <actionBinding action="FOLDABLESTEPS_NEXT_NEG">
+    </actionBinding>
+
+    <actionBinding action="DOUBLED_SPRAY_AMOUNT">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_SEEDS">
+        <binding device="PANEL_DEFAULT" input="BUTTON_9" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_PIPE">
+        <binding device="PANEL_DEFAULT" input="BUTTON_7" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_COVER">
+        <binding device="PANEL_DEFAULT" input="BUTTON_8" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_CHOPPER">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_MAP_SIZE">
+        <binding device="PANEL_DEFAULT" input="BUTTON_24" />
+    </actionBinding>
+
+    <actionBinding action="VARIABLE_WORK_WIDTH_LEFT">
+    </actionBinding>
+
+    <actionBinding action="VARIABLE_WORK_WIDTH_RIGHT">
+    </actionBinding>
+
+    <actionBinding action="VARIABLE_WORK_WIDTH_TOGGLE">
+    </actionBinding>
+    <actionBinding action="TOGGLE_CUT_LENGTH_BACK">
+    </actionBinding>
+    <actionBinding action="WOOD_HARVESTER_DROP">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_WOOD_HARVESTER_TILT">
+    </actionBinding>
+
+    <actionBinding action="YARDER_CONTROL_LEFTRIGHT">
+    </actionBinding>
+
+    <actionBinding action="YARDER_CONTROL_UPDOWN">
+    </actionBinding>
+
+    <actionBinding action="YARDER_FOLLOW_ME">
+    </actionBinding>
+
+    <actionBinding action="YARDER_FOLLOW_HOME">
+    </actionBinding>
+
+    <actionBinding action="YARDER_FOLLOW_PICKUP">
+    </actionBinding>
+
+    <actionBinding action="YARDER_ATTACH">
+    </actionBinding>
+
+    <actionBinding action="YARDER_DETACH">
+    </actionBinding>
+
+    <actionBinding action="YARDER_SETUP_ROPE">
+    </actionBinding>
+
+    <actionBinding action="WINCH_CONTROL">
+    </actionBinding>
+
+    <actionBinding action="WINCH_CONTROL_VEHICLE">
+    </actionBinding>
+
+    <actionBinding action="WINCH_ATTACH_MODE">
+    </actionBinding>
+
+    <actionBinding action="WINCH_ATTACH">
+    </actionBinding>
+
+    <actionBinding action="WINCH_DETACH">
+    </actionBinding>
+
+    <actionBinding action="CHANGE_DRIVING_DIRECTION">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TIPSTATE_GROUND">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_CRUISE_CONTROL">
+        <binding device="PANEL_DEFAULT" input="BUTTON_25" />
+    </actionBinding>
+
+    <actionBinding action="RADIO_TOGGLE">
+    </actionBinding>
+
+    <actionBinding action="RADIO_NEXT_CHANNEL">
+    </actionBinding>
+
+    <actionBinding action="RADIO_PREVIOUS_CHANNEL">
+    </actionBinding>
+
+
+    <actionBinding action="INGAMEMAP_ACCEPT">
+    </actionBinding>
+
+    <actionBinding action="MENU_ACTIVATE">
+    </actionBinding>
+
+    <actionBinding action="MENU_ACCEPT">
+        <binding device="PANEL_DEFAULT" input="BUTTON_32" />
+    </actionBinding>
+
+    <actionBinding action="MENU_BACK">
+        <binding device="PANEL_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="MENU_CANCEL">
+        <binding device="PANEL_DEFAULT" input="BUTTON_25" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_PREV">
+        <binding device="PANEL_DEFAULT" input="BUTTON_5" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_NEXT">
+        <binding device="PANEL_DEFAULT" input="BUTTON_6" />
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_1">
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_2">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TURNLIGHT_HAZARD">
+        <binding device="PANEL_DEFAULT" input="BUTTON_14" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_HIGH_BEAM_LIGHT">
+        <binding device="PANEL_DEFAULT" input="BUTTON_15" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_HELP_TEXT">
+        <binding device="PANEL_DEFAULT" input="BUTTON_22" />
+    </actionBinding>
+
+    <actionBinding action="INCREASE_TIMESCALE">
+        <binding device="PANEL_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="DECREASE_TIMESCALE">
+        <binding device="PANEL_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="UNLOAD">
+    </actionBinding>
+
+    <!-- AXES  -->
+    <actionBinding action="MENU_AXIS_UP_DOWN">
+    </actionBinding>
+
+    <actionBinding action="MENU_AXIS_LEFT_RIGHT">
+    </actionBinding>
+
+
+    <actionBinding action="AXIS_RUN">
+    </actionBinding>
+
+    <actionBinding action="AXIS_PLACEMENT_ROTATE_CAMERA">
+        <binding device="PANEL_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_PLACEMENT_ROTATE_OBJECT">
+        <binding device="PANEL_DEFAULT" input="AXIS_6" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_6" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_PLACEMENT_CHANGE_HEIGHT">
+        <binding device="PANEL_DEFAULT" input="AXIS_5" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_5" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_MOVE_FORWARD_PLAYER">
+    </actionBinding>
+
+    <actionBinding action="AXIS_MOVE_SIDE_PLAYER">
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_UPDOWN_PLAYER">
+        <binding device="PANEL_DEFAULT" input="AXIS_5" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_5" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_LEFTRIGHT_PLAYER">
+        <binding device="PANEL_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_ROTATE_HANDTOOL">
+        <binding device="PANEL_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_BRAKE_RAW_VEHICLE">
+    </actionBinding>
+
+    <actionBinding action="AXIS_ACCELERATE_RAW_VEHICLE">
+    </actionBinding>
+
+    <actionBinding action="AXIS_STEER_RAW_VEHICLE">
+    </actionBinding>
+
+    <actionBinding action="AXIS_MAP_ZOOM_IN">
+        <binding device="PANEL_DEFAULT" input="AXIS_1" axisComponent="+" />
+    </actionBinding>
+    <actionBinding action="AXIS_MAP_ZOOM_OUT">
+        <binding device="PANEL_DEFAULT" input="AXIS_1" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_UPDOWN_VEHICLE">
+        <binding device="PANEL_DEFAULT" input="AXIS_5" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_5" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_LEFTRIGHT_VEHICLE">
+        <binding device="PANEL_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_MAP_SCROLL_UP_DOWN">
+        <binding device="PANEL_DEFAULT" input="AXIS_5" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_5" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_MAP_SCROLL_LEFT_RIGHT">
+        <binding device="PANEL_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+
+    <actionBinding action="AXIS_HYDRAULICATTACHER1">
+    </actionBinding>
+
+    <actionBinding action="AXIS_HYDRAULICATTACHER2">
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_ARM">
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_ARM2">
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL">
+        <binding device="PANEL_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="-" />
+        <binding device="PANEL_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL2">
+        <binding device="PANEL_DEFAULT" input="AXIS_3" inputComponent="-" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_3" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL3">
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL4">
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL5">
+    </actionBinding>
+
+
+    <actionBinding action="AXIS_CRANE_ARM">
+        <binding device="PANEL_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_ARM2">
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_ARM3">
+        <binding device="PANEL_DEFAULT" input="BUTTON_28 AXIS_2" inputComponent="-" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="BUTTON_28 AXIS_2" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_ARM4">
+        <binding device="PANEL_DEFAULT" input="BUTTON_28 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="BUTTON_28 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_TOOL">
+        <binding device="PANEL_DEFAULT" input="BUTTON_28 AXIS_1" inputComponent="-" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="BUTTON_28 AXIS_1" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_TOOL2">
+        <binding device="PANEL_DEFAULT" input="AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_TOOL3">
+        <binding device="PANEL_DEFAULT" input="BUTTON_28 AXIS_6" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="BUTTON_28 AXIS_6" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_SUPPORT">
+    </actionBinding>
+
+
+    <actionBinding action="AXIS_CUTTER_REEL">
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CUTTER_REEL2">
+        <binding device="PANEL_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_PIPE">
+    </actionBinding>
+
+    <actionBinding action="AXIS_PIPE2">
+    </actionBinding>
+
+    <actionBinding action="AXIS_DOOR">
+    </actionBinding>
+
+    <actionBinding action="AXIS_DOOR_2">
+    </actionBinding>
+
+    <actionBinding action="AXIS_DOOR_3">
+    </actionBinding>
+
+    <actionBinding action="AXIS_DRAWBAR">
+    </actionBinding>
+
+    <actionBinding action="AXIS_DRAWBAR2">
+    </actionBinding>
+
+    <actionBinding action="AXIS_SPRAYER_ARM">
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_WHEEL_BASE">
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRUISE_CONTROL">
+        <binding device="PANEL_DEFAULT" input="BUTTON_26" axisComponent="+" />
+        <binding device="PANEL_DEFAULT" input="BUTTON_27" axisComponent="-" />
+    </actionBinding>
+
+    <!-- LOCKED INPUTS -->
+
+    <actionBinding action="SWITCH_HANDTOOL">
+    </actionBinding>
+
+    <actionBinding action="DEBUG_PLAYER_UP_DOWN">
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_ALT_COMMAND_BUTTON">
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_ALT_COMMAND2_BUTTON">
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_ALT_COMMAND3_BUTTON">
+    </actionBinding>
+
+    <!-- CONSOLE DEBUG COMMANDS -->
+    <actionBinding action="CONSOLE_DEBUG_TOGGLE_FPS">
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_TOGGLE_STATS">
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_FILLUNIT_NEXT">
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_FILLUNIT_INC">
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_FILLUNIT_DEC">
+    </actionBinding>
+</inputBinding>

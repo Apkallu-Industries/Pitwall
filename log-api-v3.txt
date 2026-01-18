@@ -1,0 +1,41 @@
+[dotenv@17.2.3] injecting env (22) from .env -- tip: ­ƒøá´©Å  run anywhere with `dotenvx run -- yourcommand`
+[SteamAuth] Loaded environment from C:\Users\danym\OneDrive\Documents\GitHub\DDRE\.env
+[SteamAuth] Configuration check: {
+  hasApiKey: true,
+  cwd: 'C:\\Users\\danym\\OneDrive\\Documents\\GitHub\\DDRE'
+}
+[SessionEngine] Initialized
+[SetupAnalyzer] Loaded 9 diagnostic rules.
+[SetupAnalyzer] Initialized and listening for lap events
+[PlaybookEngine] Loaded 6 playbooks (Standard + Racecraft).
+[PlaybookEngine] Initialized and listening for tactical signatures.
+[AIAdvisor] Initialized - listening for lap completion
+[TriggerEngine] Loaded 7 triggers.
+[VoiceCoach] Initialized - Radio open.
+[router] ­ƒÅø´©Å Cathedral Loop services initialized
+node:internal/modules/cjs/loader:1215
+  throw err;
+  ^
+
+Error: Cannot find module '../shared/services/setup-analyzer.cjs'
+Require stack:
+- C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\services\SessionCardService.cjs
+- C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\api.cjs
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1212:15)
+    at Module._load (node:internal/modules/cjs/loader:1043:27)
+    at Module.require (node:internal/modules/cjs/loader:1298:19)
+    at require (node:internal/modules/helpers:182:18)
+    at Object.<anonymous> (C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\services\SessionCardService.cjs:12:23)
+    at Module._compile (node:internal/modules/cjs/loader:1529:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1613:10)
+    at Module.load (node:internal/modules/cjs/loader:1275:32)
+    at Module._load (node:internal/modules/cjs/loader:1096:12)
+    at Module.require (node:internal/modules/cjs/loader:1298:19) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    'C:\\Users\\danym\\OneDrive\\Documents\\GitHub\\DDRE\\backend\\services\\SessionCardService.cjs',
+    'C:\\Users\\danym\\OneDrive\\Documents\\GitHub\\DDRE\\backend\\api.cjs'
+  ]
+}
+
+Node.js v20.19.0

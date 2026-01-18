@@ -1,0 +1,39 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Platinum Architect Badge -->
+  <defs>
+    <linearGradient id="platinumGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#e5e4e2;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#d0d0d0;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#b8b8b8;stop-opacity:1" />
+    </linearGradient>
+    <linearGradient id="architectGlow" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#8b5cf6;stop-opacity:0.8" />
+      <stop offset="100%" style="stop-color:#3b82f6;stop-opacity:0.8" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer glow (electric blue) -->
+  <circle cx="128" cy="128" r="124" fill="url(#architectGlow)" opacity="0.3"/>
+  
+  <!-- Outer ring -->
+  <circle cx="128" cy="128" r="120" fill="url(#platinumGradient)" opacity="0.9"/>
+  <circle cx="128" cy="128" r="120" fill="none" stroke="#e5e4e2" stroke-width="4"/>
+  
+  <!-- Inner circle -->
+  <circle cx="128" cy="128" r="90" fill="#0a0a0a" opacity="0.95"/>
+  
+  <!-- Platinum emblem (vault door) -->
+  <rect x="103" y="65" width="50" height="70" fill="none" stroke="#e5e4e2" stroke-width="3" rx="5"/>
+  <circle cx="128" cy="100" r="15" fill="none" stroke="#e5e4e2" stroke-width="2"/>
+  <circle cx="128" cy="100" r="8" fill="#e5e4e2"/>
+  
+  <!-- Architect symbol -->
+  <path d="M 95 145 L 128 160 L 161 145 L 161 175 L 95 175 Z" fill="none" stroke="#e5e4e2" stroke-width="2"/>
+  <path d="M 110 160 L 110 175" stroke="#e5e4e2" stroke-width="1"/>
+  <path d="M 128 160 L 128 175" stroke="#e5e4e2" stroke-width="1"/>
+  <path d="M 146 160 L 146 175" stroke="#e5e4e2" stroke-width="1"/>
+  
+  <!-- Text -->
+  <text x="128" y="200" font-family="Arial, sans-serif" font-size="16" fill="#e5e4e2" text-anchor="middle" font-weight="bold">PLATINUM</text>
+  <text x="128" y="218" font-family="Arial, sans-serif" font-size="10" fill="#d0d0d0" text-anchor="middle">ARCHITECT</text>
+</svg>

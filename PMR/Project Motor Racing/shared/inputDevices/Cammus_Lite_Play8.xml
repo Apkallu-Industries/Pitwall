@@ -1,0 +1,14 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="0201" vendorId="3416" />
+    <productName vendorId="3416">
+        <keyword text="Cammus" />
+        <keyword text="LitePlay8" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+		
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="8" />       
+    </axisMappings>
+</deviceMapping>

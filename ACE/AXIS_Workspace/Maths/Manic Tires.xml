@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+<Maths Locale="Spanish_Spain.1252" DefaultLocale="C" Id="Manic Tires">
+ <MathConstants>
+  <MathConstant Name="Dry Tire Optimal 2019" Value="27.75" Unit="psi" Comment="27.5 to 28.0"/>
+  <MathConstant Name="Dry Tire Optimal 2020" Value="27.55" Unit="psi" Comment="27.3 to 27.8"/>
+  <MathConstant Name="Dry Tire Optimal GT4" Value="27.1" Unit="psi" Comment="26.8 to 27.4"/>
+  <MathConstant Name="PI" Value="3.14159265" Unit=""/>
+  <MathConstant Name="Wet Tire Optimal" Value="30.25" Unit="psi" Comment="29.5 to 31.0"/>
+ </MathConstants>
+ <MathItems>
+  <MathExpression Id="Wheel Speed FL" DisplayUnit="km/h" DisplayDPS="2" DisplayColorIndex="4" Interpolate="1" Script="'Wheel Rot Speed FL' [km/h]" SampleRate="0" Unit="km/h"/>
+  <MathExpression Id="Wheel Speed FR" DisplayUnit="km/h" DisplayDPS="2" DisplayColorIndex="0" Interpolate="1" Script="'Wheel Rot Speed FR' [km/h]" SampleRate="0" Unit="km/h"/>
+  <MathExpression Id="Wheel Speed RL" DisplayUnit="km/h" DisplayDPS="2" DisplayColorIndex="3" Interpolate="1" Script="'Wheel Rot Speed RL' [km/h]" SampleRate="0" Unit="km/h"/>
+  <MathExpression Id="Wheel Speed RR" DisplayUnit="km/h" DisplayDPS="2" DisplayColorIndex="1" Interpolate="1" Script="'Wheel Rot Speed RR' [km/h]" SampleRate="0" Unit="km/h"/>
+  <MathExpression Id="Left Right Tire Temp Difference" DisplayUnit="C" DisplayDPS="3" DisplayColorIndex="4" Interpolate="1" Script="('Tyre Carcass Temp FL' [C] + 'Tyre Carcass Temp RL' [C])/2 
+- 
+('Tyre Carcass Temp FR' [C] + 'Tyre Carcass Temp RR' [C])/2" SampleRate="0" Unit="C"/>
+  <MathExpression Id="Front Rear Tire Temp Difference" DisplayUnit="C" DisplayDPS="3" DisplayColorIndex="6" Interpolate="1" Script="('Tyre Carcass Temp FL' [C] + 'Tyre Carcass Temp FR' [C])/2 
+- 
+('Tyre Carcass Temp RL' [C] + 'Tyre Carcass Temp RR' [C])/2" SampleRate="0" Unit="C"/>
+  <MathExpression Id="Left Right Tire Pressure Difference" DisplayUnit="kPa" DisplayDPS="2" DisplayColorIndex="0" Interpolate="1" Script="(('Tyre Pressure FL' [kPa] + 'Tyre Pressure RL' [kPa]) / 2)
+
+-
+
+(('Tyre Pressure FR' [kPa] + 'Tyre Pressure RR' [kPa]) / 2)
+" SampleRate="0" Unit="kPa"/>
+  <MathExpression Id="Front Rear Tire Pressure Difference" DisplayUnit="kPa" DisplayDPS="2" DisplayColorIndex="2" Interpolate="1" Script="(('Tyre Pressure FL' [kPa] + 'Tyre Pressure FR' [kPa]) / 2)
+
+-
+
+(('Tyre Pressure RL' [kPa] + 'Tyre Pressure RR' [kPa]) / 2)
+" SampleRate="0" Unit="kPa"/>
+  <MathExpression Id="Front Tire Pressure Avg" DisplayUnit="kPa" DisplayDPS="2" DisplayColorIndex="6" Interpolate="1" Script="(('Tyre Pressure FL' [kPa] + 'Tyre Pressure FR' [kPa]) / 2)" SampleRate="0" Unit="kPa"/>
+  <MathExpression Id="Rear Tire Pressure Avg" DisplayUnit="kPa" DisplayDPS="2" DisplayColorIndex="7" Interpolate="1" Script="(('Tyre Pressure RL' [kPa] + 'Tyre Pressure RR' [kPa]) / 2)" SampleRate="0" Unit="kPa"/>
+  <MathExpression Id="Total Tire Pressure Avg" DisplayUnit="kPa" DisplayDPS="2" DisplayColorIndex="2" Interpolate="1" Script="('Tyre Pressure RL' [kPa] + 'Tyre Pressure RR' [kPa] + 'Tyre Pressure FL' [kPa] + 'Tyre Pressure FR' [kPa]) / 4" SampleRate="0" Unit="kPa"/>
+  <MathExpression Id="Rear Tire Temp Avg" DisplayUnit="C" DisplayDPS="2" DisplayColorIndex="6" Interpolate="1" Script="('Tyre Carcass Temp RL' [C] + 'Tyre Carcass Temp RR' [C])/2" SampleRate="0" Unit="C"/>
+  <MathExpression Id="Front Tire Temp Avg" DisplayUnit="C" DisplayDPS="2" DisplayColorIndex="6" Interpolate="1" Script="('Tyre Carcass Temp FL' [C] + 'Tyre Carcass Temp FR' [C])/2" SampleRate="0" Unit="C"/>
+  <MathExpression Id="Total Tire Temp Avg" DisplayUnit="C" DisplayDPS="2" DisplayColorIndex="6" Interpolate="1" Script="('Tyre Carcass Temp FL' [C] + 'Tyre Carcass Temp FR' [C] + 'Tyre Carcass Temp RL' [C] + 'Tyre Carcass Temp RR' [C])/4" SampleRate="0" Unit="C"/>
+  <MathExpression Id="Rear Speed L-R Difference" DisplayUnit="km/h" DisplayDPS="1" DisplayColorIndex="6" Interpolate="1" Script="'Wheel Speed RL' [km/h] - 'Wheel Speed RR' [km/h]" SampleRate="0" Unit="km/h"/>
+  <MathExpression Id="RL Slip Ratio" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="7" Interpolate="1" Script="100 * (('Wheel Speed RL' [km/h]
+/
+(0.5 * ('Wheel Speed FL' [km/h] + 'Wheel Speed FR' [km/h])))- 1)" SampleRate="0" Unit="%"/>
+  <MathExpression Id="Slip Ratio" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="0" Interpolate="1" Script="choose('Corr Speed' [km/h] &gt; 30,
+100 * (
+(
+( ('Wheel Rot Speed RL' [m/s] + 'Wheel Rot Speed RR' [m/s] ) / 2 )
+/
+( ( 'Wheel Rot Speed FL' [m/s] + 'Wheel Rot Speed FR' [m/s] ) / 2 )
+)- 1), invalid())" SampleRate="0" Unit="%"/>
+  <MathExpression Id="RR Slip Ratio" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="0" Interpolate="1" Script="100 * (('Wheel Rot Speed RR' [km/h]
+/
+(0.5 * ('Wheel Rot Speed FL' [km/h] + 'Wheel Rot Speed FR' [km/h])))- 1)" SampleRate="0" Unit="%"/>
+  <MathExpression Id="Reference Speed V0" DisplayUnit="km/h" DisplayDPS="2" DisplayColorIndex="7" Interpolate="1" Script="('Wheel Speed FL' [km/h] + 'Wheel Speed FR' [km/h]) * 0.5" SampleRate="0" Unit="km/h"/>
+  <MathExpression Id="Driven Speed" DisplayUnit="km/h" DisplayDPS="2" DisplayColorIndex="0" Interpolate="1" Script="('Wheel Speed RL' [km/h] + 'Wheel Speed RR' [km/h]) * 0.5" SampleRate="0" Unit="km/h"/>
+  <MathExpression Id="Slip Ratio TC" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="3" Interpolate="1" Script="choose('TC' [..] &gt; 0, 'Slip Ratio' [%], invalid())" SampleRate="0" Unit="%"/>
+  <MathExpression Id="Rear Speed L-R Difference TC" DisplayUnit="km/h" DisplayDPS="1" DisplayColorIndex="7" Interpolate="1" Script="choose('TC' [..] &gt; 0, 'Rear Speed L-R Difference' [km/h], invalid())" SampleRate="0" Unit="km/h"/>
+  <MathExpression Id="Front L-R Temp Diff" DisplayUnit="C" DisplayDPS="2" DisplayColorIndex="3" Interpolate="1" Script="'Tyre Carcass Temp FL' [C] - 'Tyre Carcass Temp FR' [C]" SampleRate="0" Unit="C"/>
+  <MathExpression Id="Rear L-R Temp Diff" DisplayUnit="C" DisplayDPS="2" DisplayColorIndex="0" Interpolate="1" Script="'Tyre Carcass Temp RL' [C] - 'Tyre Carcass Temp RR' [C]" SampleRate="0" Unit="C"/>
+  <MathExpression Id="FL Wheel Temp Speed" DisplayUnit="C/s" DisplayDPS="4" DisplayColorIndex="4" Interpolate="1" Script="derivative('Tyre Carcass Temp FL' [C])" SampleRate="0" Unit="C/s"/>
+  <MathExpression Id="FR Wheel Temp Speed" DisplayUnit="C/s" DisplayDPS="4" DisplayColorIndex="0" Interpolate="1" Script="derivative('Tyre Carcass Temp FR' [C])" SampleRate="0" Unit="C/s"/>
+  <MathExpression Id="RL Wheel Temp Speed" DisplayUnit="C/s" DisplayDPS="4" DisplayColorIndex="3" Interpolate="1" Script="derivative('Tyre Carcass Temp RL' [C])" SampleRate="0" Unit="C/s"/>
+  <MathExpression Id="RR Wheel Temp Speed" DisplayUnit="C/s" DisplayDPS="4" DisplayColorIndex="3" Interpolate="1" Script="derivative('Tyre Carcass Temp RR' [C])" SampleRate="0" Unit="C/s"/>
+ </MathItems>
+</Maths>

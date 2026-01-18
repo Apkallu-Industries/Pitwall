@@ -1,0 +1,16 @@
+<deviceMapping backends="rawInput;macosXSdl" >
+    <productKey productId="F207" vendorId="2433" />
+    <productName vendorId="2433">
+        <keyword text="Asetek" />
+        <keyword text="Forte" />
+        <keyword text="Button Box" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+	
+    <axisMappings>
+ 
+    </axisMappings>
+</deviceMapping>

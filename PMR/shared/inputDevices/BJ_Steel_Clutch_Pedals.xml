@@ -1,0 +1,15 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="20B7" vendorId="0444" />
+    <productName vendorId="0444">
+        <keyword text="BJ" />
+        <keyword text="Load" />
+		<keyword text="Cell" />
+		<keyword text="Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        <axisMapping physical="RZ" logical="10" scale="-1" offset="0" label="ACC" />
+		<axisMapping physical="RY" logical="11" scale="-1" offset="0" label="BRK" />
+		<axisMapping physical="RX" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

@@ -1,0 +1,11 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="1002" vendorId="0416" />
+    <productName vendorId="0416">
+        <keyword text="Cammus" />
+		<keyword text="Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        
+    </axisMappings>
+</deviceMapping>

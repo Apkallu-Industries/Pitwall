@@ -1,0 +1,18 @@
+<?xml version="1.0"?>
+<Aliases Locale="Spanish_Spain.1252" DefaultLocale="C">
+ <Alias Id="SPEED">
+  <ChannelRefs>
+   <ChannelRef Id="Corr Speed"/>
+  </ChannelRefs>
+ </Alias>
+ <Alias Id="THROTTLE">
+  <ChannelRefs>
+   <ChannelRef Id="Throttle Pos"/>
+  </ChannelRefs>
+ </Alias>
+ <Alias Id="BRAKE">
+  <ChannelRefs>
+   <ChannelRef Id="Brake Pos"/>
+  </ChannelRefs>
+ </Alias>
+</Aliases>

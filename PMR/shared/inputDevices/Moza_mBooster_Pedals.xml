@@ -1,0 +1,14 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="0008" vendorId="346E" />
+	<productKey productId="0013" vendorId="346E" /> <!-- Compatible Mode -->
+    <productName vendorId="346E">
+        <keyword text="MOZA" />
+        <keyword text="mBooster" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        <axisMapping physical="RX" logical="10" scale="-1" offset="0" label="ACC" /> <!-- Accelerator -->
+        <axisMapping physical="Ry" logical="11" scale="-1" offset="0" label="BRK" /> <!-- Brake -->
+        <axisMapping physical="Rz" logical="12" scale="-1" offset="0" label="CLT" /> <!-- Clutch -->
+    </axisMappings>
+</deviceMapping>

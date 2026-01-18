@@ -1,0 +1,338 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<table name="careersave" type="table">
+    <parameters>
+        <table name="stats" type="table">
+            <parameters>
+                <param name="NUM_CHAMPIONSHIP_WINS" type="number" value="0"/>
+                <param name="NUM_CHAMPIONSHIP_ENTERED" type="number" value="1"/>
+                <param name="FAVOURITE_CLASS" type="string" value=""/>
+                <param name="METRES_DRIVEN" type="number" value="13935.910588278935"/>
+                <param name="TOTAL_EXPENSES" type="number" value="590750"/>
+                <param name="NUM_CHAMPIONSHIP_PODIUMS" type="number" value="0"/>
+                <param name="COST_PER_POINT" type="number" value="0"/>
+                <param name="FAVOURITE_CAR" type="string" value=""/>
+                <param name="NUM_RACES" type="number" value="0"/>
+                <param name="TOTAL_POINTS" type="number" value="0"/>
+                <param name="NUM_PODIUMS" type="number" value="0"/>
+                <param name="NUM_WINS_HARDCORE" type="number" value="0"/>
+                <param name="TOTAL_EARNINGS" type="number" value="0"/>
+                <param name="CARS_OWNED" type="number" value="1"/>
+                <param name="NUM_STARTS_HARDCORE" type="number" value="3"/>
+                <param name="NUM_CHAMPIONSHIP_WINS_HARDCORE" type="number" value="0"/>
+                <param name="NUM_WINS" type="number" value="0"/>
+            </parameters>
+        </table name="stats" type="table">
+        <param name="vehicleSelected" type="number" value="1"/>
+        <table name="metresPerClass" type="table">
+            <parameters>
+                <param name="GT3" type="number" value="13935.910588278935"/>
+            </parameters>
+        </table name="metresPerClass" type="table">
+        <param name="currentFunds" type="number" value="59250"/>
+        <param name="careerComplete" type="boolean" value="false"/>
+        <param name="budgetType" type="number" value="2"/>
+        <param name="teamHQLocation" type="number" value="2"/>
+        <param name="activeChampionshipEventIndex" type="number" value="1"/>
+        <param name="hardcoreMode" type="boolean" value="true"/>
+        <param name="driverName" type="string" value="Dany Mitchel"/>
+        <param name="sponsorshipModel" type="number" value="6"/>
+        <table name="championships" type="array">
+            <parameters>
+                <table name="1" type="table">
+                    <parameters>
+                        <param name="expenses" type="number" value="590750"/>
+                        <param name="earnings" type="number" value="0"/>
+                        <param name="sponsorshipModel" type="number" value="6"/>
+                        <param name="championshipID" type="string" value="ID_GT3-World"/>
+                        <param name="nextEventIndex" type="number" value="1"/>
+                        <table name="driverData" type="array">
+                            <parameters>
+                                <table name="1" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D14"/>
+                                        <param name="strength" type="number" value="94"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Alessio Roman"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Mercedes_AMG_GT3_Evo/Mercedes_AMG_GT3_Evo_2020_livery2"/>
+                                        <param name="vehicle" type="string" value="Mercedes-AMG GT3"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="1" type="table">
+                                <table name="2" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D4"/>
+                                        <param name="strength" type="number" value="81"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Andrew Webster"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Chevrolet_Corvette_Z06_GT3_2024/Chevrolet_Corvette_Z06_GT3_2024_livery3"/>
+                                        <param name="vehicle" type="string" value="Chevrolet Corvette Z06 GT3.R"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="2" type="table">
+                                <table name="3" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D1"/>
+                                        <param name="strength" type="number" value="96"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Ben Curtis"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Aston_Martin_Vantage_GT3_Evo/Aston_Martin_Vantage_GT3_Evo_livery2"/>
+                                        <param name="vehicle" type="string" value="Aston Martin AMR Vantage GT3"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="3" type="table">
+                                <table name="4" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D11"/>
+                                        <param name="strength" type="number" value="96"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Daniel Dortmund"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Porsche_992_GT3R/Porsche_992_GT3R_livery1"/>
+                                        <param name="vehicle" type="string" value="Porsche 911 GT3 R (992)"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="4" type="table">
+                                <table name="5" type="table">
+                                    <parameters>
+                                        <param name="vehicleID" type="string" value="ID_Aston_Martin_Vantage_GT3_Evo"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D0"/>
+                                        <param name="strength" type="number" value="95"/>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                        <param name="name" type="string" value="Dany Mitchel"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="liveryID" type="string" value="Aston_Martin_Vantage_GT3_Evo_livery1"/>
+                                        <param name="vehicle" type="string" value="Aston Martin AMR Vantage GT3"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                    </parameters>
+                                </table name="5" type="table">
+                                <table name="6" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D15"/>
+                                        <param name="strength" type="number" value="94"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Earl Blackwood"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Mercedes_AMG_GT3_Evo/Mercedes_AMG_GT3_Evo_2020_livery3"/>
+                                        <param name="vehicle" type="string" value="Mercedes-AMG GT3"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="6" type="table">
+                                <table name="7" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D7"/>
+                                        <param name="strength" type="number" value="90"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Hiroshi Tanaka"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_HONDA_NSX_GT3/honda_nsx_gt3_livery2"/>
+                                        <param name="vehicle" type="string" value="Acura NSX GT3 Evo 22"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="7" type="table">
+                                <table name="8" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D12"/>
+                                        <param name="strength" type="number" value="95"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="John Provost"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Porsche_992_GT3R/Porsche_992_GT3R_livery2"/>
+                                        <param name="vehicle" type="string" value="Porsche 911 GT3 R (992)"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="8" type="table">
+                                <table name="9" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D9"/>
+                                        <param name="strength" type="number" value="82"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Logan Barrett"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Ford_Mustang_GT3_2023/ford_mustang_gt3_2023_livery2"/>
+                                        <param name="vehicle" type="string" value="Ford Mustang GT3"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="9" type="table">
+                                <table name="10" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D16"/>
+                                        <param name="strength" type="number" value="85"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Mathieu Laurier"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Mercedes_AMG_GT3_Evo/Mercedes_AMG_GT3_Evo_2020_livery4"/>
+                                        <param name="vehicle" type="string" value="Mercedes-AMG GT3"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="10" type="table">
+                                <table name="11" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D5"/>
+                                        <param name="strength" type="number" value="81"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Michael Lange"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_BMW_M4_GT3/bmw_m4_gt3_livery2"/>
+                                        <param name="vehicle" type="string" value="BMW M4 GT3 EVO"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="11" type="table">
+                                <table name="12" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D6"/>
+                                        <param name="strength" type="number" value="92"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Myles Caldwell"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Ford_Mustang_GT3_2023/ford_mustang_gt3_2023_livery1"/>
+                                        <param name="vehicle" type="string" value="Ford Mustang GT3"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="12" type="table">
+                                <table name="13" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D13"/>
+                                        <param name="strength" type="number" value="83"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Nicklaus Mueller"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Porsche_992_GT3R/Porsche_992_GT3R_livery3"/>
+                                        <param name="vehicle" type="string" value="Porsche 911 GT3 R (992)"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="13" type="table">
+                                <table name="14" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D3"/>
+                                        <param name="strength" type="number" value="81"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Niklaus Bauer"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_BMW_M4_GT3/bmw_m4_gt3_livery1"/>
+                                        <param name="vehicle" type="string" value="BMW M4 GT3 EVO"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="14" type="table">
+                                <table name="15" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D8"/>
+                                        <param name="strength" type="number" value="89"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Oliver Pendleton"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Lamborghini_Huracan_GT3_Evo_2022/Lamborghini_Huracan_GT3_Evo_2022_livery4"/>
+                                        <param name="vehicle" type="string" value="Lamborghini Huracán GT3 Evo2"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="15" type="table">
+                                <table name="16" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D2"/>
+                                        <param name="strength" type="number" value="99"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Patrick Olsen"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Audi_R8_LMS_GT3_Evo/audi_r8_lms_gt3_evo_livery2"/>
+                                        <param name="vehicle" type="string" value="Audi R8 GT3 Evo II"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="16" type="table">
+                                <table name="17" type="table">
+                                    <parameters>
+                                        <param name="numPoles" type="number" value="0"/>
+                                        <param name="score" type="number" value="0"/>
+                                        <param name="id" type="string" value="D10"/>
+                                        <param name="strength" type="number" value="93"/>
+                                        <param name="vehicleClass" type="string" value="GT3"/>
+                                        <param name="name" type="string" value="Thomas Kruger"/>
+                                        <param name="numWins" type="number" value="0"/>
+                                        <param name="livery" type="string" value="ID_Mercedes_AMG_GT3_Evo/Mercedes_AMG_GT3_Evo_2020_livery1"/>
+                                        <param name="vehicle" type="string" value="Mercedes-AMG GT3"/>
+                                        <param name="numPodiums" type="number" value="0"/>
+                                        <param name="numFastestLaps" type="number" value="0"/>
+                                    </parameters>
+                                </table name="17" type="table">
+                            </parameters>
+                        </table name="driverData" type="array">
+                    </parameters>
+                </table name="1" type="table">
+            </parameters>
+        </table name="championships" type="array">
+        <param name="expensesOutsideChampionship" type="number" value="0"/>
+        <param name="earningsOutsideChampionship" type="number" value="0"/>
+        <param name="isActive" type="boolean" value="true"/>
+        <param name="version" type="number" value="1"/>
+        <param name="difficulty" type="number" value="100"/>
+        <param name="activeChampionshipID" type="string" value="ID_GT3-World"/>
+        <table name="metresPerCar" type="table">
+            <parameters>
+                <param name="ID_Aston_Martin_Vantage_GT3_Evo" type="number" value="13935.910588278935"/>
+            </parameters>
+        </table name="metresPerCar" type="table">
+        <param name="activeChampionshipIndex" type="number" value="1"/>
+        <table name="vehiclesOwned" type="array">
+            <parameters>
+                <table name="1" type="table">
+                    <parameters>
+                        <param name="id" type="string" value="ID_Aston_Martin_Vantage_GT3_Evo"/>
+                        <param name="livery" type="string" value="Aston_Martin_Vantage_GT3_Evo_livery1"/>
+                    </parameters>
+                </table name="1" type="table">
+            </parameters>
+        </table name="vehiclesOwned" type="array">
+        <param name="isAvailable" type="boolean" value="true"/>
+        <param name="raceLength" type="number" value="1"/>
+        <param name="teamName" type="string" value="Team Name"/>
+    </parameters>
+</table name="careersave" type="table">

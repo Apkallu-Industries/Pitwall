@@ -1,0 +1,34 @@
+{
+  "provenance": {
+    "track": "Spa-Francorchamps",
+    "car": "Maserati MC12 GT1",
+    "session": "Race Prep",
+    "author": "DDRE Cathedral-V1",
+    "timestamp": "2025-12-29T19:40:00Z",
+    "game": "PMR"
+  },
+  "configurations": [
+    {
+      "variant": "balanced",
+      "name": "Eau Rouge Stability",
+      "description": "Optimized for high-speed stability through Eau Rouge (Eau Brute/T2-T4) while maintaining rotation in La Source (T1).",
+      "suspension": {
+        "springs": { "front": "180 N/mm", "rear": "165 N/mm" },
+        "arbs": { "front": "+3 clicks", "rear": "+2 clicks" },
+        "toe": { "front": "+0.05 deg", "rear": "-0.02 deg" }
+      },
+      "aero": {
+        "frontWing": "+3 clicks",
+        "rearWing": "+6 clicks"
+      },
+      "tires": {
+        "pressures": { "fl": "22.2 PSI", "fr": "22.2 PSI", "rl": "24.5 PSI", "rr": "24.5 PSI" },
+        "compound": "Race Slicks"
+      }
+    }
+  ],
+  "cornerMap": {
+    "Eau Brute": "Eau Rouge/Raidillon",
+    "La Garette": "La Source"
+  }
+}

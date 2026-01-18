@@ -1,0 +1,9 @@
+# DDRE Sovereign Architectural Rules
+
+- **NEVER** unify simulator directories. Each sim (ACC, iRacing, PMR, etc.) MUST remain at the root level of the project.
+- **NEVER** move files from root-level game folders into a shared parent like `Games/`.
+- **LAUNCHER FILES**: General launcher UI and global logic live in `src/`.
+- **GAME FILES**: All UI, adapters, and logic for a specific sim live EXCLUSIVELY in that sim's root folder (e.g., `ACC/ACC_Template`).
+- **DOCTRINE**: Always respect `SOVEREIGN_ARCHITECTURAL_DOCTRINE.md`.
+
+Grouping simulators is considered a destructive action that breaks the core architecture. If you see a `Games/` folder containing simulators, your first task is to move them back to root.

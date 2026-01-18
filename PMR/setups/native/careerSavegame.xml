@@ -1,0 +1,12 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<table name="metadata" type="table">
+    <parameters>
+        <table name="type" type="table">
+            <parameters>
+                <param name="id" type="string" value="Main"/>
+                <param name="saveSlot" type="number" value="1"/>
+            </parameters>
+        </table name="type" type="table">
+        <param name="version" type="number" value="10"/>
+    </parameters>
+</table name="metadata" type="table">

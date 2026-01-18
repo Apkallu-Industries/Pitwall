@@ -1,0 +1,48 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<inputBinding version="13" bindingVersion="1" mouseSensitivityScaleX="1" mouseSensitivityScaleY="1">
+
+    <!-- removed    <actionBinding action="HANDBRAKE_VEHICLE">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_5" />
+    </actionBinding> -->
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_UP">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_8" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_DOWN">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_7" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_1">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_26" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_2">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_27" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_3">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_28" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_4">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_29" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_5">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_30" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_6">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_31" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_7">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_33" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_R">
+        <binding device="SHIFTER_DEFAULT" input="BUTTON_32" />
+    </actionBinding>
+
+</inputBinding>

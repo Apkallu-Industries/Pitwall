@@ -1,0 +1,15 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="0525" vendorId="0483" />
+    <productName vendorId="0483">
+        <keyword text="Simagic" />
+        <keyword text="P1000" />
+        <keyword text="Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+
+    <axisMappings>
+        <axisMapping physical="Rz" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="Ry" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="Rx" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

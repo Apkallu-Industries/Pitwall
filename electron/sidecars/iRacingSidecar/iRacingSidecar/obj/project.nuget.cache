@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "w4P3RdADVAg=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\danym\\OneDrive\\Documents\\GitHub\\DDRE\\electron\\sidecars\\iRacingSidecar\\iRacingSidecar\\iRacingSidecar.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\danym\\.nuget\\packages\\microsoft.net.illink.tasks\\10.0.0-rc.2.25502.107\\microsoft.net.illink.tasks.10.0.0-rc.2.25502.107.nupkg.sha512",
+    "C:\\Users\\danym\\.nuget\\packages\\microsoft.netcore.app.runtime.win-x64\\10.0.0-rc.2.25502.107\\microsoft.netcore.app.runtime.win-x64.10.0.0-rc.2.25502.107.nupkg.sha512",
+    "C:\\Users\\danym\\.nuget\\packages\\microsoft.windowsdesktop.app.runtime.win-x64\\10.0.0-rc.2.25502.107\\microsoft.windowsdesktop.app.runtime.win-x64.10.0.0-rc.2.25502.107.nupkg.sha512",
+    "C:\\Users\\danym\\.nuget\\packages\\microsoft.aspnetcore.app.runtime.win-x64\\10.0.0-rc.2.25502.107\\microsoft.aspnetcore.app.runtime.win-x64.10.0.0-rc.2.25502.107.nupkg.sha512"
+  ],
+  "logs": []
+}

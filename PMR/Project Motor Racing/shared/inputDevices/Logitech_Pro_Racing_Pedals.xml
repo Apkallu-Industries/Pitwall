@@ -1,0 +1,14 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="C26A" vendorId="046d" />
+    <productName vendorId="046d">
+        <keyword text="Pro" />
+        <keyword text="Racing" />
+		<keyword text="Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        <axisMapping physical="Y" logical="10" scale="-1" offset="0" label="ACC" />	<!-- Accelerator -->
+		<axisMapping physical="Z" logical="11" scale="-1" offset="0" label="BRK" />	<!-- Brake -->
+		<axisMapping physical="RX" logical="12" scale="-1" offset="0" label="CLT" />	<!-- Clutch -->
+    </axisMappings>
+</deviceMapping>

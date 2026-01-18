@@ -1,0 +1,25 @@
+<deviceMapping backends="directInput;macosXSdl">
+    <productKey productId="1005" vendorId="30B7" />
+    <productKey productId="1006" vendorId="30B7" />
+    <productKey productId="3142" vendorId="A020" />
+    <productName vendorId="30B7">
+        <keyword text="Heusinkveld" />
+		<keyword text="Engineering" />
+		<keyword text="MagShift" />
+    </productName>
+	<productName vendorId="30B7">
+        <keyword text="Heusinkveld" />
+		<keyword text="Engineering" />
+		<keyword text="MagShift Mini" />
+    </productName>
+	<productName vendorId="A020">
+        <keyword text="Heusinkveld" />
+		<keyword text="Engineering" />
+		<keyword text="Sequential" />
+		<keyword text="Shifter" />
+    </productName>
+    <category>shifter</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+</deviceMapping>

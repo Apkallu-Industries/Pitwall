@@ -1,0 +1,157 @@
+[
+  {
+    "name": "pb",
+    "description": "Return the driver’s personal best lap for the current game/track/car.",
+    "options": []
+  },
+  {
+    "name": "recentlaps",
+    "description": "Show the last N laps (default 5).",
+    "options": [
+      {
+        "name": "count",
+        "description": "Number of recent laps to display",
+        "type": 4,
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "comparelap",
+    "description": "Compare a lap time to personal best, class benchmark, and recent average.",
+    "options": [
+      {
+        "name": "time",
+        "description": "Lap time to compare (mm:ss.mmm)",
+        "type": 3,
+        "required": true
+      }
+    ]
+  },
+  {
+    "name": "pace",
+    "description": "Summarize average pace, consistency, slowest corner, fastest sector.",
+    "options": []
+  },
+  {
+    "name": "setup",
+    "description": "Setup‑related commands",
+    "options": [
+      {
+        "name": "list",
+        "description": "List all setups for the driver",
+        "type": 1,
+        "required": false
+      },
+      {
+        "name": "diff",
+        "description": "Compare two setups",
+        "type": 1,
+        "options": [
+          { "name": "id1", "description": "First setup ID", "type": 3, "required": true },
+          { "name": "id2", "description": "Second setup ID", "type": 3, "required": true }
+        ]
+      },
+      {
+        "name": "recommend",
+        "description": "Generate a recommended baseline setup",
+        "type": 1,
+        "required": false
+      }
+    ]
+  },
+  {
+    "name": "coach",
+    "description": "Coaching commands",
+    "options": [
+      { "name": "turn", "description": "Turn‑specific advice", "type": 1, "options": [ { "name": "number", "description": "Turn number", "type": 4, "required": true } ] },
+      { "name": "sector", "description": "Sector‑level breakdown", "type": 1, "options": [ { "name": "number", "description": "Sector number", "type": 4, "required": true } ] },
+      { "name": "style", "description": "Analyze driver’s style", "type": 1 }
+    ]
+  },
+  {
+    "name": "achievements",
+    "description": "Show unlocked achievements and progress.",
+    "options": []
+  },
+  {
+    "name": "progress",
+    "description": "Summarize driver’s progression across tracks and cars.",
+    "options": []
+  },
+  {
+    "name": "quest",
+    "description": "Show the driver’s current Cathedral quest.",
+    "options": []
+  },
+  {
+    "name": "leaderboard",
+    "description": "Show top laps for a given track and car.",
+    "options": [
+      { "name": "track", "description": "Track name", "type": 3, "required": true },
+      { "name": "car", "description": "Car name", "type": 3, "required": true }
+    ]
+  },
+  {
+    "name": "rival",
+    "description": "Rivalry commands",
+    "options": [
+      { "name": "add", "description": "Add a rival", "type": 1, "options": [ { "name": "user", "description": "Discord @user", "type": 6, "required": true } ] }
+    ]
+  },
+  {
+    "name": "team",
+    "description": "Team management",
+    "options": [
+      { "name": "create", "description": "Create a new team", "type": 1, "options": [ { "name": "name", "description": "Team name", "type": 3, "required": true } ] }
+    ]
+  },
+  {
+    "name": "debug",
+    "description": "Return health diagnostics for LM Studio, MongoDB, and recent errors.",
+    "options": []
+  },
+  {
+    "name": "linksteam",
+    "description": "Manually link a Discord ID to a Steam ID.",
+    "options": [
+      { "name": "steamid", "description": "Steam ID string", "type": 3, "required": true }
+    ]
+  },
+  {
+    "name": "unlinksteam",
+    "description": "Remove the Discord‑Steam mapping.",
+    "options": []
+  },
+  {
+    "name": "router",
+    "description": "Switch the active LM model for the session.",
+    "options": [
+      { "name": "model", "description": "Model identifier", "type": 3, "required": true }
+    ]
+  },
+  {
+    "name": "summon",
+    "description": "Mythic command – invoke a cathedral legend.",
+    "options": [
+      { "name": "mythkeeper", "description": "Summon the mythkeeper", "type": 1 }
+    ]
+  },
+  {
+    "name": "ritual",
+    "description": "Upload a lore or contributor deck.",
+    "options": [
+      { "name": "upload", "description": "Upload content", "type": 1 }
+    ]
+  },
+  {
+    "name": "omen",
+    "description": "Get a cryptic hint about a hidden Easter egg.",
+    "options": []
+  },
+  {
+    "name": "prophecy",
+    "description": "Predict the driver’s next milestone in mythic language.",
+    "options": []
+  }
+]

@@ -1,0 +1,14 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="183B" vendorId="0EB7" />
+    <productName vendorId="0EB7">
+		<keyword text="Fanatec" />
+        <keyword text="Clubsport" />
+		<keyword text="Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        <axisMapping physical="X" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="Y" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="Z" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

@@ -1,0 +1,17 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="0522" vendorId="0483" />
+    <productName vendorId="0483">
+        <keyword text="Simagic" />
+        <keyword text=" M10" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+ 
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="10" />
+        <axisMapping physical="Y" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="Z" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="RZ" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

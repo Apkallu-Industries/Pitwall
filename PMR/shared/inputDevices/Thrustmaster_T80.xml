@@ -1,0 +1,28 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="B667" vendorId="044F" />
+    <productName vendorId="044F">
+		<keyword text="Thrustmaster" />
+        <keyword text="T80" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="4" logical="0" label="Square"/>
+        <buttonMapping physical="5" logical="1" label="Cross" />
+        <buttonMapping physical="3" logical="2" label="Circle" />
+        <buttonMapping physical="2" logical="3" label="Triangle" />
+        <buttonMapping physical="0" logical="6" label="L1" />
+        <buttonMapping physical="1" logical="7" label="R1" />
+        <buttonMapping physical="9" logical="4" label="L2" />
+        <buttonMapping physical="8" logical="5" label="R2" />
+        <buttonMapping physical="6" logical="8" label="SET" />
+        <buttonMapping physical="7" logical="9" label="Options"/>
+        <buttonMapping physical="10" logical="10" label="L3" />
+        <buttonMapping physical="11" logical="11" label="R3" />
+        <buttonMapping physical="12" logical="12" label="PS" />
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" />
+        <axisMapping physical="RZ" logical="10" scale="1" offset="0" label="ACC" />
+        <axisMapping physical="Y" logical="11" scale="1" offset="0" label="BRK" />
+    </axisMappings>
+</deviceMapping>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<colorGrading shadowsMaxLuminance = "0.18" highlightsMinLuminance = "0.51">
+<global>
+	<saturation rgb="1 1 1" scale="1"/>
+	<contrast rgb="1 1 1" scale="1"/>
+	<gamma rgb="1 1 1" scale="1"/>
+	<gain rgb="1 1 0.82" scale="1.42"/>
+</global>
+<shadows>
+	<saturation rgb="1 1 1" scale="1"/>
+	<contrast rgb="1 1 1" scale="1"/>
+	<gamma rgb="1 1 1" scale="1"/>
+	<gain rgb="1 1 0.76" scale="0.4"/>
+</shadows>
+<midtones>
+	<saturation rgb="1 1 1" scale="1"/>
+	<contrast rgb="1 1 1" scale="1"/>
+	<gamma rgb="1 1 1" scale="1"/>
+	<gain rgb="1 1 1" scale="1"/>
+</midtones>
+<highlights>
+	<saturation rgb="1 1 1" scale="1"/>
+	<contrast rgb="1 1 1" scale="1"/>
+	<gamma rgb="1 1 1" scale="1"/>
+	<gain rgb="1 1 1" scale="1.25"/>
+</highlights>
+</colorGrading>

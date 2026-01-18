@@ -1,0 +1,8 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<table name="DebugSettings" type="table">
+    <parameters>
+        <param name="Settings_FreeCamPresetsNum" type="number" value="0"/>
+        <param name="SettingsVersion" type="number" value="3"/>
+        <param name="Settings_LastSelectedFreeCamPreset" type="number" value="0"/>
+    </parameters>
+</table name="DebugSettings" type="table">

@@ -1,0 +1,80 @@
+{
+  "rules": [
+    {
+      "id": "camber_excessive",
+      "category": "Tyres",
+      "condition": "tyre.inside > tyre.outside + 8",
+      "observation": "Inner shoulder is significantly hotter than the outer shoulder.",
+      "advice": "Reduce negative camber (make it more positive) to flatten the contact patch.",
+      "priority": 1
+    },
+    {
+      "id": "camber_insufficient",
+      "category": "Tyres",
+      "condition": "tyre.outside > tyre.inside + 3",
+      "observation": "Outer shoulder is hotter than the inner shoulder or within 3 degrees.",
+      "advice": "Increase negative camber to help the tyre lean into the corner.",
+      "priority": 2
+    },
+    {
+      "id": "pressure_high",
+      "category": "Tyres",
+      "condition": "tyre.middle > tyre.inside && tyre.middle > tyre.outside",
+      "observation": "Middle of the tyre is the hottest zone.",
+      "advice": "Lower the cold tyre pressure. The tyre crown is bulging.",
+      "priority": 1
+    },
+    {
+      "id": "pressure_low",
+      "category": "Tyres",
+      "condition": "tyre.middle < tyre.inside && tyre.middle < tyre.outside",
+      "observation": "Middle of the tyre is cooler than both shoulders.",
+      "advice": "Increase the cold tyre pressure. The tyre is sagging in the middle.",
+      "priority": 1
+    },
+    {
+      "id": "floor_bottoming",
+      "category": "Aero",
+      "condition": "signals.aero.travelLF > 0.06 || signals.aero.travelRF > 0.06",
+      "observation": "Suspension travel has reached its mechanical limit at high speed.",
+      "advice": "The floor is hitting the track. Stiffen front springs or increase front ride height.",
+      "priority": 1
+    },
+    {
+      "id": "aero_stall_front",
+      "category": "Aero",
+      "condition": "signals.dynamics.speed > 160 && signals.aero.rideHeightLF > 0.04 && Math.abs(signals.dynamics.yawRate) < 0.05",
+      "observation": "Losing front aero authority at high speed with high ride height.",
+      "advice": "Front aero stall detected. Reduce front ride height or stiffen front ARB to stabilize the platform.",
+      "priority": 2
+    },
+    {
+      "id": "over_rotation_rear",
+      "category": "Handling",
+      "condition": "signals.dynamics.yawRate > signals.steering.angle * 0.8 && signals.tyres.LR.outside > 100",
+      "observation": "High rear tyre temps combined with aggressive rotation.",
+      "advice": "Soften the rear anti-roll bar or increase rear wing to stabilise the rear.",
+      "priority": 2
+    },
+    {
+      "id": "understeer_entry",
+      "category": "Handling",
+      "condition": "signals.tyres.LF.outside > 110 && signals.dynamics.speed > 80",
+      "observation": "Front tyres are overheating on entry while speed is high.",
+      "advice": "Soften the front anti-roll bar or increase front downforce.",
+      "priority": 2
+    },
+    {
+      "id": "brake_bias_forward",
+      "category": "Braking",
+      "condition": "signals.tyres.LF.carcass > signals.tyres.LR.carcass + 15",
+      "observation": "Front tyres are significantly hotter than rears under braking.",
+      "advice": "Move the brake bias rearward to balance the thermal load.",
+      "priority": 3
+    }
+  ],
+  "metadata": {
+    "version": "1.1",
+    "description": "Mechanical diagnostic logic for Cathedral Setup Advisor 2.0 including aero events."
+  }
+}

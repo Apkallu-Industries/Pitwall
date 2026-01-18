@@ -1,0 +1,68 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="B696" vendorId="044F" />	
+    <productName vendorId="044F">
+        <keyword text="Thrustmaster" />
+        <keyword text="Advanced" />
+		<keyword text="Mode" />
+		<keyword text="Racer" />
+    </productName>
+	<productName vendorId="044F">
+        <keyword text="Thrustmaster" />
+		<keyword text="T128" />
+		<keyword text="T128x" />
+    </productName>
+	<productName vendorId="044F">
+        <keyword text="Thrustmaster" />
+		<keyword text="T248" />
+    </productName>
+	<productName vendorId="044F">
+        <keyword text="Thrustmaster" />
+		<keyword text="T818" />
+    </productName>
+	<productName vendorId="044F">
+        <keyword text="Thrustmaster" />
+		<keyword text="T598" />
+    </productName>
+	<productName vendorId="044F">
+        <keyword text="Thrustmaster" />
+		<keyword text="TS-PC" />
+		<keyword text="Advanced" />
+		<keyword text="Mode" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="0" logical="6" label="DownShift" /> <!-- Shift Down  -->
+        <buttonMapping physical="1" logical="7" label="UpShift" /> <!-- Shift Up -->
+        <buttonMapping physical="2" logical="3" label="Y" />  <!-- -->
+        <buttonMapping physical="3" logical="0" label="X" /> <!-- -->
+        <buttonMapping physical="4" logical="2" label="B"/>  <!-- -->
+        <buttonMapping physical="5" logical="1" label="A" /> <!-- -->
+        <buttonMapping physical="6" logical="8" label="View" /> <!-- Equivalent to Share/View -->
+        <buttonMapping physical="7" logical="9" label="Start" /> <!-- Equivalent to Options/Start -->
+        <buttonMapping physical="8" logical="5" label="RT" /> <!-- Equivalent to R2/RT -->
+        <buttonMapping physical="9" logical="4" label="LT" /> <!-- Equivalent to L2/LT -->
+        <buttonMapping physical="10" logical="10" label="11" /> 
+        <buttonMapping physical="11" logical="11" label="12" /> 
+        <buttonMapping physical="12" logical="12" label="13" /> <!-- Equivalent to PSN/XBOX Button -->
+        <buttonMapping physical="13" logical="13" label="14" />
+        <buttonMapping physical="14" logical="14" label="15" />
+        <buttonMapping physical="15" logical="15" label="16" />
+        <buttonMapping physical="16" logical="20" label="17" />
+        <buttonMapping physical="17" logical="21" label="18" />
+        <buttonMapping physical="18" logical="22" label="19" />
+        <buttonMapping physical="19" logical="23" label="20" />
+        <buttonMapping physical="20" logical="24" label="21" />
+        <buttonMapping physical="21" logical="33" label="LS" /> <!-- Base Button Top / L3/LS -->
+        <buttonMapping physical="22" logical="34" label="RS" /> <!-- Base Button Bottom / R3/RS -->
+        <buttonMapping physical="23" logical="35" label="24" />
+        <buttonMapping physical="24" logical="36" label="25" />
+    </buttonMappings>   
+	<axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" />
+        <axisMapping physical="RZ" logical="10" scale="1" offset="0" label="ACC" />
+        <axisMapping physical="Y" logical="11" scale="1" offset="0" label="BRK" />
+        <axisMapping physical="Slider" logical="12" scale="1" offset="0" label="CLT" />
+        <axisMapping physical="RX" logical="4" scale="1" offset="0" label="RX-Axis" />
+        <axisMapping physical="RY" logical="5" scale="1" offset="0" label="RY-Axis" />
+    </axisMappings>
+</deviceMapping>

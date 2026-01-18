@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<inputBinding version="13" bindingVersion="1" mouseSensitivityScaleX="1" mouseSensitivityScaleY="1">
+
+    <actionBinding action="ACCELERATE_VEHICLE">
+        <binding device="PEDALS_DEFAULT" input="AXIS_11" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="BRAKE_VEHICLE">
+        <binding device="PEDALS_DEFAULT" input="AXIS_12" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="CLUTCH_VEHICLE">
+        <binding device="PEDALS_DEFAULT" input="AXIS_13" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+</inputBinding>

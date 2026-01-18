@@ -1,0 +1,272 @@
+{
+  "track": "Sebring International Raceway",
+  "code": "sebring",
+  "length": 6019,
+  "lengthUnit": "meters",
+  "turns": 17,
+  "lapRecord": {
+    "hypercar": 105.5,
+    "lmp2": 110.2,
+    "lmgt3": 125.8
+  },
+  "corners": [
+    {
+      "id": 1,
+      "name": "Big Bend",
+      "type": "right",
+      "speed": "high",
+      "speedRange": [180, 210],
+      "lapDistance": {
+        "entry": [0, 150],
+        "apex": [150, 250],
+        "exit": [250, 400]
+      },
+      "characteristics": ["high-speed", "sustained-load", "aero-dependent"],
+      "priority": "high"
+    },
+    {
+      "id": 2,
+      "name": "Sunset Bend Entry",
+      "type": "left",
+      "speed": "medium",
+      "speedRange": [130, 150],
+      "lapDistance": {
+        "entry": [600, 700],
+        "apex": [700, 800],
+        "exit": [800, 900]
+      },
+      "characteristics": ["bumpy", "technical"],
+      "priority": "medium"
+    },
+    {
+      "id": 3,
+      "name": "Sunset Bend Exit",
+      "type": "left",
+      "speed": "medium",
+      "speedRange": [130, 150],
+      "lapDistance": {
+        "entry": [900, 950],
+        "apex": [950, 1000],
+        "exit": [1000, 1100]
+      },
+      "characteristics": ["bumpy", "sector-1-critical"],
+      "priority": "high"
+    },
+    {
+      "id": 4,
+      "name": "Tower Turn",
+      "type": "right",
+      "speed": "slow",
+      "speedRange": [70, 90],
+      "lapDistance": {
+        "entry": [1200, 1280],
+        "apex": [1280, 1320],
+        "exit": [1320, 1450]
+      },
+      "characteristics": ["hairpin", "traction-limited", "braking-zone"],
+      "priority": "high"
+    },
+    {
+      "id": 5,
+      "name": "Bishop's Bend Entry",
+      "type": "left",
+      "speed": "high",
+      "speedRange": [170, 190],
+      "lapDistance": {
+        "entry": [1800, 1900],
+        "apex": [1900, 1950],
+        "exit": [1950, 2050]
+      },
+      "characteristics": ["fast-kink", "aero-dependent", "commitment"],
+      "priority": "medium"
+    },
+    {
+      "id": 6,
+      "name": "Bishop's Bend Exit",
+      "type": "left",
+      "speed": "high",
+      "speedRange": [170, 190],
+      "lapDistance": {
+        "entry": [2050, 2100],
+        "apex": [2100, 2150],
+        "exit": [2150, 2300]
+      },
+      "characteristics": ["leads-to-straight", "exit-speed-critical"],
+      "priority": "high"
+    },
+    {
+      "id": 7,
+      "name": "Hairpin",
+      "type": "left",
+      "speed": "slow",
+      "speedRange": [65, 80],
+      "lapDistance": {
+        "entry": [3200, 3280],
+        "apex": [3280, 3320],
+        "exit": [3320, 3500]
+      },
+      "characteristics": ["slowest-corner", "traction-critical", "long-straight-exit"],
+      "priority": "critical"
+    },
+    {
+      "id": 8,
+      "name": "Cunningham Entry",
+      "type": "right",
+      "speed": "high",
+      "speedRange": [150, 170],
+      "lapDistance": {
+        "entry": [3800, 3900],
+        "apex": [3900, 3950],
+        "exit": [3950, 4050]
+      },
+      "characteristics": ["fast-sweeper", "bumpy-apex"],
+      "priority": "medium"
+    },
+    {
+      "id": 9,
+      "name": "Cunningham Exit",
+      "type": "right",
+      "speed": "high",
+      "speedRange": [150, 170],
+      "lapDistance": {
+        "entry": [4050, 4100],
+        "apex": [4100, 4150],
+        "exit": [4150, 4250]
+      },
+      "characteristics": ["aero-sensitive"],
+      "priority": "medium"
+    },
+    {
+      "id": 10,
+      "name": "Collier Curve",
+      "type": "right",
+      "speed": "medium",
+      "speedRange": [120, 140],
+      "lapDistance": {
+        "entry": [4400, 4500],
+        "apex": [4500, 4550],
+        "exit": [4550, 4650]
+      },
+      "characteristics": ["off-camber", "bumpy", "sector-2-critical"],
+      "priority": "high"
+    },
+    {
+      "id": 11,
+      "name": "Warehouse Straight Entry",
+      "type": "left",
+      "speed": "high",
+      "speedRange": [140, 160],
+      "lapDistance": {
+        "entry": [4800, 4900],
+        "apex": [4900, 4950],
+        "exit": [4950, 5050]
+      },
+      "characteristics": ["flat-out", "commitment"],
+      "priority": "medium"
+    },
+    {
+      "id": 12,
+      "name": "Warehouse Straight Exit",
+      "type": "left",
+      "speed": "high",
+      "speedRange": [140, 160],
+      "lapDistance": {
+        "entry": [5050, 5100],
+        "apex": [5100, 5150],
+        "exit": [5150, 5300]
+      },
+      "characteristics": ["leads-to-back-straight", "aero-critical"],
+      "priority": "high"
+    },
+    {
+      "id": 13,
+      "name": "Sunset Hairpin",
+      "type": "left",
+      "speed": "slow",
+      "speedRange": [70, 85],
+      "lapDistance": {
+        "entry": [5500, 5580],
+        "apex": [5580, 5620],
+        "exit": [5620, 5750]
+      },
+      "characteristics": ["tight-hairpin", "bumpy-exit", "traction-limited"],
+      "priority": "high"
+    },
+    {
+      "id": 14,
+      "name": "Fangio Chicane Entry",
+      "type": "left",
+      "speed": "medium",
+      "speedRange": [90, 110],
+      "lapDistance": {
+        "entry": [5800, 5850],
+        "apex": [5850, 5880],
+        "exit": [5880, 5920]
+      },
+      "characteristics": ["s-curve", "kerb-usage", "quick-transition"],
+      "priority": "medium"
+    },
+    {
+      "id": 15,
+      "name": "Fangio Chicane Exit",
+      "type": "right",
+      "speed": "medium",
+      "speedRange": [90, 110],
+      "lapDistance": {
+        "entry": [5920, 5950],
+        "apex": [5950, 5980],
+        "exit": [5980, 6019]
+      },
+      "characteristics": ["s-curve", "suspension-sensitive"],
+      "priority": "medium"
+    },
+    {
+      "id": 16,
+      "name": "Tower Kink",
+      "type": "right",
+      "speed": "high",
+      "speedRange": [160, 180],
+      "lapDistance": {
+        "entry": [100, 150],
+        "apex": [150, 180],
+        "exit": [180, 250]
+      },
+      "characteristics": ["fast-kink", "bumpy", "commitment"],
+      "priority": "medium"
+    },
+    {
+      "id": 17,
+      "name": "Sunset Bend Final",
+      "type": "right",
+      "speed": "medium",
+      "speedRange": [130, 150],
+      "lapDistance": {
+        "entry": [5850, 5920],
+        "apex": [5920, 5970],
+        "exit": [5970, 6019]
+      },
+      "characteristics": ["exit-speed-paramount", "leads-to-main-straight", "traction-limited"],
+      "priority": "critical"
+    }
+  ],
+  "sectors": [
+    {
+      "id": 1,
+      "name": "Sector 1",
+      "lapDistance": [0, 2000],
+      "corners": [1, 2, 3, 4]
+    },
+    {
+      "id": 2,
+      "name": "Sector 2",
+      "lapDistance": [2000, 4000],
+      "corners": [5, 6, 7, 8, 9, 10]
+    },
+    {
+      "id": 3,
+      "name": "Sector 3",
+      "lapDistance": [4000, 6019],
+      "corners": [11, 12, 13, 14, 15, 16, 17]
+    }
+  ]
+}

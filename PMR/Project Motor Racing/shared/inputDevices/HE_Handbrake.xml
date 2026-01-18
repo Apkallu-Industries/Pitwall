@@ -1,0 +1,19 @@
+<deviceMapping backends="directInput;macosXSdl">
+    <productKey productId="1002" vendorId="30B7" />
+    <productKey productId="8B82" vendorId="10C4" /> <!-- older discontinued/3rd party product revision -->
+    <productName vendorId="30B7">
+        <keyword text="Heusinkveld Engineering" />
+		<keyword text="Handbrake" />
+    </productName>
+    <productName vendorId="10C4"> <!-- older discontinued/3rd party product revision -->
+        <keyword text="Heusinkveld Engineering" />
+		<keyword text="Handbrake" />
+    </productName>	
+    <category>unknown</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+    <axisMappings>
+
+    </axisMappings>
+</deviceMapping>

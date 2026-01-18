@@ -1,0 +1,17 @@
+<deviceMapping backends="directInput;macosXSdl" >
+    <productKey productId="2005" vendorId="C872" />
+    <productName vendorId="C872">
+        <keyword text="CubeControls" />
+        <keyword text="AMG" />
+		<keyword text="GT3" />
+		<keyword text="Ultimate" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+	
+    <axisMappings>
+        
+    </axisMappings>
+</deviceMapping>

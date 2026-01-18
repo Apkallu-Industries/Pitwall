@@ -1,0 +1,16 @@
+<deviceMapping backends="directInput;macosXSdl" >
+    <productKey productId="A3D5" vendorId="0483" />
+    <productName vendorId="0483">
+        <keyword text="VNM" />
+        <keyword text="Direct" />
+		<keyword text="Drive" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+	
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="32" /> <!-- Steer -->       
+    </axisMappings>
+</deviceMapping>

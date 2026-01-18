@@ -1,0 +1,39 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="C29B" vendorId="046D" />
+    <productName vendorId="046D">
+		<keyword text="Logitech" />
+        <keyword text="G27" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="0" logical="11" label="1" />
+        <buttonMapping physical="1" logical="8" label="View" />
+        <buttonMapping physical="2" logical="9" label="Menu" />
+        <buttonMapping physical="3" logical="10" label="4" />
+        <buttonMapping physical="4" logical="7" label="Upshift"/>
+        <buttonMapping physical="5" logical="6" label="DownShift" />
+        <buttonMapping physical="6" logical="5" label="RT" />
+        <buttonMapping physical="7" logical="4" label="LT" />
+        <buttonMapping physical="8" logical="20" label="9" />
+        <buttonMapping physical="9" logical="21" label="10" />
+        <buttonMapping physical="10" logical="22" label="11" />
+        <buttonMapping physical="11" logical="23" label="12" />
+        <buttonMapping physical="12" logical="24" label="13" />
+        <buttonMapping physical="13" logical="25" label="14" />
+        <buttonMapping physical="14" logical="26" label="15" />
+        <buttonMapping physical="15" logical="3" label="Y" />
+        <buttonMapping physical="16" logical="0" label="X" />
+        <buttonMapping physical="17" logical="1" label="A" />
+        <buttonMapping physical="18" logical="2" label="B" />
+        <buttonMapping physical="19" logical="27" label="20" />
+        <buttonMapping physical="20" logical="28" label="21" />
+        <buttonMapping physical="21" logical="29" label="22" />
+        <buttonMapping physical="22" logical="30" label="23" />
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" />
+        <axisMapping physical="Z" logical="10" scale="1" offset="0" label="ACC" />
+        <axisMapping physical="RZ" logical="11" scale="1" offset="0" label="BRK" />
+        <axisMapping physical="Slider" logical="12" scale="1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

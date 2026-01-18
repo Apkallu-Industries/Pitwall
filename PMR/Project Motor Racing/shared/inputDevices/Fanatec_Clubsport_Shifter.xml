@@ -1,0 +1,22 @@
+<deviceMapping backends="rawInput"> 
+    <productKey productId="1A92" vendorId="0EB7" /> 
+    <productName vendorId="0EB7"> 
+        <keyword text="Fanatec" /> 
+		<keyword text="ClubSport" /> 
+		<keyword text="USB" /> 
+		<keyword text="Shifter" /> 
+    </productName>
+    <category>shifter</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+	    <buttonMapping physical="9" logical="7" label="Upshift" />  <!-- UpShift Paddle/R1/RB -->
+        <buttonMapping physical="8" logical="6" label="DownShift" />  <!-- DownShift Paddle/L1/LB -->
+		<buttonMapping physical="0" logical="31" label="GR" />  <!-- Shifter: R -->
+        <buttonMapping physical="1" logical="25" label="G1" />	<!-- Shifter: 1st -->
+		<buttonMapping physical="2" logical="26" label="G2" />	<!-- Shifter: 2nd -->
+		<buttonMapping physical="3" logical="27" label="G3" />	<!-- Shifter: 3rd -->
+		<buttonMapping physical="4" logical="28" label="G4" />	<!-- Shifter: 4th -->
+		<buttonMapping physical="5" logical="29" label="G5" />	<!-- Shifter: 5th -->
+		<buttonMapping physical="6" logical="30" label="G6" />  <!-- Shifter: 6th -->
+        <buttonMapping physical="7" logical="32" label="G7" />  <!-- Shifter: 7th -->
+    </buttonMappings>
+</deviceMapping>

@@ -1,0 +1,14 @@
+<deviceMapping backends="directInput">
+    <productKey productId="001B" vendorId="004B" />
+    <productName vendorId="004B">
+        <keyword text="Eduardo" />
+		<keyword text="Cavalli" />
+        <keyword text="FFBeast" />
+        <keyword text="Wheel" />
+        <keyword text="Pro" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+</deviceMapping>

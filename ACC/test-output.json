@@ -1,0 +1,142 @@
+{
+  "carName": "porsche_992_gt3_r",
+  "basicSetup": {
+    "tyres": {
+      "tyreCompound": 0,
+      "tyrePressure": [
+        33,
+        34,
+        31,
+        32
+      ]
+    },
+    "alignment": {
+      "camber": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "toe": [
+        25,
+        25,
+        25,
+        25
+      ],
+      "staticCamber": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "toeOutLinear": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "casterLF": 30,
+      "casterRF": 30,
+      "steerRatio": 5
+    },
+    "electronics": {
+      "tC1": 4,
+      "tC2": 2,
+      "abs": 3,
+      "eCUMap": 7,
+      "fuelMix": 0,
+      "telemetryLaps": 0
+    },
+    "strategy": {
+      "fuel": 20,
+      "nPitStops": 0,
+      "tyreSet": 0,
+      "frontBrakePadCompound": 0,
+      "rearBrakePadCompound": 0,
+      "pitStrategy": [],
+      "fuelPerLap": 0
+    }
+  },
+  "advancedSetup": {
+    "mechanicalBalance": {
+      "aRBFront": 5,
+      "aRBRear": 3,
+      "wheelRate": [
+        5,
+        5,
+        1,
+        1
+      ],
+      "bumpStopRateUp": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "bumpStopRateDn": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "bumpStopWindow": [
+        20,
+        20,
+        20,
+        20
+      ],
+      "brakeTorque": 20,
+      "brakeBias": 25
+    },
+    "dampers": {
+      "bumpSlow": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "bumpFast": [
+        5,
+        5,
+        5,
+        5
+      ],
+      "reboundSlow": [
+        10,
+        10,
+        10,
+        10
+      ],
+      "reboundFast": [
+        5,
+        5,
+        5,
+        5
+      ]
+    },
+    "aeroBalance": {
+      "rideHeight": [
+        8,
+        8,
+        15,
+        15
+      ],
+      "rodLength": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "splitter": 0,
+      "rearWing": 9,
+      "brakeDuct": [
+        3,
+        3
+      ]
+    },
+    "drivetrain": {
+      "preload": 10
+    }
+  },
+  "trackBopType": 0
+}

@@ -1,0 +1,71 @@
+{
+  "provenance": {
+    "track": "Spa-Francorchamps",
+    "layout": "GP",
+    "car": "Porsche 992 GT3 R",
+    "session": "Practice",
+    "author": "Cathedral Baseline v1.0",
+    "timestamp": "2025-12-29T21:00:00Z",
+    "game": "ACC"
+  },
+  "summary": "Baseline stability setup for Porsche 992 GT3 R at Spa. Optimized for handling the high-speed sweepers and compression at Eau Rouge.",
+  "configurations": [
+    {
+      "variant": "stable",
+      "name": "Cathedral Baseline v1",
+      "description": "Safe, predictable platform for the 992 at Spa.",
+      "suspension": {
+        "springs": {
+          "front": "150 N/mm",
+          "rear": "110 N/mm"
+        },
+        "arbs": {
+          "front": "+5 clicks",
+          "rear": "+3 clicks"
+        },
+        "rideHeight": {
+          "front": "55 mm",
+          "rear": "70 mm"
+        },
+        "camber": {
+          "front": "-3.8 deg",
+          "rear": "-3.0 deg"
+        },
+        "toe": {
+          "front": "-0.04 deg",
+          "rear": "+0.12 deg"
+        }
+      },
+      "dampers": {
+        "slowBump": {
+          "front": "12 clicks",
+          "rear": "8 clicks"
+        },
+        "slowRebound": {
+          "front": "10 clicks",
+          "rear": "8 clicks"
+        }
+      },
+      "aero": {
+        "frontWing": "+0 clicks",
+        "rearWing": "+9 clicks",
+        "brakeDucts": {
+          "front": "3 clicks",
+          "rear": "3 clicks"
+        }
+      },
+      "differential": {
+        "preload": "140 Nm"
+      },
+      "tires": {
+        "pressures": {
+          "fl": "26.5 PSI",
+          "fr": "26.8 PSI",
+          "rl": "26.2 PSI",
+          "rr": "26.4 PSI"
+        },
+        "compound": "Dry"
+      }
+    }
+  ]
+}

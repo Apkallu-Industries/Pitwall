@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "DDRE Setup Schema v1.0",
+  "description": "Canonical schema for Cathedral-grade DDRE setup reports.",
+  "type": "object",
+  "required": ["provenance", "configurations"],
+  "properties": {
+    "provenance": {
+      "type": "object",
+      "required": ["track", "car", "session", "author", "timestamp", "game"],
+      "properties": {
+        "track": { "type": "string" },
+        "car": { "type": "string" },
+        "session": { "type": "string" },
+        "author": { "type": "string" },
+        "timestamp": { "type": "string", "format": "date-time" },
+        "game": { "type": "string" },
+        "layout": { "type": "string" }
+      }
+    },
+    "configurations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["variant", "name", "description"],
+        "properties": {
+          "variant": { "type": "string" },
+          "name": { "type": "string" },
+          "description": { "type": "string" },
+          "suspension": {
+            "type": "object",
+            "properties": {
+              "springs": { "$ref": "#/definitions/axleDataUnsigned" },
+              "arbs": { "$ref": "#/definitions/axleDataSigned" },
+              "rideHeight": { "$ref": "#/definitions/axleDataUnsigned" },
+              "camber": { "$ref": "#/definitions/axleDataSigned" },
+              "toe": { "$ref": "#/definitions/axleDataSigned" }
+            }
+          },
+          "dampers": {
+            "type": "object",
+            "properties": {
+              "slowBump": { "$ref": "#/definitions/axleDataUnsigned" },
+              "fastBump": { "$ref": "#/definitions/axleDataUnsigned" },
+              "slowRebound": { "$ref": "#/definitions/axleDataUnsigned" },
+              "fastRebound": { "$ref": "#/definitions/axleDataUnsigned" }
+            }
+          },
+          "aero": {
+            "type": "object",
+            "properties": {
+              "frontWing": { "type": "string", "pattern": "^[+-][0-9]+ clicks$" },
+              "rearWing": { "type": "string", "pattern": "^[+-][0-9]+ clicks$" },
+              "splitter": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)? mm$" }
+            }
+          },
+          "tires": {
+            "type": "object",
+            "properties": {
+              "pressures": {
+                "type": "object",
+                "required": ["fl", "fr", "rl", "rr"],
+                "properties": {
+                  "fl": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)? PSI$" },
+                  "fr": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)? PSI$" },
+                  "rl": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)? PSI$" },
+                  "rr": { "type": "string", "pattern": "^[0-9]+(\\.[0-9]+)? PSI$" }
+                }
+              },
+              "compound": { "type": "string" }
+            }
+          }
+        }
+      }
+    },
+    "cornerMap": {
+      "type": "object",
+      "additionalProperties": { "type": "string" }
+    }
+  },
+  "definitions": {
+    "axleDataUnsigned": {
+      "type": "object",
+      "properties": {
+        "front": { "type": "string" },
+        "rear": { "type": "string" }
+      }
+    },
+    "axleDataSigned": {
+      "type": "object",
+      "properties": {
+        "front": { "type": "string", "pattern": "^[+-][0-9]+" },
+        "rear": { "type": "string", "pattern": "^[+-][0-9]+" }
+      }
+    }
+  }
+}

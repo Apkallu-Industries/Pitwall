@@ -1,0 +1,99 @@
+<?xml version="1.0"?>
+<Analysis Locale="Spanish_Spain.1252" DefaultLocale="C" Version="103" ShowOverlays="0" ExcludeUntrusted="1" IncludeOverlays="0" GraphTimeFormat="4" RemoveOnChanDblClick="0" ProfileId="Circuit" SetupSheetPasswdReqd="0" LapTimeDisplayFormat="0" LapTimeDisplayUnit="km/h" LapNameInOut="1" AutoLapNumber="0" LapTrustPC="3" Splitter.PC="7463">
+ <Resources/>
+ <LatGTrackGen LateralGChannel="G Lateral"/>
+ <DataSelect SelectFastestOnLoad="1" DefaultShowDisabled="0" MainColorSource="0">
+  <Explore HRef="E:\Le Mans Ultimate\LOG"/>
+  <DataSources>
+   <LoggedDataSource Name="E:\Le Mans Ultimate\LOG\2025-03-11 - 23-59-42 - Algarve International Circuit - P1.ld"/>
+  </DataSources>
+  <View Name="Laps" Color="128,240,0" View="Laps">
+   <Main Range.Id="E:\Le Mans Ultimate\LOG\2025-03-11 - 23-59-42 - Algarve International Circuit - P1.ld::::Lap 1"/>
+  </View>
+  <View Name="Outings" Color="240,128,0" View="Outings">
+   <Main Range.Id="E:\Le Mans Ultimate\LOG\2025-03-11 - 23-59-42 - Algarve International Circuit - P1.ld::::23:59:42,  "/>
+  </View>
+ </DataSelect>
+ <ChannelsWindow Method="2"/>
+ <CAN/>
+ <MoTeC.TrackPos Version="100" Name="TrackPosCtrl.inner" PosPC="0,0,666,837" ShowCaption="0" AutoCaption="0" LinkZoom="1" ModeId="" ShowDataLegend="1" TelemetryZoom="0" ShowSectColors="1" ShowSectLabels="0" ShowSectMarks="1" LinkCursor="1" UseLocalColors="0">
+  <ComponentColorScheme>
+   <Entry Name="CptDataBackground">
+    <RenderMode Mode="SCREEN" RGB="0,128,0"/>
+    <RenderMode Mode="PRINT" RGB="255,255,255"/>
+   </Entry>
+   <Entry Name="CptDataForeground">
+    <RenderMode Mode="SCREEN" RGB="255,255,255"/>
+    <RenderMode Mode="PRINT" RGB="0,0,0"/>
+   </Entry>
+   <Entry Name="RangeMark">
+    <RenderMode Mode="SCREEN" RGB="200,0,0"/>
+    <RenderMode Mode="PRINT" RGB="200,0,0"/>
+   </Entry>
+  </ComponentColorScheme>
+  <TrackMapWindow>
+   <SizeScheme>
+    <SizeSchemeEntry Name="Cursor" INTValue="7"/>
+    <SizeSchemeEntry Name="Detail" INTValue="1"/>
+    <SizeSchemeEntry Name="Material" INTValue="1"/>
+   </SizeScheme>
+  </TrackMapWindow>
+ </MoTeC.TrackPos>
+ <ValuesWindow SplitterPos="8056" ShowTrack="0" ViewMode="0" ColumnWidthsSingle="160:80:48" ColumnWidthsMulti="169:48:80:48">
+  <MoTeC.TrackPos Version="100" Name="ValuesWindowTrack.1" PosPC="0,0,300,300" ShowCaption="0" AutoCaption="0" LinkZoom="1" ModeId="" ShowDataLegend="1" TelemetryZoom="0" ShowSectColors="1" ShowSectLabels="0" ShowSectMarks="0" LinkCursor="1" UseLocalColors="0">
+   <ComponentColorScheme>
+    <Entry Name="CptDataBackground">
+     <RenderMode Mode="SCREEN" RGB="0,128,0"/>
+     <RenderMode Mode="PRINT" RGB="255,255,255"/>
+    </Entry>
+    <Entry Name="CptDataForeground">
+     <RenderMode Mode="SCREEN" RGB="255,255,255"/>
+     <RenderMode Mode="PRINT" RGB="0,0,0"/>
+    </Entry>
+    <Entry Name="RangeMark">
+     <RenderMode Mode="SCREEN" RGB="200,0,0"/>
+     <RenderMode Mode="PRINT" RGB="200,0,0"/>
+    </Entry>
+   </ComponentColorScheme>
+   <TrackMapWindow>
+    <SizeScheme>
+     <SizeSchemeEntry Name="Cursor" INTValue="7"/>
+     <SizeSchemeEntry Name="Detail" INTValue="1"/>
+     <SizeSchemeEntry Name="Material" INTValue="1"/>
+    </SizeScheme>
+   </TrackMapWindow>
+  </MoTeC.TrackPos>
+ </ValuesWindow>
+ <QuickSelectKeys>
+  <Key Name="F5" Customised="0" Prompted="1"/>
+  <Key Name="F6" Customised="0" Prompted="1"/>
+  <Key Name="F7" Customised="0" Prompted="0"/>
+  <Key Name="F8" Customised="0" Prompted="1"/>
+ </QuickSelectKeys>
+ <Workbooks Version="100" Name="My Workbooks" Active="Misc">
+  <Workbook XRef="Workbooks\Base.i2wkb" Name="Base"/>
+  <Workbook XRef="Workbooks\Manic Basics.i2wkb" Name="Manic Basics"/>
+  <Workbook XRef="Workbooks\Driver Performance.i2wkb" Name="Driver Performance"/>
+  <Workbook XRef="Workbooks\Driver Maps.i2wkb" Name="Driver Maps"/>
+  <Workbook XRef="Workbooks\Tires.i2wkb" Name="Tires"/>
+  <Workbook XRef="Workbooks\Suspension.i2wkb" Name="Suspension"/>
+  <Workbook XRef="Workbooks\Aero.i2wkb" Name="Aero"/>
+  <Workbook XRef="Workbooks\Track.i2wkb" Name="Track"/>
+  <Workbook XRef="Workbooks\Misc.i2wkb" Name="Misc"/>
+ </Workbooks>
+ <DockWindows>
+  <DockWindow Id="Alarms" Visible="0" IsDocked="1" IsPinned="1" DockOffset="0.25" DockSide="0" DockIndex="0" Height="160" Width="220"/>
+  <DockWindow Id="Data" Visible="1" IsDocked="1" IsPinned="1" DockOffset="0" DockSide="35" DockIndex="0" Height="110" Width="427"/>
+  <DockWindow Id="Channels" Visible="1" IsDocked="1" IsPinned="1" DockOffset="0" DockSide="35" DockIndex="1" Height="110" Width="220"/>
+  <DockWindow Id="Reports" Visible="1" IsDocked="1" IsPinned="1" DockOffset="0" DockSide="35" DockIndex="2" Height="110" Width="220"/>
+  <DockWindow Id="Layouts" Visible="1" IsDocked="1" IsPinned="1" DockOffset="0" DockSide="35" DockIndex="3" Height="110" Width="220"/>
+  <DockWindow Id="Maths" Visible="1" IsDocked="1" IsPinned="1" DockOffset="0" DockSide="35" DockIndex="4" Height="110" Width="314"/>
+  <DockWindow Id="Track" Visible="0" IsDocked="0" Position="404,197,1653,930" Transparency="2" TransparencyColorKey="1,1,1"/>
+ </DockWindows>
+ <TelemetrySettings/>
+ <DataExport Path="C:\Users\karra\Desktop\ACC\Analysis\notsomahsoom\Paul Ricard Ferrari 488" File="Quali.ld" Selection="2" Rate="0" Flags="1532"/>
+ <VideoGenerate VideoView="" Selection="0">
+  <OptionItems/>
+ </VideoGenerate>
+ <ConversionWizard ConverterId="0" InFilesChkd="1" InFilesDir="" InFoldersDir="" InSubFolderChkd="1" OutFolderChkd="0" OutFolder="" UnitMappingLastUsed="" OpenFilesChkd="0" OverwriteChkd="0"/>
+</Analysis>

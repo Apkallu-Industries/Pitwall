@@ -1,0 +1,30 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="2009" vendorId="057E" />
+    <productName vendorId="057E">
+        <keyword text="Nintendo" />
+		<keyword text="Switch" />
+		<keyword text="Pro" />
+        <keyword text="Controller" />
+    </productName>
+    <category>gamepad</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="0" logical="1" label="switch_B" />
+        <buttonMapping physical="1" logical="2" label="switch_A" />
+        <buttonMapping physical="2" logical="0" label="switch_Y" />
+        <buttonMapping physical="3" logical="3" label="switch_X" />
+        <buttonMapping physical="4" logical="4" label="switch_L" />
+        <buttonMapping physical="5" logical="5" label="switch_R" />
+        <buttonMapping physical="6" logical="6" label="switch_ZL" />
+        <buttonMapping physical="7" logical="7" label="switch_ZR" />
+        <buttonMapping physical="8" logical="8" label="switch_-" />
+        <buttonMapping physical="9" logical="9" label="switch_+" />
+        <buttonMapping physical="10" logical="10" label="switch_LS" />
+        <buttonMapping physical="11" logical="11" label="switch_RS" />
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1.2" offset="0" label="switch_LS-X" />
+        <axisMapping physical="Y" logical="1" scale="1.2" offset="0" label="switch_LS-Y" />
+        <axisMapping physical="RX" logical="2" scale="1.2" offset="0" label="switch_RS-X" />
+        <axisMapping physical="RY" logical="3" scale="1.2" offset="0" label="switch_RS-Y" />
+    </axisMappings>
+</deviceMapping>

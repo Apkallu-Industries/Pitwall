@@ -1,0 +1,202 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<inputBinding version="12" bindingVersion="1" mouseSensitivityScaleX="1" mouseSensitivityScaleY="1">
+
+    <actionBinding action="CAMERA_SWITCH">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_4" />
+    </actionBinding>
+
+    <!-- <actionBinding action="RESET_TO_TRACK" >
+        <binding device="WHEEL_DEFAULT" input="BUTTON_2" />
+    </actionBinding> -->
+
+    <actionBinding action="SKIP_MESSAGE_BOX">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="MENU">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_10" />
+    </actionBinding>
+	
+    <actionBinding action="MENU_ACTIVATE">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="MENU_ACCEPT">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="MENU_BACK">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="MENU_CANCEL">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_PREV">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_5" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_NEXT">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_6" />
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_1">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_2">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_12" />
+    </actionBinding>
+
+    <!-- AXES  -->
+    <actionBinding action="MENU_AXIS_UP_DOWN">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_17" axisComponent="+" />
+        <binding device="WHEEL_DEFAULT" input="BUTTON_19" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="MENU_AXIS_LEFT_RIGHT">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_18" axisComponent="+" />
+        <binding device="WHEEL_DEFAULT" input="BUTTON_20" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="STEER_VEHICLE">
+        <binding device="WHEEL_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="WHEEL_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="ACCELERATE_VEHICLE">
+        <binding device="WHEEL_DEFAULT" input="AXIS_11" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="BRAKE_VEHICLE">
+        <binding device="WHEEL_DEFAULT" input="AXIS_12" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="CLUTCH_VEHICLE">
+        <binding device="WHEEL_DEFAULT" input="AXIS_13" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <!-- <actionBinding action="HANDBRAKE_VEHICLE">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_12" />
+    </actionBinding> -->
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_UP">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_6" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_DOWN">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_5" />
+    </actionBinding>
+
+	<actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_1">
+		<binding device="WHEEL_DEFAULT" input="BUTTON_26" />
+	</actionBinding>
+
+	<actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_2">
+		<binding device="WHEEL_DEFAULT" input="BUTTON_27" />
+	</actionBinding>
+
+	<actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_3">
+		<binding device="WHEEL_DEFAULT" input="BUTTON_28" />
+	</actionBinding>
+
+	<actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_4">
+		<binding device="WHEEL_DEFAULT" input="BUTTON_29" />
+	</actionBinding>
+
+	<actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_5">
+		<binding device="WHEEL_DEFAULT" input="BUTTON_30" />
+	</actionBinding>
+
+	<actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_6">
+		<binding device="WHEEL_DEFAULT" input="BUTTON_31" />
+	</actionBinding>
+
+	<actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_7">
+		<binding device="WHEEL_DEFAULT" input="BUTTON_33" />
+	</actionBinding>
+
+	<actionBinding action="VEHICLE_SHIFT_GEAR_SELECT_R">
+		<binding device="WHEEL_DEFAULT" input="BUTTON_32" />
+	</actionBinding>
+
+
+    <!-- LOCKED INPUTS -->
+
+    <actionBinding action="CONSOLE_ALT_COMMAND_BUTTON">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_5" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_ALT_COMMAND2_BUTTON">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_6" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_ALT_COMMAND3_BUTTON">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6" />
+    </actionBinding>
+
+    <!-- CONSOLE DEBUG COMMANDS -->
+    <actionBinding action="CONSOLE_DEBUG_TOGGLE_FPS">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_17 BUTTON_5 BUTTON_6 BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_TOGGLE_STATS">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_17 BUTTON_5 BUTTON_6 BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="PAUSE">
+		<binding device="GAMEPAD_DEFAULT" input="BUTTON_10"/>
+	</actionBinding>
+
+	<actionBinding action="DIGIDASH_CYCLE_NEXT" >
+        <binding device="WHEEL_DEFAULT" input="BUTTON_17" />
+    </actionBinding>
+	
+	<actionBinding action="DIGIDASH_CYCLE_NEXT_SETTINGVALUE" >
+        <binding device="WHEEL_DEFAULT" input="BUTTON_18" />
+    </actionBinding>
+
+    <actionBinding action="DIGIDASH_NEXT_SETTING" >
+        <binding device="WHEEL_DEFAULT" input="BUTTON_19" />
+    </actionBinding>
+
+    <actionBinding action="DIGIDASH_CYCLE_PREV_SETTINGVALUE" >
+        <binding device="WHEEL_DEFAULT" input="BUTTON_20" />
+    </actionBinding>
+	
+	<!--Replay specific actions-->
+	<actionBinding action="REPLAY_SHOW_HUD" >
+		<binding device="WHEEL_DEFAULT" input="BUTTON_9" />
+	</actionBinding>
+	
+	<actionBinding action="REPLAY_FREECAM" >
+		<binding device="WHEEL_DEFAULT" input="BUTTON_10" />
+	</actionBinding>
+	
+	<actionBinding action="REPLAY_PAUSE_GAMEPAD">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+	
+	<actionBinding action="REPLAY_NEXT_ITEM" >
+        <binding device="WHEEL_DEFAULT" input="BUTTON_18" />
+    </actionBinding>
+	
+	<actionBinding action="REPLAY_PREV_ITEM" >
+        <binding device="WHEEL_DEFAULT" input="BUTTON_20" />
+    </actionBinding>
+	
+	<actionBinding action="REPLAY_PHOTOMODE" >
+        <binding device="WHEEL_DEFAULT" input="BUTTON_1" />
+    </actionBinding>
+
+	<!--Replay actions END-->
+	
+	<actionBinding action="WIDGETS_MENU_SELECT_NEXT">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_17"/>
+    </actionBinding>
+	
+	<actionBinding action="WIDGETS_MENU_SELECT_PREVIOUS">
+        <binding device="WHEEL_DEFAULT" input="BUTTON_19"/>
+    </actionBinding>
+</inputBinding>

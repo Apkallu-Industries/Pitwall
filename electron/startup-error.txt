@@ -1,0 +1,6 @@
+[2026-01-13T17:25:40.739Z] UNCAUGHT EXCEPTION:
+TypeError: Cannot read properties of null (reading 'off')
+    at Timeout._onTimeout (C:\Users\danym\OneDrive\Documents\GitHub\DDRE\electron\main.cjs:614:30)
+    at listOnTimeout (node:internal/timers:588:17)
+    at process.processTimers (node:internal/timers:523:7)
+

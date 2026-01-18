@@ -1,0 +1,25 @@
+{
+  "provenance": {
+    "track": "Red Bull Ring",
+    "car": "GT3",
+    "session": "Qualifying Prep",
+    "author": "DDRE Cathedral-V1",
+    "timestamp": "2025-12-29T19:40:00Z",
+    "game": "PMR"
+  },
+  "configurations": [
+    {
+      "variant": "aggressive",
+      "name": "Alps Rotation",
+      "description": "Sharpened rotation for Niki Lauda (Castrol Edge) and Schlossgold.",
+      "suspension": {
+        "arbs": { "front": "+1 clicks", "rear": "+3 clicks" },
+        "toe": { "front": "+0.10 deg", "rear": "-0.04 deg" }
+      }
+    }
+  ],
+  "cornerMap": {
+    "Castrol Edge": "Niki Lauda (T1)",
+    "Schlossgold": "T4"
+  }
+}

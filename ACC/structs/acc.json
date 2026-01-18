@@ -1,0 +1,888 @@
+{
+    "name": "ACC",
+    "structs": {
+        "physics": {
+            "pack": 4,
+            "fields": [
+                {
+                    "name": "packetId",
+                    "type": "int"
+                },
+                {
+                    "name": "gas",
+                    "type": "float"
+                },
+                {
+                    "name": "brake",
+                    "type": "float"
+                },
+                {
+                    "name": "fuel",
+                    "type": "float"
+                },
+                {
+                    "name": "gear",
+                    "type": "int"
+                },
+                {
+                    "name": "rpms",
+                    "type": "int"
+                },
+                {
+                    "name": "steerAngle",
+                    "type": "float"
+                },
+                {
+                    "name": "speedKmh",
+                    "type": "float"
+                },
+                {
+                    "name": "velocity",
+                    "type": "float[3]"
+                },
+                {
+                    "name": "accG",
+                    "type": "float[3]"
+                },
+                {
+                    "name": "wheelSlip",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "wheelLoad",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "wheelsPressure",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "wheelAngularSpeed",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "tyreWear",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "tyreDirtyLevel",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "tyreCoreTemperature",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "camberRAD",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "suspensionTravel",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "drs",
+                    "type": "float"
+                },
+                {
+                    "name": "tc",
+                    "type": "float"
+                },
+                {
+                    "name": "heading",
+                    "type": "float"
+                },
+                {
+                    "name": "pitch",
+                    "type": "float"
+                },
+                {
+                    "name": "roll",
+                    "type": "float"
+                },
+                {
+                    "name": "cgHeight",
+                    "type": "float"
+                },
+                {
+                    "name": "carDamage",
+                    "type": "float[5]"
+                },
+                {
+                    "name": "numberOfTyresOut",
+                    "type": "int"
+                },
+                {
+                    "name": "pitLimiterOn",
+                    "type": "int"
+                },
+                {
+                    "name": "abs",
+                    "type": "float"
+                },
+                {
+                    "name": "kersCharge",
+                    "type": "float"
+                },
+                {
+                    "name": "kersInput",
+                    "type": "float"
+                },
+                {
+                    "name": "autoShifterOn",
+                    "type": "int"
+                },
+                {
+                    "name": "rideHeight",
+                    "type": "float[2]"
+                },
+                {
+                    "name": "turboBoost",
+                    "type": "float"
+                },
+                {
+                    "name": "ballast",
+                    "type": "float"
+                },
+                {
+                    "name": "airDensity",
+                    "type": "float"
+                },
+                {
+                    "name": "airTemp",
+                    "type": "float"
+                },
+                {
+                    "name": "roadTemp",
+                    "type": "float"
+                },
+                {
+                    "name": "localAngularVel",
+                    "type": "float[3]"
+                },
+                {
+                    "name": "finalFF",
+                    "type": "float"
+                },
+                {
+                    "name": "performanceMeter",
+                    "type": "float"
+                },
+                {
+                    "name": "engineBrake",
+                    "type": "int"
+                },
+                {
+                    "name": "ersRecoveryLevel",
+                    "type": "int"
+                },
+                {
+                    "name": "ersPowerLevel",
+                    "type": "int"
+                },
+                {
+                    "name": "ersHeatCharging",
+                    "type": "int"
+                },
+                {
+                    "name": "ersIsCharging",
+                    "type": "int"
+                },
+                {
+                    "name": "kersCurrentKJ",
+                    "type": "float"
+                },
+                {
+                    "name": "drsAvailable",
+                    "type": "int"
+                },
+                {
+                    "name": "drsEnabled",
+                    "type": "int"
+                },
+                {
+                    "name": "brakeTemp",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "clutch",
+                    "type": "float"
+                },
+                {
+                    "name": "tyreTempI",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "tyreTempM",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "tyreTempO",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "isAIControlled",
+                    "type": "int"
+                },
+                {
+                    "name": "tyreContactPoint",
+                    "type": "float[4][3]"
+                },
+                {
+                    "name": "tyreContactNormal",
+                    "type": "float[4][3]"
+                },
+                {
+                    "name": "tyreContactHeading",
+                    "type": "float[4][3]"
+                },
+                {
+                    "name": "brakeBias",
+                    "type": "float"
+                },
+                {
+                    "name": "localVelocity",
+                    "type": "float[3]"
+                },
+                {
+                    "name": "P2PActivations",
+                    "type": "int"
+                },
+                {
+                    "name": "P2PStatus",
+                    "type": "int"
+                },
+                {
+                    "name": "currentMaxRpm",
+                    "type": "int"
+                },
+                {
+                    "name": "mz",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "fx",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "fy",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "slipRatio",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "slipAngle",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "tcinAction",
+                    "type": "int"
+                },
+                {
+                    "name": "absInAction",
+                    "type": "int"
+                },
+                {
+                    "name": "suspensionDamage",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "tyreTemp",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "waterTemp",
+                    "type": "float"
+                },
+                {
+                    "name": "brakePressure",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "frontBrakeCompound",
+                    "type": "int"
+                },
+                {
+                    "name": "rearBrakeCompound",
+                    "type": "int"
+                },
+                {
+                    "name": "padLife",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "discLife",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "ignitionOn",
+                    "type": "int"
+                },
+                {
+                    "name": "starterEngineOn",
+                    "type": "int"
+                },
+                {
+                    "name": "isEngineRunning",
+                    "type": "int"
+                },
+                {
+                    "name": "kerbVibration",
+                    "type": "float"
+                },
+                {
+                    "name": "slipVibrations",
+                    "type": "float"
+                },
+                {
+                    "name": "gVibrations",
+                    "type": "float"
+                },
+                {
+                    "name": "absVibrations",
+                    "type": "float"
+                }
+            ]
+        },
+        "graphics": {
+            "pack": 4,
+            "fields": [
+                {
+                    "name": "packetId",
+                    "type": "int"
+                },
+                {
+                    "name": "status",
+                    "type": "int"
+                },
+                {
+                    "name": "session",
+                    "type": "int"
+                },
+                {
+                    "name": "currentTime",
+                    "type": "uint16[15]"
+                },
+                {
+                    "name": "lastTime",
+                    "type": "uint16[15]"
+                },
+                {
+                    "name": "bestTime",
+                    "type": "uint16[15]"
+                },
+                {
+                    "name": "split",
+                    "type": "uint16[15]"
+                },
+                {
+                    "name": "completedLaps",
+                    "type": "int"
+                },
+                {
+                    "name": "position",
+                    "type": "int"
+                },
+                {
+                    "name": "iCurrentTime",
+                    "type": "int"
+                },
+                {
+                    "name": "iLastTime",
+                    "type": "int"
+                },
+                {
+                    "name": "iBestTime",
+                    "type": "int"
+                },
+                {
+                    "name": "sessionTimeLeft",
+                    "type": "float"
+                },
+                {
+                    "name": "distanceTraveled",
+                    "type": "float"
+                },
+                {
+                    "name": "isInPit",
+                    "type": "int"
+                },
+                {
+                    "name": "currentSectorIndex",
+                    "type": "int"
+                },
+                {
+                    "name": "lastSectorTime",
+                    "type": "int"
+                },
+                {
+                    "name": "numberOfLaps",
+                    "type": "int"
+                },
+                {
+                    "name": "tyreCompound",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "replayTimeMultiplier",
+                    "type": "float"
+                },
+                {
+                    "name": "normalizedCarPosition",
+                    "type": "float"
+                },
+                {
+                    "name": "activeCars",
+                    "type": "int"
+                },
+                {
+                    "name": "carCoordinates",
+                    "type": "float[60][3]"
+                },
+                {
+                    "name": "carID",
+                    "type": "int[60]"
+                },
+                {
+                    "name": "playerCarID",
+                    "type": "int"
+                },
+                {
+                    "name": "penaltyTime",
+                    "type": "float"
+                },
+                {
+                    "name": "flag",
+                    "type": "int"
+                },
+                {
+                    "name": "penalty",
+                    "type": "int"
+                },
+                {
+                    "name": "idealLineOn",
+                    "type": "int"
+                },
+                {
+                    "name": "isInPitLane",
+                    "type": "int"
+                },
+                {
+                    "name": "surfaceGrip",
+                    "type": "float"
+                },
+                {
+                    "name": "mandatoryPitDone",
+                    "type": "int"
+                },
+                {
+                    "name": "windSpeed",
+                    "type": "float"
+                },
+                {
+                    "name": "windDirection",
+                    "type": "float"
+                },
+                {
+                    "name": "isSetupMenuVisible",
+                    "type": "int"
+                },
+                {
+                    "name": "mainDisplayIndex",
+                    "type": "int"
+                },
+                {
+                    "name": "secondaryDisplayIndex",
+                    "type": "int"
+                },
+                {
+                    "name": "TC",
+                    "type": "int"
+                },
+                {
+                    "name": "TCCut",
+                    "type": "int"
+                },
+                {
+                    "name": "EngineMap",
+                    "type": "int"
+                },
+                {
+                    "name": "ABS",
+                    "type": "int"
+                },
+                {
+                    "name": "fuelXLap",
+                    "type": "int"
+                },
+                {
+                    "name": "rainLights",
+                    "type": "int"
+                },
+                {
+                    "name": "flashingLights",
+                    "type": "int"
+                },
+                {
+                    "name": "lightsStage",
+                    "type": "int"
+                },
+                {
+                    "name": "exhaustTemperature",
+                    "type": "float"
+                },
+                {
+                    "name": "wiperLV",
+                    "type": "int"
+                },
+                {
+                    "name": "DriverStintTotalTimeLeft",
+                    "type": "int"
+                },
+                {
+                    "name": "DriverStintTimeLeft",
+                    "type": "int"
+                },
+                {
+                    "name": "rainTyres",
+                    "type": "int"
+                },
+                {
+                    "name": "sessionIndex",
+                    "type": "int"
+                },
+                {
+                    "name": "usedFuel",
+                    "type": "float"
+                },
+                {
+                    "name": "deltaLapTime",
+                    "type": "uint16[15]"
+                },
+                {
+                    "name": "iDeltaLapTime",
+                    "type": "int"
+                },
+                {
+                    "name": "estimatedLapTime",
+                    "type": "uint16[15]"
+                },
+                {
+                    "name": "iEstimatedLapTime",
+                    "type": "int"
+                },
+                {
+                    "name": "isDeltaPositive",
+                    "type": "int"
+                },
+                {
+                    "name": "iSplit",
+                    "type": "int"
+                },
+                {
+                    "name": "isValidLap",
+                    "type": "int"
+                },
+                {
+                    "name": "fuelEstimatedLaps",
+                    "type": "float"
+                },
+                {
+                    "name": "trackStatus",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "missingMandatoryPits",
+                    "type": "int"
+                },
+                {
+                    "name": "Clock",
+                    "type": "float"
+                },
+                {
+                    "name": "directionLightsLeft",
+                    "type": "int"
+                },
+                {
+                    "name": "directionLightsRight",
+                    "type": "int"
+                },
+                {
+                    "name": "GlobalYellow",
+                    "type": "int"
+                },
+                {
+                    "name": "GlobalYellow1",
+                    "type": "int"
+                },
+                {
+                    "name": "GlobalYellow2",
+                    "type": "int"
+                },
+                {
+                    "name": "GlobalYellow3",
+                    "type": "int"
+                },
+                {
+                    "name": "GlobalWhite",
+                    "type": "int"
+                },
+                {
+                    "name": "GlobalGreen",
+                    "type": "int"
+                },
+                {
+                    "name": "GlobalChequered",
+                    "type": "int"
+                },
+                {
+                    "name": "GlobalRed",
+                    "type": "int"
+                },
+                {
+                    "name": "mfdTyreSet",
+                    "type": "int"
+                },
+                {
+                    "name": "mfdFuelToAdd",
+                    "type": "float"
+                },
+                {
+                    "name": "mfdTyrePressureFL",
+                    "type": "float"
+                },
+                {
+                    "name": "mfdTyrePressureFR",
+                    "type": "float"
+                },
+                {
+                    "name": "mfdTyrePressureRL",
+                    "type": "float"
+                },
+                {
+                    "name": "mfdTyrePressureRR",
+                    "type": "float"
+                },
+                {
+                    "name": "trackGripStatus",
+                    "type": "int"
+                },
+                {
+                    "name": "rainIntensity",
+                    "type": "int"
+                },
+                {
+                    "name": "rainIntensityIn10min",
+                    "type": "int"
+                },
+                {
+                    "name": "rainIntensityIn30min",
+                    "type": "int"
+                },
+                {
+                    "name": "currentTyreSet",
+                    "type": "int"
+                },
+                {
+                    "name": "strategyTyreSet",
+                    "type": "int"
+                },
+                {
+                    "name": "gapAhead",
+                    "type": "int"
+                },
+                {
+                    "name": "gapBehind",
+                    "type": "int"
+                }
+            ]
+        },
+        "static": {
+            "pack": 4,
+            "fields": [
+                {
+                    "name": "smVersion",
+                    "type": "uint16[15]"
+                },
+                {
+                    "name": "acVersion",
+                    "type": "uint16[15]"
+                },
+                {
+                    "name": "numberOfSessions",
+                    "type": "int"
+                },
+                {
+                    "name": "numCars",
+                    "type": "int"
+                },
+                {
+                    "name": "carModel",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "track",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "playerName",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "playerSurname",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "playerNick",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "sectorCount",
+                    "type": "int"
+                },
+                {
+                    "name": "maxTorque",
+                    "type": "float"
+                },
+                {
+                    "name": "maxPower",
+                    "type": "float"
+                },
+                {
+                    "name": "maxRpm",
+                    "type": "int"
+                },
+                {
+                    "name": "maxFuel",
+                    "type": "float"
+                },
+                {
+                    "name": "suspensionMaxTravel",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "tyreRadius",
+                    "type": "float[4]"
+                },
+                {
+                    "name": "maxTurboBoost",
+                    "type": "float"
+                },
+                {
+                    "name": "deprecated_1",
+                    "type": "float"
+                },
+                {
+                    "name": "deprecated_2",
+                    "type": "float"
+                },
+                {
+                    "name": "penaltiesEnabled",
+                    "type": "int"
+                },
+                {
+                    "name": "aidFuelRate",
+                    "type": "float"
+                },
+                {
+                    "name": "aidTireRate",
+                    "type": "float"
+                },
+                {
+                    "name": "aidMechanicalDamage",
+                    "type": "float"
+                },
+                {
+                    "name": "aidAllowTyreBlankets",
+                    "type": "int"
+                },
+                {
+                    "name": "aidStability",
+                    "type": "float"
+                },
+                {
+                    "name": "aidAutoClutch",
+                    "type": "int"
+                },
+                {
+                    "name": "aidAutoBlip",
+                    "type": "int"
+                },
+                {
+                    "name": "hasDRS",
+                    "type": "int"
+                },
+                {
+                    "name": "hasERS",
+                    "type": "int"
+                },
+                {
+                    "name": "hasKERS",
+                    "type": "int"
+                },
+                {
+                    "name": "kersMaxJ",
+                    "type": "float"
+                },
+                {
+                    "name": "engineBrakeSettingsCount",
+                    "type": "int"
+                },
+                {
+                    "name": "ersPowerControllerCount",
+                    "type": "int"
+                },
+                {
+                    "name": "trackSPlineLength",
+                    "type": "float"
+                },
+                {
+                    "name": "trackConfiguration",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "ersMaxJ",
+                    "type": "float"
+                },
+                {
+                    "name": "isTimedRace",
+                    "type": "int"
+                },
+                {
+                    "name": "hasExtraLap",
+                    "type": "int"
+                },
+                {
+                    "name": "carSkin",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "reversedGridPositions",
+                    "type": "int"
+                },
+                {
+                    "name": "PitWindowStart",
+                    "type": "int"
+                },
+                {
+                    "name": "PitWindowEnd",
+                    "type": "int"
+                },
+                {
+                    "name": "isOnline",
+                    "type": "int"
+                },
+                {
+                    "name": "dryTyresName",
+                    "type": "uint16[33]"
+                },
+                {
+                    "name": "wetTyresName",
+                    "type": "uint16[33]"
+                }
+            ]
+        }
+    }
+}

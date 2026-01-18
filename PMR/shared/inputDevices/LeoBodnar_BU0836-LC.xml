@@ -1,0 +1,15 @@
+<deviceMapping backends="directInput">
+    <productKey productId="05B7" vendorId="16C0" />
+    <productName vendorId="16C0">
+        <keyword text="Bodnar" />
+        <keyword text="BU00836-LC" />
+        <keyword text="Interface" />
+    </productName>
+    <category>UNKNOWN</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+    <axisMappings>
+
+    </axisMappings>
+</deviceMapping>

@@ -1,0 +1,52 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<table name="CalibrationResults" type="table">
+    <params>
+        <table name="0_VID_0x346E_PID_0x0000_49fc3768317a5a95" type="table">
+            <params>
+                <param name="defaultsFilled" type="boolean" value="true"/>
+                <table name="wheel" type="table">
+                    <params>
+                        <param name="haptic_strength" type="number" value="0.6"/>
+                        <param name="ffb_lowforceboost" type="number" value="0.1"/>
+                        <param name="fullRangeDeg" type="number" value="900"/>
+                        <param name="ffb" type="number" value="0.5"/>
+                        <param name="deadZone" type="number" value="0"/>
+                        <param name="ffb_brakeboost" type="number" value="0.3"/>
+                        <param name="rumble_strength" type="number" value="0.3"/>
+                        <param name="ffb_headroom" type="number" value="1"/>
+                        <param name="ffb_smoothing" type="number" value="0.1"/>
+                    </params>
+                </table name="wheel" type="table">
+            </params>
+        </table name="0_VID_0x346E_PID_0x0000_49fc3768317a5a95" type="table">
+        <table name="0_VID_0x346E_PID_0x0001_9d227f0368d4fbc2" type="table">
+            <params>
+                <table name="brakePedalResponse" type="table">
+                    <params>
+                        <param name="sensitivity" type="number" value="1"/>
+                        <param name="deadZone" type="number" value="0.02"/>
+                        <param name="invert" type="boolean" value="false"/>
+                        <param name="saturationZone" type="number" value="0.98"/>
+                    </params>
+                </table name="brakePedalResponse" type="table">
+                <table name="clutchPedalResponse" type="table">
+                    <params>
+                        <param name="sensitivity" type="number" value="1"/>
+                        <param name="deadZone" type="number" value="0.02"/>
+                        <param name="invert" type="boolean" value="false"/>
+                        <param name="saturationZone" type="number" value="0.85"/>
+                    </params>
+                </table name="clutchPedalResponse" type="table">
+                <table name="accelerationPedalResponse" type="table">
+                    <params>
+                        <param name="sensitivity" type="number" value="1"/>
+                        <param name="deadZone" type="number" value="0.02"/>
+                        <param name="invert" type="boolean" value="false"/>
+                        <param name="saturationZone" type="number" value="0.98"/>
+                    </params>
+                </table name="accelerationPedalResponse" type="table">
+                <param name="defaultsFilled" type="boolean" value="true"/>
+            </params>
+        </table name="0_VID_0x346E_PID_0x0001_9d227f0368d4fbc2" type="table">
+    </params>
+</table name="CalibrationResults" type="table">

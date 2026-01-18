@@ -1,0 +1,16 @@
+<deviceMapping backends="rawInput;macosXSdl" >
+    <productKey productId="F203" vendorId="2433" />
+    <productName vendorId="2433">
+        <keyword text="Asetek" />
+        <keyword text="LaPrima" />
+        <keyword text="Formula" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+	
+    </buttonMappings>
+	
+    <axisMappings>
+    
+    </axisMappings>
+</deviceMapping>

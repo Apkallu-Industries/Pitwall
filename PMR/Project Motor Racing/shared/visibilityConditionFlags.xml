@@ -1,0 +1,22 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<visibilityConditionFlags>
+    <weatherFlags>
+        <flag bit="0"  name="SUN"/>
+        <flag bit="1"  name="RAIN"/>
+        <flag bit="2"  name="HAIL"/>
+        <flag bit="3"  name="SNOW"/>
+        <flag bit="4"  name="CLOUDY"/>
+        <flag bit="5"  name="DAY"/>
+        <flag bit="6"  name="NIGHT"/>
+        <flag bit="7"  name="SPRING"/>
+        <flag bit="8"  name="SUMMER"/>
+        <flag bit="9"  name="AUTUMN"/>
+        <flag bit="10" name="WINTER"/>
+    </weatherFlags>
+    <viewerSpatialityFlags>
+        <flag bit="0"  name="INTERIOR"/>
+        <flag bit="1"  name="EXTERIOR"/>
+        <flag bit="2"  name="IN_VEHICLE"/>
+        <flag bit="3"  name="OUT_VEHICLE"/>
+    </viewerSpatialityFlags>
+</visibilityConditionFlags>

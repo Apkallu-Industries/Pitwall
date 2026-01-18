@@ -1,0 +1,155 @@
+{
+    "name": "rFactor2",
+    "structs": {
+        "telemetry": {
+            "pack": 4,
+            "fields": [
+                {
+                    "name": "mID",
+                    "type": "int",
+                    "offset": 0
+                },
+                {
+                    "name": "mDeltaTime",
+                    "type": "double",
+                    "offset": 4
+                },
+                {
+                    "name": "mElapsedTime",
+                    "type": "double",
+                    "offset": 12
+                },
+                {
+                    "name": "mLapNumber",
+                    "type": "int",
+                    "offset": 20
+                },
+                {
+                    "name": "mLapStartET",
+                    "type": "double",
+                    "offset": 24
+                },
+                {
+                    "name": "mVehicleName",
+                    "type": "char[64]",
+                    "offset": 32
+                },
+                {
+                    "name": "mTrackName",
+                    "type": "char[64]",
+                    "offset": 96
+                },
+                {
+                    "name": "mPos_x",
+                    "type": "double",
+                    "offset": 160
+                },
+                {
+                    "name": "mPos_y",
+                    "type": "double",
+                    "offset": 168
+                },
+                {
+                    "name": "mPos_z",
+                    "type": "double",
+                    "offset": 176
+                },
+                {
+                    "name": "mLocalVel_x",
+                    "type": "double",
+                    "offset": 184
+                },
+                {
+                    "name": "mLocalVel_y",
+                    "type": "double",
+                    "offset": 192
+                },
+                {
+                    "name": "mLocalVel_z",
+                    "type": "double",
+                    "offset": 200
+                },
+                {
+                    "name": "mLocalAccel_x",
+                    "type": "double",
+                    "offset": 208
+                },
+                {
+                    "name": "mLocalAccel_y",
+                    "type": "double",
+                    "offset": 216
+                },
+                {
+                    "name": "mLocalAccel_z",
+                    "type": "double",
+                    "offset": 224
+                },
+                {
+                    "name": "mGear",
+                    "type": "int",
+                    "offset": 320
+                },
+                {
+                    "name": "mEngineRPM",
+                    "type": "double",
+                    "offset": 324
+                },
+                {
+                    "name": "mEngineWaterTemp",
+                    "type": "double",
+                    "offset": 332
+                },
+                {
+                    "name": "mEngineOilTemp",
+                    "type": "double",
+                    "offset": 340
+                },
+                {
+                    "name": "mClutchRPM",
+                    "type": "double",
+                    "offset": 348
+                },
+                {
+                    "name": "mFilteredThrottle",
+                    "type": "double",
+                    "offset": 404
+                },
+                {
+                    "name": "mFilteredBrake",
+                    "type": "double",
+                    "offset": 412
+                },
+                {
+                    "name": "mFilteredSteering",
+                    "type": "double",
+                    "offset": 420
+                },
+                {
+                    "name": "mFilteredClutch",
+                    "type": "double",
+                    "offset": 428
+                },
+                {
+                    "name": "mFuel",
+                    "type": "double",
+                    "offset": 492
+                },
+                {
+                    "name": "mEngineMaxRPM",
+                    "type": "double",
+                    "offset": 500
+                },
+                {
+                    "name": "mCurrentSector",
+                    "type": "int",
+                    "offset": 568
+                },
+                {
+                    "name": "mFuelCapacity",
+                    "type": "double",
+                    "offset": 576
+                }
+            ]
+        }
+    }
+}

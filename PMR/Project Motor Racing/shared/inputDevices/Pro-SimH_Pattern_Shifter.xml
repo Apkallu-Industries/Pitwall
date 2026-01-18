@@ -1,0 +1,12 @@
+<deviceMapping backends="directInput">
+    <productKey productId="2108" vendorId="1DD2" />
+    <productName vendorId="1DD2">
+        <keyword text="Pro-Sim" />
+        <keyword text="H-Pattern" />
+        <keyword text="Gear Shifter" />
+    </productName>
+    <category>shifter</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+</deviceMapping>

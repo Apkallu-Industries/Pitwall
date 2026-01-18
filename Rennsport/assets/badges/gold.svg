@@ -1,0 +1,27 @@
+<svg width="256" height="256" viewBox="0 0 256 256" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Gold Craftsman Badge -->
+  <defs>
+    <linearGradient id="goldGradient" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ffd700;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ffcc00;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#daa520;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Outer ring -->
+  <circle cx="128" cy="128" r="120" fill="url(#goldGradient)" opacity="0.8"/>
+  <circle cx="128" cy="128" r="120" fill="none" stroke="#ffd700" stroke-width="4"/>
+  
+  <!-- Inner circle -->
+  <circle cx="128" cy="128" r="90" fill="#1a1a1a" opacity="0.9"/>
+  
+  <!-- Gold emblem -->
+  <path d="M 128 60 L 160 110 L 128 100 L 96 110 Z" fill="#ffd700"/>
+  <circle cx="128" cy="140" r="30" fill="none" stroke="#ffd700" stroke-width="3"/>
+  <path d="M 110 140 L 128 155 L 146 140" stroke="#ffd700" stroke-width="2" fill="none"/>
+  <path d="M 128 125 L 128 155" stroke="#ffd700" stroke-width="2"/>
+  
+  <!-- Text -->
+  <text x="128" y="200" font-family="Arial, sans-serif" font-size="16" fill="#ffd700" text-anchor="middle" font-weight="bold">GOLD</text>
+  <text x="128" y="218" font-family="Arial, sans-serif" font-size="10" fill="#ffcc00" text-anchor="middle">CRAFTSMAN</text>
+</svg>

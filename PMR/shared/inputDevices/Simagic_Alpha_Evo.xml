@@ -1,0 +1,20 @@
+<deviceMapping backends="rawInput;macosXSdl" >
+    <productKey productId="0500" vendorId="3670" />
+    <productName vendorId="3670">
+        <keyword text="Simagic" />
+        <keyword text="Alpha" />
+		<keyword text="EVO" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="11" logical="7" label="UpShift" />
+        <buttonMapping physical="12" logical="6" label="DownShift" />
+    </buttonMappings>
+	
+    <axisMappings>
+		<axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="18" />
+		<axisMapping physical="Y" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="Z" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="RZ" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

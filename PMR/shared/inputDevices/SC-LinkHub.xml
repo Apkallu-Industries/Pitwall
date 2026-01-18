@@ -1,0 +1,16 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="0D66" vendorId="16D0" />
+    <productName vendorId="16D0">
+        <keyword text="SC-Link Hub" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" />
+        <axisMapping physical="RX" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="RY" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="RZ" logical="12" scale="-1" offset="0" label="CLT" />
+		<axisMapping physical="SLIDER" logical="13" scale="-1" offset="0" label="HBRK" /> 
+    </axisMappings>
+</deviceMapping>

@@ -1,0 +1,14 @@
+<deviceMapping backends="directInput;macosXSdl"> <!-- This is a hub/button box style of device -->
+    <productKey productId="5962" vendorId="0483" />
+    <productName vendorId="0483">
+        <keyword text="Simsonn" />
+        <keyword text="Hub" />
+    </productName>
+    <category>unknown</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings> <!-- Difficult to use standardized mappings due to layout -->
+   
+    </buttonMappings>
+	<axisMappings>
+
+    </axisMappings>
+</deviceMapping>

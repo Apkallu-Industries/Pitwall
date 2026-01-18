@@ -1,0 +1,20 @@
+{
+  "provenance": {
+    "track": "Nürburgring GP",
+    "car": "GT3",
+    "session": "Race Prep",
+    "author": "DDRE Cathedral-V1",
+    "timestamp": "2025-12-29T19:40:00Z",
+    "game": "PMR"
+  },
+  "configurations": [
+    {
+      "variant": "balanced",
+      "name": "Eifel Precision",
+      "description": "Balanced for the Mercedes Arena and Schumacher S sections.",
+      "suspension": {
+        "springs": { "front": "170 N/mm", "rear": "180 N/mm" }
+      }
+    }
+  ]
+}

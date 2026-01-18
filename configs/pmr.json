@@ -1,0 +1,26 @@
+{
+  "adapter": {
+    "type": "udp-multicast",
+    "port": 7576,
+    "address": "224.0.0.150",
+    "pollingRateHz": 60,
+    "rawPassthrough": false,
+    "replayDetection": true,
+    "setupParsing": false
+  },
+  "intelligence": {
+    "enableSessionEngine": true,
+    "enableDriverDna": true,
+    "lapScoringThresholds": {
+      "braking": 70,
+      "rotation": 65,
+      "exit": 75
+    },
+    "incidentTracking": true
+  },
+  "ipc": {
+    "channelPrefix": "pmr",
+    "broadcastIntervalMs": 33,
+    "debugLogging": false
+  }
+}

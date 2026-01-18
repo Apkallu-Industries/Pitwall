@@ -1,0 +1,15 @@
+<deviceMapping backends="directInput">
+    <productKey productId="BEEF" vendorId="0EB7" /> <!-- DIY Mod -->
+    <productName vendorId="0EB7">
+        <keyword text="Fanatec" />
+        <keyword text="Wheel" />
+		<keyword text="Custom" />
+    </productName>
+    <category>UNKNOWN</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+ 
+    </buttonMappings>
+	<axisMappings>
+
+    </axisMappings>
+</deviceMapping>

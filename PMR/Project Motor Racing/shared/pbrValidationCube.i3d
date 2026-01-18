@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="pbrValidationCube.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor - DEBUG 64bit" version="10.0.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="2" filename="$data/shaders/str4_debugPbrChartShader.xml"/>
+    <File fileId="1" filename="$shared/pbrChart_a.png"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="UnnamedMaterial" materialId="387" customShaderId="2">
+      <Texture fileId="1"/>
+      <CustomParameter name="subTextureOffsetX" value="4 0 0 0"/>
+      <CustomParameter name="subTextureOffsetY" value="2 0 0 0"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes>
+    <IndexedTriangleSet name="cube" shapeId="1" meshUsage="0" bvCenter="0 0 0" bvRadius="0.866025" isOptimized="true">
+      <Vertices count="24" normal="true" uv0="true">
+        <v p="-0.5 -0.5 -0.5" n="-1 0 0" t0="0 0"/>
+        <v p="-0.5 0.5 0.5" n="-1 0 0" t0="1 1"/>
+        <v p="-0.5 0.5 -0.5" n="-1 0 0" t0="0 1"/>
+        <v p="0.5 -0.5 0.5" n="1 0 0" t0="0 0"/>
+        <v p="0.5 0.5 -0.5" n="1 0 0" t0="1 1"/>
+        <v p="0.5 0.5 0.5" n="1 0 0" t0="0 1"/>
+        <v p="-0.5 -0.5 -0.5" n="0 -1 0" t0="0 0"/>
+        <v p="0.5 -0.5 0.5" n="0 -1 0" t0="1 1"/>
+        <v p="-0.5 -0.5 0.5" n="0 -1 0" t0="0 1"/>
+        <v p="-0.5 0.5 -0.5" n="0 0 -1" t0="0 0"/>
+        <v p="0.5 -0.5 -0.5" n="0 0 -1" t0="1 1"/>
+        <v p="-0.5 -0.5 -0.5" n="0 0 -1" t0="0 1"/>
+        <v p="-0.5 0.5 0.5" n="0 1 0" t0="0 0"/>
+        <v p="0.5 0.5 -0.5" n="0 1 0" t0="1 1"/>
+        <v p="-0.5 0.5 -0.5" n="0 1 0" t0="0 1"/>
+        <v p="-0.5 -0.5 0.5" n="0 0 1" t0="0 0"/>
+        <v p="0.5 0.5 0.5" n="0 0 1" t0="1 1"/>
+        <v p="-0.5 0.5 0.5" n="0 0 1" t0="0 1"/>
+        <v p="-0.5 -0.5 0.5" n="-1 0 0" t0="1 0"/>
+        <v p="0.5 -0.5 -0.5" n="1 0 0" t0="1 0"/>
+        <v p="0.5 -0.5 -0.5" n="0 -1 0" t0="1 0"/>
+        <v p="0.5 0.5 -0.5" n="0 0 -1" t0="1 0"/>
+        <v p="0.5 0.5 0.5" n="0 1 0" t0="1 0"/>
+        <v p="0.5 -0.5 0.5" n="0 0 1" t0="1 0"/>
+      </Vertices>
+      <Triangles count="12">
+        <t vi="0 1 2"/>
+        <t vi="3 4 5"/>
+        <t vi="6 7 8"/>
+        <t vi="9 10 11"/>
+        <t vi="12 13 14"/>
+        <t vi="15 16 17"/>
+        <t vi="0 18 1"/>
+        <t vi="3 19 4"/>
+        <t vi="6 20 7"/>
+        <t vi="9 21 10"/>
+        <t vi="12 22 13"/>
+        <t vi="15 23 16"/>
+      </Triangles>
+      <Subsets count="1">
+        <Subset firstVertex="0" numVertices="24" firstIndex="0" numIndices="36" uvDensity0="1"/>
+      </Subsets>
+    </IndexedTriangleSet>
+  </Shapes>
+
+  <Scene>
+    <Shape name="cube" shapeId="1" nodeId="390" castsShadows="false" receiveShadows="false" renderedInEnvmap="false" distanceBlending="false" materialIds="387"/>
+  </Scene>
+
+</i3D>

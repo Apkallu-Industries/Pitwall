@@ -1,0 +1,11 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="001F" vendorId="346E" />
+    <productName vendorId="346E">
+        <keyword text="MOZA" />
+        <keyword text="Handbrake" />
+    </productName>
+    <category>unknown</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        <axisMapping physical="Dial" logical="13" scale="-1" offset="0" label="HBRK" /> <!-- Handbrake -->
+    </axisMappings>
+</deviceMapping>
