@@ -1,5 +1,5 @@
 import React from 'react';
-import LeaderboardPage from '@/components/leaderboard/LeaderboardPage';
+import LeaderboardPage from '@core/components/leaderboard/LeaderboardPage';
 
 export default function LeaderboardsPageWrapper() {
     return (

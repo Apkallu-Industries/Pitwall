@@ -1,7 +1,7 @@
 
 import { useLocation } from 'react-router-dom';
 import gamesData from '../../config/games.json';
-import SteamUserHeader from '@/components/steam/SteamUserHeader';
+import SteamUserHeader from '@core/components/steam/SteamUserHeader';
 import ddreLogo from '@/assets/game-icons/DDRE.ico';
 
 export default function Layout({ children, currentPageName }) {

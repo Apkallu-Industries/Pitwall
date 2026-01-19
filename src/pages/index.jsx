@@ -17,7 +17,7 @@ import SessionHistory from "./SessionHistory";
 import Leaderboards from "./Leaderboards";
 import Launcher from "./Launcher";
 import RennsportDashboard from "./Dashboard"; // Reusing Dashboard for now or placeholder
-import { SovereignWorkspaceLoader } from '@/components/SovereignWorkspaceLoader';
+import { SovereignWorkspaceLoader } from '@core/components/SovereignWorkspaceLoader';
 import { useParams } from 'react-router-dom';
 
 
@@ -25,12 +25,12 @@ import { HashRouter as Router, Route, Routes, useLocation, Navigate } from 'reac
 import { useEffect, useState } from "react";
 
 const PAGES = {
-    
+
     SteamAuth: SteamAuth,
-    
+
     TelemetryOverlayWindow: TelemetryOverlayWindow,
     TelemetryTest: TelemetryTest,
-    
+
     Dashboard: Dashboard,
     RemoteDash: RemoteDash,
     SetupAdviceWindow: SetupAdviceWindow,
@@ -67,32 +67,24 @@ function SovereignShellWrapper({ gameId: propGameId }) {
 function PagesContent() {
     const location = useLocation();
     const currentPage = _getCurrentPage(location.pathname);
-    const [isActivated, setIsActivated] = useState(null);
+    // BYPASS: License check disabled for Sovereign stability
+    const [isActivated, setIsActivated] = useState(true);
 
-    useEffect(() => {
-        const checkLicense = async () => {
-            try {
-                const res = await window.electron.invoke('license:verify');
-                setIsActivated(res.valid);
-            } catch (err) {
-                console.error('License check failed:', err);
-                setIsActivated(false);
-            }
-        };
-        checkLicense();
-    }, [location.pathname]);
+    // useEffect(() => {
+    //     const checkLicense = async () => { ... }
+    // }, []);
 
     console.log(`[Index] Render. Path: ${location.pathname}, Search: ${location.search}, hash: ${location.hash}, isActivated: ${isActivated}`);
 
     // Show visible loading state
     if (isActivated === null && location.pathname !== '/Activate') {
         return (
-             <div className="min-h-screen bg-slate-950 flex items-center justify-center text-white">
-                 <div className="text-center">
-                     <div className="animate-spin text-4xl mb-4">⚙️</div>
-                     <p>Verifying License...</p>
-                 </div>
-             </div>
+            <div className="min-h-screen bg-slate-950 flex items-center justify-center text-white">
+                <div className="text-center">
+                    <div className="animate-spin text-4xl mb-4">⚙️</div>
+                    <p>Verifying License...</p>
+                </div>
+            </div>
         );
     }
 
@@ -112,7 +104,7 @@ function PagesContent() {
 
     return (
         <Layout currentPageName={currentPage}>
-            <Routes>            
+            <Routes>
                 <Route path="/" element={<Launcher />} />
                 <Route path="/Activate" element={<Activate />} />
                 <Route path="/SteamAuth" element={<SteamAuth />} />

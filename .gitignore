@@ -1,67 +1,46 @@
-# Logs
-logs
-*.log
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-pnpm-debug.log*
-lerna-debug.log*
+# --- SOVEREIGN CATHEDRAL GITIGNORE ---
 
-node_modules
-dist
-dist-ssr
+# 🏛️ Core Exclusions
+node_modules/
+dist/
+dist-ssr/
+release/
+out/
+out-obf/
+build/
+.gemini/
+.agent/
 *.local
 
-# Editor directories and files
+# 🔧 Editor & System
 .vscode/*
 !.vscode/extensions.json
-.idea
+.idea/
 .DS_Store
+Thumbs.db
 *.suo
-*.ntvs*
-*.njsproj
 *.sln
 *.sw?
-
-.env
-
-# User-specific config with potential secrets
-configs/global.json
-
-# DVR Reactor archives
-/Archive/
-/Archive/**
-
-# Legacy / Reference Code
-Simulator-Controller-main/
-MOZA_SDK/
-
-# Build artifacts
-/build/
-/dist/
-/out/
-/out-obf/
-/release/
-
-# Large Data & Telemetry Dumps
-*.data
-*.shm
-*.bin
-*.csv
-*.log
-*.tmp
 *.bak
 *.old
-*.db
-*.db.backup-*
-*.sqlite
-*.vset
-*.carsetup
-*.sharc
-*.dds
+*.tmp
 
-# Binary Artifacts
-DDRE_Alpha_1/
+# 🔐 Security & Secrets
+.env
+configs/global.json
+shared/config/secrets.json
+
+# 🏎️ Sim-Specific Archives & Legacy
+/Archive/
+Simulator-Controller-main/
+MOZA_SDK/
+Rennsport/rF2SharedMemoryMapPlugin-3.7.14.2/
+/DDRE_Alpha_1/
+
+# 🧪 Research & Temp
+**/rF2_Shared_Memory_Research.md
+
+# 📦 Binary & Large Assets
 *.exe
 *.dll
 *.pdb
@@ -71,20 +50,29 @@ DDRE_Alpha_1/
 *.zip
 *.7z
 *.rar
+*.data
+*.shm
+*.bin
+*.csv
+*.log
+*.sharc
+*.dds
 
-# Multimedia Assets
+# 📊 Database & Telemetry
+*.db
+*.db.backup-*
+*.sqlite
+*.vset
+*.carsetup
+
+# 🎭 Multimedia (Excluding source assets)
 *.wav
 *.mp3
 *.ico
 
-# Editor / System
-.vscode/*
-!.vscode/extensions.json
-.idea
-.DS_Store
-*.suo
-*.sln
-*.sw?
-.env
-
-node_modules/
+# 🛠️ Build Artifacts (Logs)
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*

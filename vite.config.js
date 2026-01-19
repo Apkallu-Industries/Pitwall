@@ -80,6 +80,7 @@ export default defineConfig(({ command }) => {
     resolve: {
       alias: {
         '@': path.resolve(__dirname, './src'),
+        '@core': path.resolve(__dirname, './src/core'),
         '@pmr': path.resolve(__dirname, './PMR'),
         '@shared': path.resolve(__dirname, './shared'),
         '@template': path.resolve(__dirname, './Game_Template'),

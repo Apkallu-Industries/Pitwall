@@ -4,14 +4,17 @@ import { SovereignHeader } from './components/SovereignHeader';
 import { SovereignFooter } from './components/SovereignFooter';
 import { SovereignLivePanel } from './components/SovereignLivePanel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
-import { Activity, LayoutDashboard, Settings, History, Brain, Fingerprint } from 'lucide-react';
+import { Activity, LayoutDashboard, History, Brain, Fingerprint, ScrollText, BrainCircuit } from 'lucide-react';
+import { LapHistoryList, SacredStream } from '@core/legend-engine';
+import { AiInsightFeed, DriverProgression } from '@core/session-intel';
+import { CathedralCore } from '@core/components/CathedralCore';
 
 /**
  * SovereignShell - The master template for Sovereign Simulator Islands (Blueprint).
  * @param {string} gameId - The unique identifier for the sim.
  */
 export function SovereignShell({ gameId = 'template_game' }) {
-  const [activeTab, setActiveTab] = useState('dashboard');
+  const [activeTab, setActiveTab] = useState('legend');
 
   // 🏎️ The Golden Path: Sovereign Telemetry Ingestion (Localized)
   const { frame, session, state } = useGameTelemetry(gameId);
@@ -28,7 +31,7 @@ export function SovereignShell({ gameId = 'template_game' }) {
   }, [simConfig]);
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-game-color selection:text-white">
+    <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-game-color selection:text-white pb-20 overflow-x-hidden">
 
       {/* 🏛️ Sovereign Universal Header */}
       <SovereignHeader
@@ -37,79 +40,89 @@ export function SovereignShell({ gameId = 'template_game' }) {
         state={state}
       />
 
-      {/* 🚀 Sovereign Live Analytics Panel (Shown when sim is active) */}
+      {/* 🚀 Sovereign Status Strip */}
       <SovereignLivePanel
         gameId={gameId}
         frame={frame}
         session={session}
         state={state}
+        compact={true}
       />
 
       {/* 🛰️ Main Application Workspace */}
-      <main className="flex-1 w-full max-w-[1600px] mx-auto p-6 space-y-6">
+      <main className="flex-1 w-full max-w-[1700px] mx-auto p-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
-          <TabsList className="bg-white/5/50 border border-white/10 p-1 mb-6">
-            <TabsTrigger value="dashboard" className="gap-2 px-4">
+          <TabsList className="bg-white/5 border border-white/10 p-1.5 mb-8 h-12 gap-1 rounded-2xl">
+            <TabsTrigger value="legend" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
               <LayoutDashboard className="w-4 h-4" />
-              Dashboard
+              <span className="text-[10px] font-black uppercase tracking-widest">Legend Engine</span>
             </TabsTrigger>
-            <TabsTrigger value="telemetry" className="gap-2 px-4">
+            <TabsTrigger value="stream" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
               <Activity className="w-4 h-4" />
-              Live Telemetry
+              <span className="text-[10px] font-black uppercase tracking-widest">Sacred Stream</span>
             </TabsTrigger>
-            <TabsTrigger value="analytics" className="gap-2 px-4">
-              <Brain className="w-4 h-4" />
-              AI Analytics
+            <TabsTrigger value="predictions" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
+              <BrainCircuit className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">Oracle Insight</span>
             </TabsTrigger>
-            <TabsTrigger value="history" className="gap-2 px-4">
-              <History className="w-4 h-4" />
-              Lap History
+            <TabsTrigger value="battle-log" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
+              <ScrollText className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">Driver Scroll</span>
             </TabsTrigger>
-            <TabsTrigger value="settings" className="gap-2 px-4">
-              <Settings className="w-4 h-4" />
-              System
+            <TabsTrigger value="core" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
+              <Fingerprint className="w-4 h-4" />
+              <span className="text-[10px] font-black uppercase tracking-widest">Cathedral Core</span>
             </TabsTrigger>
           </TabsList>
 
-          <TabsContent value="dashboard" className="mt-0 focus-visible:outline-none">
-            {/* Template for Dashboard Workspace */}
-            <div className="grid grid-cols-12 gap-6">
-              <div className="col-span-12 lg:col-span-8 space-y-6">
-                {/* Main Analytic Workspace */}
-                <div className="aspect-video bg-white/5/30 border border-white/10/50 rounded-3xl flex items-center justify-center relative overflow-hidden group">
-                  <div className="absolute inset-0 bg-game-color/5 opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
-                  <p className="text-[10px] text-white/40 font-black uppercase tracking-[0.5em] animate-pulse">Engineering Feed Pending</p>
-                </div>
+          <TabsContent value="legend" className="mt-0 focus-visible:outline-none animate-in fade-in zoom-in-95 duration-500">
+            <div className="grid grid-cols-12 gap-8">
+              {/* HEROIC BATTLE LOG (Left side of Dashboard) */}
+              <div className="col-span-12 lg:col-span-7 space-y-6">
+                <DriverProgression driver={{ history: session.history, archetype: session.archetype }} />
 
-                {/* Secondary Data Strip */}
-                <div className="grid grid-cols-2 gap-6">
-                  <div className="h-48 bg-white/5/20 border border-white/10/30 rounded-3xl"></div>
-                  <div className="h-48 bg-white/5/20 border border-white/10/30 rounded-3xl"></div>
-                </div>
-              </div>
-
-              <div className="col-span-12 lg:col-span-4 space-y-6">
-                {/* Sidebar Analytics */}
-
-                <div className="h-[400px] bg-white/5/30 border border-white/10/50 rounded-3xl p-6">
-                  <div className="flex items-center gap-2 mb-4 text-white/50">
-                    <Activity className="w-4 h-4" />
-                    <span className="text-[10px] font-black uppercase tracking-widest">Session Monitoring</span>
+                <div className="flex items-center justify-between px-2">
+                  <div className="flex items-center gap-2">
+                    <LayoutDashboard className="w-5 h-5 text-game-color" />
+                    <h3 className="text-sm font-black uppercase tracking-[0.4em] text-white/90">Session Intelligence</h3>
+                  </div>
+                  <div className="flex items-center gap-4 text-[10px] font-bold uppercase tracking-widest text-white/40">
+                    <span className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-emerald-500"></div> CLEAN</span>
+                    <span className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-rose-500"></div> DIRTY</span>
+                    <span className="flex items-center gap-1.5"><div className="w-2 h-2 rounded-full bg-purple-500 shadow-[0_0_8px_rgba(168,85,247,0.6)]"></div> FASTEST</span>
                   </div>
                 </div>
-                <div className="h-[200px] bg-white/5/30 border border-white/10/50 rounded-3xl p-6 flex flex-col items-center justify-center text-center">
-                  <Fingerprint className="w-8 h-8 text-game-color/40 mb-3" />
-                  <span className="text-[10px] font-black uppercase tracking-widest text-white/60">Lineage Integrity</span>
-                </div>
+
+                <LapHistoryList
+                  laps={session.laps}
+                  bestLap={session.bestLap}
+                />
+              </div>
+
+              {/* AI INSIGHT SIDEBAR */}
+              <div className="col-span-12 lg:col-span-5">
+                <AiInsightFeed
+                  session={session}
+                  frame={frame}
+                />
               </div>
             </div>
           </TabsContent>
 
-          <TabsContent value="telemetry" className="mt-0 focus-visible:outline-none">
-            {/* Full Telemetry View */}
-            <div className="h-[600px] bg-white/5/30 border border-white/10 rounded-2xl flex items-center justify-center">
-              <Activity className="w-12 h-12 text-white/10 mb-4" />
-            </div>
+          <TabsContent value="stream" className="mt-0 focus-visible:outline-none">
+            <SacredStream frame={frame} state={state} />
+          </TabsContent>
+
+          <TabsContent value="predictions" className="mt-0 focus-visible:outline-none">
+            <AiInsightFeed session={session} frame={frame} />
+          </TabsContent>
+
+          <TabsContent value="battle-log" className="mt-0 focus-visible:outline-none">
+            <LapHistoryList laps={session.laps} bestLap={session.bestLap} />
+          </TabsContent>
+
+          <TabsContent value="core" className="mt-0 focus-visible:outline-none">
+            <CathedralCore state={state} session={session} />
           </TabsContent>
         </Tabs>
       </main>

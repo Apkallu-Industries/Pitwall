@@ -1,10 +1,10 @@
 import React from 'react';
 import { useQuery } from '@tanstack/react-query';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
-import { Progress } from "@/components/ui/progress";
-import { ScrollArea } from "@/components/ui/scroll-area";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@core/components/ui/card";
+import { Badge } from "@core/components/ui/badge";
+import { Progress } from "@core/components/ui/progress";
+import { ScrollArea } from "@core/components/ui/scroll-area";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@core/components/ui/tabs";
 import { 
   Trophy, 
   Medal, 
@@ -20,8 +20,8 @@ import {
   Target,
   History
 } from 'lucide-react';
-import PredictionMilestones from '@/components/performance/PredictionMilestones';
-import EvolutionTimeline from '@/components/performance/EvolutionTimeline';
+import PredictionMilestones from '@core/components/performance/PredictionMilestones';
+import EvolutionTimeline from '@core/components/performance/EvolutionTimeline';
 
 const mockAchievements = [
   {

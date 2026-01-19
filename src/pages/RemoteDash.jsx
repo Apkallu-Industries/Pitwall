@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { useParams } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import LiveTelemetry from '@/components/telemetry/LiveTelemetry';
+import { Card, CardContent, CardHeader, CardTitle } from "@core/components/ui/card";
+import LiveTelemetry from '@core/components/telemetry/LiveTelemetry';
 
 /**
  * Remote Dashboard View

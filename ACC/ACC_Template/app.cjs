@@ -34,10 +34,21 @@ async function startSovereignApp() {
     const AccAdapter = require('../adapter/acc-adapter.cjs');
     const adapter = new AccAdapter();
 
+    let hasSentReady = false;
     adapter.on('telemetry:frame', (frame) => {
       sessionEngine.updateFromTelemetry(frame);
       if (parentPort) {
         parentPort.postMessage({ type: 'telemetry:frame', data: frame });
+
+        // SOVEREIGN PROTOCOL v2: Signal readiness after first pulse
+        if (!hasSentReady) {
+          hasSentReady = true;
+          parentPort.postMessage({
+            type: 'handshake:update',
+            data: { ready: true }
+          });
+          console.log(`[Sovereign: ${gameId}] 🚀 First telemetry pulse detected. Handshake updated to READY.`);
+        }
       }
     });
 

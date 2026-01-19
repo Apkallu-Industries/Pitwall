@@ -1,36 +1,24 @@
-/**
- * Switchboard Handshake Helper - LMU
- * 
- * Generates the diplomatic handshake packet required for the Switchboard to open the gate.
- * Strictly follows Sovereign Protocol v1.
- */
+const path = require('path');
+const Ajv = require('ajv');
+const schema = require('../../src/shared/handshake/schema.json');
 
 function generateHandshake() {
-    const islandId = 'LMU';
-    const version = '1.0.0';
-
-    const capabilities = {
-        supportsTelemetry: true,
-        supportsInputs: true,
-        supportsSessionState: true,
-        supportsReplay: true,
-        supportsCoaching: true
+    const payload = {
+        gameId: 'LMU',
+        displayName: 'Le Mans Unlimited',
+        capabilities: {
+            telemetry: true,
+            aiCoaching: true,
+            voice: true
+        },
+        ready: false
     };
-
-    const adapters = {
-        telemetry: 'ready',
-        inputs: 'ready',
-        session: 'ready'
-    };
-
-    return {
-        islandId,
-        version,
-        capabilities,
-        adapters,
-        heartbeatInterval: 100, // ms
-        timestamp: Date.now()
-    };
+    const ajv = new Ajv();
+    const validate = ajv.compile(schema);
+    if (!validate(payload)) {
+        console.error('Handshake validation error:', validate.errors);
+    }
+    return payload;
 }
 
 module.exports = { generateHandshake };

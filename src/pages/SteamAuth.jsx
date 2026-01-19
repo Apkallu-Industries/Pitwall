@@ -1,9 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
+import { Card, CardContent, CardHeader, CardTitle } from "@core/components/ui/card";
+import { Button } from "@core/components/ui/button";
 import { AlertCircle, ArrowRight } from 'lucide-react';
-import SteamLoginButton from '@/components/auth/SteamLoginButton';
+import SteamLoginButton from '@core/components/auth/SteamLoginButton';
 import { apiClient } from '@/api/apiClient';
 
 export default function SteamAuth() {

@@ -34,17 +34,28 @@ async function startSovereignApp() {
     const AceAdapter = require('../adapter/ace-adapter.cjs');
     const adapter = new AceAdapter();
 
+    let hasSentReady = false;
     adapter.on('telemetry:frame', (frame) => {
       sessionEngine.updateFromTelemetry(frame);
       if (parentPort) {
         parentPort.postMessage({ type: 'telemetry:frame', data: frame });
+
+        // SOVEREIGN PROTOCOL v2: Signal readiness after first pulse
+        if (!hasSentReady) {
+          hasSentReady = true;
+          parentPort.postMessage({
+            type: 'handshake:update',
+            data: { ready: true }
+          });
+          console.log(`[Sovereign: ${gameId}] 🚀 First telemetry pulse detected. Handshake updated to READY.`);
+        }
       }
     });
 
     // Handle Session Context Updates
     adapter.on('telemetry:sessionInfo', (info) => {
       if (parentPort) {
-        parentPort.postMessage({ type: 'telemetry:sessionContext', data: info });
+        parentPort.postMessage({ type: 'telemetry:sessionInfo', data: info });
       }
     });
 

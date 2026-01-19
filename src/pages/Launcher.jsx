@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { Card, CardContent } from "@/components/ui/card";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent } from "@core/components/ui/card";
+import { Badge } from "@core/components/ui/badge";
 import {
   Trophy,
   Activity,
@@ -33,21 +33,21 @@ import {
   DialogTitle,
   DialogDescription,
   DialogFooter,
-} from "@/components/ui/dialog";
+} from "@core/components/ui/dialog";
 import {
   Select,
   SelectContent,
   SelectItem,
   SelectTrigger,
   SelectValue,
-} from "@/components/ui/select";
-import { Label } from "@/components/ui/label";
-import { Input } from "@/components/ui/input";
-import { Switch } from "@/components/ui/switch";
-import { Button } from "@/components/ui/button";
-import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
-import DriverSettings from '@/components/setup/DriverSettings';
-import OnboardingWizard from '@/components/setup/OnboardingWizard';
+} from "@core/components/ui/select";
+import { Label } from "@core/components/ui/label";
+import { Input } from "@core/components/ui/input";
+import { Switch } from "@core/components/ui/switch";
+import { Button } from "@core/components/ui/button";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@core/components/ui/tabs";
+import DriverSettings from '@core/components/setup/DriverSettings';
+import OnboardingWizard from '@core/components/setup/OnboardingWizard';
 
 // Global Stats Mock
 const GLOBAL_STATS = {

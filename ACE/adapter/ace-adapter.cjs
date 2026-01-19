@@ -334,11 +334,16 @@ class AceAdapter extends EventEmitter {
             this.sessionMetadata = metadata;
             this.metadataDecoded = metadata.valid;
 
-            // Emit for UI (Sovereign Hub)
-            this.emit('telemetry:metadata', {
+            // Emit for UI (Sovereign Hub) - Golden Standard Protocol
+            const sessionInfo = {
                 ...metadata,
+                trackName: metadata.track,
+                carName: metadata.carModel,
                 staticReady: metadata.valid && metadata.confidence >= 0.6
-            });
+            };
+
+            this.emit('telemetry:metadata', sessionInfo); // Legacy support
+            this.emit('telemetry:sessionInfo', sessionInfo); // Golden Standard v4
 
             console.log(`[ACEVO] Adaptive Archeology Result: ${metadata.track} / ${metadata.carModel} (Conf: ${metadata.confidence.toFixed(2)}) via ${metadata.origin}`);
         } catch (e) {

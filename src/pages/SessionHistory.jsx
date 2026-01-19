@@ -1,5 +1,5 @@
 import React from 'react';
-import SessionHistory from '@/components/telemetry/SessionHistory';
+import SessionHistory from '@core/components/telemetry/SessionHistory';
 
 export default function SessionHistoryPage() {
     return (

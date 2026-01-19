@@ -20,31 +20,45 @@ async function startSovereignApp() {
   try {
     // 1. Start the API Server (Bridge for LM Studio & UI Polls)
     const port = process.env.TELEMETRY_PORT || 3001;
+    console.log(`[Sovereign: ${gameId}] Attempting to start API server on port ${port}...`);
     await startServer({ port });
     console.log(`[Sovereign: ${gameId}] API Server bridge online at port ${port}`);
 
     // 2. Instantiate the iRacing Telemetry Ingestor (Native Koffi Edition)
+    console.log(`[Sovereign: ${gameId}] Loading Telemetry Adapter...`);
     const adapter = require('../adapter/iracing-adapter-native.cjs');
 
+    let hasSentReady = false;
     adapter.on('telemetry:frame', (frame) => {
       sessionEngine.updateFromTelemetry(frame);
       if (parentPort) {
         parentPort.postMessage({ type: 'telemetry:frame', data: frame });
+
+        // SOVEREIGN PROTOCOL v2: Signal readiness after first pulse
+        if (!hasSentReady) {
+          hasSentReady = true;
+          parentPort.postMessage({
+            type: 'handshake:update',
+            data: { ready: true }
+          });
+          console.log(`[Sovereign: ${gameId}] 🚀 First telemetry pulse detected. Handshake updated to READY.`);
+        }
       }
     });
 
     // Handle Session Context Updates
     adapter.on('telemetry:sessionInfo', (info) => {
       if (parentPort) {
-        parentPort.postMessage({ type: 'telemetry:sessionContext', data: info });
+        parentPort.postMessage({ type: 'telemetry:sessionInfo', data: info });
       }
     });
 
+    console.log(`[Sovereign: ${gameId}] Starting Telemetry Adapter...`);
     await adapter.start();
-
     console.log(`[Sovereign: ${gameId}] Telemetry Ingestor: Active.`);
 
     // 3. Wired Intelligence Bridges
+    console.log(`[Sovereign: ${gameId}] Initializing AI Bridges...`);
     const LMStudioBridge = require('./LMStudioBridge.cjs');
     const LMStudioOrchestrator = require('./LMStudioOrchestrator.cjs');
 

@@ -1,11 +1,11 @@
 // src/pages/Academy.jsx
 import React, { useEffect, useState } from 'react';
-import { Tabs, TabsList, TabsTrigger, TabsContent } from '@/components/ui/tabs';
-import { Card, CardContent } from '@/components/ui/card';
-import { Badge } from '@/components/ui/badge';
+import { Tabs, TabsList, TabsTrigger, TabsContent } from '@core/components/ui/tabs';
+import { Card, CardContent } from '@core/components/ui/card';
+import { Badge } from '@core/components/ui/badge';
 import { TrendingUp } from 'lucide-react';
 import { toast } from 'sonner';
-import DrillPlayer from '@/components/academy/DrillPlayer';
+import DrillPlayer from '@core/components/academy/DrillPlayer';
 
 // Helper to fetch driverId – in this app the driver context is stored in localStorage or via backend
 function getDriverId() {

@@ -1,7 +1,7 @@
 import React from 'react';
-import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
-import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
+import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@core/components/ui/card";
+import { Button } from "@core/components/ui/button";
+import { Badge } from "@core/components/ui/badge";
 import { 
   BookOpen, 
   FileText, 

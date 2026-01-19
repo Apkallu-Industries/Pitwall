@@ -44,22 +44,22 @@ class IRacingSessionContext {
       gender: 'neutral',   // User-defined gender
       coachingMode: 'full', // full, targeted, minimal
       style: {
-          style: 'Neutral',
-          traits: [],
-          confidence: 0
+        style: 'Neutral',
+        traits: [],
+        confidence: 0
       },
       history: {
-          avgOverallScore: 0,
-          bestOverallScore: 0,
-          totalLaps: 0,
-          archetype: 'Neutral'
+        avgOverallScore: 0,
+        bestOverallScore: 0,
+        totalLaps: 0,
+        archetype: 'Neutral'
       },
       playbook: null,
       racecraftState: {
-          classification: 'clean_air',
-          traits: [],
-          confidence: 0,
-          pressure: 'low'
+        classification: 'clean_air',
+        traits: [],
+        confidence: 0,
+        pressure: 'low'
       },
       skillProfile: null
     };
@@ -71,6 +71,7 @@ class IRacingSessionContext {
       currentLapTime: 0,
       lastCompletedLap: null, // { lapNumber, lapTime, lapTimeSeconds, drivingScore, classification, aiSummary }
       bestLap: null,          // { lapNumber, lapTime, lapTimeSeconds }
+      bestSectors: [],        // [s1, s2, s3, ...] - All-time session bests
       lastNLaps: [],          // Ring buffer of last 10 lap summaries
       totalLapsComplete: 0,
     };
@@ -156,7 +157,7 @@ class IRacingSessionContext {
     if (frame.session) {
       this.session.simTime = frame.timestampHost;
       this.live.isReplay = frame.session.isReplay;
-      
+
       // Flags
       if (frame.session.flags) {
         this.flags.yellow = frame.session.flags.yellow || false;

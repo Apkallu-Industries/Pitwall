@@ -39,6 +39,8 @@ class SessionEngine extends EventEmitter {
     this._lapStartTime = null;
     this._currentSessionId = null;
     this._currentLapFrames = []; // Buffer for the current lap
+    this._lastProcessedSector = undefined;
+    this._currentLapSectors = [];
     this.observerActive = false; // "Silent Observer" state link
     this._initialized = false; // Prevent false state transitions on first frame
 
@@ -183,6 +185,7 @@ class SessionEngine extends EventEmitter {
 
     // --- UPDATE LIVE TELEMETRY ---
     this._updateLive(frame, ctx);
+    this._detectSectorCompletion(frame, ctx);
 
     // --- LAP DETECTION ---
     this._detectLapCompletion(frame, ctx, now);
@@ -503,6 +506,51 @@ class SessionEngine extends EventEmitter {
     this._previousLapDistPct = ctx.live.lapDistPct;
   }
 
+  _detectSectorCompletion(frame, ctx) {
+    const timing = frame.timing || {};
+    const signals = frame.signals || {};
+
+    // Some sims use frame.timing.currentSector (0-indexed), others frame.signals.sector
+    const currentSector = timing.currentSector !== undefined ? timing.currentSector : signals.sector;
+
+    if (this._lastProcessedSector !== undefined && currentSector !== this._lastProcessedSector) {
+      const sectorIndex = this._lastProcessedSector;
+      const lastSectorTime = (timing.lastSectorTime || signals.lastSectorTime || 0) * 1000;
+
+      if (lastSectorTime > 0 && sectorIndex >= 0) {
+        this._onSectorComplete(sectorIndex, lastSectorTime, ctx);
+      }
+    }
+    this._lastProcessedSector = currentSector;
+  }
+
+  _onSectorComplete(index, time, ctx) {
+    this._currentLapSectors[index] = time;
+
+    const isPurple = !ctx.lap.bestSectors[index] || time < ctx.lap.bestSectors[index];
+    if (isPurple) {
+      ctx.lap.bestSectors[index] = time;
+    }
+
+    const sectorData = {
+      sectorIndex: index,
+      sectorTime: time,
+      isPurple,
+      isPersonalBest: isPurple || time < (this._getReferenceSector(index, ctx) || Infinity)
+    };
+
+    console.log(`[SessionEngine] Sector ${index + 1} Complete: ${(time / 1000).toFixed(3)}s ${isPurple ? '💜' : ''}`);
+    backendEmitter.emit('telemetry:sectorCompleted', sectorData);
+  }
+
+  _getReferenceSector(index, ctx) {
+    // Return best sector from best lap if available
+    if (ctx.lap.bestLap && ctx.lap.bestLap.sectors) {
+      return ctx.lap.bestLap.sectors[index];
+    }
+    return null;
+  }
+
   _onLapComplete(lapNumber, frame, ctx, now) {
     // Get lap time from iRacing's LastLapTime if available
     let lapTime = null;
@@ -519,7 +567,7 @@ class SessionEngine extends EventEmitter {
     const lapSummary = {
       lapNumber,
       lapTime,
-      sectors: [], // TODO: populate from sector times
+      sectors: [...this._currentLapSectors],
       incidents: ctx.flags.incidentsThisLap || 0,
       fuelUsed: this._calculateFuelUsed(ctx),
       tyreSet: ctx.stint.tyreSet,
@@ -598,6 +646,8 @@ class SessionEngine extends EventEmitter {
     // Reset frame buffer and FFB for next lap
     ctx.lap.combatBuffer = [];
     this._currentLapFrames = [];
+    this._currentLapSectors = [];
+    this._lastProcessedSector = undefined;
     ffbMonitor.reset();
 
     // Emit lap complete event

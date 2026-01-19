@@ -42,7 +42,9 @@ class IRacingSovereignAdapter extends EventEmitter {
         console.log('[iracing] 🏛️  Starting Sovereign Ingestion...');
 
         if (fs.existsSync(this.sidecarPath)) {
-            return this._startSidecar();
+            // FORCE FALLBACK TO KOFFI FOR DEBUGGING
+            // return this._startSidecar();
+            console.log('[iracing] 🔧 DEBUG: Forcing Native Koffi Intake (Sidecar disabled)');
         }
 
         console.warn(`[iracing] ⚠️ Sidecar not found. Using Sovereign Koffi intake.`);
@@ -122,24 +124,28 @@ class IRacingSovereignAdapter extends EventEmitter {
 
             if (!this.isConnected) {
                 this.isConnected = true;
-                this._parseInitialMetadata(buf);
+                this._parseInitialMetadata(buf, koffi);
             }
 
-            this._readSample(buf);
+            this._readSample(buf, koffi);
         } catch (e) {
             console.error('[iracing] Read error:', e.message);
         }
     }
 
-    _parseInitialMetadata(headerBuf) {
+    _parseInitialMetadata(headerBuf, koffi) {
         const numVars = headerBuf.readInt32LE(24);
         const varHeaderOffset = headerBuf.readInt32LE(28);
-        const { koffi } = require('./iracing-koffi-bridge.cjs');
+        // const { koffi } = require('./iracing-koffi-bridge.cjs'); // Incorrect
 
         const VH_SIZE = 144;
         const varHeaders = [];
         const fullBufBytes = koffi.decode(this.viewPtr, koffi.array('uint8', MEMMAPFILESIZE));
         const fullBuf = Buffer.from(fullBufBytes);
+
+        // 1. Extract and Parse Session Info (YAML)
+        const yamlStr = fullBuf.toString('utf8', 112, varHeaderOffset).split('\0')[0];
+        this._parseSessionYAML(yamlStr);
 
         for (let i = 0; i < numVars; i++) {
             const off = varHeaderOffset + (i * VH_SIZE);
@@ -153,8 +159,72 @@ class IRacingSovereignAdapter extends EventEmitter {
         this.emit('telemetry:state', { state: 'running', game: 'iracing' });
     }
 
-    _readSample(headerBuf) {
-        const { koffi } = require('./iracing-koffi-bridge.cjs');
+    _parseSessionYAML(yamlStr) {
+        try {
+            // Lightweight regex parser for critical relative data
+            // We need: DriverCarIdx, and the Drivers array (CarIdx, UserName, TeamName, CarNumber, CarClassColor)
+
+            const session = {
+                DriverInfo: {
+                    DriverCarIdx: 0,
+                    Drivers: []
+                },
+                WeekendInfo: {
+                    TrackName: 'Unknown'
+                }
+            };
+
+            // Extract DriverCarIdx
+            const driverIdxMatch = yamlStr.match(/DriverCarIdx:\s*(\d+)/);
+            if (driverIdxMatch) session.DriverInfo.DriverCarIdx = parseInt(driverIdxMatch[1]);
+
+            // Extract TrackName
+            const trackNameMatch = yamlStr.match(/TrackName:\s*([^\r\n]+)/);
+            if (trackNameMatch) session.WeekendInfo.TrackName = trackNameMatch[1].trim();
+
+            // Extract Drivers Array (Complex Regex)
+            // Strategy: Split by "Drivers:" and then parse individual entries
+            const driversSection = yamlStr.split('Drivers:')[1]?.split('SplitTimeInfo:')[0];
+
+            if (driversSection) {
+                const driverEntries = driversSection.split(/-\s*CarIdx:/);
+                // Skip the first empty split
+                for (let i = 1; i < driverEntries.length; i++) {
+                    const entry = driverEntries[i];
+                    const getVal = (key) => {
+                        const match = entry.match(new RegExp(`${key}:\\s*([^\\r\\n]+)`));
+                        return match ? match[1].trim() : null;
+                    };
+
+                    session.DriverInfo.Drivers.push({
+                        CarIdx: parseInt(getVal('CarIdx') || '0'), // Actually redundant as it's often implicit index? No, iRacing explicit.
+                        UserName: getVal('UserName'),
+                        CarNumber: getVal('CarNumber'),
+                        CarClassColor: parseInt(getVal('CarClassColor') || '0xFFFFFF'),
+                        IRating: parseInt(getVal('IRating') || '0')
+                    });
+                }
+            }
+
+            this.currentSession = session;
+
+            // "Golden Standard" Mapping for UI Header
+            session.trackName = session.WeekendInfo.TrackName;
+
+            const player = session.DriverInfo.Drivers.find(d => d.CarIdx === session.DriverInfo.DriverCarIdx);
+            session.carName = player?.CarNumber ? `#${player.CarNumber} ${player.UserName}` : 'Unknown Car';
+
+            console.log(`[iracing] 🏁 New Session Detected: ${session.WeekendInfo.TrackName} | Car #${player?.CarNumber}`);
+
+            this.emit('telemetry:sessionInfo', session);
+
+        } catch (e) {
+            console.error('[iracing] YAML Parse error:', e.message);
+        }
+    }
+
+    _readSample(headerBuf, koffi) {
+        // const { koffi } = require('./iracing-koffi-bridge.cjs');
         const numBuf = headerBuf.readInt32LE(32);
         const bufLen = headerBuf.readInt32LE(36);
 
@@ -190,6 +260,10 @@ class IRacingSovereignAdapter extends EventEmitter {
                 lap: getVal('Lap'),
                 lapDistPct: getVal('LapDistPct')
             },
+            // Car Index Arrays for Relative Widget
+            CarIdxLapDistPct: getVal('CarIdxLapDistPct'),
+            CarIdxPosition: getVal('CarIdxPosition'),
+            CarIdxClassPosition: getVal('CarIdxClassPosition'),
             tyres: {
                 LF: { temp: getVal('LFtempCL') || 0, pressure: getVal('LFpress') || 0, wear: 0 },
                 RF: { temp: getVal('RFtempCL') || 0, pressure: getVal('RFpress') || 0, wear: 0 },

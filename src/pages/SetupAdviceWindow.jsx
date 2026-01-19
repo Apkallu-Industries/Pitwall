@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from 'react';
-import SetupAdvice from '@/components/setup/SetupAdvice';
-import DriverCoaching from '@/components/setup/DriverCoaching';
-import SetupConfiguration from '@/components/setup/SetupConfiguration';
+import SetupAdvice from '@core/components/setup/SetupAdvice';
+import DriverCoaching from '@core/components/setup/DriverCoaching';
+import SetupConfiguration from '@core/components/setup/SetupConfiguration';
 
 export default function SetupAdviceWindow() {
   const [data, setData] = useState(null);

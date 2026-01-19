@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import TelemetryOverlay from '@/components/telemetry/TelemetryOverlay';
+import TelemetryOverlay from '@core/components/telemetry/TelemetryOverlay';
 
 export default function TelemetryOverlayWindow() {
   const [config, setConfig] = useState(null);

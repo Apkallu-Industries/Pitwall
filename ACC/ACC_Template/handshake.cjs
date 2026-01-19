@@ -1,40 +1,24 @@
-/**
- * Switchboard Handshake Helper - ACC
- * 
- * Generates the diplomatic handshake packet required for the Switchboard to open the gate.
- * Strictly follows Sovereign Protocol v1.
- */
-
-const fs = require('fs');
 const path = require('path');
+const Ajv = require('ajv');
+const schema = require('../../src/shared/handshake/schema.json');
 
 function generateHandshake() {
-    const islandId = 'ACC';
-    const version = '1.0.0';
-
-    // In a real scenario, these could be determined dynamically by checking adapter state
-    const capabilities = {
-        supportsTelemetry: true,
-        supportsInputs: true,
-        supportsSessionState: true,
-        supportsReplay: true,
-        supportsCoaching: true
+    const payload = {
+        gameId: 'ACC',
+        displayName: 'Assetto Corsa Competizione',
+        capabilities: {
+            telemetry: true,
+            aiCoaching: true,
+            voice: true
+        },
+        ready: false
     };
-
-    const adapters = {
-        telemetry: 'ready',
-        inputs: 'ready',
-        session: 'ready'
-    };
-
-    return {
-        islandId,
-        version,
-        capabilities,
-        adapters,
-        heartbeatInterval: 100, // ms
-        timestamp: Date.now()
-    };
+    const ajv = new Ajv();
+    const validate = ajv.compile(schema);
+    if (!validate(payload)) {
+        console.error('Handshake validation error:', validate.errors);
+    }
+    return payload;
 }
 
 module.exports = { generateHandshake };

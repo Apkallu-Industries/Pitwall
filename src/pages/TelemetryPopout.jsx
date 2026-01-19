@@ -1,5 +1,5 @@
 import React from 'react';
-import TelemetryMonitor from '@/components/telemetry/TelemetryMonitor';
+import TelemetryMonitor from '@core/components/telemetry/TelemetryMonitor';
 
 export default function TelemetryPopout() {
   return (

@@ -451,6 +451,8 @@ try {
   }
 
   voiceCoach.init();
+  const voiceTriggers = require('./services/voiceTriggers.cjs');
+  voiceTriggers.init();
   console.log('[router] 🏛️ Cathedral Loop services initialized');
 } catch (e) {
   console.warn('[router] Cathedral Loop init failed:', e.message);
@@ -465,7 +467,7 @@ emitter.on('voice:speak', (data) => {
 
 function stopActive(reason = 'stop') {
   if (ACTIVE_STATE.game === 'iracing') {
-    getIRacingAdapter().stopIRacingAdapter();
+    getIRacingAdapter().stop();
   } else if (ACTIVE_STATE.game === 'acc') {
     getAccAdapter().stop();
   }
@@ -490,7 +492,9 @@ async function startTelemetry({ game, host, port }) {
   let success = false;
 
   if (game === 'iracing') {
-    success = await getIRacingAdapter().startIRacingAdapter();
+    const adapter = getIRacingAdapter();
+    await adapter.start();
+    success = true;
 
 
   } else if (game === 'pmr') {

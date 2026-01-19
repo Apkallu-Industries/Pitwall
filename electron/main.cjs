@@ -1498,6 +1498,15 @@ function startBackend(customEntry = null) {
         return;
       }
 
+      if (msg.type === 'handshake:update') {
+        const update = msg.data;
+        if (SIM_STATUS[activeGame]?.handshake) {
+          SIM_STATUS[activeGame].handshake.ready = update.ready;
+          broadcastToRenderers('handshake:update', { game: activeGame, ready: update.ready });
+        }
+        return;
+      }
+
       if (msg.type === 'telemetry:sample') {
         const adapter = adapterManager?.getAdapter(activeGame === 'iracing' ? 'IRacing' : activeGame.toUpperCase());
         if (adapter && adapter.isRunning) {
@@ -1514,6 +1523,8 @@ function startBackend(customEntry = null) {
         }
       } else if (msg.type === 'telemetry:sessionInfo') {
         broadcastToRenderers(IPC_CHANNELS.TELEMETRY_SESSION_INFO, msg.data);
+        // Bridge to namespaced context for Sovereign UI hooks
+        broadcastToRenderers(`${activeGame}:sessionContext`, { session: msg.data });
         handleSessionInfo(msg.data);
       } else if (msg.type === 'telemetry:state') {
         broadcastToRenderers(IPC_CHANNELS.ADAPTER_STATUS_CHANGE, {

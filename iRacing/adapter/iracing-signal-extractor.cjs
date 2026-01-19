@@ -42,7 +42,18 @@ class IracingSignalExtractor {
     getVal(buffer, dataOffset, name) {
         const header = this.varHeaders.find(vh => vh.name === name);
         if (!header) return 0;
+
         const pos = dataOffset + header.offset;
+
+        if (header.count > 1) {
+            const arr = [];
+            const typeSize = this.getTypeSize(header.type);
+            for (let i = 0; i < header.count; i++) {
+                arr.push(this.readValue(buffer, pos + (i * typeSize), header.type));
+            }
+            return arr;
+        }
+
         return this.readValue(buffer, pos, header.type);
     }
 }
