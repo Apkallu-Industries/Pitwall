@@ -68,8 +68,74 @@ const ControlRoom = () => {
         { id: 'rennsport', name: 'Rennsport', color: '#3a1c71' }
     ];
 
+    // 🧪 UAF Test Integration
+    const [testCmdStatus, setTestCmdStatus] = useState(null);
+    const issueTestCommand = async (sim, command, payload) => {
+        setTestCmdStatus({ state: 'sending', msg: `Dispatching ${command}...` });
+        try {
+            if (window.electronAPI && window.electronAPI.automation) {
+                // Bridge to backend via Electron API
+                // TODO: Ensure electron-preload exposes 'automation' namespace
+                // Fallback to fetch if not exposed directly
+                const result = await window.electronAPI.invoke('automation:command', { 
+                    sim, 
+                    command, 
+                    ...payload 
+                });
+                setTestCmdStatus({ state: 'success', msg: `ACK: ${command} -> iRacing` });
+                setTimeout(() => setTestCmdStatus(null), 3000);
+            } else {
+                 setTestCmdStatus({ state: 'error', msg: 'Electron API not linked' });
+            }
+        } catch (err) {
+            setTestCmdStatus({ state: 'error', msg: `Failed: ${err.message}` });
+        }
+    };
+
     return (
         <div className="flex flex-col h-full bg-[#0a0a0c] text-slate-100 p-8 font-sans overflow-hidden">
+            {/* 🧪 UAF TEST BENCH (Conditional Render - Dev Mode) */}
+            <div className="mb-6 p-4 bg-purple-900/10 border border-purple-500/20 rounded-xl flex items-center gap-4">
+                <div className="flex items-center gap-2">
+                    <Activity className="w-5 h-5 text-purple-400" />
+                    <span className="text-xs font-bold text-purple-300 uppercase tracking-widest">Pitwall UAF Testbed</span>
+                </div>
+                <div className="flex gap-2">
+                    <button 
+                        onClick={() => issueTestCommand('iracing', 'SET_PIT_FUEL', { amount: 40 })}
+                        className="px-3 py-1 bg-purple-500/20 hover:bg-purple-500/40 text-xs border border-purple-500/50 rounded transition-colors"
+                    >
+                        ⛽ Add 40L
+                    </button>
+                    <button 
+                         onClick={() => issueTestCommand('iracing', 'SET_PIT_TIRES', { location: 'left' })}
+                         className="px-3 py-1 bg-purple-500/20 hover:bg-purple-500/40 text-xs border border-purple-500/50 rounded transition-colors"
+                    >
+                        🛞 Change Lefts
+                    </button>
+                     <button 
+                         onClick={() => issueTestCommand('iracing', 'SET_PIT_EXTRAS', { windshield: true, fastRepair: true })}
+                         className="px-3 py-1 bg-purple-500/20 hover:bg-purple-500/40 text-xs border border-purple-500/50 rounded transition-colors"
+                    >
+                        🧼 Extras
+                    </button>
+                    <button 
+                        onClick={() => issueTestCommand('iracing', 'CLEAR_PIT_COMMANDS', {})}
+                        className="px-3 py-1 bg-red-500/20 hover:bg-red-500/40 text-xs text-red-300 border border-red-500/50 rounded transition-colors ml-4"
+                    >
+                        ❌ clear
+                    </button>
+                </div>
+                {testCmdStatus && (
+                    <span className={`text-xs font-mono ml-auto ${
+                        testCmdStatus.state === 'error' ? 'text-red-400' : 
+                        testCmdStatus.state === 'success' ? 'text-green-400' : 'text-blue-400'
+                    }`}>
+                        {testCmdStatus.msg}
+                    </span>
+                )}
+            </div>
+
             {/* 🏛️ HEADER: Mission Control Context */}
             <header className="flex justify-between items-center mb-10 border-b border-white/10 pb-6">
                 <div className="flex items-center gap-4">

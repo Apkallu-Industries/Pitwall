@@ -129,6 +129,9 @@ contextBridge.exposeInMainWorld('electronAPI', {
     getAvailableModels: () => ipcRenderer.invoke('app:getAvailableModels'),
   },
 
+  // 🤖 AUTOMATION BRIDGE (Universal Automation Framework)
+  invoke: (channel, ...args) => ipcRenderer.invoke(channel, ...args), // Direct bridge for 'automation:command'
+
   // Direct access for RigProfile and other components
   getHardwareProfile: () => ipcRenderer.invoke('system:getHardwareProfile'),
   getLiveMetrics: () => ipcRenderer.invoke('system:getLiveMetrics'),
