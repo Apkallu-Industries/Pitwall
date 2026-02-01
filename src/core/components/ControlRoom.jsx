@@ -73,16 +73,18 @@ const ControlRoom = () => {
     const issueTestCommand = async (sim, command, payload) => {
         setTestCmdStatus({ state: 'sending', msg: `Dispatching ${command}...` });
         try {
-            if (window.electronAPI && window.electronAPI.automation) {
-                // Bridge to backend via Electron API
-                // TODO: Ensure electron-preload exposes 'automation' namespace
-                // Fallback to fetch if not exposed directly
-                const result = await window.electronAPI.invoke('automation:command', { 
-                    sim, 
+            if (window.electronAPI && window.electronAPI.invoke) {
+                // Bridge to backend via Electron IPC
+                // Flatten payload: params go directly into the object for AHK compatibility
+                const result = await window.electronAPI.invoke('automation:dispatch', { 
                     command, 
-                    ...payload 
+                    params: { sim, ...payload }  // sim must be inside params for backend routing
                 });
-                setTestCmdStatus({ state: 'success', msg: `ACK: ${command} -> iRacing` });
+                if (result?.ok) {
+                    setTestCmdStatus({ state: 'success', msg: `ACK: ${command} -> ${sim}` });
+                } else {
+                    setTestCmdStatus({ state: 'error', msg: `Backend: ${result?.error || 'Unknown'}` });
+                }
                 setTimeout(() => setTestCmdStatus(null), 3000);
             } else {
                  setTestCmdStatus({ state: 'error', msg: 'Electron API not linked' });

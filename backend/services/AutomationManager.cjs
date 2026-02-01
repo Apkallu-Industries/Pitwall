@@ -100,54 +100,56 @@ class AutomationManager extends EventEmitter {
     /**
      * Dispatch a Universal Command
      * @param {string} command - Command name from UCC
-     * @param {Object} params - Command parameters
+     * @param {Object} params - Command parameters (flat object with sim, amount, location, etc.)
      */
     async dispatch(command, params = {}) {
-        if (!this.currentSim) {
+        // Allow override of sim context via params (for testbed compatibility)
+        const targetSim = params.sim || this.currentSim;
+        
+        if (!targetSim) {
             console.warn('[AutomationManager] Attempted dispatch without active sim context.');
             return { ok: false, error: 'NO_SIM_CONTEXT' };
         }
 
-        // Check if command is supported for the current sim
-        if (!supportsCommand(this.currentSim, command)) {
-            console.warn(`[AutomationManager] Simulation ${this.currentSim} does not support command: ${command}`);
+        // Check if command is supported for the target sim
+        if (!supportsCommand(targetSim, command)) {
+            console.warn(`[AutomationManager] Simulation ${targetSim} does not support command: ${command}`);
             return { ok: false, error: 'COMMAND_NOT_SUPPORTED' };
         }
 
-        const payload = {
+        // 🔧 FLAT PAYLOAD for AHK Sidecar (expects: command, sim, amount, location, etc. at root level)
+        const flatPayload = {
             command,
-            params,
-            context: {
-                sim: this.currentSim,
-                timestamp: Date.now()
-            }
+            sim: targetSim,
+            ...params,  // Spread all params (amount, location, windshield, fastRepair, etc.)
+            timestamp: Date.now()
         };
 
-        console.log(`[AutomationManager] Dispatching ${command}...`);
-        backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'INTAKE', sim: this.currentSim });
+        console.log(`[AutomationManager] Dispatching ${command} to ${targetSim}...`, flatPayload);
+        backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'INTAKE', sim: targetSim });
 
         // 1. If iRacing, try native SDK broadcast first
-        if (this.currentSim === 'iracing') {
-            backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'NATIVE_ACTION', sim: this.currentSim });
+        if (targetSim === 'iracing') {
+            backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'NATIVE_ACTION', sim: targetSim });
             const nativeResult = await this.dispatchNativeIRacing(command, params);
             if (nativeResult.ok) {
-                backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'ACK', sim: this.currentSim, status: 'SUCCESS' });
+                backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'ACK', sim: targetSim, status: 'SUCCESS' });
                 return nativeResult;
             }
             // If fallback is requested or command not supported natively, continue to AHK
-            backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'FALLBACK_TO_AHK', sim: this.currentSim });
+            backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'FALLBACK_TO_AHK', sim: targetSim });
         }
 
         // 3. Memory Mode Actuator (PMR/ACE)
-        const cap = Capabilities[this.currentSim];
+        const cap = Capabilities[targetSim];
         if (cap && cap.actuator === 'memory' && this.sidecar) {
             return await this.dispatchMemory(command, params);
         }
 
         // 4. Fallback to AHK Sidecar (Legacy/UI)
         if (this.sidecar) {
-            backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'AHK_ACTION', sim: this.currentSim });
-            this.sidecar.stdin.write(JSON.stringify(payload) + '\n');
+            backendEmitter.emit('automation:rlc:stage', { ritual: command, stage: 'AHK_ACTION', sim: targetSim });
+            this.sidecar.stdin.write(JSON.stringify(flatPayload) + '\n');
             return { ok: true, source: 'AHK_SIDECAR' };
         }
 
