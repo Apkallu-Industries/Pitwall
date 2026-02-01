@@ -16,11 +16,16 @@ const driverSkillSnapshotSchema = new mongoose.Schema({
     archetype: { type: String },
     secondaryArchetype: { type: String },
     confidence: { type: Number, default: 0 },
-    
+
     // Context
     sessionLaps: { type: Number, default: 0 },
     gearTier: { type: Number },
-    torqueNm: { type: Number }
+    torqueNm: { type: Number },
+
+    // Emotional Intelligence (Path B)
+    avgStress: { type: Number, default: 0 },
+    avgFocus: { type: Number, default: 0 },
+    peakFlow: { type: Number, default: 0 }
 });
 
 module.exports = mongoose.model('DriverSkillSnapshot', driverSkillSnapshotSchema);

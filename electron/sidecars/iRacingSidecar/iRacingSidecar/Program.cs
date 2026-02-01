@@ -37,21 +37,32 @@ namespace iRacingSidecar
         public irsdk_varBuf[] varBuf;
     }
 
-    [StructLayout(LayoutKind.Sequential, CharSet = CharSet.Ansi)]
-    public struct irsdk_varHeader
+    [StructLayout(LayoutKind.Sequential)]
+    public unsafe struct irsdk_varHeader
     {
         public int type;
         public int offset;
         public int count;
         public bool countAsTime;
-        [MarshalAs(UnmanagedType.ByValArray, SizeConst = 3)]
-        public byte[] pad;
-        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
-        public string name;
-        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 64)]
-        public string desc;
-        [MarshalAs(UnmanagedType.ByValTStr, SizeConst = 32)]
-        public string unit;
+        public fixed byte pad[3];
+        public fixed byte name[32];
+        public fixed byte desc[64];
+        public fixed byte unit[32];
+    }
+
+    public static class StringHelpers
+    {
+        public static unsafe string FixedBytesToString(byte* buffer, int length)
+        {
+            int actualLen = 0;
+            for (int i = 0; i < length; i++)
+            {
+                if (buffer[i] == 0) break;
+                actualLen++;
+            }
+            if (actualLen == 0) return string.Empty;
+            return Encoding.ASCII.GetString(buffer, actualLen);
+        }
     }
 
     class Program
@@ -77,51 +88,64 @@ namespace iRacingSidecar
                 {
                     if (mmf == null)
                     {
-                        mmf = MemoryMappedFile.OpenExisting("Local\\irsdk_memMapFile");
+                        mmf = MemoryMappedFile.OpenExisting("Local\\IRSDKMemMapFileName");
                         accessor = mmf.CreateViewAccessor();
                     }
 
-                    irsdk_header header;
-                    accessor.Read(0, out header);
-
-                    if (header.status == (int)irsdk_StatusField.irsdk_stConnected)
+                    unsafe
                     {
-                        // Get the latest buffer
-                        int latest = 0;
-                        for (int i = 1; i < header.numBuf; i++)
+                        irsdk_header header;
+                        accessor.Read(0, out header);
+
+                        if (header.status == (int)irsdk_StatusField.irsdk_stConnected)
                         {
-                            if (header.varBuf[i].tickCount > header.varBuf[latest].tickCount)
-                                latest = i;
-                        }
-
-                        byte[] data = new byte[header.bufLen];
-                        accessor.ReadArray(header.varBuf[latest].bufOffset, data, 0, header.bufLen);
-
-                        // Parse variables (optimally, we'd cache headers, but for now we'll do literal lookup for essentials)
-                        var signals = new Dictionary<string, object>();
-                        
-                        // To be efficient, we scan headers once per session or periodically.
-                        // For a sidecar, let's just grab the most important ones.
-                        for (int i = 0; i < header.numVars; i++)
-                        {
-                            irsdk_varHeader vh;
-                            accessor.Read(header.varHeaderOffset + (i * Marshal.SizeOf(typeof(irsdk_varHeader))), out vh);
-
-                            if (vh.count == 1)
+                            // Get the latest buffer
+                            int latest = 0;
+                            for (int i = 1; i < header.numBuf; i++)
                             {
-                                object val = GetValue(vh, data);
-                                if (val != null) signals[vh.name] = val;
+                                if (header.varBuf[i].tickCount > header.varBuf[latest].tickCount)
+                                    latest = i;
                             }
+
+                            byte[] data = new byte[header.bufLen];
+                            accessor.ReadArray(header.varBuf[latest].bufOffset, data, 0, header.bufLen);
+
+                            // Parse variables
+                            var signals = new Dictionary<string, object>();
+                            
+                            for (int i = 0; i < header.numVars; i++)
+                            {
+                                irsdk_varHeader vh;
+                                accessor.Read(header.varHeaderOffset + (i * Marshal.SizeOf<irsdk_varHeader>()), out vh);
+
+                                if (vh.count == 1)
+                                {
+                                    object val = GetValue(vh, data);
+                                    if (val != null)
+                                    {
+                                        string name;
+                                        fixed (byte* namePtr = vh.name)
+                                        {
+                                            name = StringHelpers.FixedBytesToString(namePtr, 32);
+                                        }
+
+                                        if (!string.IsNullOrEmpty(name))
+                                        {
+                                            signals[name] = val;
+                                        }
+                                    }
+                                }
+                            }
+
+                            var frame = new
+                            {
+                                packetId = header.varBuf[latest].tickCount,
+                                timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
+                                signals
+                            };
+
+                            Console.WriteLine(JsonSerializer.Serialize(frame));
                         }
-
-                        var frame = new
-                        {
-                            packetId = header.varBuf[latest].tickCount,
-                            timestamp = DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(),
-                            signals
-                        };
-
-                        Console.WriteLine(JsonSerializer.Serialize(frame));
                     }
                 }
                 catch (FileNotFoundException)
@@ -140,7 +164,7 @@ namespace iRacingSidecar
             }
         }
 
-        private static object GetValue(irsdk_varHeader vh, byte[] data)
+        private static unsafe object GetValue(irsdk_varHeader vh, byte[] data)
         {
             try
             {

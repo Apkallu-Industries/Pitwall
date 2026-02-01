@@ -1,11 +1,10 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback, useRef } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Card, CardContent } from "@core/components/ui/card";
 import { Badge } from "@core/components/ui/badge";
 import {
   Trophy,
   Activity,
-  Clock,
   Zap,
   ChevronRight,
   ChevronLeft,
@@ -13,13 +12,11 @@ import {
   Monitor,
   BarChart3,
   Calendar,
-  Wrench,
   Settings,
   History,
   Wifi,
   Cpu,
   Save,
-  Info,
   Volume2,
   Brain,
   Network,
@@ -41,6 +38,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@core/components/ui/select";
+import { Tooltip, TooltipContent, TooltipProvider, TooltipTrigger } from "@core/components/ui/tooltip";
 import { Label } from "@core/components/ui/label";
 import { Input } from "@core/components/ui/input";
 import { Switch } from "@core/components/ui/switch";
@@ -48,25 +46,58 @@ import { Button } from "@core/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@core/components/ui/tabs";
 import DriverSettings from '@core/components/setup/DriverSettings';
 import OnboardingWizard from '@core/components/setup/OnboardingWizard';
+import RankCup from '@core/components/dashboard/RankCup';
+import CollectiveScorePanel from '@core/components/dashboard/CollectiveScorePanel';
+import { apiClient } from '@/api/apiClient';
+import { useQuery } from '@tanstack/react-query';
+import fallbackGames from '../../config/games.json';
+import { TierChalice } from '@/components/ui/TierChalice';
+import { findBenchmark } from '@/data/iracingBenchmarks';
+import { getLapTimeTier } from '@/utils/scoreCalculation';
 
-// Global Stats Mock
-const GLOBAL_STATS = {
-  streak: 2,
-  driveTime: "8H 3M",
-  totalLaps: 180,
-  accuracy: "87%"
-};
 
 const GAMES_PER_PAGE = 6;
+
+const DEFAULT_GLOBAL_CONFIG = {
+  voice: { enabled: true, apiKey: '', voiceId: 'adam' },
+  intelligence: { apiUrl: 'http://localhost:1234/v1', defaultModel: 'liquid/lfm2.5-1.2b', persona: 'Adrian Newey' },
+  auth: { iracingClientId: '', steamId: '' },
+  driver: { preferredName: 'Driver', gender: 'neutral', coachingMode: 'targeted' },
+  games: {
+    iracing: { port: 0 },
+    pmr: { port: 7576 },
+    acc: { port: 9000 },
+    acevo: { port: 9001 }
+  }
+};
+
+const DEFAULT_GAME_CONFIG = {
+  adapter: {
+    type: "shared-memory",
+    pollingRateHz: 60,
+    rawPassthrough: false,
+    replayDetection: true
+  },
+  intelligence: {
+    enableSessionEngine: true,
+    lapScoringThresholds: { braking: 75, rotation: 70, exit: 80 }
+  },
+  ipc: {
+    channelPrefix: "sim",
+    broadcastIntervalMs: 33
+  }
+};
 export default function Launcher() {
   const navigate = useNavigate();
   const [hoveredGame, setHoveredGame] = useState(null);
   const [sessionHistory, setSessionHistory] = useState({});
+  const sessionHistoryRef = useRef(sessionHistory);
   const [games, setGames] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [currentPage, setCurrentPage] = useState(0);
   const [launchingGameId, setLaunchingGameId] = useState(null);
   const [simStatus, setSimStatus] = useState([]);
+  const [availableModels, setAvailableModels] = useState([]);
 
   // State for History Modal
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
@@ -77,8 +108,7 @@ export default function Launcher() {
   const [isConfigOpen, setIsConfigOpen] = useState(false);
   const [selectedGame, setSelectedGame] = useState(null);
   const [config, setConfig] = useState(null);
-  const [activeTab, setActiveTab] = useState('voice');
-  const [availableModels, setAvailableModels] = useState([]);
+  const [isSaving, setIsSaving] = useState(false);
 
   // State for Global Settings Modal
   const [isGlobalSettingsOpen, setIsGlobalSettingsOpen] = useState(false);
@@ -88,6 +118,140 @@ export default function Launcher() {
   // State for Onboarding Wizard
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
 
+  // Fetch current user for score lookup - MUST be declared before queries that use it
+  const { data: user } = useQuery({
+    queryKey: ['currentUser'],
+    queryFn: () => apiClient.auth.me(),
+  });
+
+  // Fetch global Switchboard stats from MongoDB (streak, drive time, total laps)
+  const { data: switchboardStats } = useQuery({
+    queryKey: ['switchboardStats', user?.steam_id],
+    queryFn: async () => {
+      if (!window.electronAPI?.stats?.getSwitchboardStats) {
+        return { streak: 0, driveTime: '0H 0M', totalLaps: 0, activeSims: 0 };
+      }
+      const result = await window.electronAPI.stats.getSwitchboardStats(user?.steam_id);
+      return result.success ? result.data : { streak: 0, driveTime: '0H 0M', totalLaps: 0, activeSims: 0 };
+    },
+    enabled: !!user?.steam_id, // Only fetch when user is loaded
+    refetchInterval: 30000, // Refresh every 30 seconds
+    staleTime: 10000, // Consider data fresh for 10 seconds
+  });
+
+  // Merge switchboard stats with legacy fallback
+  const iracingStats = React.useMemo(() => {
+    return {
+      streak: switchboardStats?.streak || 0,
+      driveTime: switchboardStats?.driveTime || '0H 0M',
+      totalLaps: switchboardStats?.totalLaps || 0,
+      activeSims: switchboardStats?.activeSims || 0,
+      accuracy: '94%' // Cathedral baseline accuracy
+    };
+  }, [switchboardStats]);
+
+  // Fetch available models from LM Studio API
+  useEffect(() => {
+    async function fetchModels() {
+      const apiUrl = globalConfig?.intelligence?.apiUrl || 'http://localhost:1234/v1';
+      if (!apiUrl) return;
+      try {
+        const response = await fetch(`${apiUrl}/models`);
+        if (response.ok) {
+          const data = await response.json();
+          // Support both array and object response shapes
+          if (Array.isArray(data)) {
+            setAvailableModels(data);
+          } else if (Array.isArray(data.models)) {
+            setAvailableModels(data.models);
+          } else {
+            setAvailableModels([]);
+          }
+        } else {
+          setAvailableModels([]);
+        }
+      } catch (_err) {
+        setAvailableModels([]);
+      }
+    }
+    fetchModels();
+  }, [globalConfig?.intelligence?.apiUrl]);
+
+  // Fetch per-game scores from MongoDB via IPC
+  const { data: gameScoresRaw = {} } = useQuery({
+    queryKey: ['driverScores', user?.steam_id],
+    queryFn: async () => {
+      if (!window.electronAPI?.scores?.getPerGame) return {};
+      const result = await window.electronAPI.scores.getPerGame(user.steam_id);
+      return result.success ? result.data : {};
+    },
+    enabled: !!user?.steam_id,
+    refetchInterval: 60000, // Refresh every minute
+  });
+
+  // Calculate collective score from per-game scores
+  const collectiveData = React.useMemo(() => {
+    const gameScores = {};
+
+    // Dynamically map scores for all games found in registry
+    games.forEach(game => {
+      gameScores[game.id] = (gameScoresRaw || {})[game.id] || 0;
+    });
+
+    const scores = Object.values(gameScores).filter(s => typeof s === 'number' && s > 0);
+    const totalScore = scores.reduce((a, b) => a + b, 0);
+
+    return { totalScore, gameScores };
+  }, [gameScoresRaw, games]);
+
+  // Helper to get score for a specific game
+  const getGameScore = (gameId) => {
+    return collectiveData.gameScores[gameId?.toLowerCase()] || 0;
+  };
+
+  const fetchGlobalHistory = useCallback(async (gamesList, specificGameId = null) => {
+    if (window.electronAPI?.invoke) {
+      const history = { ...sessionHistoryRef.current }; // Start with current history
+      const gamesToFetch = specificGameId
+        ? gamesList.filter(game => game.id === specificGameId)
+        : gamesList;
+
+      for (const game of gamesToFetch) {
+        try {
+          const result = await window.electronAPI.invoke('session:history:last', { gameId: game.id });
+          if (result.success) {
+            history[game.id] = result.lastSession;
+          }
+        } catch (e) {
+          console.warn(`Failed to fetch history for ${game.id}:`, e);
+        }
+      }
+      sessionHistoryRef.current = history; // Update ref
+      setSessionHistory(history);
+    }
+  }, []); // Remove sessionHistory from deps
+
+  const fetchGameRegistry = useCallback(async () => {
+    if (window.electronAPI?.invoke) {
+      try {
+        const registry = await window.electronAPI.invoke('app:getGameRegistry');
+        setGames(registry);
+        // Once we have games, fetch their history
+        fetchGlobalHistory(registry);
+      } catch (err) {
+        console.error('Failed to fetch game registry:', err);
+        setGames(fallbackGames);
+      } finally {
+        setIsLoading(false);
+      }
+    } else {
+      console.log('[Launcher] Browser Mode: Loading local games registry fallback.');
+      setGames(fallbackGames);
+      setIsLoading(false);
+    }
+  }, [fetchGlobalHistory]);
+
+  // Fetch current game registry on mount
   useEffect(() => {
     fetchGameRegistry();
     loadInitialGlobalConfig(); // Check for onboarding
@@ -120,7 +284,38 @@ export default function Launcher() {
 
       return cleanup;
     }
-  }, []);
+  }, [fetchGameRegistry]);
+
+  // Listen for lap completion events to update session history
+  useEffect(() => {
+    if (!window.electronAPI?.liveTelemetry?.onLapComplete || games.length === 0) return;
+
+    const lapCompleteCleanup = [];
+    games.forEach(game => {
+      const unsub = window.electronAPI.liveTelemetry.onLapComplete(game.id, () => {
+        // Refresh history for this specific game
+        fetchGlobalHistory(games, game.id);
+      });
+      lapCompleteCleanup.push(unsub);
+    });
+
+    return () => {
+      lapCompleteCleanup.forEach(unsub => unsub());
+    };
+  }, [games, fetchGlobalHistory]);
+
+  // Refresh session history when window regains focus (returning from game)
+  useEffect(() => {
+    if (games.length === 0) return;
+
+    const handleFocus = () => {
+      console.log('[Launcher] Window focused - refreshing session history');
+      fetchGlobalHistory(games);
+    };
+
+    window.addEventListener('focus', handleFocus);
+    return () => window.removeEventListener('focus', handleFocus);
+  }, [games, fetchGlobalHistory]);
 
   // Initial fetch for Status
   useEffect(() => {
@@ -146,39 +341,16 @@ export default function Launcher() {
         }
       } catch (err) {
         console.error('Failed to load initial global config:', err);
+        setGlobalConfig(DEFAULT_GLOBAL_CONFIG);
       }
-    }
-  };
-
-  const fetchGameRegistry = async () => {
-    if (window.electronAPI?.invoke) {
-      try {
-        const registry = await window.electronAPI.invoke('app:getGameRegistry');
-        setGames(registry);
-        // Once we have games, fetch their history
-        fetchGlobalHistory(registry);
-      } catch (err) {
-        console.error('Failed to fetch game registry:', err);
-      } finally {
-        setIsLoading(false);
+    } else {
+      console.log('[Launcher] Browser Mode: Checking localStorage for global config.');
+      const saved = localStorage.getItem('ddre_global_config');
+      if (saved) {
+        setGlobalConfig(JSON.parse(saved));
+      } else {
+        setGlobalConfig(DEFAULT_GLOBAL_CONFIG);
       }
-    }
-  };
-
-  const fetchGlobalHistory = async (gamesList) => {
-    if (window.electronAPI?.invoke) {
-      const history = {};
-      for (const game of gamesList) {
-        try {
-          const result = await window.electronAPI.invoke('session:history:last', { gameId: game.id });
-          if (result.success) {
-            history[game.id] = result.lastSession;
-          }
-        } catch (e) {
-          console.warn(`Failed to fetch history for ${game.id}:`, e);
-        }
-      }
-      setSessionHistory(history);
     }
   };
 
@@ -211,18 +383,33 @@ export default function Launcher() {
       if (!currentConfig.error) {
         setConfig(currentConfig);
       }
+    } else {
+      console.log(`[Launcher] Browser Mode: Checking localStorage for ${game.id} config.`);
+      const saved = localStorage.getItem(`ddre_game_config_${game.id}`);
+      if (saved) {
+        setConfig(JSON.parse(saved));
+      } else {
+        setConfig({ ...DEFAULT_GAME_CONFIG, ipc: { ...DEFAULT_GAME_CONFIG.ipc, channelPrefix: game.id } });
+      }
     }
   };
 
   const saveConfig = async () => {
     if (!selectedGame || !config) return;
     setIsSaving(true);
-    try {
-      await window.electronAPI.invoke('app:saveGameConfig', { gameId: selectedGame.id, config });
+    if (window.electronAPI?.invoke) {
+      try {
+        await window.electronAPI.invoke('app:saveGameConfig', { gameId: selectedGame.id, config });
+        setIsConfigOpen(false);
+      } catch (err) {
+        console.error('Save failed:', err);
+      } finally {
+        setIsSaving(false);
+      }
+    } else {
+      console.log(`[Launcher] Browser Mode: Saving ${selectedGame.id} config to localStorage.`);
+      localStorage.setItem(`ddre_game_config_${selectedGame.id}`, JSON.stringify(config));
       setIsConfigOpen(false);
-    } catch (err) {
-      console.error('Save failed:', err);
-    } finally {
       setIsSaving(false);
     }
   };
@@ -244,81 +431,6 @@ export default function Launcher() {
       }
     }
   };
-
-  const openGlobalSettings = async () => {
-    setIsGlobalSettingsOpen(true);
-  };
-
-  useEffect(() => {
-    if (isGlobalSettingsOpen) {
-      // Load current global config
-      const loadConfig = async () => {
-        if (window.electronAPI?.invoke) {
-          try {
-            const result = await window.electronAPI.invoke('app:getGlobalConfig');
-            if (result.success) {
-              let config = result.config;
-
-              // Frontend Migration: Pull from localStorage if not in global config
-              const localKey = localStorage.getItem('elevenlabs_api_key');
-              const localVoice = localStorage.getItem('tts_voice_id');
-              const localName = localStorage.getItem('preferredName');
-              const localGender = localStorage.getItem('gender');
-
-              let changed = false;
-              if (localKey && !config.voice.apiKey) {
-                config.voice.apiKey = localKey;
-                changed = true;
-              }
-              if (localVoice && !config.voice.voiceId) {
-                config.voice.voiceId = localVoice;
-                changed = true;
-              }
-              let finalConfig = {
-                ...config,
-                auth: config.auth || { steamId: '', iracingClientId: '' },
-                driver: config.driver || { preferredName: '', gender: 'neutral', coachingMode: 'targeted' }
-              };
-
-              if (localName && !finalConfig.driver.preferredName) {
-                finalConfig.driver.preferredName = localName;
-                changed = true;
-              }
-              if (localGender && !finalConfig.driver.gender) {
-                finalConfig.driver.gender = localGender;
-                changed = true;
-              }
-
-              setGlobalConfig(finalConfig);
-
-              if (changed) {
-                console.log('[Launcher] Migrated settings from localStorage to state.');
-              }
-            }
-          } catch (err) {
-            console.error('Failed to load global config:', err);
-          }
-        }
-      };
-
-      // Load available AI models
-      const loadModels = async () => {
-        if (window.electronAPI?.aiAdvisor?.getAvailableModels) {
-          try {
-            const result = await window.electronAPI.aiAdvisor.getAvailableModels();
-            if (result && result.length > 0) {
-              setAvailableModels(result);
-            }
-          } catch (e) {
-            console.error("Failed to load models:", e);
-          }
-        }
-      };
-
-      loadInitialGlobalConfig();
-      loadModels();
-    }
-  }, [isGlobalSettingsOpen]);
 
   const handleOnboardingComplete = async (modelId) => {
     setIsOnboardingOpen(false);
@@ -343,12 +455,19 @@ export default function Launcher() {
   const saveGlobalConfig = async () => {
     if (!globalConfig) return;
     setIsGlobalSaving(true);
-    try {
-      await window.electronAPI.invoke('app:saveGlobalConfig', globalConfig);
+    if (window.electronAPI?.invoke) {
+      try {
+        await window.electronAPI.invoke('app:saveGlobalConfig', globalConfig);
+        setIsGlobalSettingsOpen(false);
+      } catch (err) {
+        console.error('Save global config failed:', err);
+      } finally {
+        setIsGlobalSaving(false);
+      }
+    } else {
+      console.log('[Launcher] Browser Mode: Saving global config to localStorage.');
+      localStorage.setItem('ddre_global_config', JSON.stringify(globalConfig));
       setIsGlobalSettingsOpen(false);
-    } catch (err) {
-      console.error('Save global config failed:', err);
-    } finally {
       setIsGlobalSaving(false);
     }
   };
@@ -369,9 +488,13 @@ export default function Launcher() {
       </div>
 
       <div className="relative z-10 max-w-7xl mx-auto px-6 py-10">
-        <GlobalStatsHeader onSettingsClick={() => openGlobalSettings()} />
-
-        {/* Game Grid */}
+        <GlobalStatsHeader
+          onSettingsClick={() => setIsGlobalSettingsOpen(true)}
+          navigate={navigate}
+          stats={iracingStats}
+          collectiveData={collectiveData}
+          games={games}
+        />
 
         {/* Game Grid */}
         {isLoading ? (
@@ -387,6 +510,7 @@ export default function Launcher() {
                 <GameCard
                   key={game.id}
                   game={game}
+                  gameScore={getGameScore(game.id)}
                   lastSession={sessionHistory[game.id]}
                   statusData={simStatus.find(s => s.sim.toLowerCase() === game.id.toLowerCase())}
                   onMouseEnter={() => setHoveredGame(game)}
@@ -831,7 +955,7 @@ export default function Launcher() {
                       <Input
                         value={globalConfig.intelligence.apiUrl}
                         onChange={(e) => setGlobalConfig({ ...globalConfig, intelligence: { ...globalConfig.intelligence, apiUrl: e.target.value } })}
-                        placeholder="http://127.0.0.1:1234"
+                        placeholder="http://localhost:1234/v1"
                         className="bg-white/5 border-white/10 font-mono"
                       />
                     </div>
@@ -881,7 +1005,7 @@ export default function Launcher() {
 
                 {/* Game Ports Tab */}
                 <TabsContent value="games" className="mt-0 space-y-4">
-                  <p className="text-xs text-white/60 mb-4">Default ports for each simulator. Most use shared memory and don't need a port.</p>
+                  <p className="text-xs text-white/60 mb-4">Default ports for each simulator. Most use shared memory and don&apos;t need a port.</p>
                   <div className="space-y-3">
                     {[
                       { id: 'iracing', name: 'iRacing', note: 'Shared Memory' },
@@ -988,31 +1112,8 @@ export default function Launcher() {
   );
 }
 
-function StatCard({ label, value, sub, iconImage, color }) {
-  return (
-    <Card className="bg-white/5 backdrop-blur-xl border-white/10 overflow-hidden relative group transition-all duration-500 hover:border-white/20 hover:scale-[1.02] hover:shadow-[0_0_30px_rgba(255,255,255,0.05)] h-full">
-      <div
-        className="absolute top-0 left-0 w-full h-1 opacity-50 group-hover:opacity-100 transition-opacity"
-        style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }}
-      />
-      <CardContent className="p-6">
-        <div className="flex items-center justify-between mb-4">
-          <span className="text-[10px] font-black text-white/40 tracking-[0.2em] uppercase">{label}</span>
-          <div className="w-12 h-12 relative flex items-center justify-center">
-            <div className="absolute inset-0 bg-white/5 rounded-full blur-md group-hover:blur-lg transition-all" />
-            <img src={iconImage} alt={label} className="w-10 h-10 object-contain relative z-10 drop-shadow-[0_0_8px_rgba(255,255,255,0.2)]" />
-          </div>
-        </div>
-        <div className="flex flex-col">
-          <span className="text-3xl font-black text-white group-hover:text-cyan-400 transition-colors duration-500">{value}</span>
-          <span className="text-[10px] font-bold text-white/30 tracking-wider uppercase mt-1">{sub}</span>
-        </div>
-      </CardContent>
-    </Card>
-  );
-}
-
-function GlobalStatsHeader({ onSettingsClick }) {
+function GlobalStatsHeader({ onSettingsClick, navigate, collectiveData, stats, games }) {
+  const hero = stats || { streak: 0, driveTime: '0H 0M', totalLaps: 0, accuracy: '0%' };
   return (
     <section className="mb-16 relative">
       {/* Premium Hero Background for Stats */}
@@ -1041,6 +1142,15 @@ function GlobalStatsHeader({ onSettingsClick }) {
             <Button
               variant="outline"
               size="sm"
+              className="bg-purple-500/10 border-purple-500/20 text-purple-400 hover:bg-purple-500 hover:text-black hover:border-purple-500 gap-2 font-black text-[10px] tracking-wider h-10 px-6 transition-all duration-300 rounded-full"
+              onClick={() => navigate('/MissionControl')}
+            >
+              <Activity className="w-4 h-4" />
+              MISSION CONTROL
+            </Button>
+            <Button
+              variant="outline"
+              size="sm"
               className="bg-cyan-500/10 border-cyan-500/20 text-cyan-400 hover:bg-cyan-500 hover:text-black hover:border-cyan-500 gap-2 font-black text-[10px] tracking-wider h-10 px-6 transition-all duration-300 rounded-full"
               onClick={onSettingsClick}
             >
@@ -1050,42 +1160,43 @@ function GlobalStatsHeader({ onSettingsClick }) {
           </div>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-4 gap-6">
-          <StatCard
+        <div className="grid grid-cols-1 md:grid-cols-5 gap-4">
+          {/* Compressed Stats - First 3 columns */}
+          <StatCardCompact
             label="STREAK"
-            value={GLOBAL_STATS.streak}
-            sub="4 DAYS TOTAL"
+            value={hero.streak}
             iconImage="assets/ui/launcher/stat_streak_icon.png"
             color="#f59e0b"
           />
-          <StatCard
+          <StatCardCompact
             label="DRIVE TIME"
-            value={GLOBAL_STATS.driveTime}
-            sub="4 HOURS TOTAL"
+            value={hero.driveTime}
             iconImage="assets/ui/launcher/stat_time_icon.png"
             color="#06b6d4"
           />
-          <StatCard
+          <StatCardCompact
             label="LAPS"
-            value={GLOBAL_STATS.totalLaps}
-            sub="180 LAPS TOTAL"
+            value={hero.totalLaps}
             iconImage="assets/ui/launcher/stat_laps_icon.png"
             color="#10b981"
           />
-          <StatCard
-            label="ACCURACY"
-            value={GLOBAL_STATS.accuracy}
-            sub="67% TOTAL"
-            iconImage="assets/ui/launcher/stat_accuracy_icon.png"
-            color="#ef4444"
-          />
+
+          {/* Collective Score Panel - Spans 2 columns */}
+          <div className="md:col-span-2">
+            <CollectiveScorePanel
+              gameScores={collectiveData.gameScores}
+              totalScore={collectiveData.totalScore}
+              supportedGames={games}
+              className="h-full"
+            />
+          </div>
         </div>
       </div>
     </section>
   );
 }
 
-function GameCard({ game, lastSession, statusData, onMouseEnter, onMouseLeave, onPlay, onConfig, onHistory, isLaunching }) {
+function GameCard({ game, gameScore, lastSession, statusData, onMouseEnter, onMouseLeave, onPlay, onConfig, onHistory, isLaunching }) {
   const isActive = game.status === 'ACTIVE';
   const isRegistered = statusData?.installed;
   const isRunning = statusData?.running;
@@ -1124,9 +1235,8 @@ function GameCard({ game, lastSession, statusData, onMouseEnter, onMouseLeave, o
         {/* Top: Icon, Logo & Config Button */}
         <div className="flex items-start justify-between">
           <div className="flex items-center gap-3">
-            <div className="w-10 h-10 bg-black/40 backdrop-blur-md rounded-xl border border-white/10 p-1.5 flex items-center justify-center shadow-lg">
-              <img src={game.icon || game.logo} alt="icon" className="w-full h-full object-contain" />
-            </div>
+            {/* Rank Cup - Replaces larger icon */}
+            <RankCup score={gameScore} className="w-14 h-14" />
             <div className="flex flex-col gap-1">
               <div className="flex items-center gap-2">
                 <img src={game.logo} alt={game.name} className="h-5 w-auto object-contain filter drop-shadow-[0_2px_8px_rgba(0,0,0,0.8)]" />
@@ -1167,36 +1277,53 @@ function GameCard({ game, lastSession, statusData, onMouseEnter, onMouseLeave, o
         {/* Middle: Last Session Info or Overlay Message */}
         <div className="flex-1 flex flex-col justify-end mb-4">
           {lastSession ? (
-            <div className="p-4 bg-black/60 backdrop-blur-md border border-white/5 rounded-xl group-hover:border-white/10 transition-colors">
-              <div className="flex items-center justify-between mb-3">
-                <span className="text-[9px] font-black text-white/70 tracking-widest uppercase flex items-center gap-1">
-                  <Calendar className="w-3 h-3" /> {lastSession.date}
-                </span>
-                {!isActive && (
-                  <Badge className="bg-cyan-500/10 text-cyan-400 border-cyan-500/20 text-[8px] px-1.5 h-4 font-black">
-                    LAST SESSION
-                  </Badge>
-                )}
-              </div>
-              <div className="flex items-center gap-3 mb-2">
-                <Monitor className="w-4 h-4 text-cyan-400/70" />
-                <span className="text-sm font-bold text-white/90 truncate">{lastSession.track}</span>
-              </div>
-              <div className="grid grid-cols-3 gap-3 border-t border-white/5 pt-3 mt-1">
-                <div>
-                  <div className="text-[8px] font-black text-white/40 uppercase tracking-tighter">Best Lap</div>
-                  <div className="text-[11px] font-mono font-bold text-white">{lastSession.bestLap || '--:--'}</div>
+            (() => {
+              // Calculate tier for this session
+              const benchmark = lastSession.track && lastSession.car 
+                ? findBenchmark(lastSession.track, lastSession.car)
+                : null;
+              const tier = benchmark && lastSession.bestLapMs > 0
+                ? getLapTimeTier(lastSession.bestLapMs, benchmark.platinumTimeMs, benchmark.bronzeTimeMs)
+                : null;
+              const tierName = tier?.name?.toLowerCase();
+              const showTier = tierName && tierName !== 'unranked';
+
+              return (
+                <div className="p-4 bg-black/60 backdrop-blur-md border border-white/5 rounded-xl group-hover:border-white/10 transition-colors">
+                  <div className="flex items-center justify-between mb-3">
+                    <span className="text-[9px] font-black text-white/70 tracking-widest uppercase flex items-center gap-1">
+                      <Calendar className="w-3 h-3" /> {lastSession.date}
+                    </span>
+                    {!isActive && (
+                      <Badge className="bg-cyan-500/10 text-cyan-400 border-cyan-500/20 text-[8px] px-1.5 h-4 font-black">
+                        LAST SESSION
+                      </Badge>
+                    )}
+                  </div>
+                  <div className="flex items-center gap-3 mb-2">
+                    <Monitor className="w-4 h-4 text-cyan-400/70" />
+                    <span className="text-sm font-bold text-white/90 truncate">{lastSession.track}</span>
+                  </div>
+                  <div className="grid grid-cols-3 gap-3 border-t border-white/5 pt-3 mt-1">
+                    <div>
+                      <div className="text-[8px] font-black text-white/40 uppercase tracking-tighter">Best Lap</div>
+                      <div className="flex items-center gap-1.5">
+                        {showTier && <TierChalice tier={tierName} size="sm" />}
+                        <span className="text-[11px] font-mono font-bold text-white">{lastSession.bestLap || '--:--'}</span>
+                      </div>
+                    </div>
+                    <div>
+                      <div className="text-[8px] font-black text-white/40 uppercase tracking-tighter">Total Laps</div>
+                      <div className="text-[11px] font-mono font-bold text-white">{lastSession.laps || 0}</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-[8px] font-black text-white/40 uppercase tracking-tighter text-right">DNA Score</div>
+                      <div className="text-[11px] font-mono font-bold text-cyan-400">{lastSession.accuracy || 'N/A'}</div>
+                    </div>
+                  </div>
                 </div>
-                <div>
-                  <div className="text-[8px] font-black text-white/40 uppercase tracking-tighter">Total Laps</div>
-                  <div className="text-[11px] font-mono font-bold text-white">{lastSession.laps || 0}</div>
-                </div>
-                <div className="text-right">
-                  <div className="text-[8px] font-black text-white/40 uppercase tracking-tighter text-right">DNA Score</div>
-                  <div className="text-[11px] font-mono font-bold text-cyan-400">{lastSession.accuracy || 'N/A'}</div>
-                </div>
-              </div>
-            </div>
+              );
+            })()
           ) : (
             <div className="flex items-center justify-start">
               <div className="px-3 py-1 bg-black/40 backdrop-blur-sm rounded-full border border-white/5 opacity-60 group-hover:opacity-100 transition-opacity">
@@ -1253,5 +1380,43 @@ function GameCard({ game, lastSession, statusData, onMouseEnter, onMouseLeave, o
         style={{ backgroundColor: isActive ? '#10b981' : game.color }}
       ></div>
     </div>
+  );
+}
+
+function StatCardCompact({ label, value, iconImage, color, tooltip }) {
+  const tooltipDescriptions = {
+    'STREAK': 'Consecutive days you\'ve completed valid laps. Keep driving daily to build your streak!',
+    'DRIVE TIME': 'Total time spent on clean, valid laps across all sims. Only quality driving counts!',
+    'LAPS': 'Total valid laps completed across all racing sims. Build your experience!'
+  };
+
+  const description = tooltip || tooltipDescriptions[label] || '';
+
+  return (
+    <TooltipProvider>
+      <Tooltip>
+        <TooltipTrigger asChild>
+          <Card className="bg-white/5 backdrop-blur-xl border-white/10 overflow-hidden relative group transition-all duration-500 hover:border-white/20 h-full cursor-help">
+            <div
+              className="absolute top-0 left-0 w-full h-0.5 opacity-50 group-hover:opacity-100 transition-opacity"
+              style={{ background: `linear-gradient(90deg, transparent, ${color}, transparent)` }}
+            />
+            <CardContent className="p-4 flex items-center gap-3">
+              <div className="w-10 h-10 relative flex items-center justify-center shrink-0">
+                <div className="absolute inset-0 bg-white/5 rounded-full blur-sm" />
+                <img src={iconImage} alt={label} className="w-8 h-8 object-contain relative z-10" />
+              </div>
+              <div className="flex flex-col min-w-0">
+                <span className="text-[9px] font-black text-white/40 tracking-[0.15em] uppercase truncate">{label}</span>
+                <span className="text-xl font-black text-white group-hover:text-cyan-400 transition-colors duration-500">{value}</span>
+              </div>
+            </CardContent>
+          </Card>
+        </TooltipTrigger>
+        <TooltipContent side="bottom" className="bg-black/95 border-white/10 p-3 max-w-xs">
+          <p className="text-xs text-white/80">{description}</p>
+        </TooltipContent>
+      </Tooltip>
+    </TooltipProvider>
   );
 }

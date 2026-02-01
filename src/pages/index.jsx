@@ -18,10 +18,10 @@ import Leaderboards from "./Leaderboards";
 import Launcher from "./Launcher";
 import RennsportDashboard from "./Dashboard"; // Reusing Dashboard for now or placeholder
 import { SovereignWorkspaceLoader } from '@core/components/SovereignWorkspaceLoader';
-import { useParams } from 'react-router-dom';
+import ControlRoom from '@core/components/ControlRoom';
 
 
-import { HashRouter as Router, Route, Routes, useLocation, Navigate } from 'react-router-dom';
+import { BrowserRouter as Router, Route, Routes, useLocation, Navigate, useParams } from 'react-router-dom';
 import { useEffect, useState } from "react";
 
 const PAGES = {
@@ -42,6 +42,7 @@ const PAGES = {
     Leaderboards: Leaderboards,
     Launcher: Launcher,
     RennsportDashboard: RennsportDashboard,
+    MissionControl: ControlRoom,
 }
 
 function _getCurrentPage(url) {
@@ -124,7 +125,7 @@ function PagesContent() {
                 <Route path="/iRacingApp" element={<SovereignShellWrapper gameId="iracing" />} />
                 <Route path="/PMRApp" element={<SovereignShellWrapper gameId="pmr" />} />
                 <Route path="/ACEVOApp" element={<SovereignShellWrapper gameId="acevo" />} />
-
+                <Route path="/MissionControl" element={<ControlRoom />} />
             </Routes>
         </Layout>
     );

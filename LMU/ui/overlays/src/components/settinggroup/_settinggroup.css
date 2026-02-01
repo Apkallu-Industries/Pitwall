@@ -1,0 +1,183 @@
+.setting-group-container {
+    padding: 0.75rem 1.2rem 1.35rem;
+    margin-bottom: 1rem;
+    background-color: #090b1670;
+    min-width: 16vw;
+    max-width: 16vw;
+    position: relative;
+    font-family: 'Heebo';
+    border-radius: 0.4rem;
+}
+
+.setting-group-container button {
+    background-color: #021A3866;
+    color: #fff;
+    /* text-transform: uppercase; */
+    font-size: 1.3rem;
+    font-weight: 400;
+    width: 100%;
+    padding: 1.5rem 0;
+    line-height: 0;
+    opacity: 0.3;
+    border: 1px solid #0B5AB880;
+    opacity: 1;
+    font-family: 'Heebo';
+    border-radius: 0.3rem;
+    text-align: left;
+    padding-left: 1rem;
+    display: flex;
+    align-items: center;
+}
+
+.setting-group-container .set-starting-order-button.pulsate {
+    animation: pulsate 1s infinite;
+    background-color: red;
+}
+
+@keyframes pulsate {
+    0% {
+        opacity: 0.3;
+    }
+    50% {
+        opacity: 0.6;
+    }
+    100% {
+        opacity: 0.3;
+    }
+}
+
+
+.setting-group-container .small-button {
+    padding: 1rem 0.5rem;
+    font-size: 1rem;
+    width: initial;
+    margin-bottom: 0.7rem;
+}
+
+.setting-group-container .small-button:not([disabled]):hover {
+    opacity: 1;
+}
+
+.setting-group-container button[disabled] {
+    cursor: default;
+    opacity: 0.3;
+}
+
+.setting-group-container select,
+.setting-group-container input {
+    background-color: #101223;
+    color: #fff;
+    padding: 0.2rem;
+    font-size: 1.2rem;
+    border: solid 1px #F3F4F8;
+    border-radius: 0.4rem;
+}
+
+.setting-group-container input {
+    max-width: 5rem;
+}
+
+.setting-group-container select {
+    width: 100%;
+    background-color: #021A3866;
+    border-color: #0B5AB880;
+    padding: 0.8rem;
+    margin-bottom: 1rem;
+
+    appearance: none;
+    -webkit-appearance: none;
+    -moz-appearance: none;
+    background: url('/images/select-caret.svg') #091328 no-repeat right center;
+    background-size: 16px 16px; 
+    background-position: calc(100% - 10px) center;
+    padding-right: 20px;
+}
+
+.setting-group-container label,
+.setting-group-container label input {
+    cursor: pointer;
+}
+
+.setting-group-container .side-by-side-controls {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    margin-top: 0.7rem;
+}
+
+.setting-group-container .side-by-side-controls button:first-of-type {
+    margin-right: 0.7rem;
+}
+
+.setting-group-container .replay-event-buttons {
+    display: flex;
+    margin-top: 1rem;
+}
+
+.setting-group-container .replay-event-buttons .btn-replay-event {
+    flex: 1;
+    margin-right: 0.5rem;
+}
+
+.setting-group-container .replay-event-buttons .btn-delete-replay-event {
+    max-width: 3rem;
+}
+
+.setting-group-container li {
+    margin-top: 1rem;
+    font-weight: 400;
+    font-size: 1.2rem;
+    letter-spacing: 0;
+}
+
+.setting-group-container overlay-toggle:not(:first-child) {
+    margin-top: 0.7rem;
+}
+
+.setting-group-container .setting-group-button {
+    margin-bottom: 0.7rem;
+}
+
+.setting-group-container .setting-group-button:not([disabled]):hover {
+    box-shadow: 0 0 inset #FF3000;
+    opacity: 1;
+    cursor: pointer;
+}
+
+.setting-group-container overlay-toggle.no-margin {
+    margin-top: 0;
+}
+
+.setting-group-container .setting-group-toggle {
+    font-size: initial;
+    width: initial;
+    padding: 0;
+    line-height: initial;
+    opacity: 1;
+    position: absolute;
+    top: 0px;
+    right: 0px;
+    width: 20px;
+    height: 20px;
+}
+
+.setting-group-container .setting-group-toggle:hover {
+    background: #fff;
+    color: #000;
+    cursor: pointer;
+}
+
+.setting-group-container .setting-group-name {
+    text-align: center;
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.setting-group-container.minimized {
+    font-size: 16px;
+    padding: 1px 0;
+}
+
+setting-group.inrace-season-standings button {
+    font-size: 1.2rem;
+}

@@ -1,0 +1,47 @@
+schedule-list {
+    text-transform: uppercase;
+}
+
+schedule-list .schedule-entry {
+    padding: 0.5em;
+    height: 3.5em;
+    border-left: solid 0.2em var(--series-color);
+}
+
+schedule-list .schedule-entry.highlighted {
+    background: var(--series-color);
+    color: var(--series-text-color);
+}
+
+schedule-list .schedule-entry.greyed-out .schedule-entry-name,
+schedule-list .schedule-entry.greyed-out .schedule-entry-date {
+    opacity: 0.2;
+}
+
+schedule-list .schedule-entry:not(:last-child) {
+    margin-bottom: 0.2em;
+}
+
+schedule-list .schedule-left .schedule-entry {
+    margin-right: 0.1em;
+}
+
+schedule-list .schedule-right .schedule-entry {
+    margin-left: 0.1em;
+}
+
+schedule-list .schedule-entry-name,
+schedule-list .schedule-entry-date {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+schedule-list .schedule-entry-name {
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+schedule-list .schedule-entry-date {
+    font-style: italic;
+    font-size: 0.9em;
+}

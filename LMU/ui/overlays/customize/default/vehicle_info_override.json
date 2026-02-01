@@ -1,0 +1,32 @@
+{
+  "VEHFILENAME": [
+    {
+      "match": {
+        "Driver": "Original Name"
+      },
+      "override": {
+        "Driver": "New Name",
+        "Description": "",
+        "FullTeamName": "",
+        "teamDescription": "",
+        "Number": "",
+        "carImage": {
+          "suffix": ""
+        }
+      }
+    },
+    {
+      "match": {
+        "FullTeamName": "Team Name"
+      },
+      "override": {
+        "FullTeamName": "New Team Name",
+        "description": "",
+        "Number": "",
+        "carImage": {
+          "suffix": ""
+        }
+      }
+    }
+  ]
+}

@@ -3,8 +3,8 @@
 // Full MoTeC-style telemetry workstation
 
 import React, { useMemo, useState } from 'react';
-import { TimeSeriesChart, GGDiagram, TireHeatmap, DriverInputPanel } from '../components/telemetry';
-import { Button } from '../components/ui/button';
+import { TimeSeriesChart, GGDiagram, TireHeatmap, DriverInputPanel } from '@core/components/telemetry';
+import { Button } from '@core/components/ui/button';
 import { Zap } from 'lucide-react';
 import { toast } from 'sonner';
 
@@ -48,7 +48,7 @@ export default function TelemetryTest() {
                 <option key={opt.id} value={opt.id}>{opt.label}</option>
               ))}
             </select>
-            <Button 
+            <Button
               onClick={handleStartTelemetry}
               className="bg-emerald-500/20 text-emerald-400 hover:bg-emerald-500/30 border border-emerald-500/30"
             >

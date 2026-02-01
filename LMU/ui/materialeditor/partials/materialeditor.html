@@ -1,0 +1,273 @@
+<script type="text/ng-template" id="ShowOneParameter">
+	<div ng-switch on = "param.desc.type">
+		<div ng-switch-when="float" ng-class="{tooltip: param.HasToolTip()}">
+			<span class="tooltiptext" ng-if="param.HasToolTip()">{{param.GetToolTip()}}</span>
+			<div class="simpleMemberName">{{param.name}}</div>
+			<div class="simpleMemberValue">
+				<input class="matSlider" type="range" step="1e-6" min="{{param.EditMin()}}" max="{{param.EditMax()}}" ng-model="param.numberValue"></input>
+				<input class="sliderValue" type="number" ng-model="param.numberValue"></input>
+			</div>
+		</div>
+		<div ng-switch-when="float2" ng-class="{tooltip: param.HasToolTip()}">
+			<span class="tooltiptext" ng-if="param.HasToolTip()">{{param.GetToolTip()}}</span>
+			<div class="simpleMemberName">{{param.name}}</div>
+			<div class="simpleMemberValue">
+				<input type="number" ng-model="param.numberValue0"></input>
+				<input type="number" ng-model="param.numberValue1"></input>
+			</div>
+		</div>
+		<div ng-switch-when="float4" ng-class="{tooltip: param.HasToolTip()}">
+			<span class="tooltiptext" ng-if="param.HasToolTip()">{{param.GetToolTip()}}</span>
+			<div class="simpleMemberName">{{param.name}}</div>
+			<div class="simpleMemberValue">
+				<input type="color" ng-model="param.colourValue" ng-model-options="{ getterSetter: true }" ng-change="matCtrl.SetColour(param)"></input>
+			</div>
+		</div>
+		<div ng-switch-default class="region">
+			<h3>{{param.name}}</h3>
+			<ul class = "unstyledList">
+				<li class="matItem" ng-repeat="param in param.Children()">
+					<div ng-include="'ShowParameter'"></div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</script>
+<script type="text/ng-template" id="ShowParameter">
+	<div ng-if="param.desc.arraySize <= 0">
+		<div ng-include="'ShowOneParameter'"></div>
+	</div>
+	<div ng-if="param.desc.arraySize >= 0">
+		<ul class="unstyledList">
+			<li ng-repeat="param in param.ArrayValues()">
+				<div ng-include="'ShowOneParameter'"></div>
+			</li>
+		</ul>
+	</div>
+</script>
+
+<div id="MatMainWrapper">
+	<div id="TopShadow"></div>
+	<div id="MatPageHeader">
+		<h1>Material - {{matCtrl.Name()}}</h1>
+
+		<button class="MatEditorButton" ng-click="matCtrl.BackToList()">Home</button>
+		<button class="MatEditorButton" ng-click="matCtrl.DownloadMat()">Download</button>
+		<input type="file" id="UploadFile" style="display:none" file-hook="matCtrl.UploadMaterial(event)">
+		<button class="MatEditorButton" ng-click="matCtrl.TriggerUpload()">Upload File</button>
+		<button class="MatEditorButton" ng-click="matCtrl.ForceUpdateMaterial()">Apply</button>
+		<button class="MatEditorButton" ng-click="matCtrl.SaveToDevFolder()">Save To /ModDev</button>		
+	</div>
+
+	<div id="MatHeader">
+		<div id="MatHeaderBackground">
+			<ul class = "unstyledList" id="HeaderProps">
+				<li>
+					<label>Shader: </label>
+					<select ng-model="matCtrl.Shader">
+						<option ng-repeat="x in matCtrl.GetShaderOptions()" value="{{x}}">{{x}}</option>
+					</select>
+				</li>
+				<li>
+					<label>Mapper: </label>
+					<select ng-model="matCtrl.Mapper">
+						<option ng-repeat="x in matCtrl.GetMapperOptions()" value="{{x}}">{{x}}</option>
+					</select>
+				</li>
+				<li><label>Vertex Shader: </label><span>{{matCtrl.VertexShader()}}</span></li>
+				<li><label>Pixel Shader: </label><span>{{matCtrl.PixelShader()}}</span></li>
+				<li><label>Source: </label><span>{{matCtrl.SourcePath().toLowerCase()}}</span></li>
+			</ul>
+		</div>
+		<div id="MatHeaderBackground">
+			<h4>Search Paths:</h4>
+			<ul id="HeaderProps" class="SearchPath">
+				<li ng-repeat="path in matCtrl.SearchPaths()"><span>{{path.toLowerCase()}}</span></li>
+			</ul>
+		</div>
+	</div>
+
+	<br/>
+	<div id="parameterRegion" ng-if="matCtrl.Macros">
+		<div class="outerRegion">
+			<h3>Shader Configuration</h3>
+			<ul class="unstyledList">
+				<div ng-repeat-start="macro in matCtrl.Macros" id="paddedBreak" ng-if="macro.AppendLineBreak()"></div>
+				<li ng-repeat-end class="matItemContainer" ng-class="{tooltip: macro.HasToolTip()}">
+					<span class="tooltiptext" ng-if="macro.HasToolTip()">{{macro.GetToolTip()}}</span>
+					<div class="simpleMemberName">{{macro.GetUIName()}}</div>
+
+					<div class="simpleMemberValue" ng-if="macro.IsCheckboxMacro()">
+						<input type="checkbox" ng-model="macro.Flag" name="vehicle1" value="Bike">
+					</div>
+
+					<div class="simpleMemberValue" ng-if="!macro.IsCheckboxMacro()">
+						<select ng-model="macro.Value">
+							<option ng-repeat="param in macro.DropDownValues" value="{{param.macro}}">{{param.ui}}</option>
+						</select>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+
+	<div id="Overlay" ng-if="matCtrl.FlagsDirty > 0">
+		<h1>Your config changes must be <a ng-click="matCtrl.SetPreprocessorFlags()">applied</a> before editing this material</h1> 
+	</div>
+	
+	<h2>Parameters</h2>
+	<ul class="unstyledList" id="parameterRegion">
+		<li ng-repeat="cBuffer in matCtrl.Parameters">
+			<div class="outerRegion">
+				<h3>{{cBuffer.name}}</h3>
+				<ul class = "unstyledList" >
+					<li class="matItemContainer" ng-repeat-start="param in cBuffer.Children()">
+						<div ng-include="'ShowParameter'"></div>				
+					</li>
+					<div ng-repeat-end id="paddedBreak" ng-if="param.desc.edit.break == 1"></div>
+				</ul>
+			</div>
+		</li>
+		<div class="outerRegion">
+			<h3>Material Parameters</h3>
+			<ul class = "unstyledList" >
+				<li>
+					<div class="simpleMemberName">SrcBlend</div>
+					<div class="simpleMemberValue">
+						<select ng-model="matCtrl.SrcBlend">
+							<option ng-repeat="x in matCtrl.GetBlendModes()" value="{{x}}">{{x}}</option>
+						</select>
+					</div>
+				</li>
+				<li>
+					<div class="simpleMemberName">DstBlend</div>
+					<div class="simpleMemberValue">
+						<select ng-model="matCtrl.DstBlend">
+							<option ng-repeat="x in matCtrl.GetBlendModes()" value="{{x}}">{{x}}</option>
+						</select>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</ul>
+
+	<h2>Textures</h2>
+	<ul class="unstyledList" id="textureRegion">
+		<li ng-repeat="tex in matCtrl.EditableTextures" class="MatEditorTexture">
+			<div id="MatEditorTextureHeader">
+				<h4 id="MatEditorHeaderText">{{tex.Name + "(" + tex.Type() + "): " + tex.Resource()}}</h4>
+				<button type="button" ng-disabled="!tex.Full().hasDefault" class="TexDefaultButton" ng-click="tex.SetDefault()">Set Default</button>
+			</div>
+			<table id="MatEditorTextureProperties">
+				<tr>
+					<td class = "MatEditorTextureImage">
+						<a ng-href={{tex.URI}}>
+							<img ng-src="{{tex.URI + '&thumbSize=128'}}" width="128" height="128"/>
+						</a>
+					</td>
+					<td class = "column" id = "MatTexturePropertyTabContainer">
+						<ul class="MatEditorTabs">
+							<li id="TabPreImage"></li>
+							<li><a href="" ng-click="CurrentTab = 0" ng-class="{active: CurrentTab == 0}">File</a></li>
+							<!-- <li><a href="" ng-click="CurrentTab = 1" ng-class="{active: CurrentTab == 1}">Misc</a></li> -->
+							<!-- <li><a href="" ng-click="CurrentTab = 2" ng-class="{active: CurrentTab == 2}">Animation</a></li> -->
+						</ul>
+						<div tab-init="" id="MatEditorTextureTabs">
+							<ul ng-show="CurrentTab == 0">
+								<li><div class="MatTextureProperyName">File</div>
+									<div class="simpleMemberValue">
+										<input file-hook="tex.Texture = this.value" type="file"/>
+									</div>
+								</li>
+								 <li><div class="MatTextureProperyName">Filter</div>
+									<div class="simpleMemberValue">
+										<select ng-model="tex.Filter">
+											<option ng-repeat="x in tex.FilterModes" value="{{x}}">{{x}}</option>
+										</select>
+									</div>
+								</li>
+								<li><div class="MatTextureProperyName">Flags</div>
+									<div class="simpleMemberValue">
+										<div>
+											<input type="checkbox" id="chroma" ng-model="tex.Chroma"></input>
+											<label for="chroma">Chroma Transparency</label>
+										</div>
+										<div>
+											<input type="checkbox" id="noDetReduce" ng-model="tex.NoReducedDetail"></input>
+											<label for="noDetReduce">No Detail Reduction</label>
+										</div>
+									</div>
+								</li>
+							</ul>		
+							<ul ng-show="CurrentTab == 1">
+								<li><div class="MatTextureProperyName">Aniso</div>
+									<div class="simpleMemberValue">
+										<input type="number"></input>
+									</div>
+								</li>
+								<li><div class="MatTextureProperyName">Chroma</div>
+									<div class="simpleMemberValue">
+										<input type="color"></input>
+									</div>
+								</li>
+								<li><div class="MatTextureProperyName">Mip Bias</div>
+									<div class="simpleMemberValue">
+										<input type="number"></input>
+									</div>
+								</li>
+								<li><div class="MatTextureProperyName">Mip Levels</div>
+									<div class="simpleMemberValue">
+										<input type="number"></input>
+									</div>
+								</li>
+								<li><div class="MatTextureProperyName">Shadow Bias</div>
+									<div class="simpleMemberValue">
+										<input type="number"></input>
+									</div>
+								</li>		
+							</ul>					
+							<ul ng-show="CurrentTab == 2">	
+								<li><div class="MatTextureProperyName">Method:</div>
+									<div class="simpleMemberValue">
+										<select>
+											<option value="-1">None</option>
+											<option value="0">Cycle</option>
+											<option value="1">Pendulum</option>
+											<option value="2">One Shot</option>
+											<option value="3">Transient</option>
+											<option value="4">Random</option>
+											<option value="5">Manual</option>
+										</select>
+									</div>
+								</li>
+								<li><div class="MatTextureProperyName">Source:</div>
+									<div class="simpleMemberValue">
+										<select>
+											<option value="0">Texture Maps</option>
+											<option value="1">Animation File</option>
+										</select>
+									</div>
+								</li>
+								<li><div class="MatTextureProperyName">Frames</div>
+									<div class="simpleMemberValue">
+										<input type="number"></input>
+									</div>
+								</li>
+								<li><div class="MatTextureProperyName">Rate</div>
+									<div class="simpleMemberValue">
+										<input type="number"></input>
+									</div>
+								</li>
+								<li><div class="MatTextureProperyName">Sequence</div>
+									<div class="simpleMemberValue">
+										<input type="text"></input>
+									</div>
+								</li>
+							</ul>
+						</td>
+					</tr>
+				</table>
+			</div>
+		</li>
+	</ul>
+</div>

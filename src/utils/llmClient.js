@@ -7,6 +7,7 @@ const DEFAULT_ENDPOINTS = {
 };
 
 const DEFAULT_LMSTUDIO_MODELS = [
+  'liquid/lfm2.5-1.2b',
   'deepseek/deepseek-r1-0528-qwen3-8b',
   'openai/gpt-oss-20b',
   'ibm/granite-4-h-small',

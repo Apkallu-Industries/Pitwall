@@ -9,7 +9,7 @@ import React from 'react';
 import { Gauge as GaugeIcon, Activity } from 'lucide-react';
 
 export function LiveGauges({ frame, state }) {
-  if (!state || state.isLoading || !state.isConnected) {
+  if (!state || state.isLoading || !state.isConnected || !frame) {
     return (
       <div className="flex items-center gap-8 px-4 py-3 bg-zinc-900/30 border border-zinc-800/50 rounded-lg">
         <span className="text-sm text-zinc-500 italic">Waiting for telemetry heartbeat...</span>
@@ -17,9 +17,9 @@ export function LiveGauges({ frame, state }) {
     );
   }
 
-  const { speedKph = 0, rpm = 0, gear = 0 } = frame.carState;
-  const throttle = frame.signals.throttle.pedal;
-  const brake = frame.signals.brake.pedal;
+  const { speedKph = 0, rpm = 0, gear = 0 } = frame.carState || {};
+  const throttle = frame.signals?.throttle?.pedal || 0;
+  const brake = frame.signals?.brake?.pedal || 0;
 
   // Gear display
   const gearDisplay = gear === -1 ? 'R' : gear === 0 ? 'N' : gear;

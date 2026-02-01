@@ -15,9 +15,10 @@ export default function TelemetryOverlay({ config, onClose }) {
     if (window.electronAPI?.telemetry?.subscribe) {
       console.log('[TelemetryOverlay] Subscribing via IPC');
       const unsubscribe = window.electronAPI.telemetry.subscribe((update) => {
-        if (!update || !update.sample) return;
+        if (!update) return;
         
-        const s = update.sample;
+        // Data can come as raw object or wrapped in .sample property
+        const s = update.sample || update;
         // Map Adapter Data to Overlay Format
         const mappedData = {
           speed: s.speed,

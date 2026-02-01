@@ -1,0 +1,89 @@
+.intro-slide-overlay-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    width: 60em;
+    height: 43.7em;
+    text-transform: uppercase;
+}
+
+.intro-slide-overlay {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.intro-slide-overlay footer {
+    display: flex;
+}
+
+.intro-slide-overlay .footer-title,
+.intro-slide-overlay .footer-values {
+    padding: 0.4em 1em;
+}
+
+.intro-slide-overlay .footer-title {
+    font-weight: 500;
+    font-size: 0.95em;
+    display: flex;
+    align-items: center;
+}
+
+.intro-slide-overlay .footer-values {
+    display: flex;
+    align-items: center;
+    font-size: 0.85em;
+}
+
+.intro-slide-overlay .commentators li:not(:first-child)::before {
+    content: ", ";
+    white-space: pre;
+}
+
+.intro-slide-overlay .commentators li:last-child:not(:only-child)::before {
+    content: " & ";
+    white-space: pre;
+}
+
+.intro-slide-overlay .footer-spacing {
+    flex: 1;
+}
+
+.intro-slide-overlay .gap-left {
+    margin-left: 0.2em;
+}
+
+/* Animations */
+@keyframes fade-out-intro-slide {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in-intro-slide {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.intro-slide-overlay {
+    animation: fade-in-intro-slide 1s;
+}
+
+.intro-slide-overlay-container.ng-leave .intro-slide-overlay {
+    opacity: 0;
+    animation: fade-out-intro-slide 1s;
+}

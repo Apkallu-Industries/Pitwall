@@ -39,12 +39,23 @@ class AutomationManager extends EventEmitter {
         try {
             // Check for AutoHotkey in common locations or use path
             const possiblePaths = [
-                'AutoHotkey.exe',
+                'C:\\Program Files\\AutoHotkey\\v2\\AutoHotkey.exe',
                 'C:\\Program Files\\AutoHotkey\\AutoHotkey.exe',
-                'C:\\Program Files\\AutoHotkey\\v2\\AutoHotkey.exe'
+                'AutoHotkey.exe'
             ];
 
-            this.sidecar = spawn('AutoHotkey.exe', [this.sidecarPath]);
+            let ahkPath = 'AutoHotkey.exe';
+            const fs = require('fs');
+
+            for (const p of possiblePaths) {
+                if (fs.existsSync(p)) {
+                    ahkPath = p;
+                    console.log(`[AutomationManager] Found AutoHotkey at: ${ahkPath}`);
+                    break;
+                }
+            }
+
+            this.sidecar = spawn(ahkPath, [this.sidecarPath]);
 
             this.sidecar.on('error', (err) => {
                 if (err.code === 'ENOENT') {
@@ -146,6 +157,11 @@ class AutomationManager extends EventEmitter {
     async dispatchNativeIRacing(command, params) {
         // ... (existing code stays)
         try {
+            // N-API Migration: Command support pending in iracing_native.node
+             console.warn('[AutomationManager] Native commands via N-API not yet implemented.');
+             return { ok: false, error: 'NAPI_CMD_NOT_IMPLEMENTED' };
+
+            /* Legacy Code Remnant - waiting for N-API parity
             const iracingAdapter = require('../../iRacing/adapter/iracing-adapter-native.cjs');
             // Check UniversalCommandContract for mappings
             switch (command) {
@@ -165,6 +181,7 @@ class AutomationManager extends EventEmitter {
                     return { ok: false, error: 'COMMAND_NOT_SUPPORTED' };
             }
             return { ok: true, source: 'IRACING_SDK' };
+            */
         } catch (e) {
             return { ok: false, error: e.message };
         }

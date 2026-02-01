@@ -1,0 +1,42 @@
+<div class="extended-battle-box simple-standings-box overlay-element swipe-component border"
+     ng-class="$ctrl.getCssCarClassName()"
+>
+    <h2 ng-if="$ctrl.displayedDrivers.length > 0" class="overlay-header" ng-style="$ctrl.getBorderLeftStyle()">
+        <span>Battle for</span>
+        <span ng-bind="$ctrl.getBattleLeaderPosition() | addSuffix"></span>
+    </h2>
+    <ul ng-if="$ctrl.displayedDrivers.length > 0" class="standings-list">
+        <li ng-repeat="entry in $ctrl.displayedDrivers | orderBy:classPosition track by entry.slotID"
+            class="standings-entry"
+            ng-class="$ctrl.getRowClass(entry, $first)"
+        >
+            <focus-indicator ng-if="entry.slotID === $ctrl.selectedDriver.slotID"
+                             custom-config="$ctrl.customConfig"
+                             entry="entry"
+            >
+            </focus-indicator>
+            <span class="border" ng-style="$ctrl.getBorderLeftStyle()"></span>
+            <div class="standings-entry-wrapper">
+                <position-field entry="entry"
+                                selected-car-class="$ctrl.selectedCarClass"
+                                class="position-wrapper"
+                >
+                </position-field>
+                <entry-data-field config="$ctrl.entryDataField"
+                                  driver="entry"
+                                  cars="$ctrl.cars"
+                                  custom-config="$ctrl.customConfig"
+                >
+                </entry-data-field>
+                <entry-name-field entry="entry"
+                                  selected-name-type="$ctrl.selectedNameType"
+                                  driver-name-type-id="$ctrl.driverNameTypeId"
+                >
+                </entry-name-field>
+                <div class="dynamic-data-field-wrapper">
+                    <span class="gap" ng-bind="$ctrl.displayDynamicValue(entry, $index)"></span>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>

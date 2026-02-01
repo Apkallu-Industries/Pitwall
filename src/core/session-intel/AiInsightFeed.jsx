@@ -6,6 +6,20 @@ import { Brain, Zap, Target, TrendingUp, ShieldCheck, AlertTriangle } from 'luci
  * The distinct mind of the Legend Engine.
  */
 export function AiInsightFeed({ session = {}, frame = {} }) {
+    const formatLapTime = (ms) => {
+        if (!ms || ms <= 0) return '--:--.---';
+        const minutes = Math.floor(ms / 60000);
+        const seconds = Math.floor((ms % 60000) / 1000);
+        const millis = Math.floor(ms % 1000);
+        return `${minutes}:${seconds.toString().padStart(2, '0')}.${millis.toString().padStart(3, '0')}`;
+    };
+
+    const formatDelta = (ms) => {
+        if (ms === null || ms === undefined) return '--';
+        const sign = ms > 0 ? '+' : '';
+        return `${sign}${(ms / 1000).toFixed(3)}s`;
+    };
+
     // 🧠 Oracle Logic: Generate insights based on live session state
     const insights = useMemo(() => {
         const list = [];
@@ -47,7 +61,7 @@ export function AiInsightFeed({ session = {}, frame = {} }) {
         if (list.length === 0) {
             list.push({
                 type: 'forecast',
-                text: 'Cathedral is observing. Sector 1 entry looks optimal.',
+                text: 'Your Pit Crew is observing. Corner 1 entry looks optimal.',
                 confidence: 88
             });
         }
@@ -69,7 +83,7 @@ export function AiInsightFeed({ session = {}, frame = {} }) {
                 </div>
                 <div className="bg-purple-500/5 border border-purple-500/20 rounded-2xl p-4 flex flex-col items-center justify-center relative overflow-hidden">
                     <ShieldCheck className="w-5 h-5 text-purple-400 mb-2" />
-                    <span className="text-[9px] font-black uppercase tracking-widest text-purple-400/60">Cathedral Confidence</span>
+                    <span className="text-[9px] font-black uppercase tracking-widest text-purple-400/60">Pit Crew Confidence</span>
                     <span className="text-xl font-mono font-black text-white">94%</span>
                 </div>
             </div>
@@ -127,22 +141,45 @@ export function AiInsightFeed({ session = {}, frame = {} }) {
                 ))}
             </div>
 
-            {/* Prediction Footer */}
-            <div className="bg-game-color/5 border border-game-color/20 rounded-3xl p-6 text-center relative overflow-hidden group">
-                <div className="absolute inset-0 bg-game-color/5 animate-pulse opacity-20"></div>
-                <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-game-color/50 to-transparent"></div>
+            {/* Prediction Footer - Based on best/current sector splits */}
+            {(() => {
+                const bestSectors = Array.isArray(session.bestSectors) ? session.bestSectors : [];
+                const currentSectors = Array.isArray(session.currentSectors) ? session.currentSectors : [];
+                const hasBestSectors = bestSectors.filter(t => t > 0).length >= 2;
 
-                <span className="text-[9px] font-black uppercase tracking-[0.4em] text-game-color mb-2 block relative">
-                    Predicted Lap
-                </span>
-                <span className="text-4xl font-mono font-black text-white relative tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
-                    {session.bestLap ? '1:24.110' : '--:--.---'}
-                    {/* TODO: Connect to actual prediction engine in SessionEngine */}
-                </span>
-                <div className="mt-2 text-[9px] font-bold uppercase tracking-widest text-emerald-400">
-                    Potential: -0.250s
-                </div>
-            </div>
+                if (!hasBestSectors) return null;
+
+                let predictedLapMs = 0;
+                for (let i = 0; i < 3; i += 1) {
+                    const current = currentSectors[i];
+                    const best = bestSectors[i];
+                    if (current && current > 0) predictedLapMs += current;
+                    else if (best && best > 0) predictedLapMs += best;
+                    else return null;
+                }
+
+                const bestLapMs = session.bestLap?.lapTime || 0;
+                const potential = bestLapMs > 0 ? (predictedLapMs - bestLapMs) : null;
+
+                return (
+                    <div className="bg-game-color/5 border border-game-color/20 rounded-3xl p-6 text-center relative overflow-hidden group">
+                        <div className="absolute inset-0 bg-game-color/5 animate-pulse opacity-20"></div>
+                        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-game-color/50 to-transparent"></div>
+
+                        <span className="text-[9px] font-black uppercase tracking-[0.4em] text-game-color mb-2 block relative">
+                            Predicted Lap
+                        </span>
+                        <span className="text-4xl font-mono font-black text-white relative tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                            {formatLapTime(predictedLapMs)}
+                        </span>
+                        {potential !== null && (
+                            <div className="mt-2 text-[9px] font-bold uppercase tracking-widest text-emerald-400">
+                                Potential: {formatDelta(potential)}
+                            </div>
+                        )}
+                    </div>
+                );
+            })()}
         </div>
     );
 }

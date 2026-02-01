@@ -1,0 +1,74 @@
+track-map {
+    position: absolute;
+    bottom: 1.75em;
+    right: 1.75em;
+    display: flex;
+    justify-content: flex-end;
+    align-items: flex-start;
+    transform: translateX(0%);
+}
+track-map.ng-animate {
+    transition: transform 500ms;
+}
+track-map.ng-enter {
+    transform:translateX(100%);
+}
+track-map.ng-enter.ng-enter-active {
+    transform:translateX(0%);
+}
+track-map.ng-leave {
+    transform:translateX(0%);
+}
+track-map.ng-leave.ng-leave-active {
+    transform:translateX(120%);
+}
+
+.track-map {
+    max-width: 100%;
+    max-height: 100%;
+    width: 16em;
+    overflow: visible;
+}
+
+.track-map path {
+    stroke: rgba(256, 256, 256, 1);
+    stroke-width: 1em;
+    fill: none;
+}
+
+.track-map path.pit-lane-path {
+    stroke: rgba(256, 256, 256, 0.0);
+    stroke-width: 0.4em;
+    z-index: 200!important;
+}
+
+.track-map circle, .track-map text {
+    cursor: pointer;
+}
+
+.track-map circle {
+    fill: #ccc;
+}
+
+.track-map text {
+    fill: #000;
+    font-size: 3em;
+    font-weight: 600;
+    transform: rotate(0.2deg);
+}
+
+.track-map g.selected circle {
+    fill: #00C3F0;
+}
+
+.track-map g.selected text {
+    fill: #000;
+}
+
+.track-map g circle.leader {
+    fill: #eeda00;
+}
+
+.track-map g.leader text {
+    fill: #000;
+}

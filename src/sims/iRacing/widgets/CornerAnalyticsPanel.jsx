@@ -1,0 +1,241 @@
+import React, { useState, useEffect, useRef } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from "@core/components/ui/card";
+import { Badge } from "@core/components/ui/badge";
+import { TrendingUp, TrendingDown, Activity, AlertCircle } from 'lucide-react';
+import { useIracingTelemetry } from '../hooks/useIracingTelemetry';
+
+/**
+ * CornerAnalyticsPanel - Per-corner metrics display for Monza
+ * Shows entry/apex/exit speeds, score, delta vs session best
+ * Rendered in canonical track order (with blanks for missing corners)
+ */
+export default function CornerAnalyticsPanel() {
+  const { lastCorners, session, state, frame } = useIracingTelemetry();
+  const [cornerCards, setCornerCards] = useState([]);
+  const [buffer, setBuffer] = useState([]);
+  const updateTimerRef = useRef(null);
+  const sessionKeyRef = useRef(null);
+
+  // Monza Corner Windows for Live Hinting
+  const MONZA_MAP = [
+    { id: 'T1', name: 'Variante del Rettifilo (R)', startPct: 0.98, endPct: 0.02, wrap: true },
+    { id: 'T2', name: 'Variante del Rettifilo (L)', startPct: 0.02, endPct: 0.06 },
+    { id: 'T3', name: 'Curva Grande', startPct: 0.06, endPct: 0.16 },
+    { id: 'T4', name: 'Variante della Roggia (R)', startPct: 0.16, endPct: 0.19 },
+    { id: 'T5', name: 'Variante della Roggia (L)', startPct: 0.19, endPct: 0.22 },
+    { id: 'T6', name: 'Lesmo 1', startPct: 0.22, endPct: 0.28 },
+    { id: 'T7', name: 'Lesmo 2', startPct: 0.28, endPct: 0.34 },
+    { id: 'T8', name: 'Variante Ascari (L)', startPct: 0.36, endPct: 0.44 },
+    { id: 'T9', name: 'Variante Ascari (R)', startPct: 0.44, endPct: 0.50 },
+    { id: 'T10', name: 'Variante Ascari (L exit)', startPct: 0.50, endPct: 0.58 },
+    { id: 'T11', name: 'Curva Alboreto (Parabolica)', startPct: 0.58, endPct: 0.82 }
+  ];
+
+  const currentPct = frame?.position?.lapDistPct ?? 0;
+  const activeCornerId = MONZA_MAP.find(c => {
+    if (c.wrap) return currentPct >= c.startPct || currentPct <= c.endPct;
+    return currentPct >= c.startPct && currentPct <= c.endPct;
+  })?.id;
+
+  useEffect(() => {
+    const isMonza = session?.trackName?.toLowerCase()?.includes('monza');
+    
+    // DIAGNOSTIC: Log corner data state
+    console.log(`[CornerAnalyticsPanel] 📊 RENDER: trackName="${session?.trackName}" isMonza=${isMonza} lastCorners=${lastCorners ? `lap=${lastCorners.lapNumber} count=${lastCorners.corners?.length}` : 'null'}`);
+
+    // If no data yet but at Monza, show the slots
+    if (!lastCorners && isMonza) {
+      const initial = MONZA_MAP.map((c, idx) => ({
+        id: c.id,
+        name: c.name,
+        order: idx,
+        score: null,
+        missing: true
+      }));
+      setCornerCards(initial);
+      return;
+    }
+
+    if (!lastCorners) return;
+
+    const { sessionId, lapNumber, corners, orderedCorners } = lastCorners;
+    const currentKey = `${sessionId}:${session?.driverId || 'unknown'}`;
+
+    // Reset buffer if session changed
+    if (sessionKeyRef.current !== currentKey) {
+      sessionKeyRef.current = currentKey;
+      setBuffer([]);
+    }
+
+    // Update buffer (rolling 10 laps)
+    setBuffer((prev) => {
+      const updated = [{ lap: lapNumber, corners: orderedCorners || corners || [] }, ...prev];
+      return updated.slice(0, 10);
+    });
+
+    // Debounced UI update (200ms) - faster response for live updates
+    if (updateTimerRef.current) clearTimeout(updateTimerRef.current);
+    updateTimerRef.current = setTimeout(() => {
+      // For Monza, always prefer the canonical list if we're at the track
+      // Merge live results into the map slots
+      const mapped = MONZA_MAP.map((item, idx) => {
+        // Find existing metrics in lastCorners
+        const m = (corners || []).find(c => (c.id === item.id || c.cornerId === item.id));
+        const score = (m && typeof m.score === 'number') ? m.score : null;
+
+        return {
+          id: item.id,
+          name: item.name,
+          order: idx,
+          score,
+          deltaMs: (m && typeof m.deltaMs === 'number') ? m.deltaMs : null,
+          entrySpeed: (m && (m.entrySpeed || m.metrics?.entrySpeed)) || null,
+          apexSpeed: (m && (m.apexSpeed || m.metrics?.minSpeed)) || null,
+          exitSpeed: (m && (m.exitSpeed || m.metrics?.exitSpeed)) || null,
+          timeMs: (m && typeof m.timeMs === 'number') ? m.timeMs : null,
+          missing: !m,
+        };
+      });
+
+      setCornerCards(mapped);
+    }, 200);
+
+    return () => {
+      if (updateTimerRef.current) clearTimeout(updateTimerRef.current);
+    };
+  }, [lastCorners, session?.driverId, session?.trackName]);
+
+  if (!state?.isConnected) {
+    return (
+      <Card className="bg-zinc-950/40 border-zinc-800/50 backdrop-blur shadow-xl">
+        <CardHeader className="pb-3">
+          <CardTitle className="text-sm font-bold text-zinc-500 uppercase flex items-center gap-2">
+            <Activity className="w-4 h-4 text-blue-400" />
+            Corner Analytics
+          </CardTitle>
+        </CardHeader>
+        <CardContent>
+          <div className="flex flex-col items-center justify-center py-8 text-zinc-500">
+            <AlertCircle className="w-8 h-8 mb-2 opacity-20" />
+            <p className="text-xs font-medium uppercase">Awaiting telemetry</p>
+          </div>
+        </CardContent>
+      </Card>
+    );
+  }
+
+  const getScoreBadgeColor = (score, missing) => {
+    if (missing || score === null) return 'bg-zinc-800/80 text-zinc-400 border-zinc-700/60';
+    if (score >= 95) return 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30';
+    if (score >= 85) return 'bg-blue-500/20 text-blue-400 border-blue-500/30';
+    if (score >= 75) return 'bg-yellow-500/20 text-yellow-400 border-yellow-500/30';
+    return 'bg-orange-500/20 text-orange-400 border-orange-500/30';
+  };
+
+  const formatSpeed = (value) => (typeof value === 'number' ? `${Math.round(value)} km/h` : '--');
+
+  const formatSpeedShort = (value) => (typeof value === 'number' ? `${Math.round(value)}` : '--');
+
+  const formatDelta = (deltaMs) => {
+    if (deltaMs === null || deltaMs === undefined) return '--';
+    const sign = deltaMs >= 0 ? '+' : '';
+    return `${sign}${(deltaMs / 1000).toFixed(3)}s`;
+  };
+
+  return (
+    <Card className="bg-zinc-950/40 border-zinc-800/50 backdrop-blur shadow-xl">
+      <CardHeader className="pb-3 text-emerald-400">
+        <CardTitle className="text-sm font-bold uppercase flex items-center gap-2 font-ui">
+          <Activity className="w-4 h-4 text-blue-400" />
+          Sovereign Intelligence — Corner Analysis
+        </CardTitle>
+        <p className="text-[10px] text-zinc-600 font-medium uppercase tracking-wide mt-1 font-ui">
+          {session?.trackName} • {buffer.length} lap{buffer.length !== 1 ? 's' : ''} in buffer
+        </p>
+      </CardHeader>
+      <CardContent>
+        {/* 🎯 COMPACT CORNER GRID - Dense Overview */}
+        <div className="grid grid-cols-2 gap-1.5">
+          {cornerCards.map((corner, idx) => (
+            <div
+              key={corner.id}
+              className={`rounded-lg px-2 py-1.5 transition-all duration-200 ${activeCornerId === corner.id
+                ? 'bg-blue-500/15 border border-blue-500/60 shadow-[0_0_10px_-3px_rgba(37,99,235,0.4)]'
+                : (corner.missing 
+                    ? 'bg-zinc-900/30 border border-zinc-800/30 opacity-40' 
+                    : 'bg-zinc-900/40 border border-zinc-800/40 hover:border-zinc-700/60')
+                }`}
+            >
+              {/* Corner Header Row */}
+              <div className="flex items-center justify-between mb-1">
+                <div className="flex items-center gap-1.5 min-w-0 flex-1">
+                  <span className="text-[10px] font-black text-zinc-500 font-ui">{idx + 1}</span>
+                  <span className="text-[10px] font-bold text-white/80 truncate font-ui">{corner.name.split(' ')[0]}</span>
+                </div>
+                <Badge className={`${getScoreBadgeColor(corner.score, corner.missing)} font-racing text-[10px] px-1.5 py-0 h-4`}>
+                  {corner.score === null ? '—' : corner.score.toFixed(0)}
+                </Badge>
+              </div>
+
+              {/* Speed Strip: Entry | Apex | Exit */}
+              <div className="flex items-center gap-1 text-[9px] font-racing">
+                <span className="text-zinc-500">{formatSpeedShort(corner.entrySpeed)}</span>
+                <span className="text-zinc-600">→</span>
+                <span className="text-blue-400 font-bold">{formatSpeedShort(corner.apexSpeed)}</span>
+                <span className="text-zinc-600">→</span>
+                <span className="text-zinc-500">{formatSpeedShort(corner.exitSpeed)}</span>
+                
+                {/* Delta indicator */}
+                {corner.deltaMs !== null && corner.deltaMs !== undefined && (
+                  <span className={`ml-auto text-[8px] font-bold font-racing ${corner.deltaMs < 0 ? 'text-emerald-400' : 'text-orange-400'}`}>
+                    {corner.deltaMs < 0 ? '▼' : '▲'}{Math.abs(corner.deltaMs / 1000).toFixed(2)}
+                  </span>
+                )}
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* --- SESSION BEST SUMMARY (Accumulative) --- */}
+        {session?.bestLapTime > 0 && (
+          <div className="mt-4 pt-4 border-t border-zinc-800/80 flex items-center justify-between px-2">
+            <div className="flex flex-col">
+              <span className="text-[9px] font-black text-zinc-500 uppercase tracking-widest leading-none mb-1">Session Best Accumulative</span>
+              <div className="flex items-center gap-2 mt-1">
+                <span className="text-lg font-black font-mono text-emerald-400 tracking-tighter">
+                  {formatLapTime(session.bestLapTime)}
+                </span>
+                <Badge className="bg-emerald-500/10 text-emerald-500 border-none text-[10px] uppercase font-black italic">
+                  Live Target
+                </Badge>
+              </div>
+            </div>
+
+            <div className="flex flex-col items-end">
+              <span className="text-[9px] font-black text-zinc-600 uppercase tracking-widest leading-none mb-1">Current Progress</span>
+              <div className="flex items-center gap-2">
+                <div className="w-24 h-1 bg-zinc-800 rounded-full overflow-hidden">
+                  <div
+                    className="h-full bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.6)] transition-all duration-300"
+                    style={{ width: `${(frame?.position?.lapDistPct || 0) * 100}%` }}
+                  />
+                </div>
+                <span className="text-[10px] font-mono font-bold text-zinc-400">
+                  {((frame?.position?.lapDistPct || 0) * 100).toFixed(0)}%
+                </span>
+              </div>
+            </div>
+          </div>
+        )}
+      </CardContent>
+    </Card>
+  );
+}
+
+function formatLapTime(ms) {
+  if (!ms) return '--.---';
+  const m = Math.floor(ms / 60000);
+  const s = ((ms % 60000) / 1000).toFixed(3);
+  if (m > 0) return `${m}:${s.padStart(6, '0')}`;
+  return s;
+}

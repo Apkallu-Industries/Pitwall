@@ -1,9 +1,20 @@
 import React from 'react';
 
+/**
+ * TyrePanel - Displays tyre temperature, pressure, and wear
+ * Sacred Stream Compliant: Uses flat frame.{offset} access
+ * Note: Tyre data not yet in Sacred Stream - stubbed
+ */
 export function TyrePanel({ frame, state }) {
-  if (!state || state.isLoading || !state.isConnected || !frame?.tyres) return null;
+  if (!state || state.isLoading || !state.isConnected || !frame) return null;
 
-  const { tyres } = frame;
+  // Sacred Stream: Stub tyre data until available
+  const tyres = frame.tyres || {
+    LF: { temp: 0, pressure: 0, wear: 1 },
+    RF: { temp: 0, pressure: 0, wear: 1 },
+    LR: { temp: 0, pressure: 0, wear: 1 },
+    RR: { temp: 0, pressure: 0, wear: 1 }
+  };
 
   const TyreCard = ({ name, data }) => (
     <div className="flex flex-col p-2 bg-white/5/50 border border-white/5 rounded-md min-w-[80px]">

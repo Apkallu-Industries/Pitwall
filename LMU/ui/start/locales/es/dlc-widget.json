@@ -1,0 +1,60 @@
+{
+  "2024SeasonPack4": {
+    "header": {
+      "short": "Nuevos coches LMGT3",
+      "title": "Porsche V Aston",
+      "long": "2024 Paquete 4"
+    },
+    "content": {
+      "description": "El <b>Season Pack 4 de 2024</b> ya está aquí con dos nuevos <b>contendientes LMGT3</b> de las marcas legendarias de Le Mans, <b>Porsche</b> y <b>Aston Martin</b>. ¡Disponible ahora!"
+    }
+  },
+  "freeLMGT3": {
+    "header": {
+      "title": "GRATIS LMGT3 ",
+      "long": "McLaren 720S LMGT3 Evo <br>& Ford Mustang LMGT3"
+    },
+    "content": {
+      "description": "Únase a las <b>filas de LMGT3</b> y descargue <b>dos LMGT3 GRATIS</b> ahora!"
+    }
+  },
+  "2024Pack5": {
+    "header": {
+      "short": "¡2 NUEVOS COCHES LMGT3 + LUSAIL!",
+      "title": "Aspiración natural",
+      "long": "2024 Paquete 5"
+    },
+    "content": {
+      "description": "¡Ya está aquí el Pack 5 de la Temporada 2024, con los dos últimos LMGT3 y un circuito para la temporada 2024! ¡Ya disponible!"
+    }
+  },
+  "ELMSPack1": {
+    "header": {
+      "short": "LMP3 Class + Silverstone",
+      "title": "¡Llegaron las ELMS!",
+      "long": "Paquete ELMS 1"
+    },
+    "content": {
+      "description": "¡Llegaron las <b>European Le Mans Series</b> con la nueva <b>clase LMP3</b> y el <b>icónico Circuito Internacional de Silverstone!</b>"
+    }
+  },
+  "ELMSSeasonPass": {
+    "header": {
+      "title": "¡Compra ahora y ahorra!",
+      "long": "Pase de temporada de ELMS"
+    },
+    "content": {
+      "description": "¡Tus claves para desbloquear el <b>contenido de ELMS</b> en cuanto se lance! <b>¡3 coches nuevos</b> y <b>3 circuitos increíbles!</b>"
+    }
+  },
+  "ELMSPack2": {
+    "header": {
+      "short": "Ginetta LMP3 + Paul Ricard!",
+      "title": "¡ELMS Pack 2 ya está disponible!",
+      "long": "Paquete ELMS 2"
+    },
+    "content": {
+      "description": "¡Un <b>clásico francés</b> y un <b>perdedor británico</b>! ¡La experiencia europea continúa con otro nuevo <b>chasis LMP3</b> y un nuevo circuito desafiante y probado para dominar!"
+    }
+  }
+}

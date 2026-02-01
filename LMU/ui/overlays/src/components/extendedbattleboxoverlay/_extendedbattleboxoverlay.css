@@ -1,0 +1,72 @@
+.extended-battle-box-overlay-container {
+    padding-left: 1em;
+}
+
+.extended-battle-box .standings-entry {
+    width: 17.8em;
+}
+
+.extended-battle-box-overlay-container.ng-enter .overlay-swipe {
+    animation: extended-battle-box-swipe-enable 1s ease 1s forwards;
+}
+
+.extended-battle-box-overlay-container.overlay-swipe-container.ng-leave .overlay-swipe {
+    animation: extended-battle-box-swipe-disable 1s;
+}
+
+@keyframes extended-battle-box-swipe-enable {
+    from {
+        left: 110%;
+        transform: skewX(-22deg);
+    }
+
+    5% {
+        left: 100%;
+    }
+
+    10% {
+        width: 100%;
+    }
+
+    15% {
+        transform: skewX(-22deg);
+    }
+
+    20% {
+        transform: skewX(0);
+    }
+
+    25% {
+        left: 1em;
+    }
+
+    60% {
+        left: 1em;
+        transform: skewX(0deg);
+        width: 0
+    }
+
+    to  {
+        left: 1em;
+        transform: skewX(0deg);
+        width: 0
+    }
+}
+
+@keyframes extended-battle-box-swipe-disable {
+    from {
+        opacity: 1;
+        width: 0.2em;
+        left: 1em;
+    }
+
+    30% {
+        opacity: 1;
+        left: 1em;
+    }
+
+    to {
+        width: 100%;
+        opacity: 0;
+    }
+}

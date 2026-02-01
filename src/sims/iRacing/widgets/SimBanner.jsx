@@ -3,10 +3,12 @@
  * 
  * Displays current car, track, driver, and coaching mode at the top of pages.
  * Uses the useIRacingSession hook to get live data.
+ * Sacred Stream Compliant: Uses flat frame.{offset} access
  */
 
 import { Badge } from '@core/components/ui/badge';
 import { Wifi, WifiOff, Car, MapPin, Clock, Radio } from 'lucide-react';
+
 export function SimBanner({ frame, session, state }) {
   // If no context or not connected, show disconnected state
   if (!state || state.isLoading || !state.isConnected || !frame || !session) {
@@ -22,6 +24,11 @@ export function SimBanner({ frame, session, state }) {
     );
   }
 
+  // Sacred Stream: Flat access only
+  const inPits = frame.inPits || false;
+  const onTrack = frame.onTrack || false;
+  const currentLap = frame.currentLap || 0;
+
   // Coaching mode badge colors
   const coachingModeColors = {
     full: 'bg-green-500/20 text-green-400 border-green-500/30',
@@ -31,9 +38,9 @@ export function SimBanner({ frame, session, state }) {
 
   // Session state badge
   const getSessionState = () => {
-    if (frame.flags.inPits) return { label: 'In Pits', color: 'bg-amber-500/20 text-amber-400' };
+    if (inPits) return { label: 'In Pits', color: 'bg-amber-500/20 text-amber-400' };
     if (state.isReplay) return { label: 'Replay', color: 'bg-purple-500/20 text-purple-400' };
-    if (frame.flags.onTrack) return { label: 'On Track', color: 'bg-green-500/20 text-green-400' };
+    if (onTrack) return { label: 'On Track', color: 'bg-green-500/20 text-green-400' };
     return { label: 'Garage', color: 'bg-white/20 text-white/70' };
   };
 
@@ -77,10 +84,10 @@ export function SimBanner({ frame, session, state }) {
             <span className="text-sm text-white font-medium">{normalizeName(session.trackName)}</span>
           </div>
         )}
-        {frame.position.lap !== 0 && (
+        {currentLap !== 0 && (
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-amber-400" />
-            <span className="text-sm text-white font-mono">Lap {frame.position.lap}</span>
+            <span className="text-sm text-white font-mono">Lap {currentLap}</span>
           </div>
         )}
       </div>

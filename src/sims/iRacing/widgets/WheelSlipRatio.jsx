@@ -3,10 +3,18 @@ import WidgetBase from './WidgetBase';
 
 /**
  * WheelSlipRatio – Displays real-time wheel slip for iRacing.
+ * Sacred Stream Compliant: Uses flat frame.{offset} access
+ * Note: Wheel slip data not yet in Sacred Stream - stubbed
  */
-export default function WheelSlipRatio({ data }) {
-  const slip = data?.wheelSlip || { fl: 0, fr: 0, rl: 0, rr: 0 };
-  
+export default function WheelSlipRatio({ frame }) {
+  // Sacred Stream: Flat access - wheel slip stubbed until available
+  const slip = {
+    fl: frame?.wheelSlipFL || 0,
+    fr: frame?.wheelSlipFR || 0,
+    rl: frame?.wheelSlipRL || 0,
+    rr: frame?.wheelSlipRR || 0
+  };
+
   const renderBar = (label, value) => {
     // iRacing wheelSpin is often angular velocity or raw delta, 
     // but we normalize to percentage for display.
@@ -20,7 +28,7 @@ export default function WheelSlipRatio({ data }) {
           <span className={isHighSlip ? 'text-blue-400' : 'text-zinc-300'}>{percent.toFixed(1)}%</span>
         </div>
         <div className="h-2 bg-zinc-800 rounded-full overflow-hidden border border-zinc-700/50">
-          <div 
+          <div
             className={`h-full transition-all duration-200 ${isHighSlip ? 'bg-blue-500 shadow-[0_0_8px_rgba(59,130,246,0.5)]' : 'bg-blue-600/40'}`}
             style={{ width: `${percent}%` }}
           />

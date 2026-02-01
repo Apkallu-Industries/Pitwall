@@ -2,6 +2,12 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { LapHistoryList, SacredStream } from '@core/legend-engine';
 import { AiInsightFeed, DriverProgression } from '@core/session-intel';
 import { CathedralCore } from '@core/components/CathedralCore';
+import { SovereignHeader } from './components/SovereignHeader';
+import { SovereignLivePanel } from './components/SovereignLivePanel';
+import { SovereignFooter } from './components/SovereignFooter';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@core/components/ui/tabs";
+import { LayoutDashboard, Activity, Brain, History, Fingerprint } from 'lucide-react';
+import { usePmrTelemetry } from './hooks/usePmrTelemetry';
 
 /**
  * SovereignShell - PMR Dedicated App Shell (Legend Engine)

@@ -1,0 +1,59 @@
+<div ng-if="$ctrl.showOverlay"
+     class="race-update-overlay overlay-element"
+     ng-class="$ctrl.getCssCarClassName()"
+     ng-style="$ctrl.getOverlayStyle()"
+>
+<!--    <section ng-if="$ctrl.newFastestLapEntry" class="topic">-->
+<!--        <span class="topic-text">New best lap time</span>-->
+<!--    </section>-->
+<!--    <section ng-if="$ctrl.newFastestLapEntry" class="driver">-->
+<!--        <entry-name-field entry="$ctrl.newFastestLapEntry"-->
+<!--                          selected-name-type="'Driver'"-->
+<!--                          driver-name-type-id="$ctrl.driverNameTypeId"-->
+<!--                          class="driver-text"-->
+<!--        >-->
+<!--        </entry-name-field>-->
+<!--        <span class="driver-text" ng-bind="$ctrl.displayFastestLapTime()"></span>-->
+<!--    </section>-->
+
+    <section ng-if="$ctrl.lapsRemaining" class="topic">
+        <span class="topic-text" ng-bind="$ctrl.lapsRemaining + ' laps remaining'"></span>
+    </section>
+
+    <section ng-if="$ctrl.timeRemaining" class="topic">
+        <span class="topic-text" ng-bind="$ctrl.timeRemaining"></span>
+    </section>
+
+    <section ng-if="$ctrl.classLeaders.length > 0" class="topic">
+        <span class="topic-text">Class leaders</span>
+    </section>
+    <section ng-if="$ctrl.classLeaders.length > 0" class="driver class-leaders">
+        <entry-name-field ng-repeat="classLeader in $ctrl.classLeaders track by $index"
+                          entry="classLeader"
+                          selected-name-type="'Driver'"
+                          driver-name-type-id="$ctrl.driverNameTypeId"
+                          class="class-leader border"
+                          ng-class="$ctrl.getClassLeaderCssName(classLeader.carClass)"
+                          ng-style="$ctrl.getClassLeaderBorderStyle(classLeader)"
+        >
+        </entry-name-field>
+    </section>
+
+    <section ng-if="$ctrl.penaltyDriver" class="topic">
+        <span class="topic-text">Penalty</span>
+    </section>
+    <section ng-if="$ctrl.penaltyDriver" class="driver">
+        <entry-name-field entry="$ctrl.penaltyDriver"
+                          selected-name-type="'Driver'"
+                          driver-name-type-id="$ctrl.driverNameTypeId"
+                          class="driver-text"
+        >
+        </entry-name-field>
+    </section>
+</div>
+
+<div ng-if="$ctrl.showOverlay"
+     class="overlay-swipe"
+     ng-style="$ctrl.getSwipeStyle()"
+>
+</div>

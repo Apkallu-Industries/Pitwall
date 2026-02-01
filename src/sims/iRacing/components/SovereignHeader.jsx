@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Badge } from "./ui/badge";
-import { Shield, Wifi, Zap, Hexagon, Globe } from 'lucide-react';
+import { Shield, Wifi, Zap, Hexagon, Globe, Home } from 'lucide-react';
 import SovereignBackendStatus from './IracingBackendStatus';
 import ddreLogo from '../assets/game-icons/DDRE.ico';
 
 /**
- * SovereignHeader - The "Mythic" Universal Header (Legend Engine Version)
+ * Header for the iRacing app
  */
 export function SovereignHeader({ gameId, simName, session, state }) {
+  const navigate = useNavigate();
   const [showConnectedBanner, setShowConnectedBanner] = useState(false);
 
   useEffect(() => {
@@ -34,7 +36,7 @@ export function SovereignHeader({ gameId, simName, session, state }) {
         {/* Dynamic Scan Edge */}
         <div className={`absolute bottom-0 left-0 h-[1.5px] bg-game-color transition-all duration-1000 ${state.isConnected ? 'w-full opacity-100 shadow-[0_0_15px_rgba(var(--game-color-rgb),0.5)]' : 'w-0 opacity-0'}`}></div>
 
-        {/* 🏛️ Sovereign Branding */}
+        {/* Branding */}
         <div className="flex items-center gap-6 group">
           <div className="relative">
             <div className="absolute inset-0 bg-game-color/20 rounded-xl blur-lg opacity-0 group-hover:opacity-100 transition-opacity duration-700"></div>
@@ -49,28 +51,24 @@ export function SovereignHeader({ gameId, simName, session, state }) {
           <div className="space-y-1">
             <div className="flex items-center gap-3">
               <h1 className="text-xl font-black tracking-tighter text-white/90">
-                CATHEDRAL <span className="text-game-color shadow-game-color">SOVEREIGN</span>
+                IRACING <span className="text-game-color shadow-game-color">ENGINEER</span>
               </h1>
-              <div className="flex items-center gap-2 px-2 py-0.5 bg-white/5 border border-white/10 rounded-full">
-                <div className={`w-1.5 h-1.5 rounded-full ${state.isConnected ? 'bg-game-color animate-pulse' : 'bg-white/10'}`}></div>
-                <span className="text-[9px] font-black tracking-widest text-white/40">{simName.toUpperCase()}</span>
-              </div>
             </div>
             <div className="flex items-center gap-2 overflow-hidden">
-              <span className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] whitespace-nowrap">Protocol v4.0.2 • [CANONICAL LIVE]</span>
+              <span className="text-[9px] font-black text-white/30 uppercase tracking-[0.3em] whitespace-nowrap">Live Telemetry • v4.0.2</span>
               <div className="w-full h-px bg-white/5"></div>
             </div>
           </div>
         </div>
 
-        {/* 🏎️ Hero Context (Car & Track) */}
+        {/* 🏎️ Hero Context (Game, Track & Car) */}
         <div className="hidden lg:flex items-center gap-12">
           <div className="flex flex-col items-center gap-1">
             <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.2em]">Active Territory</span>
             <div className="flex items-center gap-2 group/track">
               <Globe className="w-3.5 h-3.5 text-game-color/40 group-hover/track:text-game-color transition-colors" />
-              <span className="text-xs font-black text-white tracking-widest truncate max-w-[150px]">
-                {session?.trackName?.toUpperCase() || 'UNALIGNED'}
+              <span className="text-xs font-black text-game-color tracking-widest truncate max-w-[150px]">
+                {simName?.toUpperCase() || 'UNKNOWN'}
               </span>
             </div>
           </div>
@@ -78,29 +76,46 @@ export function SovereignHeader({ gameId, simName, session, state }) {
           <div className="h-8 w-px bg-white/5"></div>
 
           <div className="flex flex-col items-center gap-1">
-            <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.2em]">Assigned Catalyst</span>
+            <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.2em]">Assigned Circuit</span>
             <div className="flex items-center gap-2 group/car">
-              <Hexagon className="w-3.5 h-3.5 text-game-color/40 group-hover/car:text-game-color transition-colors" />
+              <Globe className="w-3.5 h-3.5 text-game-color/40 group-hover/car:text-game-color transition-colors" />
               <span className="text-xs font-black text-white tracking-widest truncate max-w-[200px]">
-                {session?.carName?.toUpperCase() || 'STANDBY'}
+                {session?.trackName?.toUpperCase() || 'UNKNOWN CITADEL'}
+              </span>
+            </div>
+          </div>
+
+          <div className="h-8 w-px bg-white/5"></div>
+
+          <div className="flex flex-col items-center gap-1">
+            <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.2em]">Deploy Vehicle</span>
+            <div className="flex items-center gap-2 group/car">
+              <Hexagon className="w-3.5 h-3.5 text-emerald-500/40 group-hover/car:text-emerald-500 transition-colors" />
+              <span className="text-xs font-black text-white tracking-widest truncate max-w-[250px]">
+                {session?.carName?.toUpperCase() || 'AWAITING DEPLOYMENT'}
               </span>
             </div>
           </div>
         </div>
 
-        {/* ⚙️ System Status Ritual */}
+        {/* Status */}
         <div className="flex items-center gap-4">
           <div className="flex items-center bg-white/5 border border-white/10 rounded-xl p-1 gap-1">
             <div className="p-2.5 bg-black/40 rounded-lg border border-white/5">
               <SovereignBackendStatus gameId={gameId} compact />
             </div>
             <div className="px-4 py-2 flex flex-col justify-center">
-              <span className="text-[8px] font-black text-white/30 uppercase tracking-widest leading-none mb-1">Status</span>
+                <span className="text-[8px] font-black text-white/30 uppercase tracking-widest leading-none mb-1">Link</span>
               <span className={`text-[10px] font-black uppercase tracking-widest ${state.isConnected ? 'text-game-color' : 'text-rose-500'}`}>
                 {state.isConnected ? 'INTEGRATED' : 'DISCONNECTED'}
               </span>
             </div>
           </div>
+
+          <button onClick={() => navigate('/')} className="relative group p-3 bg-white/5 border border-white/10 rounded-xl hover:border-game-color overflow-hidden transition-all" title="Return to Launcher">
+            <div className="absolute inset-0 bg-game-color/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+            <Home className="w-4 h-4 text-white/40 group-hover:text-game-color relative transition-colors" />
+          </button>
 
           <button className="relative group p-3 bg-white/5 border border-white/10 rounded-xl hover:border-game-color overflow-hidden transition-all">
             <div className="absolute inset-0 bg-game-color/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>

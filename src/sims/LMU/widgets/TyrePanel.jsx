@@ -1,6 +1,6 @@
 import React from 'react';
 export function TyrePanel({ frame, state }) {
-  if (!state || state.isLoading || !state.isConnected) return null;
+  if (!state || state.isLoading || !state.isConnected || !frame || !frame.tyres) return null;
 
   const { tyres } = frame;
 

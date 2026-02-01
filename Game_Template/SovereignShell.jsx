@@ -5,7 +5,7 @@ import { SovereignFooter } from './components/SovereignFooter';
 import { SovereignLivePanel } from './components/SovereignLivePanel';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "./components/ui/tabs";
 import { Activity, LayoutDashboard, History, Brain, Fingerprint, ScrollText, BrainCircuit } from 'lucide-react';
-import { LapHistoryList, SacredStream } from '@core/legend-engine';
+import { LapHistoryList, SacredStream, LegendPanel } from '@core/legend-engine';
 import { AiInsightFeed, DriverProgression } from '@core/session-intel';
 import { CathedralCore } from '@core/components/CathedralCore';
 
@@ -79,6 +79,7 @@ export function SovereignShell({ gameId = 'template_game' }) {
             <div className="grid grid-cols-12 gap-8">
               {/* HEROIC BATTLE LOG (Left side of Dashboard) */}
               <div className="col-span-12 lg:col-span-7 space-y-6">
+                <LegendPanel gameId={gameId} />
                 <DriverProgression driver={{ history: session.history, archetype: session.archetype }} />
 
                 <div className="flex items-center justify-between px-2">
@@ -110,7 +111,9 @@ export function SovereignShell({ gameId = 'template_game' }) {
           </TabsContent>
 
           <TabsContent value="stream" className="mt-0 focus-visible:outline-none">
-            <SacredStream frame={frame} state={state} />
+            <div className="flex justify-center py-12">
+              <SacredStream gameId={gameId} />
+            </div>
           </TabsContent>
 
           <TabsContent value="predictions" className="mt-0 focus-visible:outline-none">

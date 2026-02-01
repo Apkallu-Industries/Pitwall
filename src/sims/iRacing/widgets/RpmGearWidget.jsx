@@ -3,15 +3,17 @@ import WidgetBase from './WidgetBase';
 
 /**
  * RpmGearWidget – High-performance digital display for iRacing.
+ * Sacred Stream Compliant: Uses flat frame.{offset} access
  */
-export default function RpmGearWidget({ data }) {
-  const rpm = data?.rpm || 0;
-  const gear = data?.gear !== undefined ? data.gear : 'N';
-  const maxRpm = data?.carSpecs?.maxRpm || 9000;
+export default function RpmGearWidget({ frame }) {
+  // Sacred Stream: Flat access only
+  const rpm = frame?.rpm || 0;
+  const gear = frame?.gear !== undefined ? frame.gear : 0;
+  const maxRpm = 9000; // Default max RPM
   const rpmPercent = Math.min(100, (rpm / maxRpm) * 100);
-  
+
   const gearDisplay = gear === 0 ? 'N' : gear === -1 ? 'R' : gear;
-  
+
   return (
     <WidgetBase title="Engine Monitor">
       <div className="flex items-center justify-between gap-6 py-2">
@@ -51,3 +53,4 @@ export default function RpmGearWidget({ data }) {
     </WidgetBase>
   );
 }
+

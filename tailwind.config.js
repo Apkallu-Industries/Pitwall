@@ -4,6 +4,12 @@ module.exports = {
     content: ["./index.html", "./src/**/*.{ts,tsx,js,jsx}"],
   theme: {
   	extend: {
+  		fontFamily: {
+  			racing: ['Antonio', 'Bahnschrift', 'sans-serif'],
+  			ui: ['Heebo', 'Segoe UI', 'sans-serif'],
+  			telemetry: ['LCD', 'Consolas', 'monospace'],
+  			mono: ['Cascadia Code', 'Consolas', 'monospace'],
+  		},
   		borderRadius: {
   			lg: 'var(--radius)',
   			md: 'calc(var(--radius) - 2px)',

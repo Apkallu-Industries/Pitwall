@@ -17,9 +17,9 @@ export function LiveGauges({ frame, state }) {
     );
   }
 
-  const { speedKph = 0, rpm = 0, gear = 0 } = frame.carState;
-  const throttle = frame.signals.throttle.pedal;
-  const brake = frame.signals.brake.pedal;
+  const { speedKph = 0, rpm = 0, gear = 0 } = frame?.carState || {};
+  const throttle = frame?.signals?.throttle?.pedal || 0;
+  const brake = frame?.signals?.brake?.pedal || 0;
 
   // Gear display
   const gearDisplay = gear === -1 ? 'R' : gear === 0 ? 'N' : gear;

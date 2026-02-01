@@ -1,0 +1,54 @@
+.result-header {
+    display: flex;
+    flex-direction: column;
+    width: 60em;
+    justify-content: center;
+    margin: auto;
+}
+
+.result-header .header-right {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    flex: 1;
+    margin-bottom: 0.5em;
+    padding-left: 0.5em;
+    text-transform: uppercase;
+    max-width: 60rem;
+    position: relative;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.result-header .series-name, .result-header .session-track-wrapper {
+    padding-right: 0.25em;
+}
+
+.result-header .series-name {
+    font-size: 1.8em;
+    font-style: normal;
+    white-space: nowrap;
+    font-weight: bold;
+    font-family: 'Antonio';
+    padding-top: 1.7em;
+    margin-bottom: 0.7em;
+}
+
+.result-header .session-track-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    overflow: hidden;
+    height: 3em;
+    border-bottom: 2px solid rgba(255, 255, 255, 1);
+    margin-bottom: 0.5em;
+    padding-left: 0.5em;
+}
+
+.result-header .topic {
+    font-size: 1.8em;
+    font-style: normal;
+    white-space: nowrap;
+    font-weight: bold;
+    font-family: 'Antonio';
+}

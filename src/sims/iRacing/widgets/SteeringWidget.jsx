@@ -5,14 +5,15 @@ import 'uplot/dist/uPlot.min.css';
 
 /**
  * SteeringWidget – iRacing implementation.
+ * Sacred Stream Compliant: Uses flat frame.{offset} access
  */
-export default function SteeringWidget({ data }) {
+export default function SteeringWidget({ frame }) {
   const chartRef = useRef(null);
   const plotRef = useRef(null);
 
   useEffect(() => {
     if (!chartRef.current) return;
-    
+
     const opts = {
       width: 400,
       height: 200,
@@ -48,20 +49,23 @@ export default function SteeringWidget({ data }) {
   }, []);
 
   useEffect(() => {
-    if (!data || !plotRef.current) return;
-    
-    const { timestamp, steering, steeringRate } = data;
+    // Sacred Stream: Flat access only
+    if (!frame || !plotRef.current) return;
+
+    const timestamp = Date.now();
+    const steering = frame.steering || 0;
+    const steeringRate = 0; // Not in Sacred Stream yet, stub to 0
     const prev = plotRef.current.data;
-    
+
     const historyLimit = 500;
     const shift = prev[0].length > historyLimit;
-    
+
     const newX = shift ? [...prev[0].slice(1), timestamp / 1000] : [...prev[0], timestamp / 1000];
-    const newAngle = shift ? [...prev[1].slice(1), steering || 0] : [...prev[1], steering || 0];
-    const newRate = shift ? [...prev[2].slice(1), steeringRate || 0] : [...prev[2], steeringRate || 0];
-    
+    const newAngle = shift ? [...prev[1].slice(1), steering] : [...prev[1], steering];
+    const newRate = shift ? [...prev[2].slice(1), steeringRate] : [...prev[2], steeringRate];
+
     plotRef.current.setData([newX, newAngle, newRate]);
-  }, [data]);
+  }, [frame]);
 
   return (
     <WidgetBase title="Steering Dynamics">

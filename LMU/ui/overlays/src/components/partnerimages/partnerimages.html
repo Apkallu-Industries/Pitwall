@@ -1,0 +1,11 @@
+<div class="advertisement">
+    <div class="left-image overlay-element">
+        <img ng-src="{{ $ctrl.leftAdImageSrc }}" alt="">
+    </div>
+    <div class="right-image overlay-element">
+        <img ng-src="{{ $ctrl.rightAdImageSrc }}"
+             ng-class="{ 'fade-out': $ctrl.fadeOutRightAd, 'fade-in': $ctrl.fadeInRightAd }"
+             alt=""
+        >
+    </div>
+</div>

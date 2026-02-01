@@ -2,9 +2,19 @@ import React, { useState, useEffect, useMemo } from 'react';
 import { LapHistoryList, SacredStream } from '@core/legend-engine';
 import { AiInsightFeed, DriverProgression } from '@core/session-intel';
 import { CathedralCore } from '@core/components/CathedralCore';
+import { SovereignHeader } from './components/SovereignHeader';
+import { SovereignLivePanel } from './components/SovereignLivePanel';
+import { SovereignFooter } from './components/SovereignFooter';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@core/components/ui/tabs";
+import { LayoutDashboard, Activity, Brain, History, Fingerprint } from 'lucide-react';
+import { useIracingTelemetry } from './hooks/useIracingTelemetry';
+import { IracingRelative } from './widgets/IracingRelative';
+import IRacingLiveDashboard from './widgets/IRacingLiveDashboard';
+import { LapStrip } from './widgets/LapStrip';
+import CornerAnalyticsPanel from './widgets/CornerAnalyticsPanel';
 
 /**
- * SovereignShell - iRacing Dedicated App Shell (Legend Engine)
+ * SovereignShell - iRacing Dedicated App Shell
  */
 export function SovereignShell() {
   const [activeTab, setActiveTab] = useState('legend');
@@ -13,6 +23,16 @@ export function SovereignShell() {
   // 🏎️ Sovereign Native Data Ingestion
   const { frame, session, state } = useIracingTelemetry();
 
+  // Defensive session wrapping to prevent crashes on data updates
+  const safeSession = useMemo(() => ({
+    ...session,
+    laps: Array.isArray(session?.laps) ? session.laps : [],
+    history: session?.history || null,
+    bestLap: session?.bestLap || null
+  }), [session]);
+  
+  const safeFrame = frame || {};
+
   // Apply Theme Variables
   useEffect(() => {
     document.documentElement.style.setProperty('--game-color', '#2563eb'); // iRacing Blue
@@ -20,7 +40,7 @@ export function SovereignShell() {
   }, []);
 
   return (
-    <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-game-color selection:text-white pb-16 overflow-x-hidden">
+    <div className="min-h-screen bg-black text-white flex flex-col font-sans selection:bg-game-color selection:text-white pb-20 overflow-x-hidden">
 
       {/* 🏛️ Sovereign Universal Header */}
       <SovereignHeader
@@ -39,65 +59,74 @@ export function SovereignShell() {
         compact={true}
       />
 
+      {/* ⏱️ Lap Timing Strip */}
+      <div className="w-full px-6 mt-4">
+        <LapStrip frame={frame} session={session} state={state} />
+      </div>
+
       {/* 🛰️ Main Application Workspace */}
-      <main className="flex-1 w-full max-w-[1700px] mx-auto p-6">
+      <main className="flex-1 w-full px-6 py-6">
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="bg-white/5 border border-white/10 p-1.5 mb-8 h-12 gap-1 rounded-2xl">
-            <TabsTrigger value="legend" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
+            <TabsTrigger value="legend" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 data-[state=active]:text-emerald-400 border border-transparent rounded-xl transition-all">
               <LayoutDashboard className="w-4 h-4" />
-              <span className="text-[10px] font-black uppercase tracking-widest">Legend Engine</span>
+              <span className="text-[10px] font-black uppercase tracking-widest">Session Overview</span>
             </TabsTrigger>
-            <TabsTrigger value="stream" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
+            <TabsTrigger value="stream" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 data-[state=active]:text-emerald-400 border border-transparent rounded-xl transition-all">
               <Activity className="w-4 h-4" />
-              <span className="text-[10px] font-black uppercase tracking-widest">Sacred Stream</span>
+              <span className="text-[10px] font-black uppercase tracking-widest">Live Data</span>
             </TabsTrigger>
-            <TabsTrigger value="predictions" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
+            <TabsTrigger value="predictions" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 data-[state=active]:text-emerald-400 border border-transparent rounded-xl transition-all">
               <Brain className="w-4 h-4" />
-              <span className="text-[10px] font-black uppercase tracking-widest">AI Predictions</span>
+              <span className="text-[10px] font-black uppercase tracking-widest">AI Insights</span>
             </TabsTrigger>
-            <TabsTrigger value="battle-log" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
+            <TabsTrigger value="battle-log" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 data-[state=active]:text-emerald-400 border border-transparent rounded-xl transition-all">
               <History className="w-4 h-4" />
-              <span className="text-[10px] font-black uppercase tracking-widest">Battle Log</span>
+              <span className="text-[10px] font-black uppercase tracking-widest">Session Log</span>
             </TabsTrigger>
-            <TabsTrigger value="core" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 border border-transparent rounded-xl transition-all">
+            <TabsTrigger value="core" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 data-[state=active]:text-emerald-400 border border-transparent rounded-xl transition-all">
               <Fingerprint className="w-4 h-4" />
-              <span className="text-[10px] font-black uppercase tracking-widest">Cathedral Core</span>
+              <span className="text-[10px] font-black uppercase tracking-widest">Data Core</span>
             </TabsTrigger>
           </TabsList>
 
           <TabsContent value="legend" className="mt-0 focus-visible:outline-none animate-in fade-in zoom-in-95 duration-500">
             <div className="grid grid-cols-12 gap-8">
               <div className="col-span-12 lg:col-span-7 space-y-6">
-                <DriverProgression driver={{ history: session.history, archetype: session.archetype }} />
+                <DriverProgression driver={{ history: safeSession.history, archetype: safeSession.archetype }} session={safeSession} />
                 <div className="flex items-center justify-between px-2">
                   <div className="flex items-center gap-2">
                     <LayoutDashboard className="w-5 h-5 text-game-color" />
                     <h3 className="text-sm font-black uppercase tracking-[0.4em] text-white/90">Session Intelligence</h3>
                   </div>
                 </div>
-                <LapHistoryList laps={session.laps} bestLap={session.bestLap} />
+                <LapHistoryList laps={safeSession.laps} bestLap={safeSession.bestLap} />
               </div>
-              <div className="col-span-12 lg:col-span-5">
-                <AiInsightFeed session={session} frame={frame} />
-                <IracingRelative telemetry={frame} className="mt-4" />
+              <div className="col-span-12 lg:col-span-5 space-y-6">
+                <CornerAnalyticsPanel />
+                <AiInsightFeed session={safeSession} frame={safeFrame} />
+                <IracingRelative telemetry={safeFrame} className="mt-4" />
               </div>
             </div>
           </TabsContent>
 
           <TabsContent value="stream" className="mt-0 focus-visible:outline-none">
-            <SacredStream frame={frame} state={state} />
+            <IRacingLiveDashboard frame={frame} session={safeSession} />
+            <div className="mt-8">
+              <SacredStream gameId={gameId} />
+            </div>
           </TabsContent>
 
           <TabsContent value="predictions" className="mt-0 focus-visible:outline-none">
-            <AiInsightFeed session={session} frame={frame} />
+            <AiInsightFeed session={safeSession} frame={safeFrame} />
           </TabsContent>
 
           <TabsContent value="battle-log" className="mt-0 focus-visible:outline-none">
-            <LapHistoryList laps={session.laps} bestLap={session.bestLap} />
+            <LapHistoryList laps={safeSession.laps} bestLap={safeSession.bestLap} />
           </TabsContent>
 
           <TabsContent value="core" className="mt-0 focus-visible:outline-none">
-            <CathedralCore state={state} session={session} />
+            <CathedralCore state={state} session={safeSession} />
           </TabsContent>
         </Tabs>
       </main>

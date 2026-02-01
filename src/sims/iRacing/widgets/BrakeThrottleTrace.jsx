@@ -3,10 +3,12 @@ import WidgetBase from './WidgetBase';
 
 /**
  * BrakeThrottleTrace – Visualizes pedal inputs for iRacing.
+ * Sacred Stream Compliant: Uses flat frame.{offset} access
  */
-export default function BrakeThrottleTrace({ data }) {
-  const throttle = (data?.throttle || 0) * 100;
-  const brake = (data?.brake || 0) * 100;
+export default function BrakeThrottleTrace({ frame }) {
+  // Sacred Stream: Flat access - throttle/brake already 0-100
+  const throttle = frame?.throttle || 0;
+  const brake = frame?.brake || 0;
 
   return (
     <WidgetBase title="Pedal Inputs">
@@ -18,7 +20,7 @@ export default function BrakeThrottleTrace({ data }) {
             <span className="text-emerald-500">{throttle.toFixed(0)}%</span>
           </div>
           <div className="h-4 bg-zinc-900 rounded border border-zinc-800 overflow-hidden">
-            <div 
+            <div
               className="h-full bg-emerald-500 transition-all duration-75"
               style={{ width: `${throttle}%` }}
             />
@@ -32,7 +34,7 @@ export default function BrakeThrottleTrace({ data }) {
             <span className="text-rose-500">{brake.toFixed(0)}%</span>
           </div>
           <div className="h-4 bg-zinc-900 rounded border border-zinc-800 overflow-hidden">
-            <div 
+            <div
               className="h-full bg-rose-500 transition-all duration-75"
               style={{ width: `${brake}%` }}
             />

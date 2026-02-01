@@ -1,5 +1,5 @@
 import { useEffect } from 'react';
-import { synthesizeWithElevenLabs, hasElevenLabsKey } from '../../lib/ttsClient';
+import { synthesizeWithElevenLabs, hasElevenLabsKey } from '@/lib/ttsClient';
 
 /**
  * ObserverAudioService
@@ -32,7 +32,8 @@ export default function ObserverAudioService() {
       if (hasElevenLabsKey()) {
         try {
           console.log('[ObserverAudio] Attempting ElevenLabs...');
-          const audioBlob = await synthesizeWithElevenLabs(text);
+          const voiceId = localStorage.getItem('tts_voice_id') || undefined;
+          const audioBlob = await synthesizeWithElevenLabs(text, voiceId);
           const audioUrl = URL.createObjectURL(audioBlob);
           const audio = new Audio(audioUrl);
 

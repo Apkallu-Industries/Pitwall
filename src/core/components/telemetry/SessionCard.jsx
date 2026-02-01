@@ -1,11 +1,11 @@
 import React from 'react';
-import { 
-    getGameIcon, 
-    getGameDisplayName, 
-    getTrackImage, 
-    getCarImage, 
+import {
+    getGameIcon,
+    getGameDisplayName,
+    getTrackImage,
+    getCarImage,
     getScoreColor
-} from '../../utils/assetResolver';
+} from '@/utils/assetResolver';
 
 // Helper for date formatting inside the component since we moved it from utils
 const formatDate = (dateObj) => {
@@ -40,7 +40,7 @@ const SessionCard = ({ sessionCard, onClick, compact = false }) => {
     const carImg = getCarImage(game, car);
 
     return (
-        <div 
+        <div
             className={`session-card ${compact ? 'compact' : ''}`}
             onClick={onClick}
             style={{
@@ -73,9 +73,9 @@ const SessionCard = ({ sessionCard, onClick, compact = false }) => {
         >
             {/* Header: Game Icon & Title */}
             <div style={{ display: 'flex', alignItems: 'center', gap: '12px' }}>
-                <img 
-                    src={gameIcon} 
-                    alt={game} 
+                <img
+                    src={gameIcon}
+                    alt={game}
                     style={{ width: '24px', height: '24px', objectFit: 'contain' }}
                 />
                 <div style={{ flex: 1 }}>
@@ -90,20 +90,20 @@ const SessionCard = ({ sessionCard, onClick, compact = false }) => {
 
             {/* Images: Track/Car Preview (Remote) */}
             {!compact && (
-                <div style={{ 
-                    display: 'flex', 
-                    gap: '12px', 
-                    height: '100px', 
-                    background: 'rgba(0,0,0,0.2)', 
+                <div style={{
+                    display: 'flex',
+                    gap: '12px',
+                    height: '100px',
+                    background: 'rgba(0,0,0,0.2)',
                     borderRadius: '8px',
                     padding: '8px',
                     justifyContent: 'center',
                     alignItems: 'center'
                 }}>
                     <div style={{ flex: 1, position: 'relative', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                        <img 
-                            src={trackImg} 
-                            alt={track} 
+                        <img
+                            src={trackImg}
+                            alt={track}
                             style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain', opacity: 0.8, filter: 'invert(1) brightness(2)' }}
                             onError={(e) => {
                                 e.target.src = 'https://raw.githubusercontent.com/SimHub/SimHub/master/Assets/Tracks/Generic/Map.png';
@@ -112,9 +112,9 @@ const SessionCard = ({ sessionCard, onClick, compact = false }) => {
                         <div style={{ position: 'absolute', bottom: 0, left: 4, fontSize: '9px', opacity: 0.4 }}>TRACK</div>
                     </div>
                     <div style={{ flex: 1, position: 'relative', height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center' }}>
-                        <img 
-                            src={carImg} 
-                            alt={car} 
+                        <img
+                            src={carImg}
+                            alt={car}
                             style={{ maxWidth: '100%', maxHeight: '100%', objectFit: 'contain' }}
                             onError={(e) => {
                                 e.target.src = 'https://raw.githubusercontent.com/SimHub/SimHub/master/Assets/Cars/Generic/Side.png';
@@ -128,7 +128,7 @@ const SessionCard = ({ sessionCard, onClick, compact = false }) => {
             {/* Details */}
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
                 <div style={{ fontSize: '14px', fontWeight: '500', color: '#ccc', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{car}</div>
-                
+
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-end', marginTop: '4px' }}>
                     <div>
                         <div style={{ fontSize: '11px', opacity: 0.5, textTransform: 'uppercase' }}>Best Lap</div>
@@ -142,9 +142,9 @@ const SessionCard = ({ sessionCard, onClick, compact = false }) => {
             </div>
 
             {/* Stats Footer */}
-            <div style={{ 
-                marginTop: 'auto', 
-                paddingTop: '12px', 
+            <div style={{
+                marginTop: 'auto',
+                paddingTop: '12px',
                 borderTop: '1px solid rgba(255,255,255,0.05)',
                 display: 'flex',
                 justifyContent: 'space-between',

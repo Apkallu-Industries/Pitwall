@@ -1,0 +1,64 @@
+/**
+ * Monza Corner Map (Autodromo Nazionale Monza)
+ * Reference: iRacing / Official Track Map
+ *
+ * NOTE: Percentages are approximate; calibration required based on lapDistPct from telemetry.
+ */
+
+/*
+  iRacing Monza usually:
+  0.0: Start/Finish
+  ~0.17: T1/T2 (Chicane) ? No, S/F is usually at 0.
+  
+  Let's re-verify percentages based on typical 5793m track.
+  Retifilo (T1/T2) is at end of main straight.
+  Wait, lapDistPct runs 0.0 -> 1.0.
+  0.0 is usually the start line.
+  T1 is shortly after Start.
+*/
+
+module.exports = [
+  // T1/T2: Variante del Rettifilo
+  { id: 'T1', name: 'Variante del Rettifilo (R)', startPct: 0.165, endPct: 0.175, type: 'chicane_entry' }, 
+  { id: 'T2', name: 'Variante del Rettifilo (L)', startPct: 0.175, endPct: 0.185, type: 'chicane_exit' },
+
+  // T3: Curva Grande
+  { id: 'T3', name: 'Curva Grande', startPct: 0.20, endPct: 0.26, type: 'sweeper' },
+
+  // T4/T5: Variante della Roggia
+  { id: 'T4', name: 'Variante della Roggia (R)', startPct: 0.38, endPct: 0.39, type: 'chicane_entry' },
+  { id: 'T5', name: 'Variante della Roggia (L)', startPct: 0.39, endPct: 0.40, type: 'chicane_exit' },
+
+  // T6/T7: Lesmo
+  { id: 'T6', name: 'Lesmo 1', startPct: 0.46, endPct: 0.48, type: 'corner' },
+  { id: 'T7', name: 'Lesmo 2', startPct: 0.53, endPct: 0.55, type: 'corner' },
+
+  // T8/T9/T10: Variante Ascari
+  { id: 'T8', name: 'Variante Ascari (L)', startPct: 0.72, endPct: 0.73, type: 'chicane_entry' },
+  { id: 'T9', name: 'Variante Ascari (R)', startPct: 0.73, endPct: 0.74, type: 'chicane_mid' },
+  { id: 'T10', name: 'Variante Ascari (L exit)', startPct: 0.74, endPct: 0.76, type: 'chicane_exit' },
+
+  // T11: Parabolica (Curva Alboreto)
+  { id: 'T11', name: 'Curva Alboreto (Parabolica)', startPct: 0.88, endPct: 0.94, type: 'long_corner' }
+];
+
+/*
+  NOTE: The UI panel (CornerAnalyticsPanel.jsx) has DIFFERENT Hardcoded percentages!
+  Panel says:
+    { id: 'T1', name: 'Variante del Rettifilo (R)', startPct: 0.98, endPct: 0.02, wrap: true },
+  
+  This implies the start line is AFTER T1? Or the lap starts before T1?
+  Usually start/finish is on the main straight.
+  T1 is at the END of the main straight.
+  
+  If lapDistPct 0.0 is the start line (on straight):
+  T1 is at ~1km mark?
+  Monza is 5.8km.
+  
+  If the UI says T1 is at 0.98 -> 0.02, that means the Start/Finish line is practically inside T1?
+  Or the UI map is wrong?
+  
+  Let's trust the Config File (if it exists) or fix it to match reality.
+  If the file doesn't exist, I need to create it or read it.
+  I used create_file here as a placeholder to show what I'm thinking, but I should READ it first.
+*/

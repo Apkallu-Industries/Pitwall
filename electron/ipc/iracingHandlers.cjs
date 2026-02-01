@@ -46,7 +46,7 @@ function registerIRacingHandlers() {
   ipcMain.handle(IPC_CHANNELS.IRACING_LOGIN_OAUTH, async () => {
     // 1. Attempt Initialize OAuth (checks for valid Client ID)
     const authResult = iracingManager.startOAuthLogin();
-    
+
     if (authResult.success) {
       console.log('[IRacing] Client ID configured. Starting Official OAuth Flow...');
       return new Promise((resolve) => {
@@ -62,9 +62,9 @@ function registerIRacingHandlers() {
             contextIsolation: true
           }
         });
-        
+
         loginWindow.loadURL(authResult.authUrl);
-        
+
         const checkInterval = setInterval(() => {
           if (iracingManager.isLoggedIn()) {
             clearInterval(checkInterval);
@@ -73,11 +73,11 @@ function registerIRacingHandlers() {
             notifyBackendOfDriverContext();
           }
         }, 1000);
-        
+
         loginWindow.on('closed', () => {
           clearInterval(checkInterval);
           if (!iracingManager.isLoggedIn()) {
-             resolve({ success: false, error: 'Authentication window closed without success.' });
+            resolve({ success: false, error: 'Authentication window closed without success.' });
           }
         });
       });
@@ -91,8 +91,8 @@ function registerIRacingHandlers() {
   // Get current profile
   ipcMain.handle(IPC_CHANNELS.IRACING_GET_PROFILE, async () => {
     const profile = iracingManager.getProfile();
-    return { 
-      success: !!profile, 
+    return {
+      success: !!profile,
       user: profile,
       isLoggedIn: iracingManager.isLoggedIn()
     };
@@ -106,8 +106,8 @@ function registerIRacingHandlers() {
 
   // Get current configuration (Client ID)
   ipcMain.handle(IPC_CHANNELS.IRACING_GET_CONFIG, async () => {
-    return { 
-      success: true, 
+    return {
+      success: true,
       config: {
         clientId: iracingManager.config.clientId
       }
@@ -117,7 +117,36 @@ function registerIRacingHandlers() {
   // Configure OAuth client
   ipcMain.handle(IPC_CHANNELS.IRACING_CONFIGURE, async (_event, config) => {
     iracingManager.configure(config);
+
+    // Persist to global.json for sovereignty
+    try {
+      const fs = require('fs');
+      const path = require('path');
+      const configPath = path.join(process.cwd(), 'configs', 'global.json');
+
+      let globalConfig = {};
+      if (fs.existsSync(configPath)) {
+        globalConfig = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+      }
+
+      if (!globalConfig.auth) globalConfig.auth = {};
+      globalConfig.auth.iracingClientId = config.clientId;
+
+      fs.writeFileSync(configPath, JSON.stringify(globalConfig, null, 2));
+      console.log('[IRacingHandlers] ⚙️ iRacing Client ID persisted to global.json');
+    } catch (err) {
+      console.warn('[IRacingHandlers] Failed to persist config:', err.message);
+    }
+
     return { success: true };
+  });
+
+  ipcMain.handle('iracing:getCareerStats', async () => {
+    return await iracingManager.fetchCareerStats();
+  });
+
+  ipcMain.handle('iracing:getMemberSummary', async () => {
+    return await iracingManager.fetchMemberSummary();
   });
 
   // ==========================================

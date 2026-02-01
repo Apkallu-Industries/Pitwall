@@ -12,16 +12,16 @@ module.exports = {
     // Packet Types
     PacketType: parser.UDPPacketType,
     SessionState: parser.UDPRaceSessionState,
-    
+
     // Decoding functions
     decodeRaceInfo: parser.decodeRaceInfo,
     decodeParticipant: parser.decodeParticipant,
     decodeTelemetry: parser.decodeTelemetryPacket,
-    
+
     // Constants
     PORTS: {
         GAME: 7576,
         SIMHUB: 7573
     },
-    MULTICAST: '224.0.0.150'
+    MULTICAST: '127.0.0.1'
 };

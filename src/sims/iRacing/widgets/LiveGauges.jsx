@@ -3,6 +3,8 @@
  * 
  * Displays speed, RPM, gear, and pedal inputs from live telemetry.
  * Designed to be lightweight and update at 30Hz.
+ * 
+ * Sacred Stream Compliant: Uses flat frame.{offset} access
  */
 
 import React from 'react';
@@ -17,9 +19,12 @@ export function LiveGauges({ frame, state }) {
     );
   }
 
-  const { speedKph = 0, rpm = 0, gear = 0 } = frame.carState;
-  const throttle = frame.signals.throttle.pedal;
-  const brake = frame.signals.brake.pedal;
+  // Sacred Stream: Flat access only
+  const speed = frame.speed || 0;
+  const rpm = frame.rpm || 0;
+  const gear = frame.gear || 0;
+  const throttle = frame.throttle || 0;
+  const brake = frame.brake || 0;
 
   // Gear display
   const gearDisplay = gear === -1 ? 'R' : gear === 0 ? 'N' : gear;
@@ -30,7 +35,7 @@ export function LiveGauges({ frame, state }) {
       <div className="flex items-center gap-2">
         <GaugeIcon className="w-4 h-4 text-amber-400" />
         <span className="text-xl font-bold text-amber-400 font-mono w-12 text-right">
-          {Math.round(speedKph)}
+          {Math.round(speed)}
         </span>
         <span className="text-xs text-white/60 uppercase font-bold tracking-tighter">km/h</span>
       </div>
@@ -72,3 +77,4 @@ export function LiveGauges({ frame, state }) {
 }
 
 export default LiveGauges;
+

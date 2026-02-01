@@ -38,6 +38,10 @@ function setDriverContext(data = {}) {
 
 /**
  * Add a message to the coaching queue
+ * Priority: 'urgent' > 'high' > 'normal'
+ * - urgent: Safety/critical (not used yet)
+ * - high: Rally co-pilot pacenotes (must be spoken before corner entry)
+ * - normal: Post-corner coaching feedback
  */
 function queueCoaching(text, priority = 'normal') {
     if (!isEnabled || !apiKey || !text) {
@@ -50,11 +54,10 @@ function queueCoaching(text, priority = 'normal') {
 
     voiceQueue.push({ text, priority, addedAt: Date.now() });
     
-    // Sort by priority (urgent first)
+    // Sort by priority: urgent > high > normal
+    const priorityOrder = { urgent: 0, high: 1, normal: 2 };
     voiceQueue.sort((a, b) => {
-        if (a.priority === 'urgent' && b.priority !== 'urgent') return -1;
-        if (a.priority !== 'urgent' && b.priority === 'urgent') return 1;
-        return 0;
+        return (priorityOrder[a.priority] || 2) - (priorityOrder[b.priority] || 2);
     });
 
     processQueue();

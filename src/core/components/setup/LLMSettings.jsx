@@ -15,6 +15,7 @@ const DEFAULT_ENDPOINTS = {
 };
 
 const LMSTUDIO_MODELS = [
+  'liquid/lfm2.5-1.2b',
   'tinyllama-1.1b-chat-v1.0',
   'tinyllama-1.1b-chat-v0.6',
   'qwen3-4b-instruct-2507-minimax-m2-distill',

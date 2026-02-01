@@ -25,6 +25,13 @@ const trainingPlanGenerator = require('./TrainingPlanGenerator.cjs');
 const historicalArchiver = require('./HistoricalArchiver.cjs');
 const EventEmitter = require('events');
 const backendEmitter = require('./backendEmitter.cjs');
+const legendEngine = require('./LegendEngine.cjs');
+const cornerPerformanceService = require('./CornerPerformanceService.cjs');
+const weatherAdvisoryService = require('./WeatherAdvisoryService.cjs');
+const gripModelService = require('./GripModelService.cjs');
+const CornerAnalyzer = require('./CornerAnalyzer.cjs');
+const { emitCornerDiagnostics } = require('./CornerDiagnostics.cjs');
+const outlapCoachService = require('./OutlapCoachService.cjs');
 
 // Max laps to keep in ring buffer
 const MAX_LAP_HISTORY = 10;
@@ -40,7 +47,9 @@ class SessionEngine extends EventEmitter {
     this._currentSessionId = null;
     this._currentLapFrames = []; // Buffer for the current lap
     this._lastProcessedSector = undefined;
-    this._currentLapSectors = [];
+    this._currentLapSectors = [0, 0, 0];
+    this._sectorSplitTimes = [0, 0]; // Fallback splits using lapDistPct thresholds
+    this._lastLapTimeSeen = null;
     this.observerActive = false; // "Silent Observer" state link
     this._initialized = false; // Prevent false state transitions on first frame
 
@@ -56,15 +65,72 @@ class SessionEngine extends EventEmitter {
     this.FRAME_EMIT_RATE = 33;    // ~30Hz for live gauges
     this.CONTEXT_EMIT_RATE = 200; // 5Hz for session context
 
+    // Session-to-Score Pipeline: Idle detection
+    this._lastTelemetryTime = 0;
+    this._idleCheckInterval = null;
+    this._sessionScoreSaved = false;
+    this.IDLE_THRESHOLD_MS = 30000; // 30 seconds of no telemetry = session end
+
+    // Corner intelligence (per track map)
+    this._cornerBests = {};
+
     // 🧠 Racing Intelligence (Heuristics)
     this.heuristics = require('./cathedral_heuristics.json');
 
     console.log('[SessionEngine] Initialized');
 
+    // Gen 3: Sovereign Corner Performance
+    cornerPerformanceService.on('corner_performance', async (data) => {
+      console.log(`[SessionEngine] 🏎️  Corner Scored: ${data.cornerId} | Score: ${data.score.overall}`);
+
+      // Emit to UI/Backend
+      this.emit('corner:performance', data);
+      backendEmitter.emit('corner:performance', data);
+
+      // Persist to Cathedral
+      try {
+        const col = await persistenceService.getCollection('cathedral_corner_performance');
+        if (col) {
+          // Add driverId/sessionId context if missing from service event
+          const enriched = {
+            ...data,
+            driverId: IRacingSessionContext.driver.driverId,
+            sessionId: this._currentSessionId,
+            createdAt: new Date()
+          };
+          await col.insertOne(enriched);
+        }
+      } catch (e) {
+        console.warn('[SessionEngine] Failed to persist corner score:', e.message);
+      }
+
+      // Gen 5: Update Grip Model
+      gripModelService.processCorner(data);
+    });
+
     // Gen 2: Listen for playbook matches to update context
     backendEmitter.on('analysis:playbookMatched', (playbook) => {
       const ctx = IRacingSessionContext;
       ctx.driver.playbook = playbook;
+    });
+
+    // Gen 4: Weather Advisory
+    weatherAdvisoryService.on('weather:condition_change', (weather) => {
+      // Update Context
+      IRacingSessionContext.session.weather = weather;
+      // Emit
+      this.emit('weather:update', weather);
+      backendEmitter.emit('weather:update', weather);
+      console.log(`[SessionEngine] ☁️ Weather Update: Air ${weather.airTemp.toFixed(1)}°C | Track ${weather.trackTemp.toFixed(1)}°C`);
+
+      // Gen 5: Update Grip Model
+      gripModelService.updateWeather(weather);
+    });
+
+    // Gen 6: Listen for Grip Updates
+    gripModelService.on('grip:global_update', (grip) => {
+      IRacingSessionContext.session.grip = grip;
+      backendEmitter.emit('session:grip_update', grip);
     });
 
     // Phase 12: Load hardware identity into context
@@ -82,6 +148,7 @@ class SessionEngine extends EventEmitter {
         confidence: profile.confidence
       };
       console.log(`[SessionEngine] 🔱 Rig Profile Loaded: ${profile.rank} (Gear Tier ${profile.gearTier})`);
+      this.emit('rig:profile', profile);
     } catch (e) {
       console.error('[SessionEngine] Error finalizing skill profile:', e.message);
     }
@@ -129,6 +196,11 @@ class SessionEngine extends EventEmitter {
   updateFromTelemetry(frame, hardwareOverlay = null) {
     if (!frame) return;
 
+    // Verbose debug for ingress troubleshooting
+    if (Math.random() < 0.01) { // Log 1% of frames to keep logs readable
+      console.log(`[SessionEngine] Ingress: ${frame.source} | lap: ${frame.position?.lap} | pct: ${frame.position?.lapDistPct?.toFixed(2)} | speed: ${frame.carState?.speedKph}kph`);
+    }
+
     const now = Date.now();
     const ctx = IRacingSessionContext;
 
@@ -173,15 +245,42 @@ class SessionEngine extends EventEmitter {
     }
 
     // --- UPDATE SESSION LABELS (Cathedral Standard) ---
+    // Guard: Only update if the frame actually contains valid identifiers
     if (frame.session) {
-      ctx.session.trackName = frame.session.trackName || ctx.session.trackName;
-      ctx.session.carName = frame.session.carName || ctx.session.carName;
+      const incomingTrack = frame.session.trackName || frame.session.TrackName;
+      const incomingCar = frame.session.carName || frame.session.CarName || frame.session.vehicleName;
+
+      if (incomingTrack && incomingTrack !== 'Unknown') {
+        const previousTrack = ctx.session.trackName;
+        ctx.session.trackName = incomingTrack;
+        
+        // Emit track change event for RealTimeCoach rally co-pilot
+        if (incomingTrack !== previousTrack) {
+          const trackId = this._normalizeTrackId(incomingTrack);
+          backendEmitter.emit('session:track_changed', { 
+            trackName: incomingTrack, 
+            trackId,
+            previousTrack 
+          });
+          console.log(`[SessionEngine] Track changed: ${previousTrack || 'none'} → ${incomingTrack} (id: ${trackId})`);
+        }
+      }
+      if (incomingCar && incomingCar !== 'Unknown') {
+        ctx.session.carName = incomingCar;
+      }
+
       ctx.driver.driverId = frame.session.driverId || ctx.driver.driverId;
       ctx.driver.name = frame.session.driverName || ctx.driver.name;
     }
 
     // Buffer frame for analysis
     this._currentLapFrames.push(frame);
+    
+    // Periodic diagnostic: Log frame buffer status every ~500 frames
+    if (this._currentLapFrames.length % 500 === 0) {
+      const sampleFrame = this._currentLapFrames[this._currentLapFrames.length - 1];
+      console.log(`[SessionEngine] 📊 Frame buffer: ${this._currentLapFrames.length} frames | lap=${ctx.lap.currentLap} | lapDistPct=${(ctx.live.lapDistPct || 0).toFixed(3)} | track="${ctx.session.trackName}" | speedKph=${sampleFrame?.carState?.speedKph || 0}`);
+    }
 
     // --- UPDATE LIVE TELEMETRY ---
     this._updateLive(frame, ctx);
@@ -199,12 +298,40 @@ class SessionEngine extends EventEmitter {
     // --- UPDATE METADATA ---
     ctx.meta.lastUpdated = now;
 
-    // --- FFB ANALYSIS ---
-    this._analyzeFFB(frame, ctx);
+    // --- EMOTIONAL ANALYSIS (Legend Engine) ---
+    legendEngine.processFrame(frame, ctx);
+    ctx.driver.emotion = legendEngine.getState();
+
+    // --- CORNER PERFORMANCE (Sovereign) ---
+    // Only process if we have valid track/lap data
+    if (ctx.session.trackName && ctx.lap.currentLap > 0) {
+      cornerPerformanceService.processFrame(frame, ctx.session.trackName, ctx.lap.currentLap);
+    }
+
+    // --- OUT-LAP COACHING (Track Whisper) ---
+    // Process frame for tire temp monitoring and coaching prompts
+    outlapCoachService.processFrame(frame, ctx);
+
+    // --- WEATHER ADVISORY (Sovereign) ---
+    weatherAdvisoryService.processFrame(frame);
 
     // --- EMIT THROTTLED EVENTS ---
     this._emitThrottledFrame(now);
     this._emitThrottledContext(now);
+
+    // --- SESSION-TO-SCORE PIPELINE: Update telemetry timestamp ---
+    this._lastTelemetryTime = now;
+    this._sessionScoreSaved = false; // Reset flag when receiving telemetry
+
+    // Start idle check interval if not already running
+    if (!this._idleCheckInterval) {
+      this._idleCheckInterval = setInterval(() => {
+        const idleTime = Date.now() - this._lastTelemetryTime;
+        if (idleTime >= this.IDLE_THRESHOLD_MS && !this._sessionScoreSaved) {
+          this._onSessionEnd();
+        }
+      }, 5000); // Check every 5 seconds
+    }
   }
 
   /**
@@ -268,31 +395,72 @@ class SessionEngine extends EventEmitter {
   }
 
   /**
-   * Update session info from YAML parse
-   * Called when iRacing session info changes (new session, car/track change)
+   * Update session info from YAML parse or REST poll
+   * Called when session info changes (new session, car/track change)
    */
   updateSessionInfo(sessionInfo) {
     if (!sessionInfo) return;
-
     const ctx = IRacingSessionContext;
-    const newSessionId = sessionInfo.SessionID || sessionInfo.SubSessionID || `${Date.now()}`;
+    console.log(`[SessionEngine] 📡 Incoming Session Update: track=${sessionInfo.trackName}, car=${sessionInfo.carName}`);
+    
+    // Generate stable session ID - avoid Date.now() fallback which causes spurious resets
+    let newSessionId = sessionInfo.SessionID || sessionInfo.SubSessionID || sessionInfo.sessionId;
+    
+    // If no proper session ID, create a stable one from track+car+sessionType
+    // This prevents constant session resets during iRacing TEST mode
+    if (!newSessionId || newSessionId === 'Unknown' || newSessionId === 0) {
+      const track = (sessionInfo.trackName || 'unknown').toLowerCase().replace(/\s+/g, '_');
+      const car = (sessionInfo.carName || 'unknown').toLowerCase().replace(/\s+/g, '_').slice(0, 20);
+      const type = (sessionInfo.sessionType || 'test').toLowerCase();
+      newSessionId = `ir_${track}_${car}_${type}`;
+      // Only log once per unique generated ID
+      if (this._lastGeneratedSessionId !== newSessionId) {
+        console.log(`[SessionEngine] Generated stable session ID: ${newSessionId}`);
+        this._lastGeneratedSessionId = newSessionId;
+      }
+    }
 
-    // Detect session change
+    // 🏷️ APPLY SESSION PREFIXES (Cathedral Standard)
+    // Differentiate session sources in MongoDB based on unique signatures
+    if (sessionInfo.WeekendInfo || sessionInfo.DriverInfo) {
+      // iRacing Signature detected
+      if (!newSessionId.toString().startsWith('ir_')) {
+        newSessionId = `ir_${newSessionId}`;
+      }
+    } else if (sessionInfo.game === 'lmu' || (sessionInfo.trackName && !sessionInfo.WeekendInfo)) {
+      // LMU/RF2 Signature (often already has string IDs, but ensure prefix if needed)
+      // LMU actually often sends 'Practice' or descriptive strings, so we might generate a hash or use what's there.
+      // For now, only iRacing was requested explicitly.
+    }
+
+    // Detect session change (only when actually changing to different track/car/type)
     if (this._currentSessionId && this._currentSessionId !== newSessionId) {
       this._onSessionChange(newSessionId, ctx);
     }
     this._currentSessionId = newSessionId;
 
-    // Phase 13: Reset FFB monitor on session change
+    // Reset FFB monitor on session change
     ffbMonitor.reset();
 
-    // Update session block (support both uppercase and lowercase field names)
+    // Update session block (robust casing & normalization)
     ctx.session.sessionId = newSessionId;
     ctx.session.trackId = sessionInfo.TrackID || sessionInfo.trackId || ctx.session.trackId;
-    ctx.session.trackName = sessionInfo.TrackName || sessionInfo.trackName || ctx.session.trackName;
+
+    // Track Name normalization (LMU/rF2 specific)
+    const rawTrackName = sessionInfo.TrackName || sessionInfo.trackName || sessionInfo.fullTrackName;
+    if (rawTrackName && rawTrackName !== 'Unknown') {
+      ctx.session.trackName = rawTrackName;
+    }
+
     ctx.session.trackLength = sessionInfo.TrackLength || sessionInfo.trackLength || ctx.session.trackLength;
     ctx.session.carId = sessionInfo.CarID || sessionInfo.carId || ctx.session.carId;
-    ctx.session.carName = sessionInfo.CarName || sessionInfo.carName || ctx.session.carName;
+
+    // Car Name normalization
+    const rawCarName = sessionInfo.CarName || sessionInfo.carName || sessionInfo.vehicleName;
+    if (rawCarName && rawCarName !== 'Unknown') {
+      ctx.session.carName = rawCarName;
+    }
+
     ctx.session.carClass = sessionInfo.CarClassShortName || sessionInfo.carClass || ctx.session.carClass;
     ctx.session.sessionType = sessionInfo.SessionType || sessionInfo.sessionType || ctx.session.sessionType;
 
@@ -303,7 +471,51 @@ class SessionEngine extends EventEmitter {
     }
 
     this.emit('session:info', { sessionId: newSessionId, sessionInfo });
-    console.log(`[SessionEngine] Session: ${ctx.session.trackName} | ${ctx.session.carName}`);
+    console.log(`[SessionEngine] 🏺 Session Intelligence: ${ctx.session.trackName || 'Standalone'} | ${ctx.session.carName || 'Unlabeled Car'}`);
+
+    // --- GEN 2: HISTORICAL AWARENESS ---
+    // If we have a track and car, try to load our historical bests for reference
+    if (ctx.session.trackName && ctx.session.carName) {
+      this._loadHistoricalBenchmarks(ctx);
+    }
+
+    // Synchronize UI immediately on metadata change
+    this._emitThrottledContext(Date.now());
+  }
+
+  async _loadHistoricalBenchmarks(ctx) {
+    try {
+      let driverId = ctx.driver.driverId?.toString();
+      if (!driverId) return;
+
+      // 🟥 CATHEDRAL PROTOCOL: iRacing sessions MUST use 'ir_' prefix for driver persistence
+      if (ctx.session.source === 'iracing' && !driverId.startsWith('ir_')) {
+        driverId = `ir_${driverId}`;
+      }
+
+      console.log(`[SessionEngine] 🔍 Looking for historical benchmarks: ${ctx.session.trackName} | ${ctx.session.carName} for ${driverId}`);
+      const personalBest = await persistenceService.getBestLap(driverId, ctx.session.trackName, ctx.session.carName);
+
+      if (personalBest) {
+        console.log(`[SessionEngine] 🏆 Historical Benchmark Found: ${personalBest.lapTimeMs}ms (Lap ${personalBest.lapNumber})`);
+
+        // Populate context with historical benchmark (UI will pick this up as Session Best until beaten)
+        ctx.lap.bestLap = {
+          lapNumber: personalBest.lapNumber,
+          lapTime: personalBest.lapTimeMs,
+          lapTimeSeconds: personalBest.lapTimeMs / 1000,
+          isHistorical: true
+        };
+
+        if (personalBest.sectors) {
+          ctx.lap.bestSectors = personalBest.sectors;
+        }
+
+        this._emitThrottledContext(Date.now());
+      }
+    } catch (e) {
+      console.warn('[SessionEngine] Failed to load historical benchmarks:', e.message);
+    }
   }
 
   _analyzeFFB(frame, ctx) {
@@ -332,12 +544,12 @@ class SessionEngine extends EventEmitter {
     if (custId) {
       console.log(`[SessionEngine] Loading historical profile for ${custId}...`);
       const historicalProfile = await persistenceService.getProfile(custId.toString());
-      if (historicalProfile) {
+      if (historicalProfile && historicalProfile.stats) {
         ctx.driver.history = {
-          avgOverallScore: Math.round(historicalProfile.stats.avgOverallScore),
-          bestOverallScore: Math.round(historicalProfile.stats.bestOverallScore),
-          totalLaps: historicalProfile.stats.totalLaps,
-          archetype: historicalProfile.style.archetype
+          avgOverallScore: Math.round(historicalProfile.stats.avgOverallScore || 0),
+          bestOverallScore: Math.round(historicalProfile.stats.bestOverallScore || 0),
+          totalLaps: historicalProfile.stats.totalLaps || 0,
+          archetype: (historicalProfile.style && historicalProfile.style.archetype) || 'unknown'
         };
         console.log(`[SessionEngine] Loaded ${historicalProfile.stats.totalLaps} laps of memory for ${ctx.driver.name}.`);
       }
@@ -415,6 +627,42 @@ class SessionEngine extends EventEmitter {
   // PRIVATE METHODS
   // ================================================
 
+  /**
+   * Normalize track name to a file-safe ID for corner map loading
+   * "Autodromo Nazionale Monza" → "monza"
+   * "Circuit de Spa-Francorchamps" → "spa"
+   */
+  _normalizeTrackId(trackName) {
+    if (!trackName) return 'unknown';
+    
+    const name = trackName.toLowerCase();
+    
+    // Known track mappings
+    if (name.includes('monza')) return 'monza';
+    if (name.includes('spa')) return 'spa';
+    if (name.includes('nurburgring') || name.includes('nürburgring')) return 'nurburgring';
+    if (name.includes('silverstone')) return 'silverstone';
+    if (name.includes('barcelona') || name.includes('catalunya')) return 'barcelona';
+    if (name.includes('imola')) return 'imola';
+    if (name.includes('brands hatch')) return 'brands_hatch';
+    if (name.includes('zandvoort')) return 'zandvoort';
+    if (name.includes('hungaroring')) return 'hungaroring';
+    if (name.includes('paul ricard')) return 'paul_ricard';
+    if (name.includes('suzuka')) return 'suzuka';
+    if (name.includes('laguna seca')) return 'laguna_seca';
+    if (name.includes('watkins glen')) return 'watkins_glen';
+    if (name.includes('road america')) return 'road_america';
+    if (name.includes('mount panorama') || name.includes('bathurst')) return 'bathurst';
+    if (name.includes('kyalami')) return 'kyalami';
+    if (name.includes('misano')) return 'misano';
+    if (name.includes('donington')) return 'donington';
+    if (name.includes('oulton park')) return 'oulton_park';
+    if (name.includes('snetterton')) return 'snetterton';
+    
+    // Fallback: sanitize the name
+    return name.replace(/[^a-z0-9]/g, '_').replace(/_+/g, '_').replace(/^_|_$/g, '');
+  }
+
   _updateLive(frame, ctx) {
     const car = frame.carState || {};
     const pos = frame.position || {};
@@ -423,9 +671,9 @@ class SessionEngine extends EventEmitter {
     ctx.live.speed = car.speedKph || 0;
     ctx.live.gear = car.gear || 0;
     ctx.live.rpm = car.rpm || 0;
-    ctx.live.throttle = car.throttle || 0;
-    ctx.live.brake = car.brake || 0;
-    ctx.live.clutch = car.clutch || 0;
+    ctx.live.throttle = (car.throttle || 0) * 100;
+    ctx.live.brake = (car.brake || 0) * 100;
+    ctx.live.clutch = (car.clutch || 0) * 100;
     ctx.live.steering = car.steeringAngle || 0;
     ctx.live.lapDistPct = pos.lapDistPct || 0;
     const wasInPits = ctx.live.inPits;
@@ -433,6 +681,11 @@ class SessionEngine extends EventEmitter {
     ctx.live.inPits = flags.isInPit ?? false;
     ctx.live.isReplay = flags.isReplay ?? false;
     ctx.signals = frame.signals || {};
+
+    // Track if this lap started from pit exit (for outlap detection)
+    if (!this._pitExitDetected) {
+      this._pitExitDetected = false;
+    }
 
     // --- GEN 2: OBSERVER LINK ---
 
@@ -445,7 +698,8 @@ class SessionEngine extends EventEmitter {
     // Detect Pit Exit (Transition from true -> false)
     if (wasInPits && !ctx.live.inPits) {
       this.observerActive = true;
-      console.log('[SessionEngine] 👁️ Observer Link Established (Pit Exit)');
+      this._pitExitDetected = true; // Mark that we exited pits (for outlap detection)
+      console.log('[SessionEngine] 👁️ Observer Link Established (Pit Exit) - Next lap marked as Outlap');
       // 🔇 Emit event for VoiceCoach to handle (not direct voice:speak to avoid duplicates)
       backendEmitter.emit('observer:link-established', {
         message: "I'll keep an eye on the telemetry, you focus on getting us clean data."
@@ -475,19 +729,30 @@ class SessionEngine extends EventEmitter {
     }
 
     // Gen 2 Phase 10: Racecraft Context Tracking
-    if (frame.racecraft && frame.racecraft.combat.inTraffic) {
+    if (frame.racecraft && frame.racecraft.combat && frame.racecraft.combat.inTraffic) {
       ctx.lap.combatBuffer.push(frame);
     }
   }
 
   _detectLapCompletion(frame, ctx, now) {
     const pos = frame.position || {};
-    const newLapNum = pos.lap;
+    // Fallback to unified 'sample.laps' if 'position.lap' is missing (Standard Schema Compliance)
+    const newLapNum = (pos.lap !== undefined) ? pos.lap : frame.sample?.laps;
 
     if (typeof newLapNum !== 'number') return;
 
     // Update current lap info
     ctx.lap.currentLap = newLapNum;
+
+    // Debug: Log first lap detection after reset
+    if (this._previousLapNum === null && newLapNum > 0) {
+      console.log(`[SessionEngine] 🏁 FIRST LAP DETECTED after reset: Lap ${newLapNum} | frames in buffer: ${this._currentLapFrames.length} | lastLapTime: ${frame.timing?.lastLapTime || 'none'}`);
+    }
+
+    // Debug: Log lap transition detection
+    if (this._previousLapNum !== null && newLapNum !== this._previousLapNum) {
+      console.log(`[SessionEngine] 🔍 LAP TRANSITION DETECTED: ${this._previousLapNum} → ${newLapNum} | lastLapTime: ${frame.timing?.lastLapTime} | flags.onTrack: ${frame.flags?.onTrack}`);
+    }
 
     // Get current lap time from iRacing
     if (frame.timing && typeof frame.timing.currentLapTime === 'number') {
@@ -496,10 +761,44 @@ class SessionEngine extends EventEmitter {
 
     // Detect lap completion: lap number increased
     if (this._previousLapNum !== null && newLapNum > this._previousLapNum) {
-      // Additional check: make sure laps are sequential (handle race restarts)
+      // Sequential lap completion (normal case)
       if (newLapNum === this._previousLapNum + 1) {
         this._onLapComplete(this._previousLapNum, frame, ctx, now);
+      } else {
+        // Non-sequential jump (session restart, teleport, etc.) - log but don't trigger false lap complete
+        console.log(`[SessionEngine] ⚠️ Non-sequential lap jump: ${this._previousLapNum} → ${newLapNum} (skipped)`);
       }
+    }
+    
+    // Secondary detection: lastLapTime changes (works even after reset)
+    if (frame.timing && typeof frame.timing.lastLapTime === 'number' && frame.timing.lastLapTime > 0) {
+      if (this._lastLapTimeSeen === null) {
+        // First observation - just store it, don't trigger lap complete yet
+        this._lastLapTimeSeen = frame.timing.lastLapTime;
+        console.log(`[SessionEngine] 📊 First lastLapTime observed: ${frame.timing.lastLapTime.toFixed(3)}s (lap ${newLapNum})`);
+      } else if (Math.abs(this._lastLapTimeSeen - frame.timing.lastLapTime) > 0.001) {
+        // lastLapTime changed - a lap was completed!
+        // Only trigger if we didn't already trigger via the primary method this frame
+        const alreadyTriggered = (this._previousLapNum !== null && newLapNum === this._previousLapNum + 1);
+        if (!alreadyTriggered) {
+          const lapNumber = (typeof newLapNum === 'number' && newLapNum > 0)
+            ? newLapNum - 1
+            : (this._previousLapNum !== null ? this._previousLapNum : 0);
+          console.log(`[SessionEngine] 🔄 Lap detected via lastLapTime change: ${this._lastLapTimeSeen.toFixed(3)}s → ${frame.timing.lastLapTime.toFixed(3)}s (lap ${lapNumber})`);
+          this._onLapComplete(lapNumber, frame, ctx, now);
+        }
+        this._lastLapTimeSeen = frame.timing.lastLapTime;
+      }
+    }
+
+    // Initialize lap timing and sector splits at the start of a new lap
+    if (this._previousLapNum === null || newLapNum !== this._previousLapNum) {
+      if (typeof frame.timestampSim === 'number') {
+        this._lapStartTime = frame.timestampSim;
+      }
+      this._sectorSplitTimes = [0, 0];
+      this._currentLapSectors = [0, 0, 0];
+      ctx.lap.currentSectors = [...this._currentLapSectors];
     }
 
     this._previousLapNum = newLapNum;
@@ -510,7 +809,67 @@ class SessionEngine extends EventEmitter {
     const timing = frame.timing || {};
     const signals = frame.signals || {};
 
-    // Some sims use frame.timing.currentSector (0-indexed), others frame.signals.sector
+    // iRacing-specific: Use cumulative sector times from frame offsets
+    // sector_1, sector_2, sector_3 are cumulative (S1 time, S1+S2 time, S1+S2+S3 time)
+    // Only use this branch if we have MEANINGFUL sector values (not just defined as 0)
+    const s1_cumulative = (frame.sector_1 || 0) * 1000; // Convert to ms
+    const s2_cumulative = (frame.sector_2 || 0) * 1000;
+    const s3_cumulative = (frame.sector_3 || 0) * 1000; // This is full lap time
+    const hasValidSectorData = s1_cumulative > 0 && s2_cumulative > 0;
+
+    if (hasValidSectorData) {
+      // Calculate individual sector splits
+      if (s1_cumulative > 0 && this._currentLapSectors[0] === 0) {
+        this._currentLapSectors[0] = s1_cumulative;
+        console.log(`[SessionEngine] Sector 1 Complete: ${(s1_cumulative / 1000).toFixed(3)}s`);
+      }
+      if (s2_cumulative > s1_cumulative && this._currentLapSectors[1] === 0) {
+        this._currentLapSectors[1] = s2_cumulative - s1_cumulative;
+        console.log(`[SessionEngine] Sector 2 Complete: ${((s2_cumulative - s1_cumulative) / 1000).toFixed(3)}s`);
+      }
+      if (s3_cumulative > s2_cumulative && this._currentLapSectors[2] === 0) {
+        this._currentLapSectors[2] = s3_cumulative - s2_cumulative;
+        console.log(`[SessionEngine] Sector 3 Complete: ${((s3_cumulative - s2_cumulative) / 1000).toFixed(3)}s`);
+      }
+      ctx.lap.currentSectors = [...this._currentLapSectors];
+      return; // Skip generic sector detection when we have valid cumulative sector data
+    }
+    
+    // iRacing fallback: sector_2/sector_3 are always 0, so derive from lapDistPct thresholds
+
+    // Fallback: derive sectors from lap distance thresholds when sector times are unavailable
+    const lapPct = ctx.live.lapDistPct || frame.position?.lapDistPct || 0;
+    const currentLapMs = ctx.lap.currentLapTime || (timing.currentLapTime ? timing.currentLapTime * 1000 : 0);
+    const lapElapsedMs = currentLapMs > 0
+      ? currentLapMs
+      : (typeof frame.timestampSim === 'number' && this._lapStartTime !== null)
+        ? (frame.timestampSim - this._lapStartTime) * 1000
+        : 0;
+
+    // Sector 1: 0% - 33% of lap
+    if (lapPct >= 0.33 && this._sectorSplitTimes[0] === 0 && lapElapsedMs > 0) {
+      this._sectorSplitTimes[0] = lapElapsedMs;
+      if (this._currentLapSectors[0] === 0) {
+        this._currentLapSectors[0] = lapElapsedMs;
+        console.log(`[SessionEngine] 🏁 Sector 1 Complete (lapDistPct fallback): ${(lapElapsedMs / 1000).toFixed(3)}s at ${(lapPct * 100).toFixed(1)}%`);
+        this._onSectorComplete(0, lapElapsedMs, ctx);
+      }
+    }
+
+    // Sector 2: 33% - 66% of lap
+    if (lapPct >= 0.66 && this._sectorSplitTimes[1] === 0 && lapElapsedMs > 0 && this._sectorSplitTimes[0] > 0) {
+      this._sectorSplitTimes[1] = lapElapsedMs;
+      const sector2Time = lapElapsedMs - this._sectorSplitTimes[0];
+      if (this._currentLapSectors[1] === 0) {
+        this._currentLapSectors[1] = sector2Time;
+        console.log(`[SessionEngine] 🏁 Sector 2 Complete (lapDistPct fallback): ${(sector2Time / 1000).toFixed(3)}s at ${(lapPct * 100).toFixed(1)}%`);
+        this._onSectorComplete(1, sector2Time, ctx);
+      }
+    }
+
+    ctx.lap.currentSectors = [...this._currentLapSectors];
+
+    // Generic sector detection for other sims
     const currentSector = timing.currentSector !== undefined ? timing.currentSector : signals.sector;
 
     if (this._lastProcessedSector !== undefined && currentSector !== this._lastProcessedSector) {
@@ -526,6 +885,7 @@ class SessionEngine extends EventEmitter {
 
   _onSectorComplete(index, time, ctx) {
     this._currentLapSectors[index] = time;
+    ctx.lap.currentSectors = [...this._currentLapSectors];
 
     const isPurple = !ctx.lap.bestSectors[index] || time < ctx.lap.bestSectors[index];
     if (isPurple) {
@@ -552,6 +912,8 @@ class SessionEngine extends EventEmitter {
   }
 
   _onLapComplete(lapNumber, frame, ctx, now) {
+    console.log(`[SessionEngine] 🏁 LAP COMPLETE ENTRY: lap=${lapNumber} frames=${this._currentLapFrames.length}`);
+    
     // Get lap time from iRacing's LastLapTime if available
     let lapTime = null;
     if (frame.timing && typeof frame.timing.lastLapTime === 'number') {
@@ -563,11 +925,54 @@ class SessionEngine extends EventEmitter {
     // Calculate driving scores with hardware context
     const drivingScore = LapScorer.scoreLap(this._currentLapFrames, ctx, ctx.rigProfile);
 
+    // Detect if this lap is an outlap (started after pit exit) or inlap (ending in pits)
+    const isOutlap = this._pitExitDetected || false;
+    const isInlap = ctx.live.inPits || false;
+
+    // Reset pit exit flag after using it for outlap detection
+    if (isOutlap) {
+      this._pitExitDetected = false;
+    }
+
+    // Finalize sector splits if missing
+    const sectors = [...this._currentLapSectors];
+    const [s1, s2] = this._sectorSplitTimes;
+    
+    // Debug: Log sector state before finalization
+    console.log(`[SessionEngine] 🔢 Sector Finalization: currentLapSectors=[${this._currentLapSectors.join(',')}] sectorSplitTimes=[${this._sectorSplitTimes.join(',')}] lapTime=${lapTime}`);
+    
+    if (sectors[0] === 0 && s1 > 0) {
+      sectors[0] = s1;
+      console.log(`[SessionEngine] Sector 1 finalized from split: ${(s1/1000).toFixed(3)}s`);
+    }
+    if (sectors[1] === 0 && s1 > 0 && s2 > s1) {
+      sectors[1] = s2 - s1;
+      console.log(`[SessionEngine] Sector 2 finalized from split: ${((s2-s1)/1000).toFixed(3)}s`);
+    }
+    if (sectors[2] === 0 && lapTime && s2 > 0) {
+      sectors[2] = Math.max(0, lapTime - s2);
+      console.log(`[SessionEngine] Sector 3 finalized from lapTime: ${((lapTime - s2)/1000).toFixed(3)}s`);
+    }
+    
+    // Emit sector 3 complete event if we calculated it
+    if (sectors[2] > 0 && this._currentLapSectors[2] === 0) {
+      this._onSectorComplete(2, sectors[2], ctx);
+    }
+    
+    console.log(`[SessionEngine] 📊 Final sectors for lap ${lapNumber}: [${sectors.map(s => (s/1000).toFixed(3) + 's').join(', ')}]`);
+
     // Build LapSummary
     const lapSummary = {
+      sessionId: ctx.session.sessionId,
+      source: ctx.session.source || 'iracing',
+      trackName: ctx.session.trackName,
+      carName: ctx.session.carName,
+      driverName: ctx.driver.name,
       lapNumber,
       lapTime,
-      sectors: [...this._currentLapSectors],
+      sectors,
+      isOutlap,
+      isInlap,
       incidents: ctx.flags.incidentsThisLap || 0,
       fuelUsed: this._calculateFuelUsed(ctx),
       tyreSet: ctx.stint.tyreSet,
@@ -576,6 +981,72 @@ class SessionEngine extends EventEmitter {
       ffbHealth: ffbMonitor.getLapSummary(),
       ffbAdvice: ffbMonitor.getAdvice(ctx.rigProfile)
     };
+
+    // Corner analytics (Monza-only map for now)
+    const cornerMap = CornerAnalyzer.selectCornerMap(ctx.session.trackName);
+    console.log(`[SessionEngine] 🔄 Corner analysis starting: track="${ctx.session.trackName}" hasCornerMap=${!!cornerMap} frameCount=${this._currentLapFrames.length}`);
+    
+    try {
+      const cleanFrames = this._currentLapFrames.filter(f => {
+        const lapDistPct = (f?.position && typeof f.position.lapDistPct === 'number')
+          ? f.position.lapDistPct
+          : (typeof f?.lapDistPct === 'number' ? f.lapDistPct : null);
+        if (typeof lapDistPct !== 'number') return false;
+
+        const flags = f?.flags || {};
+        const onTrack = flags.onTrack !== undefined ? flags.onTrack : true;
+        return onTrack && !flags.isReplay && !flags.isInPit;
+      });
+      
+      // DIAGNOSTIC: Log why frames were filtered
+      if (cleanFrames.length < this._currentLapFrames.length) {
+        const filtered = this._currentLapFrames.length - cleanFrames.length;
+        const sample = this._currentLapFrames.find(f => !cleanFrames.includes(f));
+        if (sample) {
+          const pct = sample?.position?.lapDistPct ?? sample?.lapDistPct ?? 'undef';
+          const flags = sample?.flags || {};
+          console.log(`[SessionEngine] ⚠️ ${filtered} frames filtered out. Sample: lapDistPct=${pct} onTrack=${flags.onTrack} isReplay=${flags.isReplay} isInPit=${flags.isInPit}`);
+        }
+      }
+
+      const { corners, bests } = CornerAnalyzer.computeCornerMetrics(this._currentLapFrames, ctx.session.trackName, this._cornerBests);
+      this._cornerBests = bests;
+      const orderedCorners = CornerAnalyzer.buildOrderedCorners(ctx.session.trackName, corners, cornerMap);
+      console.log(`[SessionEngine] Corner analysis: track=${ctx.session.trackName || 'unknown'} frames=${this._currentLapFrames.length} clean=${cleanFrames.length} corners=${corners?.length || 0}`);
+
+      if (corners && corners.length) {
+        lapSummary.corners = corners;
+        // DIAGNOSTIC: Log sample corner data
+        const sample = corners[0];
+        console.log(`[SessionEngine] 🔄 Corner sample: ${sample.id} entry=${sample.entrySpeed?.toFixed(0)}km/h apex=${sample.apexSpeed?.toFixed(0)}km/h exit=${sample.exitSpeed?.toFixed(0)}km/h score=${sample.score?.toFixed(0)}`);
+        // Emit diagnostics if data quality issues detected
+        emitCornerDiagnostics(corners, ctx.session.trackName, cleanFrames.length);
+      }
+
+      if (orderedCorners) {
+        lapSummary.orderedCorners = orderedCorners;
+      }
+
+      if (orderedCorners || (corners && corners.length)) {
+        console.log(`[SessionEngine] 📤 Emitting telemetry:corners for lap ${lapNumber} with ${corners?.length || 0} corners`);
+        backendEmitter.emit('telemetry:corners', {
+          sessionId: ctx.session.sessionId,
+          lapNumber,
+          corners: corners || [],
+          orderedCorners: orderedCorners || null
+        });
+      }
+    } catch (e) {
+      console.warn('[SessionEngine] Corner analysis failed:', e.message);
+    }
+
+    // Log lap type for visibility
+    if (isOutlap) {
+      console.log(`[SessionEngine] 🏁 Lap ${lapNumber} marked as OUTLAP (started after pit exit)`);
+    }
+    if (isInlap) {
+      console.log(`[SessionEngine] 🏁 Lap ${lapNumber} marked as INLAP (ending in pits)`);
+    }
 
     // Classify driving style
     const styleResult = styleClassifier.classify(this._currentLapFrames, drivingScore);
@@ -587,6 +1058,42 @@ class SessionEngine extends EventEmitter {
     // Persistent archival
     if (ctx.driver.driverId) {
       persistenceService.saveLapSummary(ctx.driver.driverId.toString(), lapSummary);
+
+      // Update driver profile stats (cumulative totals for Sovereign Standing)
+      const lapOverallScore = drivingScore?.overall || 0;
+      persistenceService.updateProfileStats(ctx.driver.driverId.toString(), lapOverallScore)
+        .then(updatedStats => {
+          if (updatedStats) {
+            // Update in-memory context so UI reflects immediately
+            ctx.driver.history = {
+              ...ctx.driver.history,
+              totalLaps: updatedStats.totalLaps,
+              avgOverallScore: updatedStats.avgOverallScore,
+              bestOverallScore: updatedStats.bestOverallScore
+            };
+            console.log(`[SessionEngine] 📊 Driver history updated: ${updatedStats.totalLaps} total laps, ${updatedStats.avgOverallScore}% avg`);
+            // Emit update so UI can reflect new stats
+            this.emit('driver:updated', ctx.driver);
+          }
+        })
+        .catch(e => console.warn('[SessionEngine] Failed to update profile stats:', e.message));
+
+      // Persist raw lap telemetry frames for offline processing
+      persistenceService.saveLapTelemetry({
+        driverId: ctx.driver.driverId.toString(),
+        sessionId: ctx.session.sessionId,
+        lapNumber,
+        source: ctx.session.source || 'iracing',
+        trackName: ctx.session.trackName,
+        carName: ctx.session.carName,
+        frames: this._currentLapFrames
+      });
+
+      // Emit raw lap payload for offline normalization + LM Studio analysis
+      backendEmitter.emit('lap:complete:raw', {
+        lapSummary,
+        frames: this._currentLapFrames
+      });
 
       // Gen 2 Phase 10: Racecraft Classification
       const racecraftResult = racecraftClassifier.classify(ctx.lap.combatBuffer);
@@ -646,7 +1153,9 @@ class SessionEngine extends EventEmitter {
     // Reset frame buffer and FFB for next lap
     ctx.lap.combatBuffer = [];
     this._currentLapFrames = [];
-    this._currentLapSectors = [];
+    this._currentLapSectors = [0, 0, 0];
+    this._sectorSplitTimes = [0, 0];
+    ctx.lap.currentSectors = [...this._currentLapSectors];
     this._lastProcessedSector = undefined;
     ffbMonitor.reset();
 
@@ -668,6 +1177,7 @@ class SessionEngine extends EventEmitter {
       },
       lapNumber,
       lapTime,
+      sectors: [...this._currentLapSectors],
       drivingScore,
       timestamp: now,
       frames: this._currentLapFrames, // Full signal buffer
@@ -737,8 +1247,82 @@ class SessionEngine extends EventEmitter {
     this._previousLapNum = null;
     this._lapStartTime = null;
     this._currentLapFrames = [];
+    this._lastLapTimeSeen = null;
+    this._initialized = false; // require a fresh first-frame guard after session change
 
     this.emit('session:change', newSessionId);
+  }
+
+  /**
+   * Session-to-Score Pipeline: Called when telemetry has been idle for IDLE_THRESHOLD_MS
+   * Aggregates lap scores and persists the session score to MongoDB
+   */
+  async _onSessionEnd() {
+    const ctx = IRacingSessionContext;
+
+    // Prevent double-saves
+    if (this._sessionScoreSaved) return;
+    this._sessionScoreSaved = true;
+
+    // Need at least 1 completed lap to save a score
+    if (ctx.lap.totalLapsComplete < 1) {
+      console.log('[SessionEngine] Session ended with no completed laps, skipping score save');
+      return;
+    }
+
+    // Calculate aggregate session score from completed laps
+    const laps = ctx.lap.lastNLaps;
+    const scores = laps
+      .filter(lap => lap.drivingScore && typeof lap.drivingScore.overall === 'number')
+      .map(lap => lap.drivingScore.overall);
+
+    if (scores.length === 0) {
+      console.log('[SessionEngine] No scored laps to save');
+      return;
+    }
+
+    // Use best lap score as the session score (represents peak performance)
+    const sessionScore = Math.max(...scores);
+    const avgScore = scores.reduce((a, b) => a + b, 0) / scores.length;
+
+    // Determine game code from frame source or session data
+    const gameCode = ctx.session.source || ctx.meta?.source || 'unknown';
+
+    const sessionData = {
+      sessionId: ctx.session.sessionId,
+      driverId: ctx.driver.driverId?.toString() || null,
+      driverName: ctx.driver.name,
+      game: gameCode.toLowerCase(),
+      track: ctx.session.trackName,
+      car: ctx.session.carName,
+      score: Math.round(sessionScore),
+      avgScore: Math.round(avgScore),
+      laps: ctx.lap.totalLapsComplete,
+      bestLapTime: ctx.lap.bestLap?.lapTime || null,
+      timestamp: new Date().toISOString()
+    };
+
+    console.log(`[SessionEngine] 🏁 Session ended. Score: ${sessionData.score} | Laps: ${sessionData.laps} | Game: ${sessionData.game}`);
+
+    // Persist to MongoDB
+    try {
+      await persistenceService.saveSessionScore(sessionData);
+      console.log('[SessionEngine] ✅ Session score saved to database');
+
+      this.emit('session:end', sessionData);
+      backendEmitter.emit('session:end', sessionData);
+    } catch (err) {
+      console.error('[SessionEngine] ❌ Failed to save session score:', err.message);
+    }
+
+    // Clear idle watchdog and reset context so UI does not stay stuck on stale data
+    if (this._idleCheckInterval) {
+      clearInterval(this._idleCheckInterval);
+      this._idleCheckInterval = null;
+    }
+
+    this.reset();
+    backendEmitter.emit('telemetry:state', { state: 'stopped', game: ctx.session?.source || 'iracing', reason: 'idle-timeout' });
   }
 
   _updateStint(frame, ctx) {
@@ -792,8 +1376,9 @@ class SessionEngine extends EventEmitter {
 
   _emitThrottledFrame(now) {
     if (now - this._lastFrameEmit >= this.FRAME_EMIT_RATE) {
-      // Emit minimal payload for UI gauges
-      this.emit('telemetry:frame', {
+      // Build minimal payload for UI gauges (Sacred Stream / Legend HUD)
+      const enrichedFrame = {
+        game: (IRacingSessionContext.session.sessionId?.startsWith('ir_') ? 'iracing' : (IRacingSessionContext.session.sessionId ? 'lmu' : undefined)),
         speed: IRacingSessionContext.live.speed,
         gear: IRacingSessionContext.live.gear,
         rpm: IRacingSessionContext.live.rpm,
@@ -802,19 +1387,85 @@ class SessionEngine extends EventEmitter {
         clutch: IRacingSessionContext.live.clutch,
         steering: IRacingSessionContext.live.steering,
         lapDistPct: IRacingSessionContext.live.lapDistPct,
+        currentLap: IRacingSessionContext.lap.currentLap,
         delta: IRacingSessionContext.live.delta,
         onTrack: IRacingSessionContext.live.onTrack,
         inPits: IRacingSessionContext.live.inPits,
         currentLap: IRacingSessionContext.lap.currentLap,
         currentLapTime: IRacingSessionContext.lap.currentLapTime,
-      });
+        // Extended Sacred Stream fields
+        fuelLevel: IRacingSessionContext.live.fuelLevel,
+        latAccel: IRacingSessionContext.live.latAccel,
+        longAccel: IRacingSessionContext.live.longAccel,
+        // Golden Seal flat pins (for iRacing widgets)
+        core_speed: IRacingSessionContext.live.speed,
+        core_rpm: IRacingSessionContext.live.rpm,
+        core_gear: IRacingSessionContext.live.gear,
+        input_throttle: IRacingSessionContext.live.throttle,
+        input_brake: IRacingSessionContext.live.brake,
+        input_clutch: IRacingSessionContext.live.clutch,
+        input_steering: IRacingSessionContext.live.steering,
+        anchor_pct: IRacingSessionContext.live.lapDistPct,
+        anchor_lap: IRacingSessionContext.lap.currentLap,
+        time_current: IRacingSessionContext.lap.currentLapTime,
+        fuel_liters: IRacingSessionContext.live.fuelLevel,
+        g_lat: IRacingSessionContext.live.latAccel,
+        g_long: IRacingSessionContext.live.longAccel,
+        state_on_track: IRacingSessionContext.live.onTrack,
+        state_in_pits: IRacingSessionContext.live.inPits,
+        state_is_replay: IRacingSessionContext.live.isReplay,
+        meta: { source: 'session-engine', processed: true }
+      };
+
+      // 1. Emit locally for internal listeners
+      this.emit('telemetry:frame', enrichedFrame);
+
+      // 2. Emit globally for UI consumption via router.js bridge
+      backendEmitter.emit('telemetry:frame', enrichedFrame);
+
       this._lastFrameEmit = now;
     }
   }
 
   _emitThrottledContext(now) {
     if (now - this._lastContextEmit >= this.CONTEXT_EMIT_RATE) {
-      this.emit('session:context', this.getContext());
+      const context = this.getContext();
+      // Internal emission is fine, but avoid global re-emission of the entire tree
+      this.emit('session:context', context);
+
+      // Slim context for renderer: only essentials to avoid UI freeze
+      const slimContext = {
+        game: (context.session?.sessionId?.startsWith('ir_') ? 'iracing' : (context.meta?.source || context.session?.source)),
+        session: {
+          sessionId: context.session?.sessionId,
+          trackName: context.session?.trackName,
+          carName: context.session?.carName,
+          totalLapsComplete: context.lap?.totalLapsComplete,
+          currentLap: context.lap?.currentLap
+        },
+        lap: {
+          bestLap: context.lap?.bestLap,
+          lastCompletedLap: context.lap?.lastCompletedLap,
+          bestSectors: context.lap?.bestSectors,
+          currentSectors: context.lap?.currentSectors,
+          lastNLaps: Array.isArray(context.lap?.lastNLaps) ? context.lap.lastNLaps.slice(0, 5) : []
+        },
+        live: {
+          delta: context.live?.delta,
+          onTrack: context.live?.onTrack,
+          inPits: context.live?.inPits
+        },
+        driver: {
+          driverId: context.driver?.driverId,
+          name: context.driver?.name,
+          style: context.driver?.style
+        },
+        meta: {
+          source: context.meta?.source
+        }
+      };
+
+      backendEmitter.emit('session:context', slimContext);
       this._lastContextEmit = now;
     }
   }

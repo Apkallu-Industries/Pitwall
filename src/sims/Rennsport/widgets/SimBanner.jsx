@@ -40,9 +40,9 @@ export function SimBanner({ frame, session, state }) {
 
   // Session state badge
   const getSessionState = () => {
-    if (frame.flags.inPits) return { label: 'In Pits', color: 'bg-amber-500/20 text-amber-400' };
+    if (frame?.flags?.inPits) return { label: 'In Pits', color: 'bg-amber-500/20 text-amber-400' };
     if (state.isReplay) return { label: 'Replay', color: 'bg-purple-500/20 text-purple-400' };
-    if (frame.flags.onTrack) return { label: 'On Track', color: 'bg-green-500/20 text-green-400' };
+    if (frame?.flags?.onTrack) return { label: 'On Track', color: 'bg-green-500/20 text-green-400' };
     return { label: 'Garage', color: 'bg-zinc-500/20 text-zinc-400' };
   };
 
@@ -74,7 +74,7 @@ export function SimBanner({ frame, session, state }) {
             <span className="text-sm text-white font-medium">{normalizeName(session.trackName)}</span>
           </div>
         )}
-        {frame.position.lap !== 0 && (
+        {frame?.position?.lap !== undefined && frame.position.lap !== 0 && (
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-amber-400" />
             <span className="text-sm text-white font-mono">Lap {frame.position.lap}</span>

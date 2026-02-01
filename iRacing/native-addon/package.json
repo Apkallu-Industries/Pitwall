@@ -1,0 +1,15 @@
+{
+  "name": "iracing-native-addon",
+  "private": true,
+  "version": "0.1.0",
+  "main": "build/Release/iracing_native.node",
+  "type": "commonjs",
+  "scripts": {
+    "build:iracing": "node-gyp rebuild --debug=false",
+    "clean:iracing": "node-gyp clean",
+    "test:iracing": "node test/iracing-smoke.test.cjs"
+  },
+  "dependencies": {
+    "node-addon-api": "^7.1.1"
+  }
+}

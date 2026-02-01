@@ -23,7 +23,7 @@ class HistoricalArchiver {
         try {
             await connectMongo();
             const mongoose = require('mongoose');
-            
+
             // Wait for connection to be fully ready
             if (mongoose.connection.readyState !== 1) {
                 await new Promise((resolve) => {
@@ -66,39 +66,39 @@ class HistoricalArchiver {
         }
 
         try {
-            // 1. Ensure driver exists
-            const driverId = event.driverId || event.session?.driverId || 'unknown';
+            // 🟥 CATHEDRAL PROTOCOL: iRacing sessions MUST use 'ir_' prefix for driver persistence
+            let driverId = event.driverId || event.session?.driverId || 'unknown';
+            if (event.source === 'iracing' && !driverId.toString().startsWith('ir_')) {
+                driverId = `ir_${driverId}`;
+            }
+
             const driverName = event.driverName || event.session?.driverName || 'Unknown Driver';
+
+            // 1. Ensure driver exists
             await this._ensureDriver(driverId, driverName);
 
             // 2. Ensure session exists
-            await this._ensureSession(event);
+            await this._ensureSession(event, driverId);
 
-            // 3. Insert lap summary
-            const lapDoc = {
+            // 3. Insert lap summary via PersistenceService for dual-collection compliance
+            const lapSummary = {
                 sessionId: event.sessionId,
-                driverId,
-                driverName, // Denormalized for display
                 source: event.source || 'unknown',
-                trackName: event.session?.trackName || 'Unknown Track', // Denormalized for leaderboards
-                carName: event.session?.carName || 'Unknown Car',       // Denormalized for leaderboards
-
+                trackName: event.session?.trackName || 'Unknown Track',
+                carName: event.session?.carName || 'Unknown Car',
                 lapNumber: event.lapNumber,
-                lapTimeMs: event.lapTime,
-
-                scoreOverall: event.drivingScore?.overall || 0,
-                scoreBraking: event.drivingScore?.braking || 0,
-                scoreRotation: event.drivingScore?.rotation || 0,
-                scoreExit: event.drivingScore?.exit || 0,
-                scoreConsistency: event.drivingScore?.consistency || 0,
-
-                completedAt: new Date(event.timestamp || Date.now())
+                lapTime: event.lapTime,
+                sectors: event.sectors,
+                drivingScore: event.drivingScore,
+                driverName: driverName,
+                timestamp: event.timestamp || new Date(),
+                frames: event.frames,
+                flags: event.flags
             };
 
-            const result = await this.db.collection('cathedral_laps').insertOne(lapDoc);
-            const lapId = result.insertedId;
+            const lapId = await persistenceService.saveLapSummary(driverId, lapSummary);
 
-            // 4. Insert corner signals (if present)
+            // 4. Insert corner signals (if present) - still handled here for signal-specific collection
             // Note: This requires SignalsEngine to provide per-corner data
             // For now, we store the full lap frame buffer as a placeholder
             if (event.frames && event.frames.length > 0) {
@@ -106,7 +106,7 @@ class HistoricalArchiver {
                     lapId,
                     sessionId: event.sessionId,
                     lapNumber: event.lapNumber,
-                    
+
                     // Store full signal buffer for deep analysis
                     frameCount: event.frames.length,
                     signals: event.frames.map(f => ({
@@ -126,7 +126,7 @@ class HistoricalArchiver {
                 sessionId: event.sessionId,
                 lap: event.lapNumber,
                 source: event.source || 'unknown',
-                score: lapDoc.scoreOverall
+                score: lapSummary.drivingScore?.overall || 0
             });
 
         } catch (err) {
@@ -153,18 +153,18 @@ class HistoricalArchiver {
     /**
      * Ensure session exists in the database
      */
-    async _ensureSession(event) {
+    async _ensureSession(event, driverId) {
         const sessions = this.db.collection('cathedral_sessions');
         const sessionId = event.sessionId;
         const existing = await sessions.findOne({ sessionId });
-        
+
         if (!existing) {
             await sessions.insertOne({
                 sessionId,
                 source: event.source || 'unknown',
                 trackName: event.session?.trackName || 'Unknown Track',
                 carName: event.session?.carName || 'Unknown Car',
-                driverId: event.driverId || event.session?.driverId,
+                driverId: driverId || event.driverId || event.session?.driverId,
                 startedAt: new Date(),
                 endedAt: null
             });

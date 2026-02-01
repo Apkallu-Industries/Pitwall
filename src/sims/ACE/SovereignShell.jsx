@@ -1,7 +1,13 @@
 import React, { useState, useEffect, useMemo } from 'react';
-import { LapHistoryList, SacredStream } from '@core/legend-engine';
+import { LapHistoryList, SacredStream, LegendPanel } from '@core/legend-engine';
 import { AiInsightFeed, DriverProgression } from '@core/session-intel';
 import { CathedralCore } from '@core/components/CathedralCore';
+import { SovereignHeader } from './components/SovereignHeader';
+import { SovereignLivePanel } from './components/SovereignLivePanel';
+import { SovereignFooter } from './components/SovereignFooter';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@core/components/ui/tabs";
+import { LayoutDashboard, Activity, Brain, History, Fingerprint } from 'lucide-react';
+import { useAceTelemetry } from './hooks/useAceTelemetry';
 
 /**
  * SovereignShell - ACE Dedicated App Shell (Legend Engine)
@@ -68,6 +74,7 @@ export function SovereignShell() {
           <TabsContent value="legend" className="mt-0 focus-visible:outline-none animate-in fade-in zoom-in-95 duration-500">
             <div className="grid grid-cols-12 gap-8">
               <div className="col-span-12 lg:col-span-7 space-y-6">
+                <LegendPanel gameId={gameId} />
                 <DriverProgression driver={{ history: session.history, archetype: session.archetype }} />
                 <div className="flex items-center justify-between px-2">
                   <div className="flex items-center gap-2">
@@ -84,7 +91,9 @@ export function SovereignShell() {
           </TabsContent>
 
           <TabsContent value="stream" className="mt-0 focus-visible:outline-none">
-            <SacredStream frame={frame} state={state} />
+            <div className="flex justify-center py-12">
+              <SacredStream gameId={gameId} />
+            </div>
           </TabsContent>
 
           <TabsContent value="predictions" className="mt-0 focus-visible:outline-none">

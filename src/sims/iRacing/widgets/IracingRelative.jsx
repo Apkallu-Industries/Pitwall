@@ -1,8 +1,13 @@
 import React, { useMemo } from 'react';
 
-export function IracingRelative({ telemetry, className = '' }) {
-    // Guard against missing data
-    if (!telemetry?.session?.DriverInfo?.Drivers) {
+/**
+ * IracingRelative - Relative position display
+ * Sacred Stream Compliant: Basic frame data
+ * Note: Full relative data requires extended telemetry stream
+ */
+export function IracingRelative({ frame, telemetry, className = '' }) {
+    // Guard against missing data - require either frame or legacy telemetry
+    if (!frame && (!telemetry?.session?.DriverInfo?.Drivers)) {
         return (
             <div className={`iracing-relative ${className} p-4 text-center rounded bg-slate-900/50 backdrop-blur`}>
                 <p className="text-gray-400 text-sm animate-pulse">Waiting for Grid...</p>
@@ -10,21 +15,28 @@ export function IracingRelative({ telemetry, className = '' }) {
         );
     }
 
+    // For now, relative data comes from extended telemetry, not Sacred Stream
+    // Sacred Stream focus is on driver's own telemetry
+    const session = telemetry?.session;
+    const physics = telemetry?.physics;
+
     // Memoize driver list processing for performance
     const drivers = useMemo(() => {
+        if (!session?.DriverInfo?.Drivers) return [];
+
         const driverList = [];
-        const playerIdx = telemetry.session.DriverInfo.DriverCarIdx || 0;
-        const playerLapDist = telemetry.physics?.CarIdxLapDistPct?.[playerIdx] || 0;
+        const playerIdx = session.DriverInfo.DriverCarIdx || 0;
+        const playerLapDist = physics?.CarIdxLapDistPct?.[playerIdx] || 0;
 
         // Track limits (approximate for gap calc wrapped around track)
         // Note: TrackLength is usually in WeekendInfo, we need to pass it down or infer
         // For now we use simple linear gap or relative difference
 
-        const rawDrivers = telemetry.session.DriverInfo.Drivers || [];
+        const rawDrivers = session.DriverInfo.Drivers || [];
 
         for (let i = 0; i < rawDrivers.length; i++) {
             const driver = rawDrivers[i];
-            const lapDist = telemetry.physics?.CarIdxLapDistPct?.[i] || -1;
+            const lapDist = physics?.CarIdxLapDistPct?.[i] || -1;
 
             // Filter out cars not on track (lapDist -1 indicates disconnected/pit-stall sometimes)
             if (lapDist === -1) continue;
@@ -41,7 +53,7 @@ export function IracingRelative({ telemetry, className = '' }) {
 
             driverList.push({
                 id: i,
-                position: telemetry.physics?.CarIdxPosition?.[i] || 0,
+                position: physics?.CarIdxPosition?.[i] || 0,
                 name: driver.UserName || `Car ${i}`,
                 number: driver.CarNumber,
                 irating: driver.IRating,
@@ -63,7 +75,7 @@ export function IracingRelative({ telemetry, className = '' }) {
         // We want drivers with gap -X to +X
 
         return driverList.filter(d => Math.abs(d.gap) < 0.2); // Show cars within 20% of track
-    }, [telemetry.session, telemetry.physics]); // Re-calc on physics update
+    }, [session, physics]); // Re-calc on physics update
 
     return (
         <div className={`iracing-relative w-full font-mono text-xs ${className}`}>

@@ -1,0 +1,539 @@
+html {
+  font-size: 16px !important;
+}
+
+body {
+  color: #000;
+}
+
+div {
+  box-sizing: border-box;
+}
+
+#MaterialBody {
+  width: 100%;
+}
+
+#TopShadow {
+  position: absolute;
+  top: 100px;
+  background-color: #d0d0d0;
+  box-shadow: 0px 2px 2px #a0a0a0;
+  width: 100%;
+  height: 4px;
+  outline-style: solid;
+  outline-color: #909090;
+  outline-width: 1px;
+  z-index: -1;
+}
+
+#MatPageHeader {
+  color: white;
+  padding: 8px;
+  padding-left: 24px;
+  background-color: #00c3ef;
+  margin-bottom: 20px;
+  height: 100px;
+  width: 600px;
+}
+
+#MatPageHeader:before {
+  content: "";
+  position: absolute;
+  top: 0px;
+  left: 600px;
+  border-bottom: 100px solid #ff2c00;
+  border-left: 30px solid #00c3ef;
+  width: 100%;
+}
+
+h1 {
+  text-shadow: none;
+  margin-top: 4px;
+  margin-bottom: 2px;
+}
+
+.MatEditorButton {
+  transform: inherit;
+  margin: 8px 0 0 0;
+  background-color: #333333;
+  border: none;
+  color: white;
+  padding: 8px 16px;
+  text-align: center;
+  text-decoration: none;
+  display: inline-block;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.MatEditorButton:hover {
+  background-color: #ffffff;
+  box-shadow: 0 0 1px black;
+  color: black;
+}
+
+.MatEditorButton:active {
+  background-color: #c0c0c0;
+}
+
+#MatHeaderBackground {
+  background-color: #d0d0d0;
+  outline-style: solid;
+  outline-color: #909090;
+  outline-width: 1px;
+  margin: 4px;
+  box-shadow: 2px 2px 8px #a0a0a0;
+  padding-top: 16px;
+  padding-bottom: 16px;
+  flex: 50%;
+}
+
+#MatHeader {
+  margin-left: 16px;
+  margin-right: 16px;
+  display: flex;
+}
+
+#MatHeaderBackground > h4 {
+  font-weight: bold;
+  width: 8em;
+  margin-right: 8px;
+  text-align: right;
+}
+
+.SearchPath {
+  margin-left: 16px;
+  margin-top: 8px;
+}
+
+#HeaderProps > li > label {
+  font-weight: bold;
+  width: 8em;
+  margin-right: 8px;
+  float: left;
+  text-align: right;
+}
+
+#HeaderProps > li {
+  margin-bottom: 0.25em;
+}
+
+#Overlay {
+  position: absolute;
+  background: #202020;
+  opacity: 0.95;
+  mix-blend-mode: normal;
+  z-index: 999;
+  width: 100%;
+  height: 100%;
+}
+
+#Overlay > h1 {
+  color: #ffffff;
+  padding-top: 2em;
+  text-align: center;
+}
+
+#Overlay > h1 > a {
+  color: #00a0ff;
+  text-decoration: underline;
+  padding-top: 2em;
+  text-align: center;
+}
+
+#parameterRegion {
+  margin-left: 16px;
+  margin-right: 16px;
+}
+
+h2 {
+  font-style: italic;
+  margin-top: 16px;
+  margin-bottom: 16px;
+  background-color: #ff2c00;
+  color: #ffffff;
+  padding: 4px;
+  padding-left: 24px;
+  box-shadow: 0px 2px 2px #a0a0a0;
+}
+
+li.simpleMember {
+  margin-left: 1em;
+  margin-bottom: 4px;
+  padding: 0em;
+}
+
+ul.unstyledList {
+  list-style: None;
+  padding: 0 0 0 0;
+  margin: 0;
+}
+
+li.MatEditorTexture, div.region, div.outerRegion {
+  background: #fcfcfc;
+  box-shadow: 2px 2px 8px #a0a0a0;
+  padding-bottom: 8px;
+  mix-blend-mode: multiply;
+  outline-style: solid;
+  outline-color: #c0c0c0;
+  outline-width: 1px;
+}
+
+div.outerRegion {
+  margin: 0;
+  margin-bottom: 16px;
+}
+
+div.region {
+  margin: 8px;
+}
+
+.matItemContainer {
+  width: 620px;
+  display: inline-block;
+}
+
+.simpleMemberName {
+  display: inline-block;
+  vertical-align: middle;
+  width: 12em;
+  text-shadow: 0px 0px 4px #d0d0d0;
+  margin-right: 8px;
+  text-align: right;
+  mix-blend-mode: multiply;
+}
+
+div.simpleMemberValue {
+  display: inline-block;
+  height: 30px;
+  padding-right: 8px;
+}
+
+.sliderValue {
+  display: inline-block;
+  vertical-align: middle;
+  border: 1px solid gray;
+  border-radius: 4px;
+  margin-left: 1em;
+  width: 64px;
+  font-size: 75%;
+}
+
+.sliderValue::-webkit-outer-spin-button,
+.sliderValue::-webkit-inner-spin-button {
+  /* display: none; <- Crashes Chrome on hover */
+  -webkit-appearance: none;
+  margin: 0; /* <-- Apparently some margin are still there even though it's hidden */
+}
+
+h3 {
+  padding-top: 8px;
+  padding-bottom: 4px;
+  padding-left: 16px;
+  margin-bottom: 16px;
+  background: #e8e8e8;
+}
+
+.matSlider {
+  display: inline-block;
+  vertical-align: middle;
+  -webkit-appearance: none;
+  width: 300px;
+  height: 20px;
+  border-radius: 4px;
+  background: #d3d3d3;
+  box-shadow: 2px 2px 2px #a0a0a0;
+  outline: none;
+  opacity: 0.8;
+  transition: opacity 0.2s;
+}
+
+.matSlider:hover {
+  background: #eeeeee;
+}
+
+.matSlider::-webkit-slider-thumb {
+  width: 30px;
+  height: 20px;
+  border-radius: 4px;
+  background: #333333;
+  cursor: pointer;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.matSlider::-moz-range-thumb {
+  width: 30px;
+  height: 20px;
+  border-radius: 4px;
+  background: #333333;
+  cursor: pointer;
+}
+
+#MaterialBody {
+  overflow: auto;
+  font-family: sans-serif;
+  opacity: 1;
+}
+
+li.matListItem {
+  background: #f5f5f5;
+  margin-bottom: 4px;
+  padding: 1em;
+  border-radius: 0.5em 0.5em 0.5em 0.5em;
+}
+
+ul.matListUnstyled {
+  list-style: None;
+  padding: 0;
+}
+
+span.floatRight {
+  float: right;
+}
+
+#paddedBreak {
+  height: 1px;
+  width: 100%;
+  margin-bottom: 8px;
+  background: #e0e0e0;
+  display: block;
+}
+
+li.matListItem > a {
+  color: blue;
+}
+
+#textureRegion {
+  margin-left: 16px;
+}
+
+li.MatEditorTexture {
+  padding-bottom: 0px;
+  background: #fcfcfc;
+  margin-right: 16px;
+  margin-bottom: 16px;
+  min-height: 150px;
+  width: 610px;
+  display: inline-block;
+}
+
+#MatEditorTextureHeader {
+  background-color: #e8e8e8;
+  width: 100%;
+  margin-bottom: 4px;
+  height: 32px;
+}
+
+#MatEditorTextureHeader > h4 {
+  font-size: 16px;
+  margin-bottom: 4px;
+  padding-top: 8px;
+  padding-left: 16px;
+  display: inline-block;
+}
+
+.TexDefaultButton:before {
+  content: "";
+  position: absolute;
+  top: 0px;
+  left: -10px;
+  border-bottom: 32px solid #333333;
+  border-left: 10px solid #e8e8e8;
+}
+
+.TexDefaultButton {
+  background-color: #333333;
+  border-radius: 0px;
+  padding-left: 8px;
+  padding-right: 12px;
+  padding-top: 4px;
+  border: none;
+  color: white;
+  margin: 0px;
+  height: 32px;
+  text-align: center;
+  text-decoration: none;
+  float: right;
+  font-size: 16px;
+}
+
+.TexDefaultButton:hover:before {
+  border-bottom: 32px solid #ffffff;
+}
+
+.TexDefaultButton:hover:enabled {
+  background-color: #ffffff;
+  color: black;
+}
+
+.TexDefaultButton:active:enabled:before {
+  border-bottom: 32px solid #c0c0c0;
+}
+
+.TexDefaultButton:active:enabled {
+  background-color: #c0c0c0;
+}
+
+.TexDefaultButton:disabled:before {
+  border-bottom: 32px solid #d0d0d0;
+}
+
+.TexDefaultButton:disabled {
+  background-color: #d0d0d0;
+}
+
+#MatEditorTextureProperties {
+  width: 100%;
+  border-spacing: 0px;
+}
+
+td.MatEditorTextureImage {
+  width: 150px;
+}
+
+#MatTexturePropertyTabContainer {
+  padding-right: 4px;
+  padding-bottom: 4px;
+}
+
+#TabPreImage {
+  background-color: #00c3ef;
+  width: 24px;
+  border-bottom: 30px solid #00c3ef;
+  border-left: 10px solid #fcfcfc;
+}
+
+td.MatEditorTextureImage img {
+  display: inline;
+  margin-left: 10px;
+  box-shadow: 0px 0px 8px #a0a0a0;
+}
+
+li.materialTexture > div {
+  display: inline-block;
+}
+
+#MatEditorTabContainer {
+  height: 32px;
+}
+
+ul.MatEditorTabs {
+  float: right;
+  list-style: None;
+  overflow: hidden;
+  border-top-right-radius: 8px;
+}
+
+ul.MatEditorTabs li {
+  width: 6em;
+  float: left;
+}
+
+ul.MatEditorTabs a {
+  display: block;
+  padding-top: 8px;
+  padding-bottom: 4px;
+  background-color: #b0b0b0;
+  text-align: center;
+  text-decoration: none;
+  color: #000000;
+}
+
+ul.MatEditorTabs li:last-child a {
+  border-radius: 0em 0.5em 0em 0em;
+}
+
+ul.MatEditorTabs a:hover:not(.active) {
+  background-color: #a0a0a0;
+}
+
+ul.MatEditorTabs .active {
+  background-color: #e0e0e0;
+}
+
+.MatTextureProperyName {
+  float: left;
+  width: 6em;
+  text-shadow: 2px 2px 8px #d0d0d0;
+  padding-top: 4px;
+  margin-right: 8px;
+  text-align: right;
+}
+
+#MatEditorTextureTabs {
+  margin-top: 30px;
+  padding-top: 4px;
+  background-color: #e0e0e0;
+  border-top-left-radius: 8px;
+}
+
+#MatEditorTextureTabs ul {
+  list-style-type: none;
+  padding: 0;
+  width: 100%;
+}
+
+#MatEditorTextureTabs ul > li {
+  display: table;
+}
+
+div.textureEditName {
+  float: left;
+  width: 6em;
+}
+
+#MatEditorTextureTabs ul > select {
+  float: left;
+}
+
+#MatEditorTextureTabs li {
+  padding: 0px;
+  margin: 0px;
+  margin-bottom: 0px;
+}
+
+span.floatRight {
+  float: right;
+}
+
+#paddedBreak {
+  margin-top: 5px;
+  display: block;
+}
+
+.tooltip {
+  position: relative;
+  display: inline-block;
+}
+
+.tooltip .tooltiptext {
+  visibility: hidden;
+  width: 240px;
+  background-color: black;
+  color: #fff;
+  text-align: center;
+  border-radius: 6px;
+  padding: 5px;
+  position: absolute;
+  z-index: 1;
+  bottom: 150%;
+  margin-left: -120px;
+  left: 11.5em;
+}
+
+.tooltip .tooltiptext::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  margin-left: -5px;
+  border-width: 5px;
+  border-style: solid;
+  border-color: black transparent transparent transparent;
+}
+
+.tooltip:hover .tooltiptext {
+  visibility: visible;
+}/*# sourceMappingURL=materialeditor.css.map */

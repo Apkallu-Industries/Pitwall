@@ -1,0 +1,13 @@
+<div ng-if="!$ctrl.config.minimized || $ctrl.showMinimized === undefined || $ctrl.showMinimized"
+     class="setting-group-container"
+     ng-class="{ minimized: $ctrl.config.minimized }"
+>
+    <!-- <button ng-if="$ctrl.showToggle === undefined || $ctrl.showToggle"
+            class="setting-group-toggle"
+            ng-bind="$ctrl.config.minimized ? '+' : '-'"
+            ng-click="$ctrl.toggleGroup()"
+    >
+    </button> -->
+    <div ng-show="$ctrl.config.minimized" class="setting-group-name" ng-bind="$ctrl.config.name"></div>
+    <ng-transclude ng-show="!$ctrl.config.minimized"></ng-transclude>
+</div>

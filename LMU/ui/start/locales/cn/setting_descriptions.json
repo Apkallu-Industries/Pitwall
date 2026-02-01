@@ -1,0 +1,1675 @@
+{
+  "PLACEHOLDER": {
+    "name": "占位符名称",
+    "description": "占位符描述"
+  },
+  "EMPTY_ELEMENT": " ",
+  "VIDEOOPT_VIDdriver": {
+    "name": "显示器",
+    "description": "选择用于全屏显示的显示器。"
+  },
+  "VIDEOOPT_VIDwindowMode": {
+    "name": "窗口模式",
+    "description": "《Le Mans Ultimate》的显示模式。",
+    "options": [
+      {
+        "name": "窗口化",
+        "description": "以窗口模式显示。"
+      },
+      {
+        "name": "无边框",
+        "description": "以无边框窗口模式显示。"
+      },
+      {
+        "name": "全屏",
+        "description": "以全屏模式显示。"
+      }
+    ]
+  },
+  "VIDEOOPT_VIDEOMODE": {
+    "name": "分辨率",
+    "description": "选择LMU的显示分辨率。"
+  },
+  "VIDEOOPT_VIDrefresh": {
+    "name": "刷新率",
+    "description": "更改你的刷新率。"
+  },
+  "VIDEOOPT_VIDvsync": {
+    "name": "垂直同步",
+    "description": "开启垂直同步会将帧率限制为你显示器的刷新率，以减少屏幕撕裂的现象。",
+    "options": [
+      {
+        "name": "关",
+        "description": "关闭垂直同步。"
+      },
+      {
+        "name": "软件",
+        "description": "软件控制的垂直同步。"
+      },
+      {
+        "name": "视频",
+        "description": "DirectX管理的垂直同步。"
+      }
+    ]
+  },
+  "VIDEOOPT_postprocess_level": {
+    "name": "后期处理",
+    "description": "调整后期处理效果强度，在画面真实性和性能之间取得平衡。",
+    "options": [
+      {
+        "name": "无",
+        "description": "最少的后期处理，以获得最佳色彩范围。"
+      },
+      {
+        "name": "低",
+        "description": "基础增强：色调映射、曝光、色彩校正。"
+      },
+      {
+        "name": "中",
+        "description": "添加体积光和景深效果。"
+      },
+      {
+        "name": "高",
+        "description": "在中等后期处理效果基础上增强细节。"
+      },
+      {
+        "name": "最高",
+        "description": "最多的后期处理，以实现非常真实的画面效果。需要配置较高的电脑。"
+      }
+    ]
+  },
+  "GRAPHOPT_motionblur": {
+    "name": "动态模糊",
+    "description": "调整所有或特定摄像机的动态模糊应用程度。"
+  },
+  "VIDEOOPT_VIDfsaa": {
+    "name": "FSAA",
+    "description": "设置全屏抗锯齿等级，在画面平滑度和系统负载中取得平衡。",
+    "options": [
+      {
+        "name": "关",
+        "description": "不应用抗锯齿。"
+      },
+      {
+        "name": "MSAA 2x/MSAA 4x/MSAA 8x",
+        "description": "多重采样抗锯齿；每个等级加倍像素采样。"
+      }
+    ]
+  },
+  "VIDEOOPT_POSTFXAA": {
+    "name": "FXAA",
+    "description": "精度较低、性能要求较低的抗锯齿。"
+  },
+  "VIDEOOPT_MULTIVIEW": {
+    "name": "多显示器",
+    "description": "启用多显示器设置。显示器分辨率的宽度至少为高度的3.7倍才能启用多显示器设置。"
+  },
+  "VIDEOOPT_VR_setting": {
+    "name": "显示VR镜像",
+    "description": "在外部显示器上显示VR输出画面。"
+  },
+  "GRAPHOPT_VR_hud_scale": {
+    "name": "HUD缩放",
+    "description": "影响VR中HUD的大小比例。"
+  },
+  "GRAPHOPT_VR_hud_depth": {
+    "name": "HUD深度",
+    "description": "影响VR中HUD的深度和弧度。"
+  },
+  "GRAPHOPT_VR_menu_scale": {
+    "name": "菜单缩放",
+    "description": "影响VR中菜单的大小比例。"
+  },
+  "GRAPHOPT_VR_menu_depth": {
+    "name": "菜单深度",
+    "description": "影响VR中菜单的深度和曲率。"
+  },
+  "GRAPHOPT_VR_IPD_scale": {
+    "name": "世界缩放",
+    "description": "影响你周围世界的显示比例，类似于显示器的视野设置。"
+  },
+  "GRAPHIC_PRESET": {
+    "name": "图像预设",
+    "description": "快速切换图像拟真度。"
+  },
+  "GRAPHOPT_track": {
+    "name": "赛道细节",
+    "description": "更改赛道的细节等级。"
+  },
+  "GRAPHOPT_player_detail": {
+    "name": "玩家车辆细节",
+    "description": "更改玩家车辆内外的细节等级。"
+  },
+  "GRAPHOPT_opponent_detail": {
+    "name": "对手车辆细节",
+    "description": "设置对手车辆的细节等级。"
+  },
+  "GRAPHOPT_texture": {
+    "name": "纹理细节",
+    "description": "调整纹理渲染细节。"
+  },
+  "GRAPHOPT_TextureFilter": {
+    "name": "纹理过滤器",
+    "description": "调整纹理过滤等级。"
+  },
+  "GRAPHOPT_specialfx": {
+    "name": "特殊效果",
+    "description": "设置特殊效果的量级，如烟雾、水雾等等。"
+  },
+  "GRAPHOPT_shadows": {
+    "name": "阴影",
+    "description": "设置阴影渲染质量。"
+  },
+  "GRAPHOPT_shadow_blur": {
+    "name": "阴影模糊",
+    "description": "调整阴影的平滑程度。"
+  },
+  "GRAPHOPT_soft_particles": {
+    "name": "软粒子效果",
+    "description": "决定软粒子元素的交互效果。"
+  },
+  "GRAPHOPT_rain_drops": {
+    "name": "雨滴",
+    "description": "设置雨滴的渲染的真实度和细节。"
+  },
+  "GRAPHOPT_road_reflections": {
+    "name": "路面反射",
+    "description": "调整湿滑路面的反射细节。"
+  },
+  "GRAPHOPT_env_reflections": {
+    "name": "环境反射",
+    "description": "调整表面反射细节。"
+  },
+  "GRAPHOPT_stabilize_horizon": {
+    "name": "锁定地平线",
+    "description": "可以通过稳定地平线来帮助稳定视角，减轻眩晕感，尤其在使用VR进行游戏时。"
+  },
+  "GRAPHOPT_visible_vehicles": {
+    "name": "可见车辆数",
+    "description": "设置赛道上可见的车辆数量。不会影响回放或是直播模式下赛道边摄像机中渲染的车辆数量。"
+  },
+  "GRAPHOPT_extra_visible_vehicles": {
+    "name": "转播可见车辆数",
+    "description": "转播情况下渲染的车辆数量。包含直播和回放。"
+  },
+  "GRAPHOPT_live_tv_displays": {
+    "name": "现场直播电视显示",
+    "description": "切换在赛道边的实时直播电视显示。"
+  },
+  "": {
+    "name": "车架调整12",
+    "description": "其中哪些可以改变，哪些效果完全取决于你车辆的制造商和型号。"
+  },
+  "GAMEOPT_kph": {
+    "name": "公里/小时或英里/小时",
+    "description": "在公里/小时和英里/小时之间切换速度单位。"
+  },
+  "GAMEOPT_kw": {
+    "name": "电池单位",
+    "description": "将车辆的电池显示更改为百分比或千瓦/千瓦时。"
+  },
+  "GAMEOPT_units": {
+    "name": "单位",
+    "description": "选择公制或英制计量单位。"
+  },
+  "GRAPHOPT_driver_overlay_hud": {
+    "name": "启用HUD",
+    "description": "打开/关闭HUD显示"
+  },
+  "GRAPHOPT_driver_overlay_info_car": {
+    "name": "HUD速度表",
+    "description": "打开/关闭HUD速度表显示。"
+  },
+  "GRAPHOPT_driver_overlay_standings": {
+    "name": "HUD排名表",
+    "description": "打开/关闭HUD排名表显示。"
+  },
+  "GRAPHOPT_driver_overlay_info_timing": {
+    "name": "HUD分段计时",
+    "description": "打开/关闭HUD分段计时显示。"
+  },
+  "GRAPHOPT_driver_overlay_notifications_chat": {
+    "name": "HUD聊天信息",
+    "description": "打开/关闭HUD聊天信息显示。"
+  },
+  "GRAPHOPT_driver_overlay_radar": {
+    "name": "HUD雷达",
+    "description": "打开/关闭HUD雷达显示。"
+  },
+  "GRAPHOPT_driver_overlay_trackmap": {
+    "name": "HUD赛道图",
+    "description": "切换HUD赛道图的显示模式。"
+  },
+  "GRAPHOPT_driver_labels": {
+    "name": "HUD车手标签",
+    "description": "切换HUD车手标签模式。"
+  },
+  "GRAPHOPT_exaggerate_yaw": {
+    "name": "视角随车偏转",
+    "description": "改变视角跟随车辆偏航方向转动的程度。"
+  },
+  "GRAPHOPT_lookahead_radians": {
+    "name": "头部视角转向",
+    "description": "视角跟随方向盘转动方向偏转。"
+  },
+  "GRAPHOPT_head_physics": {
+    "name": "头部视角晃动",
+    "description": "根据驾驶受力晃动驾驶舱视角."
+  },
+  "GRAPHOPT_car_vibration_mult1": {
+    "name": "头部视角震动",
+    "description": "控制驾驶舱视角震动效果。"
+  },
+  "GRAPHOPT_HUD_ultrawide_ratio": {
+    "name": "HUD缩放",
+    "description": "根据你的显示比例，设置左右两侧HUD元素的位置。"
+  },
+  "GRAPHOPT_starting_view": {
+    "name": "默认视角",
+    "description": "设置默认驾驶视角。"
+  },
+  "GRAPHOPT_rearview": {
+    "name": "后视镜",
+    "description": "切换车辆后视镜开/关以增强电脑性能。"
+  },
+  "GRAPHOPT_steering_wheel": {
+    "name": "方向盘",
+    "description": "是否在屏幕上显示方向盘。"
+  },
+  "GRAPHOPT_vfov": {
+    "name": "垂直视野",
+    "description": "设置垂直方向视野大小。"
+  },
+  "GAMEOPT_transparent_trainer_lap": {
+    "name": "幻影车",
+    "description": "打开/关闭你最快圈速的幻影车以供练习。"
+  },
+  "GAMEOPT_transparent_trainer_lead_time": {
+    "name": "领先时间",
+    "description": "设置单人练习时幻影车的领先时间。"
+  },
+  "DIFFICULTY_PRESET": {
+    "name": "难度预设",
+    "description": "快速切换驾驶辅助等级。"
+  },
+  "DRIVEAIDS_vis_fast_line": {
+    "name": "行车线",
+    "description": "在赛道上显示最佳行车线并提供速度指导。"
+  },
+  "DRIVEAIDS_auto_clutch": {
+    "name": "自动离合器",
+    "description": "在换挡时自动操作离合器。"
+  },
+  "GAMEOPT_damagemultiplier": {
+    "name": "损伤倍率",
+    "description": "调整车辆所受损伤的程度。"
+  },
+  "GAMEOPT_ai_driverstrength": {
+    "name": "AI强度",
+    "description": "设置AI对手相对于你的表现的速度。"
+  },
+  "GAMEOPT_ai_aggression": {
+    "name": "AI攻击性",
+    "description": "决定AI的比赛风格以及超车行为。"
+  },
+  "GAMEOPT_ai_limiter": {
+    "name": "AI限制",
+    "description": "控制AI整体表现范围，以使比赛更激烈。"
+  },
+  "DRIVEAIDS_steering_help": {
+    "name": "转向辅助",
+    "description": "辅助车辆保持在理想的行车线上。"
+  },
+  "DRIVEAIDS_opposite_lock": {
+    "name": "反打辅助",
+    "description": "防止车辆在高风险操作中打滑。"
+  },
+  "DRIVEAIDS_brake_help": {
+    "name": "刹车辅助",
+    "description": "辅助车辆在刹车时保持理想的行车线。"
+  },
+  "DRIVEAIDS_stability_control": {
+    "name": "稳定性控制",
+    "description": "防止车辆打滑和失控。"
+  },
+  "DRIVEAIDS_spin_recovery": {
+    "name": "打滑恢复",
+    "description": "打滑后自动校正车辆方向。"
+  },
+  "DRIVEAIDS_invulnerable": {
+    "name": "车辆无损",
+    "description": "忽略碰撞伤害，但不影响磨损。"
+  },
+  "DRIVEAIDS_shift_mode": {
+    "name": "自动换挡",
+    "description": "设置使用自动换挡的各种模式。"
+  },
+  "DRIVEAIDS_throttle_control": {
+    "name": "牵引力控制",
+    "description": "限制车辆加速以防止丢失牵引力。"
+  },
+  "DRIVEAIDS_antilock_brakes": {
+    "name": "防抱死刹车",
+    "description": "防止车轮在刹车时抱死。"
+  },
+  "DRIVEAIDS_autopit": {
+    "name": "自动维修区",
+    "description": "在维修区内自动控制车辆。"
+  },
+  "DRIVEAIDS_auto_blip": {
+    "name": "自动补油",
+    "description": "帮助降档后更平滑的匹配转速。"
+  },
+  "DRIVEAIDS_auto_lift": {
+    "name": "自动松油",
+    "description": "在手动-自动离合器模式下换挡时自动松油。"
+  },
+  "DRIVEAIDS_hold_brakes": {
+    "name": "保持刹车",
+    "description": "自动保持踩住刹车直到任意踏板被踩下。"
+  },
+  "DRIVEAIDS_hold_clutch": {
+    "name": "保持踩住离合器",
+    "description": "自动保持踩住离合器直到任意踏板被踩下。"
+  },
+  "DRIVEAIDS_repeat_shifts": {
+    "name": "重复换挡",
+    "description": "添加延迟以防止意外多次换挡。"
+  },
+  "DRIVEAIDS_start_engine": {
+    "name": "自动启动引擎",
+    "description": "在车库、维修区通道以及比赛开始时自动启动引擎。"
+  },
+  "DRIVEAIDS_auto_wipers": {
+    "name": "自动雨刷",
+    "description": "下雨时自动开启雨刷。"
+  },
+  "DRIVEAIDS_auto_headlights": {
+    "name": "自动头灯",
+    "description": "在黑暗中自动打开头灯。"
+  },
+  "CONTROL_auto_reverse": {
+    "name": "自动倒挡",
+    "description": "当保持刹车和自动换挡开启时，刹车时自动切换到倒挡。"
+  },
+  "CONTROL_track_ir": {
+    "name": "TrackIR",
+    "description": "启用TrackIR支持来控制视角移动。"
+  },
+  "DRIVEAIDS_automatic_pit_speed_limit": {
+    "name": "自动维修区限速",
+    "description": "当进入或是离开维修区时，限速将自动开启或关闭。请注意：它不会自动将你的速度降低到维修区通道限速，你必须在进站前手动减速。"
+  },
+  "REPLAYOPT_record_replays": {
+    "name": "记录回放",
+    "description": "启用本设置将自动记录回放。"
+  },
+  "REPLAYOPT_replay_fidelity": {
+    "name": "回放精度",
+    "description": "调整回放细节等级。这会影响文件大小。"
+  },
+  "REPLAYOPT_record_hotlaps": {
+    "name": "记录最快圈速",
+    "description": "记录最快圈速，在回放打开时会记录所有圈数。"
+  },
+  "REPLAYOPT_instant_replay": {
+    "name": "即时回放",
+    "description": "设置回放持续时间。"
+  },
+  "MP_NETWORK_upstream": {
+    "name": "上行带宽",
+    "description": "限制游戏数据的网络上传带宽。"
+  },
+  "MP_NETWORK_downstream": {
+    "name": "下行带宽",
+    "description": "限制游戏数据的网络下载带宽。"
+  },
+  "MP_NETWORK_connection_type": {
+    "name": "连接类型",
+    "description": "管理网络带宽以提高游戏效率。"
+  },
+  "SOUNDOPT_master_vol": {
+    "name": "主音量",
+    "description": "调整游戏整体音量大小。"
+  },
+  "SOUNDOPT_onboard_vol": {
+    "name": "车载音量",
+    "description": "调整驾驶舱视角的音量大小。"
+  },
+  "SOUNDOPT_spotter_vol": {
+    "name": "观察员音量",
+    "description": "调整游戏内观察员语音的音量大小。"
+  },
+  "UI music volume": {
+    "name": "UI音乐音量",
+    "description": "设置菜单音乐的音量大小。"
+  },
+  "UI button click volume": {
+    "name": "界面按钮点击音量",
+    "description": "调整点击用户界面按钮时的音量大小。"
+  },
+  "UI button hover volume": {
+    "name": "界面按钮悬停音量",
+    "description": "调整光标悬停用户界面按钮时的音量大小。"
+  },
+  "SOUNDOPT_soundfx_vol": {
+    "name": "音效音量",
+    "description": "调整游戏内环境音效的音量大小。"
+  },
+  "SOUNDOPT_engine_vol": {
+    "name": "引擎音量",
+    "description": "调整引擎声的音量大小。"
+  },
+  "SOUNDOPT_tire_vol_ratio": {
+    "name": "轮胎音量",
+    "description": "控制轮胎噪音的音量大小。"
+  },
+  "SOUNDOPT_external_vol_ratio": {
+    "name": "车外音量比例",
+    "description": "平衡车外和车内的音量水平。"
+  },
+  "SOUNDOPT_max_effects": {
+    "name": "音效数量",
+    "description": "设置游戏内可以同时播放的最大音效数量。减少此数值可以减轻性能较低的系统的CPU负载。"
+  },
+  "GAMEOPT_enable_plugins": {
+    "name": "啟用插件",
+    "description": "啟用或停用外部插件。請注意，變更此設定需要重新啟動遊戲才能生效。"
+  },
+  "GAMEOPT_spotter_detail": {
+    "name": "观察员播报细节",
+    "description": "调整观察员播报信息的详细程度。"
+  },
+  "GAMEOPT_spotter_laptimes": {
+    "name": "观察员播报圈速",
+    "description": "调整观察员播报圈速的频率。"
+  },
+  "GAMEOPT_telemetry": {
+    "name": "自动记录遥测",
+    "description": "启用后，每次驾驶都会自动记录遥测数据。关闭后可手动开始记录，也可以通过遥测记录快捷键停止记录。"
+  },
+  "SOUNDOPT_Channels": {
+    "name": "扬声器配置",
+    "description": "选择扬声器/耳机的最佳声音设置。"
+  },
+  "SOUNDOPT_hrtf": {
+    "name": "HRTF选择",
+    "description": "选择用于3D双耳音效的HRTF。头部相关传输函数（HRTF）是一种描述耳朵从空间的某个地点收到声音的反应。可从游戏内置的几种选项中选择，或是在Le Mans Ultimate\\\\UserData\\\\HRTF目录下添加自定义配置文件。"
+  },
+  "SOUNDOPT_mic_mode": {
+    "name": "赛道边声音模式",
+    "description": "调整赛道边摄像机的声音效果。选择\\\"沉浸\\\"会将虚拟麦克风置于摄像机位置，选择\\\"直播\\\"模式则将使用预设的麦克风位置。"
+  },
+  "Calibrate": {
+    "name": "校准控制器",
+    "description": "微调控制器灵敏度。"
+  },
+  "steering": {
+    "name": "转向灵敏度",
+    "description": "调整方向盘的响应速度。"
+  },
+  "throttle": {
+    "name": "油门灵敏度",
+    "description": "调整油门的响应速度。"
+  },
+  "brake": {
+    "name": "刹车灵敏度",
+    "description": "调整刹车的响应速度。"
+  },
+  "clutch": {
+    "name": "离合器灵敏度",
+    "description": "调整离合器的响应速度。"
+  },
+  "Keyboard Throttle": {
+    "name": "油门按键速率",
+    "description": "设置使用键盘操作时，从按下按键到油门踩到底的速度。"
+  },
+  "Keyboard Brake": {
+    "name": "刹车按键速率",
+    "description": "设置使用键盘操作时，从按下按键到刹车踩到底的速度。"
+  },
+  "Keyboard Clutch": {
+    "name": "离合器按键速率",
+    "description": "设置使用键盘操作时，从按下按键到离合器踩到底的速度。"
+  },
+  "Steering torque filter": {
+    "name": "力反馈平滑",
+    "description": "使力反馈输出更平滑，以获得更好的力反馈效果。"
+  },
+  "Range From Vehicle": {
+    "name": "特定车辆力反馈倍率",
+    "description": "设置特定车辆的力反馈大小倍数。"
+  },
+  "Steering Bump Stop Degrees": {
+    "name": "转向限位度数",
+    "description": "设置超出多少转向度数后，软件进行限位的范围。"
+  },
+  "Steering torque minimum": {
+    "name": "最小转向扭矩",
+    "description": "设置最低力反馈强度。用于补偿齿轮或皮带驱动方向盘的静摩擦力。请不要在直驱方向盘上使用。"
+  },
+  "Steering torque sensitivity": {
+    "name": "转向扭矩灵敏度",
+    "description": "值超过100%时，会提高较低力度时的力反馈强度，同时不会出现力反馈裁切。这通常适用于低功率方向盘，请不要在直驱方向盘上使用100%以上的值。"
+  },
+  "Steering effects strength": {
+    "name": "力反馈强度",
+    "description": "设置全局力反馈强度。"
+  },
+  "Steer Torque Multiplier": {
+    "name": "特定车辆力反馈强度",
+    "description": "根据车辆自动设置转向范围。"
+  },
+  "Steering Wheel Range": {
+    "name": "方向盘转向角度",
+    "description": "设定方向盘转动度数。"
+  },
+  "Steering Wheel Maximum Rotation": {
+    "name": "方向盘最大转动度数",
+    "description": "设置方向盘最大转动角度。"
+  },
+  "Jolt magnitude": {
+    "name": "碰撞强度",
+    "description": "调整碰撞时的冲击强度。"
+  },
+  "Rumble strip magnitude": {
+    "name": "路肩震动强度",
+    "description": "调整压过路肩时的震动强度。"
+  },
+  "Rumble strip pull factor": {
+    "name": "路肩拉扯强度",
+    "description": "调整压过路肩时被拉扯的强度。"
+  },
+  "Throttle": {
+    "name": "油门",
+    "description": "指定油门踏板控制。"
+  },
+  "Brake": {
+    "name": "刹车",
+    "description": "指定刹车踏板控制。"
+  },
+  "Steer Left": {
+    "name": "左转",
+    "description": "指定左转控制。"
+  },
+  "Steer Right": {
+    "name": "右转",
+    "description": "指定右转控制。"
+  },
+  "Shift Up": {
+    "name": "升挡",
+    "description": "指定序列式变速箱升挡控制。"
+  },
+  "Shift Down": {
+    "name": "降挡",
+    "description": "指定序列式变速箱降挡控制。"
+  },
+  "Clutch In": {
+    "name": "离合器",
+    "description": "指定手动离合器踏板控制。"
+  },
+  "Neutral": {
+    "name": "切换到空挡",
+    "description": "允许直接换挡到空挡。"
+  },
+  "Increment Regeneration": {
+    "name": "增高能量回收",
+    "description": "选择电机的下一个更大的能量回收设置。"
+  },
+  "Decrement Regeneration": {
+    "name": "降低能量回收",
+    "description": "选择电机的上一个更小的能量回收设置。"
+  },
+  "Increment Motor Map": {
+    "name": "增高发动机输出",
+    "description": "选择发动机的下一个更大的输出设置。"
+  },
+  "Decrement Motor Map": {
+    "name": "降低发动机输出",
+    "description": "选择发动机的上一个更小的输出设置。"
+  },
+  "Bias Forward": {
+    "name": "刹车比向前",
+    "description": "将刹车压力更多地分配到前轮。"
+  },
+  "Bias Rearward": {
+    "name": "刹车比向后",
+    "description": "将刹车压力更多地分配到后轮。"
+  },
+  "Brake Migration Forward": {
+    "name": "刹车迁移向前",
+    "description": "控制刹车时刹车平衡更多地向前迁移。"
+  },
+  "Brake Migration Rearward": {
+    "name": "刹车迁移向后",
+    "description": "控制刹车时刹车平衡更多地向后迁移。"
+  },
+  "Inc Front ARB": {
+    "name": "前防倾杆变硬",
+    "description": "增加前防倾杆的硬度来获得更好的操控性。"
+  },
+  "Dec Front ARB": {
+    "name": "前防倾杆变软",
+    "description": "减少前防倾杆的硬度来更平滑地过弯。"
+  },
+  "Inc Rear ARB": {
+    "name": "后防倾杆变硬",
+    "description": "增加后防倾杆的硬度来获得更好的操控性。"
+  },
+  "Dec Rear ARB": {
+    "name": "后防倾杆变软",
+    "description": "减少后防倾杆的硬度来获得更好的弯道指向性。"
+  },
+  "Ignition": {
+    "name": "点火",
+    "description": "开启或关闭车辆总电源。"
+  },
+  "Starter": {
+    "name": "启动器",
+    "description": "手动启动引擎。在熄火后尤其有用。"
+  },
+  "Pit Request": {
+    "name": "请求进站",
+    "description": "通知车组准备进站，并自动切换到进站菜单。"
+  },
+  "Speed Limiter": {
+    "name": "维修区限速",
+    "description": "启动维修区通道限速，但不会自动将车速降低到限定速度。"
+  },
+  "Headlights": {
+    "name": "头灯",
+    "description": "打开、关闭头灯或切换至自动模式。"
+  },
+  "Headlights Pulse": {
+    "name": "闪烁头灯",
+    "description": "闪烁头灯来提醒前车或引起注意。"
+  },
+  "Wipers": {
+    "name": "雨刷",
+    "description": "切换不同的雨刷运行速度以应对雨天条件。"
+  },
+  "Toggle AI Control": {
+    "name": "切换AI控制",
+    "description": "在AI和玩家控制车辆之间切换。"
+  },
+  "Steering Help": {
+    "name": "转向辅助",
+    "description": "提供转向辅助以保持最佳行车线。"
+  },
+  "Opposite Lock": {
+    "name": "反打辅助",
+    "description": "通过限制反打来防止车辆打滑。"
+  },
+  "Braking Help": {
+    "name": "刹车辅助",
+    "description": "辅助刹车来降到安全速度进弯。"
+  },
+  "Stability Control": {
+    "name": "稳定性控制",
+    "description": "使用算法辅助提高车辆稳定性。"
+  },
+  "Spin Recovery": {
+    "name": "打滑恢复",
+    "description": "自动调整车辆打滑后的方向。"
+  },
+  "Invulnerability": {
+    "name": "车辆无损",
+    "description": "保护车辆免受碰撞与事故的伤害。"
+  },
+  "Auto Shifting": {
+    "name": "自动换挡",
+    "description": "自动切换挡位，可根据各种偏好自定义。"
+  },
+  "Anti-lock Brakes": {
+    "name": "防抱死刹车",
+    "description": "防止车轮在急刹时锁死和打滑。"
+  },
+  "Auto Pit Lane": {
+    "name": "自动维修区",
+    "description": "在维修区中自动控制车辆来达成最佳进站。"
+  },
+  "Auto Clutch": {
+    "name": "自动离合器",
+    "description": "自动控制离合器来避免熄火。"
+  },
+  "TCOverride": {
+    "name": "牵引力控制覆盖",
+    "description": "分配一个按键，在按住时将会持续禁用牵引力控制。"
+  },
+  "Traction Control Up": {
+    "name": "增高牵引力控制",
+    "description": "增加纵向滑动的阈值"
+  },
+  "Traction Control Down": {
+    "name": "降低牵引力控制",
+    "description": "降低纵向滑动的阈值"
+  },
+  "Traction Control 2 Up": {
+    "name": "增高牵引力控制动力切断",
+    "description": "增加切断油门输入的量"
+  },
+  "Traction Control 2 Down": {
+    "name": "降低牵引力控制动力切断",
+    "description": "减少切断油门输入的量"
+  },
+  "Traction Control Slip Angle Up": {
+    "name": "增高牵引力控制滑移角",
+    "description": "增加横向滑动的阈值"
+  },
+  "Traction Control Slip Angle Down": {
+    "name": "降低牵引力控制滑移角",
+    "description": "降低横向滑动的阈值"
+  },
+  "Antilock Brake System Up": {
+    "name": "增高防抱死刹车",
+    "description": "增高防抱死刹车系统介入强度。"
+  },
+  "Antilock Brake System Down": {
+    "name": "降低防抱死刹车",
+    "description": "减少防抱死刹车系统介入强度。"
+  },
+  "Load Vehicles": {
+    "name": "载入车辆",
+    "description": "强制载入比赛中途新加入的车辆。"
+  },
+  "Instant Replay": {
+    "name": "即时回放",
+    "description": "回放最近的比赛事件。"
+  },
+  "Pause": {
+    "name": "暂停模拟器",
+    "description": "在单人模式中暂停游戏。"
+  },
+  "Skip Formation": {
+    "name": "跳过暖胎圈",
+    "description": "快速跳过暖胎圈。"
+  },
+  "Screenshot": {
+    "name": "截图",
+    "description": "捕获并保存游戏内截图。"
+  },
+  "Display Vehicle Labels": {
+    "name": "车辆标签",
+    "description": "切换显示车辆标签。"
+  },
+  "Time Acceleration": {
+    "name": "时间加速",
+    "description": "在单人模式下加快模拟器速度。"
+  },
+  "Alternate Esc": {
+    "name": "备用ESC",
+    "description": "为ESC功能指定替代按键。"
+  },
+  "Start/Stop Telemetry Recording": {
+    "name": "遥测记录",
+    "description": "启动一次遥测记录或停止当前的记录会话。"
+  },
+  "Triples And Tires": {
+    "name": "三屏设置",
+    "description": "在赛道上并处于驾驶舱视角时，按Ctrl+你绑定的按键来激活三屏幕配置工具。"
+  },
+  "Framerate": {
+    "name": "帧率",
+    "description": "切换屏幕帧率显示。"
+  },
+  "CPU Time": {
+    "name": "CPU运行状态",
+    "description": "显示CPU和GPU性能图表。"
+  },
+  "Push To change camera view": {
+    "name": "切换驾驶视角",
+    "description": "循环切换不同的驾驶视角。"
+  },
+  "Driving Cameras": {
+    "name": "驾驶视角",
+    "description": "循环切换不同的车内摄像机视角。"
+  },
+  "Onboard Cameras": {
+    "name": "车载视角",
+    "description": "循环切换不同的车载摄像机视角。"
+  },
+  "Swingman Camera": {
+    "name": "尾追摄像机",
+    "description": "激活自由移动的尾追摄像机。"
+  },
+  "Spectator Cameras": {
+    "name": "观众视角",
+    "description": "循环切换设置在赛道周围的摄像机视角。"
+  },
+  "Tracking Cameras": {
+    "name": "赛道视角",
+    "description": "切换到赛道直播摄像机。"
+  },
+  "Rear Look": {
+    "name": "向后看",
+    "description": "将摄像机视角转向后方。"
+  },
+  "Look Left": {
+    "name": "向左看",
+    "description": "将摄像机视角转向左侧。"
+  },
+  "Look Right": {
+    "name": "向右看",
+    "description": "将摄像机视角转向右侧。"
+  },
+  "Adjust Seat Fore": {
+    "name": "向前调整座位",
+    "description": "向前移动驾驶员的座位。"
+  },
+  "Adjust Seat Aft": {
+    "name": "向后调整座位",
+    "description": "向后移动驾驶员的座位。"
+  },
+  "Adjust Seat Up": {
+    "name": "调高座位",
+    "description": "调高驾驶员的座位。"
+  },
+  "Adjust Seat Down": {
+    "name": "调低座位",
+    "description": "调低驾驶员的座位。"
+  },
+  "Increase Vertical FOV": {
+    "name": "增大视野（俯仰角）",
+    "description": "扩大垂直视场。按住Shift调整摄像机的俯仰。"
+  },
+  "Decrease Vertical FOV": {
+    "name": "减小视野（俯仰角）",
+    "description": "缩小垂直视场。按住Shift调整摄像机的俯仰。"
+  },
+  "Swingman Up": {
+    "name": "尾追摄像机向上",
+    "description": "手动向上调整尾追摄像机。"
+  },
+  "Swingman Down": {
+    "name": "尾追摄像机向下",
+    "description": "手动向下调整尾追摄像机。"
+  },
+  "Swingman Left": {
+    "name": "尾追摄像机向左",
+    "description": "手动向左旋转尾追摄像机。"
+  },
+  "Swingman Right": {
+    "name": "尾追摄像机向右",
+    "description": "手动向右旋转尾追摄像机。"
+  },
+  "Swingman Zoom In": {
+    "name": "尾追摄像机放大",
+    "description": "放大尾追摄像机以获得更近视角。"
+  },
+  "Swingman Zoom Out": {
+    "name": "尾追摄像机缩小",
+    "description": "缩小尾追摄像机以获得更宽视角。"
+  },
+  "Swingman Reset": {
+    "name": "尾追摄像机重置",
+    "description": "将尾追摄像机重置为默认位置。"
+  },
+  "Reset Force Feedback": {
+    "name": "重置力反馈",
+    "description": "在需要时重置力反馈系统。"
+  },
+  "VR : Re-Center head position": {
+    "name": "VR头部回中",
+    "description": "确保VR显示相对于头部是正确居中的。"
+  },
+  "VR : Increase IPD": {
+    "name": "VR增加IPD（世界比例）",
+    "description": "增加你周围显示世界的比例，类似于显示器的视野设置。"
+  },
+  "VR : Decrease IPD": {
+    "name": "VR减小IPD（世界比例）",
+    "description": "减小你周围显示世界的比例，类似于显示器的视野设置。"
+  },
+  "VR : Reset IPD": {
+    "name": "VR重置IPD（世界比例）",
+    "description": "重置为默认值。"
+  },
+  "View Next Vehicle": {
+    "name": "查看下一辆车",
+    "description": "根据当前比赛中的名次切换镜头到下一辆车。"
+  },
+  "View Previous Vehicle": {
+    "name": "查看上一辆车",
+    "description": "根据当前比赛中的名次切换到上一辆车。"
+  },
+  "View Original Vehicle": {
+    "name": "查看原始车辆",
+    "description": "将摄像机返回到你自己的车辆。"
+  },
+  "Hold TV Camera": {
+    "name": "保持现场直播电视视角",
+    "description": "按住按键查看当前直播电视摄像机视角，并阻止自动切换。"
+  },
+  "Pause TV Tracking": {
+    "name": "暂停追踪现场直播电视视角",
+    "description": "按住时，暂停追踪直播电视摄像机。按下此键后按SHIFT键可将追踪的车辆设置为距离你正在查看的摄像机最近的一辆车。"
+  },
+  "Camera Zoom In": {
+    "name": "摄像机放大",
+    "description": "放大当前摄像机。"
+  },
+  "Camera Zoom Out": {
+    "name": "摄像机缩小",
+    "description": "缩小当前摄像机。"
+  },
+  "Camera Zoom Reset": {
+    "name": "重置摄像机缩放",
+    "description": "重置当前缩放为默认值。"
+  },
+  "GAMEOPT_broadcast_trackingchange_blend": {
+    "name": "平滑切换追踪",
+    "description": "在切换追踪对象时平滑地移动摄像机焦点。"
+  },
+  "GAMEOPT_broadcast_trackingchange_maxtimediff": {
+    "name": "追踪切换最大差值",
+    "description": "赛车辆之间进行混合追踪切换的最大时间差。"
+  },
+  "GAMEOPT_broadcast_trackingchange_timedelay": {
+    "name": "聚焦车辆更改延迟时间",
+    "description": "更改聚焦的车辆之前的延迟时间。"
+  },
+  "GAMEOPT_broadcast_group_mode": {
+    "name": "集团追踪模式",
+    "description": "赛道摄像机将自动调整到一组车辆集团的中心点进行追踪，并视需要缩放摄像机。默认情况下仅在正赛中激活。"
+  },
+  "GAMEOPT_broadcast_group_range": {
+    "name": "集团追踪范围",
+    "description": "以当前查看车辆为基准，会被判定为同一集团车辆的时间范围。"
+  },
+  "GAMEOPT_broadcast_group_lap1range": {
+    "name": "第一圈的集团追踪范围",
+    "description": "以当前查看车辆为基准，仅在第一圈时会被判定为同一集团车辆的时间范围。"
+  },
+  "GAMEOPT_broadcast_group_zoomstrength": {
+    "name": "集团追踪缩放强度",
+    "description": "允许调整缩放的程度，以在屏幕显示上更多的车辆。"
+  },
+  "GAMEOPT_broadcast_group_zoommax": {
+    "name": "群组追踪缩放上限",
+    "description": "摄像机缩放的最大上限。"
+  },
+  "GAMEOPT_broadcast_persistent_zoom": {
+    "name": "保持缩放",
+    "description": "对电视摄像机的自定义缩放设置将保留至下一个摄像机。用于手动控制电视摄像机（可以在电视摄像机现有缩放的基础上叠加使用）。此外，在摄像机放大时，任何摄像机偏移都会消失，以减少车辆出画的可能性。但请注意，它不会影响追踪集团时的任何偏移。"
+  },
+  "GAMEOPT_broadcast_custom_cameras": {
+    "name": "自定义视角",
+    "description": "可以从Userdata和Cameras文件夹中加载自定义视角。必须在载入内容之前启用。游戏的日志文件会在加载时输出每辆车的视角文件名。"
+  },
+  "Toggle Free Move": {
+    "name": "启用自由视角",
+    "description": "让你可以完全控制当前视角的移动。当你选择观众视角时，此模式将自动启用。若要充分使用此模式，除了下面的自由移动和自由视角选项外，还需设置视角移动、倾斜和缩放功能。"
+  },
+  "Zero Free Move": {
+    "name": "重置自由视角",
+    "description": "将当前视角重置为初始位置和设置。"
+  },
+  "FreeLook Mouse Control Toggle": {
+    "name": "切换自由视角鼠标控制",
+    "description": "切换至鼠标输入，以在启用自由视角时强制使用鼠标来更改观看方向。"
+  },
+  "Toggle Free Lens": {
+    "name": "启用自由镜头",
+    "description": "允许使用下面自定义的按键在一定范围内进行镜头调整，并同时启用自由视角。请注意，当你的车辆正在移动或在照片模式中时无法启用。"
+  },
+  "FreeLens Tracking Focus Toggle": {
+    "name": "自由镜头焦点追踪",
+    "description": "切换是否将焦点锁定在当前查看的车辆。"
+  },
+  "FreeLens Focus Increase": {
+    "name": "自由镜头焦距增加",
+    "description": "调整摄像机焦距。当启用追踪时，此数值相当于正在查看的车辆的偏移量。当追踪被禁用时，将为固定距离。"
+  },
+  "FreeLens Focus Decrease": {
+    "name": "自由镜头焦距减小",
+    "description": "调整摄像机焦距。当启用追踪时，此数值相当于正在查看的车辆的偏移量。当追踪被禁用时，将为固定距离。"
+  },
+  "FreeLens Aperture Increase": {
+    "name": "增大自由镜头光圈",
+    "description": "调整摄像机光圈。光圈越大，景深越短，焦点以外的场景越模糊。"
+  },
+  "FreeLens Aperture Decrease": {
+    "name": "减小自由镜头光圈",
+    "description": "调整摄像机光圈。光圈越大，景深越短，焦点以外的场景越模糊。"
+  },
+  "FreeLens Exposure Increase": {
+    "name": "增大自由镜头曝光",
+    "description": "调整摄像机曝光。这将使图像在一定程度内变得更暗或更亮。"
+  },
+  "FreeLens Exposure Decrease": {
+    "name": "减少自由镜头曝光",
+    "description": "调整摄像机曝光。这将使图像在一定程度内变得更暗或更亮。"
+  },
+  "Camera Slow Move": {
+    "name": "自由视角缓慢移动",
+    "description": "放慢当前控制的视角。"
+  },
+  "Camera Move Forward": {
+    "name": "自由视角向前移动",
+    "description": "向前移动视角。自由视角模式下也需要使用此按键。"
+  },
+  "Camera Move Backward": {
+    "name": "自由视角向后移动",
+    "description": "向后移动视角。自由视角模式下也需要使用此按键。"
+  },
+  "Camera Move Left": {
+    "name": "自由视角向左旋转",
+    "description": "向左旋转视角。自由视角模式下也需要使用此按键。"
+  },
+  "Camera Move Right": {
+    "name": "自由视角向右旋转",
+    "description": "向右旋转视角。自由视角模式下也需要使用此按键。"
+  },
+  "Camera Move Up": {
+    "name": "自由视角向上移动",
+    "description": "向上移动视角。需要在自由视角模式下。"
+  },
+  "Camera Move Down": {
+    "name": "自由视角向下移动",
+    "description": "向下移动视角。自由视角模式下也需要使用此按键。"
+  },
+  "Camera Tilt Up": {
+    "name": "自由视角向上倾斜",
+    "description": "向上倾斜视角。自由视角模式下也需要使用此按键。如果不指定向上或向下倾斜的按键，也可以使用鼠标进行这些动作。"
+  },
+  "Camera Tilt Down": {
+    "name": "自由视角向下倾斜",
+    "description": "向下倾斜视角。自由视角模式下也需要使用此按键。如果不指定向上或向下倾斜，也可以使用鼠标进行这些动作。"
+  },
+  "Camera Tilt Left": {
+    "name": "自由视角向左倾斜",
+    "description": "向左倾斜视角。自由视角模式下也需要使用此按键。"
+  },
+  "Camera Tilt Right": {
+    "name": "自由视角向右倾斜",
+    "description": "向右倾斜视角。自由视角模式下也需要使用此按键。"
+  },
+  "Camera Turn Left": {
+    "name": "自由视角向左旋转",
+    "description": "向左旋转视角。自由视角模式下也需要使用此按键。"
+  },
+  "Camera Turn Right": {
+    "name": "自由视角向右旋转",
+    "description": "向右旋转视角。自由视角模式下也需要使用此按键。"
+  },
+  "Toggle Mirror": {
+    "name": "切换后视镜",
+    "description": "打开或关闭后视镜显示。关闭可以提高帧率。"
+  },
+  "Toggle Cursor": {
+    "name": "切换光标",
+    "description": "从屏幕上移除鼠标光标。适用于录制/直播屏幕时。"
+  },
+  "UI : Mouse Up": {
+    "name": "UI鼠标上移",
+    "description": "指定按键模拟UI中的鼠标向上动作。"
+  },
+  "UI : Mouse Down": {
+    "name": "UI鼠标下移",
+    "description": "指定按键模拟UI中的鼠标向下动作。"
+  },
+  "UI : Mouse Left": {
+    "name": "UI鼠标左移",
+    "description": "指定按键模拟UI中的鼠标向左动作。"
+  },
+  "UI : Mouse Right": {
+    "name": "UI鼠标右移",
+    "description": "指定按键模拟UI中的鼠标向右动作。"
+  },
+  "UI : Mouse Click": {
+    "name": "UI鼠标点击",
+    "description": "指定按键模拟UI中的鼠标点击动作。"
+  },
+  "Replay Play": {
+    "name": "回放播放/暂停",
+    "description": "从当前位置播放/暂停回放。"
+  },
+  "Replay Slowmotion": {
+    "name": "回放慢动作",
+    "description": "以较慢的速度播放回放。回放必须正在播放，且需按住此按键才能激活慢动作。"
+  },
+  "Replay Fast Forward": {
+    "name": "回放快进",
+    "description": "快速播放回放。"
+  },
+  "Replay Fast Rewind": {
+    "name": "回放快退",
+    "description": "修改回放倒带按键的快退速率。单独按下此按键无效果。"
+  },
+  "Replay Reverse": {
+    "name": "回放倒带",
+    "description": "将回放倒退到比赛的较早时间点。"
+  },
+  "Replay Stop": {
+    "name": "回放停止",
+    "description": "在按住按键时停止回放。"
+  },
+  "Replay Save Location": {
+    "name": "回放保存位置",
+    "description": "选择在你的电脑上保存回放的位置。"
+  },
+  "Realtime Chat": {
+    "name": "实时聊天",
+    "description": "打开聊天窗口。"
+  },
+  "Quick Chat #10": {
+    "name": "投票：同意",
+    "description": "在在线比赛会话中投赞成票。"
+  },
+  "Quick Chat #11": {
+    "name": "投票：反对",
+    "description": "在在线比赛会话中投反对票。"
+  },
+  "Quick Chat #12": {
+    "name": "延迟",
+    "description": "发送网络连接测试，以检测与所需服务器的连接情况。"
+  },
+  "Quick Chat #1": {
+    "name": "快速聊天#1",
+    "description": "快速聊天栏位是你可以在比赛中使用的常用回复占位符。你可以通过编辑以下文件修改快速聊天语句：\\n\\\"Le Mans Dolute\\\\UserData\\\\player\\\\Settings.JSON\\\"\\n默认为\\\"Slowing to pit\\\"。"
+  },
+  "Quick Chat #2": {
+    "name": "快速聊天#2",
+    "description": "快速聊天栏位是你可以在比赛中使用的常用回复占位符。你可以通过编辑以下文件修改快速聊天语句：\\n\\\"Le Mans Dolute\\\\UserData\\\\player\\\\Settings.JSON\\\"\\n默认为\\\"Leaving pits\\\"。"
+  },
+  "Quick Chat #3": {
+    "name": "快速聊天#3",
+    "description": "快速聊天栏位是你可以在比赛中使用的常用回复占位符。你可以通过编辑以下文件修改快速聊天语句：\\n\\\"Le Mans Dolute\\\\UserData\\\\player\\\\Settings.JSON\\\"\\n默认为\\\"Go Left\\\"。"
+  },
+  "Quick Chat #4": {
+    "name": "快速聊天#4",
+    "description": "快速聊天栏位是你可以在比赛中使用的常用回复占位符。你可以通过编辑以下文件修改快速聊天语句：\\n\\\"Le Mans Dolute\\\\UserData\\\\player\\\\Settings.JSON\\\"\\n默认为\\\"Go Right\\\"。"
+  },
+  "Quick Chat #5": {
+    "name": "快速聊天#5",
+    "description": "快速聊天栏位是你可以在比赛中使用的常用回复占位符。你可以通过编辑以下文件修改快速聊天语句：\\n\\\"Le Mans Dolute\\\\UserData\\\\player\\\\Settings.JSON\\\"\\n默认为\\\"Thank you\\\"。"
+  },
+  "Quick Chat #6": {
+    "name": "快速聊天#6",
+    "description": "快速聊天栏位是你可以在比赛中使用的常用回复占位符。你可以通过编辑以下文件修改快速聊天语句：\\n\\\"Le Mans Dolute\\\\UserData\\\\player\\\\Settings.JSON\\\"\\n默认为\\\"Sorry\\\"。"
+  },
+  "Quick Chat #7": {
+    "name": "快速聊天#7",
+    "description": "快速聊天栏位是你可以在比赛中使用的常用回复占位符。你可以通过编辑以下文件修改快速聊天语句：\\n\\\"Le Mans Dolute\\\\UserData\\\\player\\\\Settings.JSON\\\"\\n默认为\\\"Be careful at the first corner\\\"。"
+  },
+  "Quick Chat #8": {
+    "name": "快速聊天#8",
+    "description": "快速聊天栏位是你可以在比赛中使用的常用回复占位符。你可以通过编辑以下文件修改快速聊天语句：\\n\\\"Le Mans Dolute\\\\UserData\\\\player\\\\Settings.JSON\\\"\\n默认为\\\"Good job\\\"。"
+  },
+  "Quick Chat #9": {
+    "name": "快速聊天#9",
+    "description": "快速聊天栏位是你可以在比赛中使用的常用回复占位符。你可以通过编辑以下文件修改快速聊天语句：\\n\\\"Le Mans Dolute\\\\UserData\\\\player\\\\Settings.JSON\\\"\\n默认为\\\"Good race\\\"。"
+  },
+  "Driver Overlay Toggle HUD": {
+    "name": "切换HUD",
+    "description": "在赛道上切换打开、简化或关闭HUD显示。"
+  },
+  "Reset Delta Target Laptime": {
+    "name": "重置目标时间差",
+    "description": "重置时间差显示对比的目标圈速，以便将下一个有效圈设为目标圈。"
+  },
+  "Driver Overlay Cycle Track Map": {
+    "name": "切换赛道图",
+    "description": "可以切换全景或缩放的赛道图。"
+  },
+  "Driver Overlay Cycle Standings Data": {
+    "name": "循环切换排名表数据",
+    "description": "可以打开或关闭排名表上的额外数据。"
+  },
+  "SESSSET_race_timescale": {
+    "name": "时间倍率",
+    "description": "加大时间倍率将加快昼夜循环速度。"
+  },
+  "SESSSET_flag_rules": {
+    "name": "旗语规则",
+    "description": "更改旗语规则的执行方式。在\\\"完整显示但是不会取消资格\\\"模式下，维修通道超速等警告通知依然会显示，但你可以继续驾驶而不会被取消资格。"
+  },
+  "SESSSET_cut_rules": {
+    "name": "赛道限制规则",
+    "description": "设置违规行为的处罚阈值和警告。在非比赛赛程中，处罚可能会导致你的当前圈甚至下一圈成绩作废。在比赛中，你会获得赛道限制惩罚点数。一旦你超过允许的最大赛道限制惩罚点数，就会受到通过维修区处罚。当你面临违规风险时，将显示警告。在计算期间，你将有一段短暂的时间可以减速从而避免处罚。如果你在违规偏离赛道时超过了另一个车手，则会通知你归还位置。在使用\\\"严格\\\"设置时，偏离赛道和蹭墙的判定标准会提高，惩罚点数也会增加，且在非比赛赛程中，任何偏离赛道的行为都会使你当前圈的成绩作废。\""
+  },
+  "SESSSET_Mech_Failures": {
+    "name": "机械故障",
+    "description": "\\\"时间倍率\\\"将同步把汽车部件（引擎、刹车等）的可靠性根据比赛节长度进行调整。这意味着，在选项设置为\\\"正常\\\"时，较短的比赛节中，机械故障的发生频率会更高。"
+  },
+  "SESSSET_Num_Opponents": {
+    "name": "AI车手",
+    "description": "无"
+  },
+  "SESSSET_AI_Aggression": {
+    "name": "AI进攻性",
+    "description": "决定AI控制的对手与你比赛时的进攻性（过弯和超车的方式）。"
+  },
+  "SESSSET_AI_Limiter": {
+    "name": "AI限制",
+    "description": "数值越高，AI车手之间的性能差距越小，场上车距更接近。"
+  },
+  "SESSSET_practice1_starting_time": {
+    "name": "开始时间",
+    "description": "设置比赛节的开始时间。"
+  },
+  "SESSSET_private_prac": {
+    "name": "私人练习",
+    "description": "启用私人练习后，将看不到所有对手。"
+  },
+  "SESSSET_private_qual": {
+    "name": "私人排位赛",
+    "description": "启用私人排位赛后，将看不到所有对手。"
+  },
+  "SESSSET_Qualify_Laps": {
+    "name": "排位赛圈数",
+    "description": "无"
+  },
+  "SESSSET_formation": {
+    "name": "正赛起步类型",
+    "description": "决定正赛的起跑类型。"
+  },
+  "SESSSET_Grid_Position": {
+    "name": "发车格位置",
+    "description": "决定你在比赛中的发车格位置。"
+  },
+  "SESSSET_cuts_allowed": {
+    "name": "赛道限制惩罚点数上限",
+    "description": "在正赛中，对违反赛道限制的行为给予惩罚点数。如果在一次违规行为中受到三点以上的处罚，车手将受到通过维修区处罚，否则将被累加到计数中。超过一定惩罚点数将导致通过维修区处罚。如果你严重超过惩罚点数，将按比例给予维修区罚停处罚。"
+  },
+  "SESSSET_pract1_realroad_wet": {
+    "name": "实时赛道积水",
+    "description": "选择比赛节开始时赛道上的水量。此设置仅在**天气预设**为**使用脚本**时可用。"
+  },
+  "SESSSET_realroad_timescale_practice": {
+    "name": "实时赛道时间倍率",
+    "description": "实时赛道时间倍率增加将加快赛道干燥、橡胶堆积和增加积水的速度。"
+  },
+  "WNV_SKY": {
+    "name": "天空",
+    "description": "选择云层的类型。"
+  },
+  "WNV_RAIN_CHANCE": {
+    "name": "降雨概率",
+    "description": "每个比赛节能被分为五个天气栏位，使你能够创建变化更加丰富的天气状态。"
+  },
+  "WNV_TEMPERATURE": {
+    "name": "温度",
+    "description": "改变环境温度。较高的温度将使引擎更热。"
+  },
+  "powertrain": {
+    "name": "动力总成",
+    "description": "调整变速箱和引擎设置，以便在特定赛道上对应输出最适配赛道的扭矩和马力。电子辅助（防抱死刹车、牵引力控制）可减少在刹车和加速时的失误。差速器（动力锁定、滑行锁定和预载）会对车辆操控产生重大影响，尤其是是在弯道的进出阶段。"
+  },
+  "VM_FUEL_LEVEL": {
+    "name": "起始燃料",
+    "description": "在开始驾驶前为车辆加注的燃料量。单位通常为公升或加仑。括号中的数字是使用这个数量的燃料可行驶的预估圈数。"
+  },
+  "VM_VIRTUAL_ENERGY": {
+    "name": "虚拟能量",
+    "description": "世界耐力锦标赛中的虚拟能量是一种平衡各种动力形式的工具，用于测量引擎和混动系统的能耗。每辆车都有能量限制，超出能量限制将会受到处罚。当进站或规划你的比赛策略时，首先需要调整虚拟能量。"
+  },
+  "VM_FUEL_CAPACITY": {
+    "name": "燃料比例",
+    "description": "燃料比例是你可以调整加入车里的燃料数量与所需虚拟能量的比例。当比赛条件改变或你的驾驶风格有所变化时，你可能需要更多或更少的燃料来完成一个分段。调整比例以确保你拥有足够的燃料来跑完这个分段。没有混动系统或燃料效率较低的车辆需要更高的比例。"
+  },
+  "VM_WATER_RADIATOR": {
+    "name": "水冷散热器遮挡",
+    "description": "为水冷散热器进气口贴上胶带遮挡，使其在各种赛道条件下都能保持正确温度范围。"
+  },
+  "VM_OIL_RADIATOR": {
+    "name": "机油散热器遮挡",
+    "description": "为机油散热器进气口贴上胶带遮挡，使其在各种赛道条件下都能保持正确温度范围。"
+  },
+  "VM_RATIO_SET": {
+    "name": "齿比设定",
+    "description": "设置这辆车的变速箱齿比。"
+  },
+  "VM_REV_LIMITER": {
+    "name": "转速限制",
+    "description": "你的引擎能够达到的最大转速。"
+  },
+  "VM_ENGINE_MIXTURE": {
+    "name": "引擎混合比",
+    "description": "为你的引擎选择不同的燃料混合标定，影响引擎的动力和燃料效率。"
+  },
+  "VM_TRACTIONCONTROLMAP": {
+    "name": "牵引力控制",
+    "description": "对于更新了牵引力控制系统的较新车辆，此选项控制纵向滑动（类似于车轮打滑）"
+  },
+  "VM_TRACTIONCONTROLPOWERCUTMAP": {
+    "name": "TC动力切断",
+    "description": "当牵引力控制介入时切断的动力大小。仅适用于更新的牵引力控制系统。此选项可能与\\\"车载牵引力控制\\\"关联，无法单独调整。这个设置可用时，在驾驶时也可以动态调整。"
+  },
+  "VM_TRACTIONCONTROLSLIPANGLEMAP": {
+    "name": "TC滑移角",
+    "description": "控制当牵引力控制介入之前可允许的滑移角（横向滑动）。仅适用于更新的牵引力控制系统。此选项可能链接到\\\"车载牵引力控制\\\"，而使此选项无法单独控制。这个设置可用时，在驾驶时也可以动态调整。"
+  },
+  "VM_REGEN_LEVEL": {
+    "name": "能量回收等级",
+    "description": "为具有可调整回收等级的电机选择不同的能量回收模式。"
+  },
+  "VM_ELECTRIC_MOTOR_MAP": {
+    "name": "电机输出级别",
+    "description": "为具有可调整功率等级的电机选择不同的输出功率模式。"
+  },
+  "VM_DIFF_POWER": {
+    "name": "动力锁定",
+    "description": "在过弯加速时，转移到外侧车轮的扭矩。"
+  },
+  "VM_DIFF_COAST": {
+    "name": "滑行锁定",
+    "description": "在过弯松油门时，转移到内侧车轮的扭矩。"
+  },
+  "VM_DIFF_PRELOAD": {
+    "name": "预载",
+    "description": "在差速器开始向一侧车轮转移扭矩时需要的扭矩。"
+  },
+  "VM_FRONT_DIFF_POWER": {
+    "name": "前轴动力锁定",
+    "description": "在过弯加速时，转移到前轴外侧车轮的扭矩。"
+  },
+  "VM_FRONT_DIFF_COAST": {
+    "name": "前轴滑行锁定",
+    "description": "在过弯松油门时，转移到前轴内侧车轮的扭矩。"
+  },
+  "VM_FRONT_DIFF_PRELOAD": {
+    "name": "前轴预载",
+    "description": "在前轴差速器开始向一侧车轮转移扭矩时需要的扭矩。"
+  },
+  "wheels-and-brakes": {
+    "name": "轮胎和刹车",
+    "description": "轮胎配方会影响总体抓地力水平和磨损速度。调整胎压和外倾角，让轮胎在排位赛中获得最大抓地力，或在跑较长的分段时耐久更高，不易磨损。"
+  },
+  "WM_COMPOUND-W_FL": {
+    "name": "配方",
+    "description": "选择不同轮胎配方。根据不同天气和赛道条件选择正确的轮胎配方至关重要。"
+  },
+  "WM_PRESSURE-W_FL": {
+    "name": "胎压",
+    "description": "轮胎中的气压，单位为psi。"
+  },
+  "WM_CAMBER-W_FL": {
+    "name": "外倾角",
+    "description": "车轮倾向或偏离车架的角度。"
+  },
+  "WM_BRAKEDISC-W_FL": {
+    "name": "刹车盘",
+    "description": "安装在你的刹车上的刹车盘厚度。刹车盘越厚，重量越高，能吸收的热量越多，从而减少过热倾向。"
+  },
+  "WM_COMPOUND-W_RL": {
+    "name": "配方",
+    "description": "当可用时，选择不同轮胎配方。根据不同天气和赛道条件选择正确的轮胎配方至关重要。"
+  },
+  "WM_PRESSURE-W_RL": {
+    "name": "胎压",
+    "description": "轮胎中的气压，单位为psi。"
+  },
+  "WM_CAMBER-W_RL": {
+    "name": "外倾角",
+    "description": "车轮倾向或偏离车架的角度。"
+  },
+  "WM_BRAKEDISC-W_RL": {
+    "name": "刹车盘",
+    "description": "安装在你的刹车上的刹车盘厚度。刹车盘越厚，重量越高，能吸收的热量越多，从而减少过热倾向。"
+  },
+  "VM_BRAKE_BALANCE": {
+    "name": "刹车比",
+    "description": "刹车时前轮和后轮之间的刹车力分配。"
+  },
+  "VM_BRAKE_MIGRATION": {
+    "name": "刹车迁移",
+    "description": "踩下刹车时，刹车平衡向前轮迁移的比例。刹车力度越大，向前迁移的刹车力度越多。"
+  },
+  "VM_BRAKE_PRESSURE": {
+    "name": "最大踏板力度",
+    "description": "你可以对刹车踏板施加的最大压力。第一个数值是实际使用的力量。括号中的值为所选的值对比车辆最大可用刹车力度的百分比。"
+  },
+  "VM_BRAKE_DUCTS": {
+    "name": "前刹车通风管遮挡",
+    "description": "前刹车通风遮挡的大小。此数值与刹车通风管道的直径相关，直径影响管道中流向刹车的空气流量。"
+  },
+  "VM_BRAKE_DUCTS_REAR": {
+    "name": "后刹车通风管遮挡",
+    "description": "后刹车通风遮挡的大小。此数值与刹车通风管道的直径相关，直径影响管道中流向刹车的空气流量。"
+  },
+  "VM_ANTILOCKBRAKESYSTEMMAP": {
+    "name": "ABS",
+    "description": "调整车载防抱死刹车系统的强度。"
+  },
+  "suspension": {
+    "name": "悬架",
+    "description": "对于高下压力的赛车来说，此类设置至关重要，可确保车架拥有准确的离地间隙，从而在通过高速弯道时产生最大的下压力。"
+  },
+  "WM_SPRING-W_FL": {
+    "name": "弹簧刚度",
+    "description": "影响悬架的弹簧硬度。"
+  },
+  "WM_TENDERSPRING-W_FL": {
+    "name": "辅助弹簧刚度",
+    "description": "影响辅助弹簧的硬度（和长度）。"
+  },
+  "WM_PACKERS-W_FL": {
+    "name": "垫块",
+    "description": "垫块厚度：与垫圈类似的刚性元件。通常情况下，用垫块防止车辆底部在被下压力下压时接触赛道。"
+  },
+  "WM_RIDEHEIGHT-W_FL": {
+    "name": "离地高度",
+    "description": "车辆每个角落的离地间隙。你设置的值是在车辆加油前距离地面的距离。"
+  },
+  "WM_SRUBBER-W_FL": {
+    "name": "弹簧橡胶",
+    "description": "弹簧橡胶的存在和表现，给限制弹簧压缩的方式添加了一种\\\"缓冲\\\"效果。弹簧橡胶并不常用。"
+  },
+  "WM_SPRING-W_RL": {
+    "name": "弹簧刚度",
+    "description": "影响到悬架的弹簧硬度。主要用于需要在高速下承受高下压力的车辆。"
+  },
+  "WM_TENDERSPRING-W_RL": {
+    "name": "辅助弹簧刚度",
+    "description": "影响辅助弹簧的硬度（和长度）。"
+  },
+  "WM_PACKERS-W_RL": {
+    "name": "垫块",
+    "description": "垫块厚度：用于限制悬架压缩距离的刚性元件。通常情况下，用垫块防止车辆底部在被下压力下压时接触赛道。"
+  },
+  "WM_RIDEHEIGHT-W_RL": {
+    "name": "离地高度",
+    "description": "车辆每个角落的离地间隙。你设置的值是在车辆加油前距离地面的距离。"
+  },
+  "WM_SRUBBER-W_RL": {
+    "name": "弹簧橡胶",
+    "description": "弹簧橡胶的存在和表现类似于垫块，但是更软，所以它们给限制弹簧压缩的方式添加了一种\\\"缓冲\\\"效果。弹簧橡胶并不常用。"
+  },
+  "VM_FRONT_ANTISWAY": {
+    "name": "防倾杆",
+    "description": "连接左右车轮的防倾杆硬度。数值越高，过弯时车轮之间的独立移动受到的限制越大。"
+  },
+  "VM_FRONT_TOEIN": {
+    "name": "内束角",
+    "description": "调整进弯时车轮对转向的反应。"
+  },
+  "VM_REAR_ANTISWAY": {
+    "name": "防倾杆",
+    "description": "连接左右车轮的防倾杆硬度。数值越高，过弯时车轮之间的独立移动受到的限制越大。"
+  },
+  "VM_REAR_TOEIN": {
+    "name": "内束角",
+    "description": "调整进弯时车轮对转向的反应。"
+  },
+  "VM_FRONT_WING": {
+    "name": "前扩散器",
+    "description": "前扩散器的角度，影响车辆的下压力和阻力。"
+  },
+  "VM_REAR_WING": {
+    "name": "尾翼",
+    "description": "尾翼的角度，影响车辆的下压力和阻力。"
+  },
+  "dampers": {
+    "name": "避震器",
+    "description": "避震器（慢速压缩/回弹，快速压缩/回弹）可用来微调进弯和出弯的操控，也影响压过路肩和颠簸时的操控表现。"
+  },
+  "WM_SLOWBUMP-W_FL": {
+    "name": "慢速压缩",
+    "description": "\\\"慢速\\\"设置会影响车辆在刹车、加速和入弯等重量转移时车体的移动（如向上、向下、侧滑和侧倾）。这些设置会影响车辆平衡。\\\"压缩\\\"设置会影响避震器减慢悬架弹簧的*压缩*动作。"
+  },
+  "WM_SLOWREBOUND-W_FL": {
+    "name": "慢速回弹",
+    "description": "\\\"慢速\\\"设置会影响车辆在刹车、加速和入弯等重量转移时车体的移动（如向上、向下、侧滑和侧倾）。这些设置会影响车辆平衡。\\\"回弹\\\"设置会影响避震器减慢悬架弹簧的*拉伸*动作。"
+  },
+  "WM_FASTBUMP-W_FL": {
+    "name": "快速压缩",
+    "description": "\\\"快速\\\"设置会影响车轮在行驶过颠簸和不规则路面的移动。这些设置会影响车辆在颠簸路面上的表现。\\\"压缩\\\"设置会影响避震器减慢悬架弹簧的*压缩*动作。"
+  },
+  "WM_FASTREBOUND-W_FL": {
+    "name": "快速回弹",
+    "description": "\\\"快速\\\"设置会影响车轮在行驶过颠簸和不规则路面的移动。这些设置会影响车辆在颠簸路面上的表现。\\\"回弹\\\"设置会影响避震器减慢悬架弹簧的*拉伸*动作。"
+  },
+  "WM_SLOWBUMP-W_RL": {
+    "name": "慢速压缩",
+    "description": "\\\"慢速\\\"设置会影响车辆在刹车、加速和入弯等重量转移时车体的移动（如向上、向下、侧滑和侧倾）。\\\"压缩\\\"设置会影响避震器减慢悬架弹簧的*压缩*动作。"
+  },
+  "WM_SLOWREBOUND-W_RL": {
+    "name": "慢速回弹",
+    "description": "\\\"慢速\\\"设置会影响车辆在刹车、加速和入弯等重量转移时车体的移动（如向上、向下、侧滑和侧倾）。\\\"回弹\\\"设置会影响避震器减慢悬架弹簧的*拉伸*动作。"
+  },
+  "WM_FASTBUMP-W_RL": {
+    "name": "快速压缩",
+    "description": "\\\"快速\\\"设置会影响车轮在行驶过颠簸和不规则路面的移动。\\\"压缩\\\"设置会影响避震器减慢悬架弹簧的*压缩*动作。"
+  },
+  "WM_FASTREBOUND-W_RL": {
+    "name": "快速回弹",
+    "description": "\\\"快速\\\"设置会影响车轮在行驶过颠簸和不规则路面的移动。\\\"回弹\\\"设置会影响避震器减慢悬架弹簧的*拉伸*动作。"
+  },
+  "chassis-and-aero": {
+    "name": "车架和空气动力",
+    "description": "通过重量分配调整车辆平衡以及通过后倾角和转向角度来调整转向手感。"
+  },
+  "VM_LEFT_CASTER": {
+    "name": "后倾角",
+    "description": "主销后倾角。通过改变过弯时悬架的角度来影响四轮定位。请注意，改变后倾角设置也会影响车辆的动态外倾角。"
+  },
+  "VM_FRONT_WHEEL_TRACK": {
+    "name": "前轮距",
+    "description": "前轮的轮距（它们相距有多远）。"
+  },
+  "VM_REAR_WHEEL_TRACK": {
+    "name": "后轮距",
+    "description": "后轮的轮距（它们相距有多远）。"
+  },
+  "VM_STEER_LOCK": {
+    "name": "方向盘转向角度（转向角）",
+    "description": "通过改变转向齿轮的数量来改变你的方向盘的响应性或是\\\"转向比\\\"。"
+  },
+  "VM_WEIGHT_VERTICAL": {
+    "name": "纵向重心",
+    "description": "车辆重心与地面之间的垂直距离。对于少数*可调整*的车辆，你可以在此更改此值。"
+  },
+  "VM_WEIGHT_LATERAL": {
+    "name": "横向重心",
+    "description": "通过将车辆的重心更多地转移到车辆的左边或右边来进行横向重量分配。在几乎所有情况下，横向重心分布均为50/50。在施加配重处罚时，也可改变横向分配。加重办法是在车上放置金属板，由车队决定放在哪里以提供最佳性能。"
+  },
+  "VM_WEIGHT_DISTRIB": {
+    "name": "重量分布",
+    "description": "把车辆的重心更多地转移到车辆的前面或后面来改变重量分布。这种分布通常受规则限制，不能随意更改。"
+  },
+  "VM_CHASSIS_ADJ_00": {
+    "name": "车架调整0",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "VM_CHASSIS_ADJ_01": {
+    "name": "车架调整1",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "VM_CHASSIS_ADJ_02": {
+    "name": "车架调整2",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "VM_CHASSIS_ADJ_03": {
+    "name": "车架调整3",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "VM_CHASSIS_ADJ_04": {
+    "name": "车架调整4",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "VM_CHASSIS_ADJ_05": {
+    "name": "车架调整5",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "VM_CHASSIS_ADJ_06": {
+    "name": "车架调整6",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "VM_CHASSIS_ADJ_07": {
+    "name": "车架调整7",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "VM_CHASSIS_ADJ_08": {
+    "name": "车架调整8",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "VM_CHASSIS_ADJ_09": {
+    "name": "车架调整9",
+    "description": "其中哪些可以改变以及有哪些效果，完全取决于你车辆的制造商和车型。"
+  },
+  "Driver Overlay Next MFD": {
+    "name": "下一个MFD页面",
+    "description": "切换到多功能显示的下一个页面。"
+  },
+  "Driver Overlay Previous MFD": {
+    "name": "上一个MFD页面",
+    "description": "切换到多功能显示的上一个页面。"
+  },
+  "Pit Menu Up": {
+    "name": "MFD向上导航",
+    "description": "在当前的多功能显示页面中向上移。"
+  },
+  "Pit Menu Down": {
+    "name": "MFD向下导航",
+    "description": "在当前的多功能显示页面中向下移。"
+  },
+  "Pit Menu Inc": {
+    "name": "MFD增大设置项",
+    "description": "增加当前多功能显示页面中当前项目的值。"
+  },
+  "Pit Menu Dec": {
+    "name": "MFD减小设置项",
+    "description": "减少当前多功能显示页面中当前项目的值。"
+  },
+  "Alternate Neutral Activation": {
+    "name": "激活空挡",
+    "description": "同时按下两边的换挡拨片来进入空挡。"
+  },
+  "Stop Sequential if Neutral Configured": {
+    "name": "防止降挡进入空挡",
+    "description": "当你分配了专用的空挡按键时，防止降挡到空挡。"
+  },
+  "use leds": {
+    "name": "方向盘转速灯",
+    "description": "在支持的设备上使用转速灯。"
+  },
+  "Hardware 3Digit Display": {
+    "name": "3位数显示",
+    "description": "在支持的设备上使用3位数显示。"
+  },
+  "Brake Bias Axis": {
+    "name": "刹车比调整",
+    "description": "启用旋转按钮用于刹车比调整。"
+  },
+  "Gear Select Button Hold": {
+    "name": "按住按钮换挡",
+    "description": "按住指定的按钮时才能选择一个挡位。"
+  },
+  "Never Release Device": {
+    "name": "设备保持连接",
+    "description": "防止设备由于长时间不活动而断开连接。"
+  },
+  "Steering Wheel Maximum Rotation From Driver": {
+    "name": "由驱动程序决定方向盘最大旋转角度",
+    "description": "使用制造商软件来确定最大转向度数。"
+  },
+  "Auto Reverse": {
+    "name": "自动倒挡",
+    "description": "当保持刹车和自动换挡开启时，刹车时自动切换到倒挡。"
+  },
+  "Timezone": {
+    "name": "时区",
+    "description": "选择你的时区。"
+  }
+}

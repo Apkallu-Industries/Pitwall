@@ -1,24 +1,92 @@
 import React from 'react';
 import { SimBanner } from '../widgets';
-import { Activity } from 'lucide-react';
+import { Activity, Target } from 'lucide-react';
+import { useQuery } from '@tanstack/react-query';
+import { Badge } from '@core/components/ui/badge';
+import { IRacingProfileCard } from './IRacingLicenseStrip';
 
 /**
- * SovereignLivePanel - The "Action" panel for live telemetry (Blueprint).
- * Supports a 'compact' mode for the Legend Engine layout.
+ * Live telemetry panel. Supports compact mode for the main layout.
  */
 export function SovereignLivePanel({ gameId, frame, session, state, compact = false }) {
+  const heartbeatAge = state?.heartbeat?.ts ? Date.now() - state.heartbeat.ts : Infinity;
+  const heartbeatHealthy = heartbeatAge < 2000;
+
+  const prevPBRef = React.useRef(null);
+
+  // Fetch iRacing profile for license display
+  const { data: iRacingProfile } = useQuery({
+    queryKey: ['iracing-profile'],
+    queryFn: async () => {
+      if (!window.electronAPI?.iracing?.getProfile) return null;
+      const result = await window.electronAPI.iracing.getProfile();
+      return result?.success ? result.user : null;
+    },
+    staleTime: 60000, // Cache for 1 minute
+    refetchOnWindowFocus: false
+  });
+
+  // --- CHURCH OF SPEED: FETCH ALL-TIME PERSONAL BEST ---
+  const { data: personalBest, refetch: refetchPB } = useQuery({
+    queryKey: ['personalBest', session?.trackName, session?.carName],
+    queryFn: async () => {
+      const track = session?.trackName || session?.TrackName;
+      const car = session?.carName || session?.CarName;
+
+      if (!track || !car) return null;
+
+      // Also try with ir_ prefix on driver if that's how it's stored
+      const result = await window.electronAPI?.laps?.getBest(track, {
+        carModel: car
+      }, 1);
+
+      if (result?.success && result.data && result.data.length > 0) {
+        return result.data[0];
+      }
+      return null;
+    },
+    enabled: !!(session?.trackName || session?.TrackName),
+    staleTime: 500, // Faster refresh during live sessions
+  });
+
+  // Track PB changes for success toast
+  React.useEffect(() => {
+    if (personalBest && prevPBRef.current && personalBest.lapTimeMs < prevPBRef.current.lapTimeMs) {
+      // New all-time best detected!
+      // NOTE: toast is usually available via 'sonner' or similar
+      console.log('🏆 NEW ALL-TIME BEST DETECTED:', (personalBest.lapTimeMs / 1000).toFixed(3));
+    }
+    prevPBRef.current = personalBest;
+  }, [personalBest]);
+
+  // Real-time PB Refresh Trigger
+  React.useEffect(() => {
+    if (session?.lastLapComplete?.lapNumber > 0) {
+      refetchPB();
+    }
+  }, [session?.lastLapComplete?.lapNumber, refetchPB]);
+
   if (!state.isConnected) {
     if (compact) return null;
 
     return (
       <div className="w-full px-6 pt-6 animate-in fade-in duration-1000">
-        <div className="flex flex-col items-center justify-center p-12 bg-white/5 border-2 border-dashed border-white/10 rounded-3xl">
-          <Activity className="w-12 h-12 text-white/20 mb-4 animate-pulse" />
-          <h3 className="text-xl font-black text-white uppercase tracking-[0.3em]">Cathedral Silent</h3>
-          <p className="text-white/40 max-w-sm text-center mt-2 text-xs font-bold uppercase tracking-widest leading-relaxed">
-            Awaiting telemetry pulse from {gameId.toUpperCase()}.<br />
-            Initialize simulator to bridge the Golden Path.
-          </p>
+        <div className="flex items-stretch gap-6 p-6 bg-white/5 border-2 border-dashed border-white/10 rounded-3xl">
+          {/* Left: Telemetry Status */}
+          <div className="flex-1 flex flex-col items-center justify-center py-6">
+            <Activity className="w-12 h-12 text-white/20 mb-4 animate-pulse" />
+            <h3 className="text-xl font-black text-white uppercase tracking-[0.3em]">Telemetry Offline</h3>
+            <p className="text-white/40 max-w-sm text-center mt-2 text-xs font-bold uppercase tracking-widest leading-relaxed">
+              Awaiting telemetry from {gameId.toUpperCase()}. Start the sim to resume live data.
+            </p>
+          </div>
+
+          {/* Right: iRacing Profile Card */}
+          {iRacingProfile && (
+            <div className="w-auto border-l border-white/10 pl-6">
+              <IRacingProfileCard profile={iRacingProfile} />
+            </div>
+          )}
         </div>
       </div>
     );
@@ -36,32 +104,66 @@ export function SovereignLivePanel({ gameId, frame, session, state, compact = fa
                 <Activity className={`w-4 h-4 ${state.isConnected ? 'text-game-color animate-pulse' : 'text-white/20'}`} />
               </div>
               <div>
-                <h4 className="text-[9px] font-black text-white/40 uppercase tracking-widest leading-none mb-1">Neural Link</h4>
+                <h4 className="text-[9px] font-black text-white/40 uppercase tracking-widest leading-none mb-1">Telemetry Link</h4>
                 <span className="text-[10px] font-black text-white uppercase italic tracking-wider leading-none">
-                  {state.isConnected ? 'Sovereign Bridge ACTIVE' : 'Awaiting Link'}
+                  {state.isConnected ? 'Live Telemetry ACTIVE' : 'Awaiting Link'}
                 </span>
+                <div className="flex items-center gap-1 mt-1 text-[9px] font-mono text-white/40">
+                  <span className={`inline-flex w-2 h-2 rounded-full ${heartbeatHealthy ? 'bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.8)]' : 'bg-rose-400 shadow-[0_0_6px_rgba(248,113,113,0.6)]'}`}></span>
+                  <span>{heartbeatHealthy ? 'Pulse' : 'Waiting'}</span>
+                </div>
               </div>
             </div>
 
             <div className="flex items-center gap-8">
               <div className="flex flex-col">
                 <span className="text-[9px] font-black text-white/30 uppercase tracking-widest">Current Lap</span>
-                <span className="text-sm font-mono font-black text-white tracking-tighter leading-none mt-1">
-                  L{frame.currentLap || '0'}
+                <span className="text-sm font-mono font-black text-white tracking-tighter leading-none mt-1 transition-all duration-300">
+                  L{frame?.currentLap || frame?.position?.lap || '0'}
                 </span>
               </div>
-              <div className="flex flex-col">
-                <span className="text-[9px] font-black text-white/30 uppercase tracking-widest">Session Best</span>
-                <span className="text-sm font-mono font-black text-game-color tracking-tighter leading-none mt-1 shadow-game-color/20">
-                  {session.bestLap ? formatTime(session.bestLap.lapTime) : '--.---'}
-                </span>
+              <div className="flex flex-col group/pb cursor-help relative">
+                <div className="flex items-center gap-1">
+                  <Target className="w-2.5 h-2.5 text-purple-400" />
+                  <span className="text-[9px] font-black text-white/30 uppercase tracking-widest">ALL-TIME BEST</span>
+                  {personalBest && (
+                    <Badge className="ml-2 bg-purple-500/10 text-purple-400 border-none text-[8px] h-3 px-1 font-black">REFERENCE</Badge>
+                  )}
+                </div>
+                <div className="flex flex-col leading-none mt-1">
+                  <span className="text-sm font-mono font-black text-purple-400 tracking-tighter shadow-purple-500/20 transition-all duration-300">
+                    {personalBest ? formatTime(personalBest.lapTimeMs) : (session?.bestLap ? formatTime(session.bestLap.lapTime) : '--.---')}
+                  </span>
+
+                  {/* PB SECTORS & CORNER DATA REFERENCE */}
+                  <div className="flex items-center gap-4 mt-2">
+                    <div className="flex items-center gap-2">
+                      <span className="text-[7px] font-bold text-white/30 uppercase">Sectors:</span>
+                      <div className="flex items-center gap-2">
+                        <span className="text-[8px] font-mono font-bold text-white/60">{personalBest?.sector1Ms ? (personalBest.sector1Ms / 1000).toFixed(3) : 's1'}</span>
+                        <span className="text-[8px] font-mono font-bold text-white/60">{personalBest?.sector2Ms ? (personalBest.sector2Ms / 1000).toFixed(3) : 's2'}</span>
+                        <span className="text-[8px] font-mono font-bold text-white/60">{personalBest?.sector3Ms ? (personalBest.sector3Ms / 1000).toFixed(3) : 's3'}</span>
+                      </div>
+                    </div>
+                    {personalBest?.corners?.length > 0 && (
+                      <div className="flex items-center gap-2 border-l border-white/5 pl-4">
+                        <span className="text-[7px] font-bold text-white/30 uppercase">Corners:</span>
+                        <div className="flex gap-0.5">
+                          {personalBest.corners.slice(0, 8).map((c, i) => (
+                            <div key={i} className={`w-1 h-2 rounded-[1px] ${c.score > 90 ? 'bg-emerald-500' : c.score > 75 ? 'bg-blue-400' : 'bg-white/10'}`} />
+                          ))}
+                        </div>
+                      </div>
+                    )}
+                  </div>
+                </div>
               </div>
               <div className="flex flex-col">
                 <span className="text-[9px] font-black text-white/30 uppercase tracking-widest">Live Delta</span>
-                <span className={`text-sm font-mono font-black tracking-tighter leading-none mt-1 ${frame.delta > 0 ? 'text-rose-500' :
-                    frame.delta < 0 ? 'text-emerald-500' : 'text-white/40'
+                <span className={`text-sm font-mono font-black tracking-tighter leading-none mt-1 transition-all duration-300 ${frame?.delta > 0 ? 'text-rose-500' :
+                  frame?.delta < 0 ? 'text-emerald-500' : 'text-white/40'
                   }`}>
-                  {frame.delta > 0 ? '+' : ''}{frame.delta?.toFixed(3) || '0.000'}
+                  {frame?.delta > 0 ? '+' : ''}{frame?.delta?.toFixed(3) || '0.000'}
                 </span>
               </div>
             </div>
@@ -101,8 +203,11 @@ export function SovereignLivePanel({ gameId, frame, session, state, compact = fa
 }
 
 function formatTime(ms) {
-  if (!ms) return '--.---';
+  if (!ms || ms <= 0 || ms > 3600000) return '--.---';
   const m = Math.floor(ms / 60000);
   const s = ((ms % 60000) / 1000).toFixed(3);
-  return `${m}:${s.padStart(6, '0')}`;
+  if (m > 0) {
+    return `${m}:${s.padStart(6, '0')}`;
+  }
+  return s;
 }

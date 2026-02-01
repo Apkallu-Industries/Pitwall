@@ -1,0 +1,508 @@
+:root {
+    --color-green: #16f403;
+    --color-red: #FF3000;
+}
+
+html {
+    font-size: 20px;
+    /* background-color: darkkhaki; */
+    width: 100%;
+    height: 100%;
+}
+
+.overlays-wrapper {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+}
+
+.overlays-app body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    height: 100%;
+    background: transparent;
+    color: #FFF;
+    font-family: "Heebo";
+    overflow: hidden;
+}
+
+#canvas {
+    position: absolute;
+    top: 0;
+    left: 0;
+}
+
+table {
+    border-spacing: 0;
+}
+
+span[condense-text] {
+    transform-origin: left;
+}
+
+.arrow {
+    width: 0;
+    height: 0;
+    border-left: 0.25em solid transparent;
+    border-right: 0.25em solid transparent;
+}
+
+.arrow-up {
+    border-bottom: 0.25em solid #16f403;
+}
+
+.arrow-down {
+    border-top: 0.25em solid red;
+}
+
+.border-top-light {
+    border-top: solid 0.1em rgba(255, 255, 255, 0.05);
+}
+
+.border-left-light {
+    border-left: solid 0.1em rgba(255, 255, 255, 0.05);
+}
+
+.border-right-light {
+    border-right: solid 0.1em rgba(255, 255, 255, 0.05);
+}
+
+dynamic-data-field {
+    display: flex;
+    align-items: center;
+    text-transform: uppercase;
+}
+
+dynamic-data-field .arrow-wrapper {
+    margin-right: 0.15em;
+    display: flex;
+    align-items: center;
+}
+
+dynamic-data-field .dynamic-data-field.tire-indicator-container .tire-indicator {
+    --size: 1.3rem;
+    width: var(--size);
+    height: var(--size);
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.9rem;
+    font-style: normal;
+    color: var(--tire-color);
+    position: relative;
+}
+
+dynamic-data-field .dynamic-data-field.tire-indicator-container .tire-indicator.two-letters {
+    font-size: 0.65rem;
+}
+
+dynamic-data-field .dynamic-data-field.tire-indicator-container .tire-indicator::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    background: var(--tire-color);
+    mask-image: radial-gradient(transparent 0.54rem, #000 0.5rem);
+}
+
+entry-data-field {
+    max-height: 100%;
+    display: flex;
+    align-items: center;
+}
+
+entry-data-field .image-wrapper {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+entry-data-field img {
+    max-width: 100%;
+    max-height: 100%;
+}
+
+entry-data-field .car-number-indicator {
+    margin-left: 0;
+}
+
+.countdown-overlay-container {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+    transition: opacity 2s; /* Transition to allow for a toggle off animation on the overlay component to run */
+}
+
+.race-update-overlay-container {
+    position: absolute;
+    top: 3.7em;
+    left: 18em;
+}
+
+.driver-box-container {
+    height: 4em;
+    display: flex;
+    align-items: center;
+}
+
+.onboard-driver-box-container {
+    height: 4em;
+    display: flex;
+    align-items: center;
+}
+
+.extended-battle-box-overlay-container,
+.inrace-season-standings-overlay-container {
+    position: absolute;
+    right: 0;
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    overflow: hidden;
+}
+
+.qualifying-box-overlay-container {
+    position: absolute;
+    right: 0;
+    align-self: flex-end;
+    overflow: hidden;
+}
+
+.video-slide-overlay-container {
+    position: absolute;
+    width: 100vw;
+    height: 100vh;
+}
+
+.video-slide-overlay-container.ng-leave {
+    transition: opacity 1s; /* Transition to allow for a toggle off animation on the overlay component to run */
+}
+
+.intro-slide-overlay-container.ng-leave {
+    transition: opacity 1s; /* Transition to allow for a toggle off animation on the overlay component to run */
+}
+
+.event-slide-overlay-container.ng-enter {
+    transition: opacity 2s; /* Transition to allow for a toggle on animation on the overlay component to run */
+}
+
+.event-slide-overlay-container.ng-leave {
+    transition: opacity 1s; /* Transition to allow for a toggle off animation on the overlay component to run */
+}
+
+position-field {
+    margin-left: 1.5em;
+}
+
+.position-indicator-wrapper {
+    margin-left: 1.5em;
+}
+
+.position-indicator {
+    font-size: 2em;
+    font-weight: bold;
+}
+
+.car-number-indicator {
+    font-weight: bold;
+    margin-left: 1.3em;
+}
+
+.entry-info-large .car-number-indicator {
+    font-size: 1.8em;
+}
+
+.entry-info-large entry-data-field {
+    margin-left: 1.3em;
+    justify-content: center;
+}
+
+.entry-info-large entry-data-field .image-wrapper {
+    height: 4em;
+}
+
+.entry-info-large entry-data-field img {
+    width: 100%;
+    max-height: 45%;
+    max-width: 3.75em;
+}
+
+.car-image-wrapper, .car-image-wrapper-right {
+    margin-left: 1em;
+    display: flex;
+    align-items: center;
+    height: 3em;
+    align-self: center;
+}
+
+.car-image-wrapper.hide {
+    visibility: hidden;
+}
+
+.car-image-wrapper img {
+    max-height: 100%;
+}
+
+.driver-pitting {
+    color: #ffffff;
+}
+
+.driver-red, .energy-low {
+    color: #b61111;
+}
+
+.entry-faded-out .standings-entry-wrapper {
+    opacity: 1;
+}
+
+.standings-list .standings-entry .position,
+.standings-list .standings-entry .position-indicator,
+.standings-list .standings-entry .position-indicator-small,
+.standings-list .standings-entry entry-name-field > span,
+.standings-list .standings-entry .car-number-indicator,
+.standings-list .standings-entry dynamic-data-field span,
+.standings-list .standings-entry .dynamic-data-field-wrapper span {
+    font-size: 1.2em;
+    font-weight: bold;
+}
+
+.standings-list .standings-entry .position,
+.standings-list .standings-entry .position-indicator,
+.standings-list .standings-entry .position-indicator-small,
+.standings-list .standings-entry entry-name-field > span {
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+}
+
+.standings-list .standings-entry entry-name-field > span {
+    
+}
+
+.standings-list .standings-entry .arrow-wrapper span {
+    font-size: 1em;
+}
+
+.standings-list .standings-entry {
+    display: flex;
+    align-items: center;
+    height: 1.6em;
+    position: relative;
+}
+
+.standings-list .standings-entry .border {
+    width: 0.2em;
+    height: 90%;
+    left: 2.3em;
+    position: relative;
+}
+
+.standings-list .standings-entry-wrapper {
+    display: flex;
+    align-items: center;
+    height: 1.6em;
+    flex: 1;
+    overflow: hidden;
+}
+
+.standings-list .standings-entry span {
+    display: inline-block;
+}
+
+.standings-list .standings-entry .position-wrapper {
+    min-width: 2.3em;
+    max-width: 2.3em;
+    text-align: left;
+    margin-left: 0.4em;
+}
+
+.standings-list .standings-entry .position,
+.standings-list .standings-entry .position-indicator {
+    font-weight: bold;
+}
+.standings-list .standings-entry .position-indicator-small {
+    font-size: 0.7em;
+	vertical-align:top;
+    margin-left:-0.2em;
+}
+
+.standings-list entry-data-field .image-wrapper {
+    height: 2.5em;
+    width: 2.5em;
+}
+
+.standings-list entry-data-field img {
+    max-height: 80%;
+    max-width: 2.5em;
+}
+
+.standings-list .standings-entry entry-data-field {
+    min-width: 4em;
+    max-width: 4em;
+    justify-content: left;
+    overflow: visible;
+}
+
+.standings-list .standings-entry .car-number-indicator {
+    font-weight: bold;
+    font-size: 1.1em;
+    vertical-align: middle;
+    margin-left: 0.4em;
+    min-width: 1.6em;
+    text-align: left;
+}
+
+.standings-list .standings-entry .car-manufacturer-indicator {
+    vertical-align: middle;
+    margin-right: 0.7em;
+    min-width: 1.6em;
+    left: 0em;
+    justify-items: left;
+}
+
+.standings-list .standings-entry entry-name-field,
+.standings-ticker entry-name-field {
+    font-weight: 500;
+    text-align: left;
+    text-transform: uppercase;
+    overflow: visible;
+    flex: 1;
+    white-space: nowrap;
+    min-width: 13em;
+    max-width: 13em;
+}
+
+.standings-list .standings-entry .dynamic-data-field-wrapper {
+    margin-left: 0.25em;
+}
+
+.standings-list .standings-entry .gap {
+    font-weight: 400;
+    text-align: right;
+    text-transform: uppercase;
+}
+
+.standings-list .standings-entry:not(.first):not(.first-scrolling-row):not(.no-entry) .standings-entry-wrapper {
+    height: 1.6em;
+}
+
+.simple-standings-box {
+    text-transform: uppercase;
+    min-width: 17.8em;
+}
+
+.simple-standings-box .overlay-header {
+    font-size: 1em;
+    padding: 0.25em;
+    text-align: center;
+}
+
+.simple-standings-box .overlay-header span {
+    font-size: 1.1em;
+}
+
+/* Overlay toggle on/off animations */
+@keyframes overlay-enable {
+    from {
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0;
+    }
+
+    60% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes overlay-swipe-enable {
+    from {
+        opacity: 0;
+    }
+    to  {
+        opacity: 1;
+    }
+}
+
+@keyframes overlay-disable {
+    from {
+        opacity: 1;
+    }
+
+    75% {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes overlay-swipe-disable {
+    from {
+        opacity: 1;
+    }
+    to {
+        opacity: 0;
+    }
+}
+
+.overlay-element.overlay-show {
+    animation: overlay-enable 1s ease 1s forwards;
+}
+
+.overlay-element.overlay-show-remove {
+    opacity: 1;
+    animation: overlay-disable 1s ease 1s forwards;
+}
+
+.overlay-swipe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 0;
+}
+
+.overlay-swipe.show {
+    animation: overlay-swipe-enable 1s ease 1s forwards;
+}
+
+.overlay-element.overlay-show-remove + .overlay-swipe {
+    animation: overlay-swipe-disable 1s ease 1s forwards;
+}
+
+.overlay-swipe-container.ng-enter {
+    transition: opacity 1s;
+}
+
+.overlay-swipe-container.ng-leave {
+    transition: opacity 1s;
+}
+
+.overlay-swipe-container.ng-enter .swipe-component {
+    opacity: 0;
+    animation: overlay-enable 1s ease 1s forwards;
+}
+
+.overlay-swipe-container.ng-leave .swipe-component {
+    opacity: 0;
+    animation: overlay-disable 500ms;
+}
+
+.overlay-swipe-container.ng-enter .overlay-swipe {
+    animation: overlay-swipe-enable 1s ease 1s forwards;
+}
+
+.overlay-swipe-container.ng-leave .overlay-swipe {
+    animation: overlay-swipe-disable 1s;
+}

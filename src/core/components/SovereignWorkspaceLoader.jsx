@@ -34,7 +34,7 @@ export function SovereignWorkspaceLoader({ gameId: propGameId }) {
   // Dynamically import the workspace based on folder
   const SovereignShellComponent = React.useMemo(() => {
     try {
-      return lazy(() => import(`../sims/${folderName}/SovereignShell.jsx`)
+      return lazy(() => import(`@/sims/${folderName}/SovereignShell.jsx`)
         .then(module => ({ default: module.SovereignShell }))
         .catch(err => {
           console.error(`[WorkspaceLoader] Failed to load ${folderName} from src/sims:`, err);
@@ -63,6 +63,17 @@ export function SovereignWorkspaceLoader({ gameId: propGameId }) {
     if (window.electronAPI?.on) {
       console.log(`[WorkspaceLoader] Awaiting Switchboard readiness for ${gameId}...`);
 
+      // 0. Immediate Status Check (Avoid missing handshake during mount)
+      if (window.electronAPI.launcher?.getSimStatus) {
+        window.electronAPI.launcher.getSimStatus().then(statusMap => {
+          const simStatus = statusMap?.[gameId];
+          if (simStatus?.running || simStatus?.handshake?.ready) {
+            console.log(`[WorkspaceLoader] Sim ${gameId} already active. Releasing shell.`);
+            setIsReady(true);
+          }
+        });
+      }
+
       // 1. Initial Handshake
       unsubHandshake = window.electronAPI.on('handshake:received', (data) => {
         if (data.game === gameId) {
@@ -85,6 +96,7 @@ export function SovereignWorkspaceLoader({ gameId: propGameId }) {
         if (data && !isReady) {
           console.log(`[WorkspaceLoader] Pulse detected for ${gameId}. Bridge established.`);
           setIsReady(true);
+          setIsBooting(false); // fail-safe: drop cinematic if telemetry already flowing
         }
       });
     }
@@ -94,6 +106,7 @@ export function SovereignWorkspaceLoader({ gameId: propGameId }) {
       if (!isReady) {
         console.warn(`[WorkspaceLoader] Readiness timeout for ${gameId}. Forcing release.`);
         setIsReady(true);
+        setIsBooting(false);
       }
     }, 8000);
 

@@ -1,30 +1,40 @@
-; optical_core.ahk
+; optical_core.ahk (v2)
 ; Cathedral AHK Optical Search Core
 ; Provides deterministic image recognition for simulator UI automation
 
-global kAssetDir := A_ScriptDir . "\assets\"
+; Global variable declaration for module-level scope
+if !IsSet(kAssetDir)
+    global kAssetDir := A_ScriptDir "\assets\"
 
 /**
  * Find an image on screen with tolerance
  * Returns [x, y] or false
  */
 FindImage(imageName, sim := "acc", searchArea := false) {
-    path := kAssetDir . sim . "\" . imageName . ".png"
+    path := kAssetDir sim "\" imageName ".png"
     if !FileExist(path) {
-        path := kAssetDir . sim . "\" . imageName . ".jpg"
+        path := kAssetDir sim "\" imageName ".jpg"
         if !FileExist(path) {
             return false
         }
     }
 
-    if (searchArea) {
-        ImageSearch, x, y, searchArea[1], searchArea[2], searchArea[3], searchArea[4], *100 %path%
-    } else {
-        ImageSearch, x, y, 0, 0, A_ScreenWidth, A_ScreenHeight, *100 %path%
+    foundX := 0
+    foundY := 0
+    result := false
+
+    try {
+        if (searchArea) {
+            result := ImageSearch(&foundX, &foundY, searchArea[1], searchArea[2], searchArea[3], searchArea[4], "*100 " path)
+        } else {
+            result := ImageSearch(&foundX, &foundY, 0, 0, A_ScreenWidth, A_ScreenHeight, "*100 " path)
+        }
+    } catch {
+        return false
     }
 
-    if (ErrorLevel = 0) {
-        return [x, y]
+    if (result) {
+        return [foundX, foundY]
     }
     return false
 }
@@ -39,7 +49,7 @@ WaitForImage(imageName, sim := "acc", timeoutMs := 2000) {
         if (pos) {
             return pos
         }
-        Sleep, 100
+        Sleep(100)
     }
     return false
 }

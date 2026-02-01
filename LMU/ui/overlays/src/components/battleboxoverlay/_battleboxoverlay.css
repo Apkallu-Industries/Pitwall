@@ -1,0 +1,254 @@
+battle-box-overlay {
+  font-size: 1rem;
+  position: absolute;
+  display: flex;
+  justify-content: center;
+  align-self: flex-end;
+  background: transparent;
+  overflow: hidden;
+  width: 100%;
+  height: 10em;
+}
+
+.battle-box {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  opacity: 0;
+  padding-bottom: 1em;
+  min-width: 100%;
+  background: linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.3) 0%,
+    rgba(0, 0, 0, 0) 100%
+  );
+}
+
+.battle-box .left {
+  min-width: 50%;
+  max-width: 50%;
+  height: 5.5em;
+  padding-left: 15%;
+  position: relative;
+}
+
+.battle-box .right {
+  min-width: 50%;
+  max-width: 50%;
+  height: 5.5em;
+  padding-right: 15%;
+  position: relative;
+}
+
+.battle-box .left .driver-box-container,
+.battle-box .right .driver-box-container {
+  height: 4em;
+  position: relative;
+}
+
+.battle-box .bottom {
+  justify-content: space-between;
+  min-width: 100%;
+}
+
+.battle-box .left-bottom,
+.battle-box .right-bottom {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  bottom: 0.5em;
+  border-bottom: 2px solid white;
+}
+
+.battle-box .right-top,
+.battle-box .right-bottom {
+  padding-right: 1em;
+}
+
+.battle-box .left-top,
+.battle-box .left-bottom {
+  padding-right: 1em;
+}
+
+.battle-box .right-bottom {
+  padding-left: 1em;
+}
+
+.battle-box .compare-box {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-transform: uppercase;
+  position: relative;
+  top: 1.5em;
+}
+
+.battle-box .left-bottom .compare-box {
+  margin-left: auto;
+}
+
+.battle-box .right-bottom .compare-box {
+  margin-right: auto;
+}
+
+.battle-box .compare-box-value {
+  font-size: 1.2em;
+  font-weight: bold;
+}
+
+.battle-box .left .compare-box-value.hide {
+  visibility: hidden;
+}
+
+.battle-box .compare-box-text {
+  font-size: 1.2em;
+  font-weight: bold;
+  text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),
+    0px 0px 5px rgba(51, 109, 231, 1), 0px 0px 10px rgba(51, 109, 231, 1),
+    0px 0px 10px rgba(51, 109, 231, 0.5);
+}
+
+.battle-box .car-image-wrapper {
+  margin-left: 0em;
+}
+
+.battle-box .car-image-wrapper-right {
+  align-items: unset;
+  position: absolute;
+  right: 0;
+}
+
+.battle-box entry-info {
+  white-space: nowrap;
+  overflow: visible;
+}
+
+.battle-box .entry-info-small {
+  font-style: unset;
+}
+
+.battle-box .entry-info-big {
+  text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),
+    0px 0px 5px rgba(51, 109, 231, 1), 0px 0px 10px rgba(51, 109, 231, 1),
+    0px 0px 10px rgba(51, 109, 231, 0.5);
+  font-weight: bold;
+  font-size: 1.3em;
+}
+
+.battle-box entry-data-field {
+  max-height: 40%;
+  display: flex;
+  align-items: center;
+}
+
+.battle-box .left-bottom entry-info {
+  text-align: left;
+  position: absolute;
+  left: 8.5em;
+}
+
+.battle-box .right-bottom entry-info {
+  text-align: right;
+  position: absolute;
+  right: 9.7em;
+}
+
+.battle-box .position-indicator-wrapper {
+  margin-left: 0.5em;
+}
+
+.battle-box .position-indicator,
+.position-indicator-small {
+  text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),
+    0px 0px 5px rgba(51, 109, 231, 1), 0px 0px 10px rgba(51, 109, 231, 1),
+    0px 0px 10px rgba(51, 109, 231, 0.5);
+  font-weight: bold;
+  font-size: 1.3em;
+  margin-left: 0.5em;
+}
+
+.battle-box .position-indicator-small {
+  vertical-align: top;
+  margin-left: -0.2em;
+  margin-top: 0.4em;
+  font-size: 0.6em;
+}
+
+.battle-box .left .car-number-indicator {
+  position: absolute;
+  left: 0.4em;
+  font-size: 1.3em;
+}
+
+.battle-box .left .car-manufacturer-indicator {
+  position: absolute;
+  left: -1.9em;
+  font-size: 1.3em;
+  height: 3em;
+}
+
+.battle-box .border-left {
+  height: 100%;
+  position: absolute;
+  left: 4.7em;
+  top: 0.3em;
+}
+
+.battle-box .right .car-number-indicator {
+  position: absolute;
+  right: 0.5em;
+  font-size: 1.3em;
+  text-align: right;
+}
+
+.battle-box .right .car-manufacturer-indicator {
+  position: absolute;
+  right: -2em;
+  font-size: 1.3em;
+  height: 3em;
+}
+
+.battle-box .border-right {
+  height: 100%;
+  position: absolute;
+  right: 6em;
+  top: 0.3em;
+}
+
+/* Overlay show/hide transition */
+
+.battle-box.overlay-element.overlay-show {
+  animation: overlay-enable 500ms forwards;
+}
+
+.battle-box.overlay-element.overlay-show-remove {
+  animation: overlay-swipe-disable 500ms forwards;
+}
+
+@keyframes overlay-enable {
+  from {
+    opacity: 0;
+  }
+
+  75% {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes overlay-disable {
+  from {
+    opacity: 1;
+  }
+
+  75% {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 0;
+  }
+}

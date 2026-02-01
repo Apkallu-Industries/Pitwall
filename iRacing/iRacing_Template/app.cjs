@@ -18,15 +18,44 @@ async function startSovereignApp() {
   console.info('═══════════════════════════════════════════════════════════════');
 
   try {
-    // 1. Start the API Server (Bridge for LM Studio & UI Polls)
-    const port = process.env.TELEMETRY_PORT || 3001;
-    console.log(`[Sovereign: ${gameId}] Attempting to start API server on port ${port}...`);
-    await startServer({ port });
-    console.log(`[Sovereign: ${gameId}] API Server bridge online at port ${port}`);
+    // 🏛️ SOVEREIGN PROTOCOL v3: PERFORM SWITCHBOARD HANDSHAKE
+    if (parentPort) {
+      const { generateHandshake } = require('./handshake.cjs');
+      const handshake = generateHandshake();
+      parentPort.postMessage({ type: 'handshake', data: handshake });
+      console.log(`[Sovereign: ${gameId}] 🤝 Handshake v${handshake.version} issued. Establishing Link...`);
+      // Immediately inform backend that we are ready (even before telemetry frames)
+      parentPort.postMessage({ type: 'handshake:update', data: { ready: true } });
+      console.log(`[Sovereign: ${gameId}] 🚀 Handshake READY sent immediately.`);
 
-    // 2. Instantiate the iRacing Telemetry Ingestor (Native Koffi Edition)
+      // ACTIVATE MISSION CONTROL HEARTBEAT
+      const heartbeatInterval = setInterval(() => {
+        parentPort.postMessage({
+          type: 'handshake:heartbeat',
+          data: { timestamp: Date.now() }
+        });
+      }, handshake.heartbeatIntervalMs || 2000);
+
+      // Clean up on exit
+      process.on('SIGINT', () => clearInterval(heartbeatInterval));
+      process.on('SIGTERM', () => clearInterval(heartbeatInterval));
+    }
+
+    // 1. API Server is already running in backend/api.cjs (skip duplicate start)
+    const port = process.env.TELEMETRY_PORT || 3001;
+    console.log(`[Sovereign: ${gameId}] Using existing API server on port ${port}...`);
+    
+    // 2. Instantiate the iRacing Telemetry Ingestor (Sovereign N-API ONLY)
     console.log(`[Sovereign: ${gameId}] Loading Telemetry Adapter...`);
-    const adapter = require('../adapter/iracing-adapter-native.cjs');
+    // Force N-API Source - Legacy is dead.
+    const { tickRateHz, timeoutMs } = require('../../config/iracing.cjs');
+    
+    console.log('[Sovereign: iracing] Initializing Sovereign N-API telemetry source');
+    const AdapterCtor = require('../adapter/iracing-adapter-napi.cjs');
+    
+    // Legacy fallback Removed. Pure N-API wiring.
+    const adapter = new AdapterCtor({ tickRateHz, timeoutMs });
+    console.log(`[Sovereign: iracing] Adapter ready (Source: N-API)`);
 
     let hasSentReady = false;
     adapter.on('telemetry:frame', (frame) => {
@@ -55,6 +84,15 @@ async function startSovereignApp() {
 
     console.log(`[Sovereign: ${gameId}] Starting Telemetry Adapter...`);
     await adapter.start();
+    // Immediately signal readiness to avoid handshake timeout if telemetry frames are delayed or Moza SDK fails
+    if (!hasSentReady && parentPort) {
+      hasSentReady = true;
+      parentPort.postMessage({
+        type: 'handshake:update',
+        data: { ready: true }
+      });
+      console.log(`[Sovereign: ${gameId}] 🚀 Handshake READY sent immediately after adapter start.`);
+    }
     console.log(`[Sovereign: ${gameId}] Telemetry Ingestor: Active.`);
 
     // 3. Wired Intelligence Bridges
@@ -114,6 +152,10 @@ async function startSovereignApp() {
         parentPort.postMessage({ type: 'driver:skillUpdated', data: snapshot });
       });
 
+      sessionEngine.on('driver:updated', (driver) => {
+        parentPort.postMessage({ type: 'driver:updated', data: driver });
+      });
+
       backendEmitter.on(`${gameId}:aiCoaching`, (update) => {
         parentPort.postMessage({ type: 'telemetry:aiCoaching', data: update });
       });
@@ -139,18 +181,11 @@ async function startSovereignApp() {
         }
       });
 
-      parentPort.postMessage('ready');
+
     }
 
     console.log(`[Sovereign: ${gameId}] 🏛️ Cathedral Loop Fully Synchronized.`);
 
-    // 4. PERFORM SWITCHBOARD HANDSHAKE (Sovereign Protocol v1)
-    if (parentPort) {
-      const { generateHandshake } = require('./handshake.cjs');
-      const handshake = generateHandshake();
-      parentPort.postMessage({ type: 'handshake', data: handshake });
-      console.log(`[Sovereign: ${gameId}] 🤝 Switchboard Handshake sent.`);
-    }
 
   } catch (err) {
     console.error(`[Sovereign: ${gameId}] 💥 Startup Failure:`, err);

@@ -111,7 +111,8 @@ export default function SteamUserHeader() {
         window.electron.removeListener('steam:profile-refreshed', handleProfileRefreshed);
       }
     };
-  }, []);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []); // profile intentionally excluded to prevent infinite loop
 
   if (loading) {
     return (
@@ -150,7 +151,7 @@ export default function SteamUserHeader() {
 
         <div className="flex flex-col">
           <div className="flex items-center gap-2">
-            <span className="text-lg font-bold text-[#66c0f4] uppercase tracking-tight leading-none leading-none">
+            <span className="text-lg font-bold text-[#66c0f4] uppercase tracking-tight leading-none">
               {profile.personaname}
             </span>
           </div>

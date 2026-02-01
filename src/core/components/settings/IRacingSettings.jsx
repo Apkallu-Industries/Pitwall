@@ -11,6 +11,8 @@ export default function IRacingSettings() {
   const [isLoading, setIsLoading] = React.useState(false);
   const [clientId, setClientId] = React.useState('');
   const [isSaving, setIsSaving] = React.useState(false);
+  const [stats, setStats] = React.useState(null);
+  const [summary, setSummary] = React.useState(null);
 
   // Check if already logged in
   React.useEffect(() => {
@@ -23,7 +25,18 @@ export default function IRacingSettings() {
       const result = await window.electronAPI.iracing.getProfile();
       if (result.success && result.user) {
         setProfile(result.user);
+        fetchExtendedData();
       }
+    }
+  };
+
+  const fetchExtendedData = async () => {
+    if (window.electronAPI?.iracing) {
+      const statsRes = await window.electronAPI.iracing.getCareerStats();
+      if (statsRes.success) setStats(statsRes.data);
+
+      const summaryRes = await window.electronAPI.iracing.getMemberSummary();
+      if (summaryRes.success) setSummary(summaryRes.data);
     }
   };
 
@@ -53,7 +66,7 @@ export default function IRacingSettings() {
     try {
       // Try OAuth first, fall back to legacy if no client ID
       const result = await window.electronAPI.iracing.loginOAuth();
-      
+
       if (result.success) {
         setProfile(result.user);
         toast.success(`Welcome, ${result.user.displayName}!`);
@@ -145,7 +158,6 @@ export default function IRacingSettings() {
                 ))}
               </div>
 
-              {/* Coaching Mode */}
               {(() => {
                 const coaching = getCoachingMode(profile.primaryIRating);
                 return (
@@ -155,6 +167,42 @@ export default function IRacingSettings() {
                   </div>
                 );
               })()}
+
+              {/* Career Stats */}
+              {stats && (
+                <div className="pt-3 border-t border-white/10 space-y-2">
+                  <div className="text-[10px] uppercase text-white/40 font-bold tracking-wider">Career Statistics</div>
+                  <div className="grid grid-cols-3 gap-2">
+                    <div className="bg-black/20 rounded p-2 text-center">
+                      <div className="text-white font-bold">{stats[0]?.starts || 0}</div>
+                      <div className="text-[9px] text-white/30 uppercase">Starts</div>
+                    </div>
+                    <div className="bg-black/20 rounded p-2 text-center border-l border-white/5">
+                      <div className="text-green-400 font-bold">{stats[0]?.wins || 0}</div>
+                      <div className="text-[9px] text-white/30 uppercase">Wins</div>
+                    </div>
+                    <div className="bg-black/20 rounded p-2 text-center border-l border-white/5">
+                      <div className="text-amber-400 font-bold">{(stats[0]?.top5 || 0)}</div>
+                      <div className="text-[9px] text-white/30 uppercase">Top 5s</div>
+                    </div>
+                  </div>
+                </div>
+              )}
+
+              {/* Recent Summary */}
+              {summary && (
+                <div className="pt-3 border-t border-white/10 space-y-2">
+                  <div className="text-[10px] uppercase text-white/40 font-bold tracking-wider">Recent Activity (L12M)</div>
+                  <div className="flex items-center justify-between text-xs px-1">
+                    <span className="text-white/40 italic">Avg Finish:</span>
+                    <span className="text-white font-mono font-bold">P{Math.round(summary.avg_finish || 0)}</span>
+                  </div>
+                  <div className="flex items-center justify-between text-xs px-1">
+                    <span className="text-white/40 italic">Laps Led:</span>
+                    <span className="text-white font-mono">{summary.laps_led || 0}</span>
+                  </div>
+                </div>
+              )}
             </>
           )}
         </div>
@@ -163,55 +211,55 @@ export default function IRacingSettings() {
         {!profile && (
           <div className="space-y-4 mb-4">
             {/* Standard Login (Default) */}
-             <div className="bg-white/5 p-4 rounded border border-white/15">
-               <p className="text-sm text-white/90 leading-relaxed mb-4">
-                 <span className="text-white font-bold">Standard Mode (Recommended)</span><br/>
-                 Click <strong>Connect</strong> below to log in via the official iRacing window. No configuration required.
-               </p>
-               
-               <div className="pt-2 border-t border-white/10">
-                 <button 
-                   onClick={() => setClientId(clientId ? '' : 'ADVANCED_MODE')} 
-                   className="text-xs text-white/60 hover:text-white/70 underline decoration-dotted"
-                 >
-                   {clientId === 'ADVANCED_MODE' ? 'Hide Advanced Settings' : 'Advanced: Configure OAuth Client ID'}
-                 </button>
-               </div>
-             </div>
+            <div className="bg-white/5 p-4 rounded border border-white/15">
+              <p className="text-sm text-white/90 leading-relaxed mb-4">
+                <span className="text-white font-bold">Standard Mode (Recommended)</span><br />
+                Click <strong>Connect</strong> below to log in via the official iRacing window. No configuration required.
+              </p>
 
-             {/* Advanced Configuration */}
-             {clientId === 'ADVANCED_MODE' || (clientId && clientId !== 'ADVANCED_MODE') ? (
-               <div className="p-4 bg-black rounded-lg border border-white/10 shadow-inner">
-                 <div className="space-y-2">
-                   <label className="text-xs uppercase text-white/60 font-bold tracking-wider">Advanced: OAuth Client ID</label>
-                   <div className="flex gap-2">
-                     <Input 
-                       value={clientId === 'ADVANCED_MODE' ? '' : clientId}
-                       onChange={(e) => setClientId(e.target.value)}
-                       placeholder="Optional Client ID"
-                       className="!bg-white/5 !border-white/15 !text-white !h-9 !text-sm"
-                     />
-                     <Button 
-                       onClick={handleSaveConfig} 
-                       disabled={isSaving}
-                       className="!h-9 !bg-white/10 !text-white hover:!bg-white/30 border border-white/15"
-                     >
-                       SAVE
-                     </Button>
-                   </div>
-                   <p className="text-xs text-white/60 mt-1">
-                     *Leave blank to use Standard Mode. Only required if you have a registered app.
-                   </p>
-                   {clientId && clientId !== 'ADVANCED_MODE' && (
-                      <div className="mt-2 p-2 bg-black/50 rounded border border-white/10">
-                        <code className="text-xs text-green-500 font-mono block break-all">
-                          http://localhost:9998/auth/iracing/callback
-                        </code>
-                      </div>
-                   )}
-                 </div>
-               </div>
-             ) : null}
+              <div className="pt-2 border-t border-white/10">
+                <button
+                  onClick={() => setClientId(clientId ? '' : 'ADVANCED_MODE')}
+                  className="text-xs text-white/60 hover:text-white/70 underline decoration-dotted"
+                >
+                  {clientId === 'ADVANCED_MODE' ? 'Hide Advanced Settings' : 'Advanced: Configure OAuth Client ID'}
+                </button>
+              </div>
+            </div>
+
+            {/* Advanced Configuration */}
+            {clientId === 'ADVANCED_MODE' || (clientId && clientId !== 'ADVANCED_MODE') ? (
+              <div className="p-4 bg-black rounded-lg border border-white/10 shadow-inner">
+                <div className="space-y-2">
+                  <label className="text-xs uppercase text-white/60 font-bold tracking-wider">Advanced: OAuth Client ID</label>
+                  <div className="flex gap-2">
+                    <Input
+                      value={clientId === 'ADVANCED_MODE' ? '' : clientId}
+                      onChange={(e) => setClientId(e.target.value)}
+                      placeholder="Optional Client ID"
+                      className="!bg-white/5 !border-white/15 !text-white !h-9 !text-sm"
+                    />
+                    <Button
+                      onClick={handleSaveConfig}
+                      disabled={isSaving}
+                      className="!h-9 !bg-white/10 !text-white hover:!bg-white/30 border border-white/15"
+                    >
+                      SAVE
+                    </Button>
+                  </div>
+                  <p className="text-xs text-white/60 mt-1">
+                    *Leave blank to use Standard Mode. Only required if you have a registered app.
+                  </p>
+                  {clientId && clientId !== 'ADVANCED_MODE' && (
+                    <div className="mt-2 p-2 bg-black/50 rounded border border-white/10">
+                      <code className="text-xs text-green-500 font-mono block break-all">
+                        http://localhost:9998/auth/iracing/callback
+                      </code>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ) : null}
           </div>
         )}
 

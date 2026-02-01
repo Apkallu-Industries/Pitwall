@@ -1,0 +1,29 @@
+<div ng-if="$ctrl.transitionVisible"
+     class="replay-transition-overlay"
+>
+    <div class="Container"
+         ng-class="{ 'go-to-live': $ctrl.transitionOff }"
+         style="{{'--replay-transition-background-color: ' + $ctrl.getSeriesColor()}}"
+    >
+        <div class="Replay" style="{{'--replay-transition-text-color: ' + $ctrl.getSeriesColor(true)}}">
+            <div class="ReplayLetter">
+                <span>r</span>
+            </div>
+            <div class="ReplayLetter">
+                <span>e</span>
+            </div>
+            <div class="ReplayLetter">
+                <span>p</span>
+            </div>
+            <div class="ReplayLetter">
+                <span>l</span>
+            </div>
+            <div class="ReplayLetter">
+                <span>a</span>
+            </div>
+            <div class="ReplayLetter">
+                <span>y</span>
+            </div>
+        </div>
+    </div>
+</div>

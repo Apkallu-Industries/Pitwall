@@ -1,7 +1,10 @@
 {
   "compilerOptions": {
-    "ignoreDeprecations": "5.0",
     "baseUrl": ".",
+    "ignoreDeprecations": "6.0",
+    "skipLibCheck": true,
+    "typeRoots": ["./node_modules/@types"],
+    "types": ["node"],
     "paths": {
       "@/*": [
         "./src/*"
@@ -16,7 +19,11 @@
     "src/**/*.tsx",
     "electron/**/*.js",
     "electron/**/*.cjs",
-    "backend/**/*.js"
+    "backend/**/*.js",
+    "iRacing/**/*",
+    "ACC/**/*",
+    "LMU/**/*",
+    "tests/**/*"
   ],
   "exclude": [
     "node_modules",

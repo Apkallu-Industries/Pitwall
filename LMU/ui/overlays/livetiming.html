@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="liveTimingApp" class="live-timing-app">
+<head>
+    <meta charset="UTF-8">
+    <script src="src/lib/angular.min.js"></script>
+    <script src="src/lib/lodash.min.js"></script>
+    <script src="src/services/BroadcastService.js"></script>
+    <script src="src/services/SessionService.js"></script>
+    <script src="src/services/StandingsService.js"></script>
+    <script src="src/services/UtilService.js"></script>
+    <script src="src/services/VehicleInfoService.js"></script>
+    <script src="src/livetiming.js"></script>
+    <script src="src/components/cameracontrol/CameraControl.js"></script>
+    <script src="src/components/class-position-badge/class-position-badge.component.js"></script>
+    <script src="src/components/fallback-image/fallback-image.directive.js"></script>
+    <link rel="stylesheet" href="src/css/app.css">
+    <link rel="stylesheet" href="src/css/ubuntu.css">
+    <link rel="stylesheet" href="src/css/livetiming.css">
+    <link rel="stylesheet" href="src/components/cameracontrol/_cameracontrol.css">
+    <link rel="stylesheet" href="src/components/class-position-badge/_class-position-badge.component.css">
+</head>
+<body ng-controller="LiveTimingController as liveTiming">
+<link ng-if="liveTiming.overlays.selectedCustomOverlay"
+      rel="stylesheet"
+      ng-href="customize/{{ liveTiming.overlays.selectedCustomOverlay }}/custom_livetiming.css"
+>
+<div class="live-timing-container">
+    <div ng-if="liveTiming.sessionInfo" class="session-info">
+        <span ng-bind="liveTiming.sessionInfo.trackName"></span>
+        <span>-</span>
+        <span ng-bind="liveTiming.displaySessionName()"></span>
+        <span>-</span>
+        <span ng-bind="liveTiming.getSessionTimeText()"></span>
+    </div>
+    <camera-control standings="liveTiming.standings"
+                    session-info="liveTiming.sessionInfo"
+                    remove-columns="liveTiming.removeColumns"
+                    dynamic-vehicle-class-colors="liveTiming.dynamicVehicleClassColors"
+                    table-config="liveTiming.tableConfig"
+                    custom-config="liveTiming.customConfig"
+                    custom-config-name="liveTiming.config.customConfig"
+                    car-classes="liveTiming.carClasses"
+                    units="controlPanel.displaySettings['GAMEOPT_units'].currentValue"
+    >
+    </camera-control>
+</div>
+</body>
+</html>

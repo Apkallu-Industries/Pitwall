@@ -1,2 +1,3 @@
-export { LapHistoryList } from './LapHistoryList';
-export { SacredStream } from './SacredStream';
+export { LapHistoryList } from './LapHistoryList.jsx';
+export { SacredStream } from './SacredStream.jsx';
+export { LegendPanel } from './LegendPanel.jsx';

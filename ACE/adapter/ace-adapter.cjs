@@ -45,8 +45,9 @@ class AceAdapter extends EventEmitter {
         this._timer = null;
         this._sidecar = null;
 
-        // Sidecar path (relative to electron root or absolute for dev)
-        this.sidecarPath = path.join(process.cwd(), 'electron', 'sidecars', 'AceSidecar', 'AceSidecar', 'bin', 'Release', 'net10.0', 'win-x64', 'publish', 'AceSidecar.exe');
+        // Sidecar path (relative to repo root)
+        const rootDir = path.resolve(__dirname, '..', '..');
+        this.sidecarPath = path.join(rootDir, 'electron', 'sidecars', 'AceSidecar', 'AceSidecar', 'bin', 'Release', 'net10.0', 'win-x64', 'publish', 'AceSidecar.exe');
 
         this.mappings = {
             physics: { name: 'Local\\acpmf_physics', handle: null, view: null, size: 2048 },

@@ -14,8 +14,8 @@ const SIM_PROCESS_MAP = {
   'ACEVO': { exe: ['acevo.exe', 'ac_evo.exe', 'acevo-win64-shipping.exe'], type: 'modern' },
   'ACC': { exe: ['AC2-Win64-Shipping.exe', 'ACC.exe'], type: 'modern' },
   'IRacing': { exe: ['iRacingSim64DX11.exe'], type: 'modern' },
-  'LMU': { exe: ['LeMansUltimate.exe'], type: 'legacy', legacyId: 'lmu' },
-  'RENNSPORT': { exe: ['Rennsport.exe'], type: 'legacy', legacyId: 'rennsport' }
+  'LMU': { exe: ['Le Mans Ultimate.exe', 'LeMansUltimate.exe', 'LMUTools.exe'], type: 'modern-bridge', legacyId: 'lmu' },
+  'RENNSPORT': { exe: ['Rennsport.exe', 'Rennsport'], type: 'legacy', legacyId: 'rennsport' }
 };
 
 
@@ -107,6 +107,10 @@ class SmartConnector extends EventEmitter {
           console.log(`[SmartConnector] Calling getAdapterManager().startAdapter('${newSim}')...`);
           await getAdapterManager().startAdapter(newSim);
           console.log(`[SmartConnector] startAdapter('${newSim}') completed!`);
+        } else if (newConfig.type === 'modern-bridge') {
+          // modern-bridge means it's handled via the Sovereign Backend (router.cjs)
+          // The main.cjs listener for 'statusChange' will send the start message
+          console.log(`[SmartConnector] Detected ${newSim} (Sovereign Bridge). Initiation queued.`);
         } else {
           await getLegacyAdapterProxyManager().start(newConfig.legacyId);
         }

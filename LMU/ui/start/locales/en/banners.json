@@ -1,0 +1,85 @@
+{
+  "2973280": {
+    "name": "BMW M Hybrid V8",
+    "longName": "BMW M Hybrid V8",
+    "subtitle": "2024 Free Early Access DLC",
+    "content": "The first in a new wave of Hypercars –<br>BMW M Hybrid V8 available as FREE DLC!<br>Download the BMW M Hybrid V8 and take<br>to the track!",
+    "state": "Available now"
+  },
+  "3307210": {
+    "name": "McLAREN 720S LMGT3",
+    "longName": "McLAREN 720S LMGT3",
+    "subtitle": "Free Download",
+    "content": "Join the LMGT3 ranks with the FREE<br> McLaren 720S LMGT3 Evo – available<br> to download now!",
+    "state": "Available now"
+  },
+  "2973290": {
+    "name": "2024 Pack 1",
+    "longName": "2024 Season - Pack 1",
+    "content": "The emotion and passion of the Tifosi are ready to be<br>unleashed. The legendary Imola circuit will host<br>the stunning Lamborghini SC63, and the all-new,<br>advanced 2024 Peugeot 9X8.<br>The raging bull faces the fearless lion.",
+    "state": "Available now",
+    "subtitle": "Tifosi Italia"
+  },
+  "3151390": {
+    "name": "2024 Pack 2",
+    "longName": "2024 Season - Pack 2",
+    "content": "The spirit of Le Mans goes stateside! The Texan<br>shootout at the Circuit of Americas<br>hosts the battleground between<br>the French flair of Alpine and<br>the independent spirit of<br>Isotta Fraschini.",
+    "state": "Available now",
+    "subtitle": "Battle of the Red, White and Blue"
+  },
+  "3260810": {
+    "name": "2024 Pack 3",
+    "longName": "2024 Season - Pack 3",
+    "content": "LMGT3 have arrived! And with them the<br> iconic, intimidating, inspiring Interlagos<br> circuit. New cars, a new class and a new<br> racing challenge awaits.<br><br>Available now!",
+    "state": "Available now",
+    "subtitle": "LMGT3 Carnival"
+  },
+  "3260820": {
+    "name": "2024 Pack 4",
+    "longName": "2024 Season - Pack 4",
+    "content": "<b>2024 Season Pack 4</b>&nbsp;is here with two new LMGT3 <br>contenders from legendary Le Mans brands,<br> <b>Porsche</b> and <b>Aston Martin</b>. Available now!",
+    "state": "Available now",
+    "subtitle": "Porsche V Aston"
+  },
+  "3511300": {
+    "name": "2024 Pack 5",
+    "longName": "2024 Season - Pack 5",
+    "content": "<b>2024 Season Pack 5</b> is here and with it the<br> final <b>2 LMGT3’s</b> and <b>1 track</b> to compete the<br> 2024 Season! <b>Available now!</b>",
+    "state": "Available now",
+    "subtitle": "Naturally aspirated"
+  },
+  "2997280": {
+    "name": "All 2024 Season DLC",
+    "nameShort": "2024 Season Pack",
+    "intro": "Enter the Paddock",
+    "describer": "New cars, new circuits and new challenges. Prepare yourself for the 2024 FIA WEC season.",
+    "content": [
+      "5 DLC Packs",
+      "4 New Hypercars",
+      "4 Circuits",
+      "7 GT3 Cars"
+    ],
+    "dlcPacks": [
+      2973290,
+      3151390,
+      3260810,
+      3260820,
+      3511300
+    ],
+    "widgetContent": "Including <b>4</b> new Hypercars, <b>7</b> LMGT3 machines and <b>4</b> iconic WEC circuits.</br>Pack 2 is now available. Unlock the red, white and blue and do battle at COTA with Hypercars from Alpine and Isotta Fraschini"
+  },
+  "3954000": {
+    "name": "ELMS Pack 1",
+    "longName": "2024 ELMS Pack 1",
+    "content": "<b>European Le Mans Series</b> is here<br> with the brand new <b>LMP3 class</b> and <br>iconic <b>Silverstone International Circuit!</b>",
+    "state": "Available now",
+    "subtitle": "ELMS is here!"
+  },
+  "3954010": {
+    "name": "ELMS Pack 2",
+    "longName": "2024 ELMS Pack 2",
+    "content": "The European experience continues with<br> another new LMP3 chassis and a testing &<br> challenging new circuit to master!",
+    "state": "Available now",
+    "subtitle": "ELMS Pack 2 out now!"
+  }
+}

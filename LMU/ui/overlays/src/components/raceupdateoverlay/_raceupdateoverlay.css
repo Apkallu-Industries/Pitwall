@@ -1,0 +1,90 @@
+race-update-overlay {
+    position: relative;
+    overflow: hidden;
+    display: flex;
+}
+
+.race-update-overlay {
+    text-transform: uppercase;
+    display: flex;
+    height: 2em;
+}
+
+.race-update-overlay .topic,
+.race-update-overlay .driver {
+    padding: 0 0.6em;
+    line-height: 2em;
+}
+
+.race-update-overlay .topic {
+    border-right: 0.1em rgba(255, 255, 255, 0.05);
+}
+
+.race-update-overlay .topic-text {
+    font-size: 0.95em;
+    font-weight: 500;
+}
+
+.race-update-overlay .driver-text {
+    font-size: 0.85em;
+    font-weight: 400;
+}
+
+.race-update-overlay .class-leaders {
+    display: flex;
+    padding: 0;
+}
+
+.race-update-overlay .class-leader {
+    padding-left: 0.5em;
+    padding-right: 1em;
+}
+
+/* Animations */
+@keyframes race-update-box-enable {
+    from {
+        opacity: 0;
+    }
+
+    20% {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes race-update-box-disable {
+    from {
+        opacity: 1;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    40% {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.race-update-overlay.ng-enter {
+    animation: race-update-box-enable 1s ease;
+}
+
+.race-update-overlay.ng-leave {
+    animation: race-update-box-disable 1s ease;
+}
+
+race-update-overlay .overlay-swipe.ng-enter {
+    animation: overlay-swipe-enable 1s ease forwards;
+}
+
+race-update-overlay .overlay-swipe.ng-leave {
+    animation: overlay-swipe-disable 1s ease forwards;
+}

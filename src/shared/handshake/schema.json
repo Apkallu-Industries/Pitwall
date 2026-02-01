@@ -9,6 +9,14 @@
         "displayName": {
             "type": "string"
         },
+        "version": {
+            "type": "string"
+        },
+        "heartbeatIntervalMs": {
+            "type": "integer",
+            "minimum": 100,
+            "maximum": 10000
+        },
         "capabilities": {
             "type": "object",
             "properties": {
@@ -34,6 +42,8 @@
         "gameId",
         "displayName",
         "capabilities",
-        "ready"
+        "ready",
+        "version",
+        "heartbeatIntervalMs"
     ]
 }

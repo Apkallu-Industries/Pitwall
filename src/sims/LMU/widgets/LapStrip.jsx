@@ -10,10 +10,10 @@ import { Clock, Target, TrendingUp, TrendingDown, Minus } from 'lucide-react';
 import RigContextStrip from '../components/RigContextStrip';
 
 export function LapStrip({ frame, session, state }) {
-  if (!state || !state.isConnected) return null;
+  if (!state || !state.isConnected || !frame) return null;
 
-  const { position } = frame;
-  const { lastLapTime, bestLapTime, lastLapComplete } = session;
+  const { position = {} } = frame;
+  const { lastLapTime = 0, bestLapTime = 0, lastLapComplete = {} } = session || {};
   const lapDistPct = position.lapDistPct || 0;
 
   // Format lap time

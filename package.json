@@ -68,6 +68,7 @@
     "express-session": "^1.18.2",
     "framer-motion": "^12.4.7",
     "input-otp": "^1.4.2",
+    "js-yaml": "^4.1.1",
     "jspdf": "^4.0.0",
     "koffi": "^2.15.0",
     "lucide-react": "^0.475.0",
@@ -121,6 +122,7 @@
     "tailwindcss": "^3.4.17",
     "vite": "^6.1.0",
     "vite-plugin-javascript-obfuscator": "^3.1.0",
+    "vitest": "^4.0.18",
     "wait-on": "^8.0.5"
   },
   "build": {

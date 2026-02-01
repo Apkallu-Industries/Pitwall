@@ -49,14 +49,17 @@ export default function LiveTelemetry({ game, onTelemetryUpdate, onConnectionCha
 
     console.log('[LiveTelemetry] ✅ Calling window.electronAPI.on("telemetry:update", ...)');
     const cleanup = window.electronAPI.on('telemetry:update', (data) => {
-      if (!data || !data.sample) return;
+      if (!data) return;
+
+      // Data can come as raw object or wrapped in .sample property
+      const sampleData = data.sample || data;
 
       // Keep one throttled log for verification
       if (!window._telLogCount) window._telLogCount = 0;
       if (window._telLogCount++ % 1200 === 0) {
         console.log('[LiveTelemetry] 📡 Activity detected:', {
-          profile: data.sample?.profile?.id,
-          rpm: Math.round(data.sample?.rpm)
+          profile: sampleData?.profile?.id,
+          rpm: Math.round(sampleData?.rpm)
         });
       }
 
@@ -64,12 +67,12 @@ export default function LiveTelemetry({ game, onTelemetryUpdate, onConnectionCha
       setIsConnected(true);
 
       // 🔍 Handle Profile Switching
-      if (data.sample?.profile && (!activeProfile || activeProfile.id !== data.sample.profile.id)) {
-        console.log('[LiveTelemetry] 🎯 Profile switch detected:', data.sample.profile);
-        handleProfileSwitch(data.sample.profile);
+      if (sampleData?.profile && (!activeProfile || activeProfile.id !== sampleData.profile.id)) {
+        console.log('[LiveTelemetry] 🎯 Profile switch detected:', sampleData.profile);
+        handleProfileSwitch(sampleData.profile);
       }
 
-      if (onTelemetryUpdate) onTelemetryUpdate(data.sample);
+      if (onTelemetryUpdate) onTelemetryUpdate(sampleData);
     });
 
     console.log('[LiveTelemetry] 📝 Subscription registered, cleanup function:', typeof cleanup);

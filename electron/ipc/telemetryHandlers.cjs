@@ -134,6 +134,55 @@ function registerTelemetryHandlers() {
     }
   });
 
+  // --- OUTLAP COACHING HANDLERS ---
+  
+  // Get outlap coaching state (for diagnostics)
+  ipcMain.handle('outlap:getState', async () => {
+    try {
+      const outlapCoach = require('../../shared/services/OutlapCoachService.cjs');
+      return { success: true, data: outlapCoach.getState() };
+    } catch (error) {
+      console.error('[IPC] outlap:getState error:', error);
+      return { success: false, error: error.message };
+    }
+  });
+
+  // Configure outlap temperature thresholds
+  ipcMain.handle('outlap:setThresholds', async (_event, thresholds) => {
+    try {
+      const outlapCoach = require('../../shared/services/OutlapCoachService.cjs');
+      outlapCoach.setThresholds(thresholds);
+      return { success: true };
+    } catch (error) {
+      console.error('[IPC] outlap:setThresholds error:', error);
+      return { success: false, error: error.message };
+    }
+  });
+
+  // Configure LLM settings for dynamic briefings
+  ipcMain.handle('outlap:configureLLM', async (_event, config) => {
+    try {
+      const outlapCoach = require('../../shared/services/OutlapCoachService.cjs');
+      outlapCoach.configureLLM(config);
+      return { success: true };
+    } catch (error) {
+      console.error('[IPC] outlap:configureLLM error:', error);
+      return { success: false, error: error.message };
+    }
+  });
+
+  // Clear recent phrases (for testing fresh LLM output)
+  ipcMain.handle('outlap:clearPhrases', async () => {
+    try {
+      const outlapCoach = require('../../shared/services/OutlapCoachService.cjs');
+      outlapCoach.clearRecentPhrases();
+      return { success: true };
+    } catch (error) {
+      console.error('[IPC] outlap:clearPhrases error:', error);
+      return { success: false, error: error.message };
+    }
+  });
+
   console.log('[IPC] Telemetry adapter handlers registered');
 }
 

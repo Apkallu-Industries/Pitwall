@@ -1,17 +1,17 @@
-; acc_logic.ahk
+; acc_logic.ahk (v2)
 ; ACC-Specific Automation Routines
 ; Ported and adapted for Cathedral UAF
 
-#Include optical_core.ahk
+; (Requires optical_core.ahk, typically included by main script)
 
 /**
  * Navigates to a specific row in the MFD by searching for its label
  */
 Sim_ACC_NavigateTo(labelName) {
-    log("ACC: Searching for MFD row: " . labelName)
+    log("ACC: Searching for MFD row: " labelName)
     pos := FindImage(labelName, "acc")
     if (pos) {
-        log("ACC: Found " . labelName . " at " . pos[1] . "," . pos[2])
+        log("ACC: Found " labelName " at " pos[1] "," pos[2])
         ; Logic to click or move cursor could go here
         ; But in ACC, we usually use Up/Down relative to the anchor
         return pos
@@ -21,13 +21,13 @@ Sim_ACC_NavigateTo(labelName) {
 
 Sim_ACC_OpenMFD() {
     log("ACC: Opening Pitstop MFD...")
-    Send, {Insert}
-    Sleep, 400
+    Send("{Insert}")
+    Sleep(400)
     
     ; Verify with Optical Core
     pos := WaitForImage("PITSTOP", "acc", 1000)
     if (pos) {
-        log("ACC: MFD verified at " . pos[1] . "," . pos[2])
+        log("ACC: MFD verified at " pos[1] "," pos[2])
         return pos
     }
     return false
@@ -40,13 +40,13 @@ Sim_ACC_SetFuel(amount) {
         return
     }
 
-    log("ACC: Setting Fuel to " . amount . "L")
+    log("ACC: Setting Fuel to " amount "L")
     
     ; ACC MFD Navigation: Fuel is usually Row 3 (Index 2 if 0-based)
     ; 1. Reset selection to top (Pit Limiter)
-    Loop, 15 {
-        Send, {Up}
-        Sleep, 10
+    Loop 15 {
+        Send("{Up}")
+        Sleep(10)
     }
     
     ; 2. Move to Refuel (Down x 2 if Strategy exists, x 1 if not)
@@ -54,30 +54,31 @@ Sim_ACC_SetFuel(amount) {
     hasStrategy := FindImage("Pit Strategy 1", "acc") || FindImage("Pit Strategy 2", "acc")
     moveDown := hasStrategy ? 2 : 1
     
-    Loop, %moveDown% {
-        Send, {Down}
-        Sleep, 50
+    Loop moveDown {
+        Send("{Down}")
+        Sleep(50)
     }
 
     ; 3. Adjust amount
-    Loop, 150 {
-        Send, {Left}
-        Sleep, 5
+    Loop 150 {
+        Send("{Left}")
+        Sleep(5)
     }
     
-    Loop, %amount% {
-        Send, {Right}
-        Sleep, 5
+    Loop amount {
+        Send("{Right}")
+        Sleep(5)
     }
     
-    sap_event("1", "SUCCESS", "Fuel target set to " . amount . "L")
+    sap_event("1", "SUCCESS", "Fuel target set to " amount "L")
 }
 
 Sim_ACC_SetTyres(compound, set) {
     anchor := Sim_ACC_OpenMFD()
-    if (!anchor) return
+    if (!anchor)
+        return
 
-    log("ACC: Setting Tyres to " . compound . " Set " . set)
+    log("ACC: Setting Tyres to " compound " Set " set)
     
     ; Find Tyre Compound row
     pos := Sim_ACC_NavigateTo(compound = "Wet" ? "Wet 1" : "Compound 1")
@@ -95,31 +96,31 @@ Sim_ACC_SetTyres(compound, set) {
 }
 
 Sim_ACC_ToggleRepairs(type) {
-    log("ACC: Toggling " . type . " repairs")
+    log("ACC: Toggling " type " repairs")
     ; Repair rows are at the bottom of the Pit MFD
-    Loop, 10 {
-        Send, {Down}
-        Sleep, 10
+    Loop 10 {
+        Send("{Down}")
+        Sleep(10)
     }
     ; Heuristic: Suspension is 2nd from bottom, Bodywork is bottom
     if (type = "bodywork") {
-        Send, {Down}
+        Send("{Down}")
     } else {
-        Send, {Up}
+        Send("{Up}")
     }
-    Sleep, 50
-    Send, {Enter} ; Toggle selection
-    sap_event("3", "SUCCESS", type . " repair toggled")
+    Sleep(50)
+    Send("{Enter}") ; Toggle selection
+    sap_event("3", "SUCCESS", type " repair toggled")
 }
 
 Sim_ACC_ExecutePitstop() {
     log("ACC: Requesting Pitstop...")
     ; In ACC, often you just need to be on the MFD or use the 'Request Pit' hotkey
     ; If doing it via MFD, it's the very first option (Pit Limiter / Request)
-    Loop, 15 {
-        Send, {Up}
-        Sleep, 10
+    Loop 15 {
+        Send("{Up}")
+        Sleep(10)
     }
-    Send, {Right} ; Request pit
+    Send("{Right}") ; Request pit
     sap_event("4", "SUCCESS", "Pitstop requested")
 }

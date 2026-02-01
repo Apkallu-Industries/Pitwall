@@ -1,0 +1,85 @@
+{
+  "2973280": {
+    "name": "宝马M Hybrid V8",
+    "longName": "宝马M Hybrid V8",
+    "subtitle": "2024抢先体验版免费DLC",
+    "content": "新一波Hypercar浪潮中诞生的首款车型——<br>宝马M Hybrid V8现已作为免费DLC推出！<br>下载M Hybrid V8，<br>驰骋赛道！",
+    "state": "现已发布"
+  },
+  "3307210": {
+    "name": "迈凯伦720S LMGT3",
+    "longName": "迈凯伦720S LMGT3",
+    "subtitle": "免费下载",
+    "content": "立即下载免费的<br>迈凯伦720S LMGT3 Evo，<br>加入LMGT3阵营",
+    "state": "现已发布"
+  },
+  "2973290": {
+    "name": "2024内容包1",
+    "longName": "2024赛季 - 内容包1",
+    "content": "Tifosi的激情与热望即将喷薄而出。<br>传奇的伊莫拉赛道将迎来<br>惊艳亮相的兰博基尼SC63，<br>以及全新进化的2024标致9X8。<br>这将是狂怒公牛与无畏雄狮的正面交锋。",
+    "state": "现已发布",
+    "subtitle": "意大利Tifosi"
+  },
+  "3151390": {
+    "name": "2024内容包2",
+    "longName": "2024赛季 - 内容包2",
+    "content": "勒芒精神远渡重洋来到美国！<br>拥有法式优雅的Alpine<br>将在美洲赛道上与<br>独立车厂Isotta Fraschini<br>上演德州对决。",
+    "state": "现已发布",
+    "subtitle": "红、白、蓝之战"
+  },
+  "3260810": {
+    "name": "2024内容包3",
+    "longName": "2024赛季 - 内容包3",
+    "content": "LMGT3降临！<br>除此之外还有标志性的、令人生畏<br>又激动人心的英特拉格斯赛道。<br>全新赛车、全新组别与全新赛道挑战正等待着你。<br><br>现已推出！",
+    "state": "现已发布",
+    "subtitle": "LMGT3狂欢"
+  },
+  "3260820": {
+    "name": "2024内容包4",
+    "longName": "2024赛季 - 内容包4",
+    "content": "<b>2024赛季第4个内容包</b>&nbsp;现已推出，包含两款全新的LMGT3赛车，<br>分别来自传奇勒芒品牌<br><b>保时捷</b>与<b>阿斯顿·马丁</b>。现已推出！",
+    "state": "现已发布",
+    "subtitle": "保时捷对阵阿斯顿·马丁"
+  },
+  "3511300": {
+    "name": "2024内容包5",
+    "longName": "2024赛季 - 内容包5",
+    "content": "<b>2024赛季第5个内容包</b>现已推出，<br>包含最后2款<b>LMGT3赛车</b>以<b>1条全新赛道</b>，<br>完美补全2024赛季！<b>现已推出！</b>\"",
+    "state": "现已发布",
+    "subtitle": "自然吸气"
+  },
+  "2997280": {
+    "name": "2024赛季的全部DLC",
+    "nameShort": "2024赛季内容包",
+    "intro": "进入围场",
+    "describer": "新赛车，新赛道，新挑战。为国际汽联世界耐力锦标赛2024赛季做好准备。",
+    "content": [
+      "5个DLC内容包",
+      "4辆新Hypercar",
+      "4条赛道",
+      "7辆GT3赛车"
+    ],
+    "dlcPacks": [
+      2973290,
+      3151390,
+      3260810,
+      3260820,
+      3511300
+    ],
+    "widgetContent": "收录<b>4</b>辆全新Hypercar，<b>7</b>辆LMGT3赛车以及<b>4</b>条标志性的世界耐力锦标赛赛道。</br>内容包2现已推出。解锁红、白、蓝三色涂装，驾驶Alpine和Isotta Fraschini的Hypercar，在美洲赛道上展开激战！"
+  },
+  "3954000": {
+    "name": "ELMS内容包1",
+    "longName": "2025赛季ELMS内容包1",
+    "content": "<b>欧洲勒芒系列赛</b>现已到来<br>，包含全新的<b>LMP3组别</b>以及<br>标志性的<b>银石国际赛道！</b>",
+    "state": "现已发布",
+    "subtitle": "ELMS现已到来！"
+  },
+  "3954010": {
+    "name": "ELMS 套装 2",
+    "longName": "ELMS 套装 2",
+    "content": "欧洲的征程仍在继续，<br>我们将迎来另一款全新的 LMP3 底盘，<br>以及一条充满挑战的新赛道！",
+    "state": "现已发布",
+    "subtitle": "ELMS Pack 2 现已推出!"
+  }
+}

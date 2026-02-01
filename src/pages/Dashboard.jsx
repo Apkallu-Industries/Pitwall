@@ -98,6 +98,7 @@ import DiscordSettings from '@core/components/settings/DiscordSettings';
 // Core Dashboard Components
 import RigProfile from '@core/components/dashboard/RigProfile';
 import ProgressionDashboard from '@core/components/dashboard/ProgressionDashboard';
+import SovereignInsights from '@/sims/iRacing/components/SovereignInsights';
 import AceStaticPanel from '@core/components/dashboard/AceStaticPanel';
 import RitualConsole from '@core/components/automation/RitualConsole';
 import StrategyPanel from '@core/components/strategy/StrategyPanel';
@@ -108,6 +109,7 @@ import ReplaySyncPanel from '@core/components/replay/ReplaySyncPanel';
 import TrackMap from '@core/components/telemetry/TrackMap';
 import LiveMetricsTable from '@core/components/telemetry/LiveMetricsTable';
 import DriverRatingPlate from '@core/components/dashboard/DriverRatingPlate';
+import CollectiveBadge from '@core/components/dashboard/CollectiveBadge';
 import EliteChallengeLadder from '@core/components/dashboard/EliteChallengeLadder';
 import DNAChart from '@core/components/dashboard/DNAChart';
 import DNAProfilePanel from '@core/components/dashboard/DNAProfilePanel';
@@ -221,8 +223,10 @@ export default function Dashboard() {
     });
 
     const cleanupTelemetry = window.electronAPI.on('telemetry:update', (data) => {
-      if (data?.sample) {
-        setLiveTelemetryData(data);
+      if (data) {
+        // Data can come as raw object or wrapped in .sample property
+        const sampleData = data.sample || data;
+        setLiveTelemetryData(sampleData || data);
         setIsLiveTelemetryConnected(true);
       }
     });
@@ -800,7 +804,11 @@ export default function Dashboard() {
                 </div>
               )}
 
-              <div className="h-9 flex items-center">
+              <div className="h-9 flex items-center gap-2">
+                <CollectiveBadge
+                  sessions={sessions}
+                  className="h-9 border-white/10"
+                />
                 <DriverRatingPlate
                   score={driverScore}
                   gameCode={currentlyPlaying?.gameCode || currentSession?.game}
@@ -940,6 +948,13 @@ export default function Dashboard() {
                 <span className="hidden xl:inline">Academy</span>
               </TabsTrigger>
               <TabsTrigger
+                value="analyze"
+                className={`data-[state=active]:bg-${currentGameColor}-500/20 data-[state=active]:text-${currentGameColor}-400 flex items-center gap-1 text-[10px] sm:text-xs px-1.5 sm:px-2.5 py-1 sm:py-1.5 whitespace-nowrap`}
+              >
+                <Sparkles className="w-3 h-3 sm:w-3.5 sm:h-3.5 shrink-0" />
+                <span className="hidden xl:inline">Analyze</span>
+              </TabsTrigger>
+              <TabsTrigger
                 value="history"
                 className={`data-[state=active]:bg-${currentGameColor}-500/20 data-[state=active]:text-${currentGameColor}-400 flex items-center gap-1 text-[10px] sm:text-xs px-1.5 sm:px-2.5 py-1 sm:py-1.5 whitespace-nowrap`}
               >
@@ -1031,138 +1046,8 @@ export default function Dashboard() {
             />
           </TabsContent>
 
-          <TabsContent value="analyze" className="space-y-6 mt-0">
-            {/* Backend Status & Replay Sync - Side by Side */}
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-              <BackendStatus />
-              <ReplaySyncPanel
-                currentSessionId={currentSession?.sessionId}
-                onLoad={(data) => {
-                  if (data?.sessionId) {
-                    setCurrentSession((prev) => ({ ...(prev || {}), sessionId: data.sessionId }));
-                  }
-                  toast.success('Replay context loaded');
-                }}
-              />
-            </div>
-
-            {/* ACTIVE SESSION FORM - WRAPPER FOR SANDWICH LAYOUT */}
-            <div className="space-y-6">
-              {currentlyPlaying && (
-                <Card className="bg-game-color-10 border-game-color-30 backdrop-blur">
-                  <CardContent className="py-3">
-                    <div className="flex items-center gap-3">
-                      <Gamepad2 className="w-5 h-5 text-game-color flex-shrink-0" />
-                      <div className="flex-1">
-                        <p className="text-white text-sm font-medium">
-                          {currentlyPlaying.gameName} detected
-                        </p>
-                        <p className="text-white/80 text-xs mt-0.5">
-                          Game auto-selected • Telemetry ready
-                        </p>
-                      </div>
-                      <Sparkles className="w-4 h-4 text-game-color" />
-                    </div>
-                  </CardContent>
-                </Card>
-              )}
-
-              <SetupForm
-                onSubmit={handleAnalyze}
-                isLoading={isAnalyzing}
-                autoSelectedGame={currentlyPlaying?.gameCode}
-              >
-                {/* Dashboard Overview - Injected as children for sandwich look */}
-                {!currentAdvice && (
-                  <div className="space-y-4 my-6">
-                    {/* ROW 1: Conditions & Stats (Equalized Height) */}
-                    <div className="flex flex-col lg:flex-row gap-4 items-stretch">
-                      <TrackConditionsPanel compact className="flex-1" />
-                      <StatsOverview
-                        sessions={sessions}
-                        personalBests={0}
-                        totalLaps={sessions.length * 15}
-                        onStatClick={(target) => setActiveTab(target)}
-                        onOpenLogbook={() => setShowDriverLogbook(true)}
-                        className="flex-1"
-                      />
-                    </div>
-
-                    {/* ROW 2: Subjects & Quick Actions (Equalized Height) */}
-                    <div className="flex flex-col lg:flex-row gap-4 items-stretch">
-                      <SetupSubjectsPanel compact className="flex-1" />
-                      <QuickActions onAction={(target) => setActiveTab(target)} className="flex-1" />
-                    </div>
-
-                    {/* ROW 3: Goals/Telemetry/Save & Recent Activity */}
-                    <div className="flex flex-col lg:flex-row gap-4 items-stretch">
-                      <div className="flex-1 flex flex-col gap-4">
-                        <div className="flex-1">
-                          <CoachingGoalsPanel compact />
-                        </div>
-                        <div className="flex-1">
-                          <TelemetryUpload
-                            compact
-                            setupSessionId={currentSession?.id}
-                            onUploadComplete={(telemetry) => {
-                              setCurrentTelemetry(telemetry);
-                              queryClient.invalidateQueries({ queryKey: ['setupSessions'] });
-                            }}
-                          />
-                        </div>
-                        <div className="flex-1">
-                          <SavedWorkPanel compact />
-                        </div>
-                      </div>
-
-                      <div className="flex-1 overflow-hidden">
-                        <RecentActivity sessions={sessions} className="h-full" />
-                      </div>
-                    </div>
-                  </div>
-                )}
-              </SetupForm>
-            </div>
-
-            {/* Supporting Components */}
-            <div className="space-y-6">
-              <RigProfile />
-              <MultiSimRouter
-                currentGame={currentlyPlaying}
-                setupSessionId={currentSession?.id}
-                onAnalyze={handleAnalyze}
-              />
-
-              <TelemetryHealthPanel />
-
-              {activeGameId === 'acevo' && (
-                <AceStaticPanel />
-              )}
-
-
-              {currentTelemetry && (
-                <>
-                  <AITelemetryInsights
-                    telemetryData={currentTelemetry.parsed_data}
-                    statistics={currentTelemetry.statistics}
-                    trackName={currentTelemetry.track_name || currentSession?.track_name}
-                    carName={currentTelemetry.car_name || currentSession?.car_name}
-                    game={currentSession?.game}
-                  />
-                  <TelemetryCharts
-                    telemetryData={currentTelemetry.parsed_data}
-                    statistics={currentTelemetry.statistics}
-                  />
-                  {currentCoaching && (
-                    <CoachingProgressAnalyzer
-                      currentTelemetry={currentTelemetry}
-                      coachingAdvice={currentCoaching}
-                      sessionId={currentSession?.id}
-                    />
-                  )}
-                </>
-              )}
-            </div>
+          <TabsContent value="analyze" className="h-full mt-0 p-0 border-none data-[state=inactive]:hidden">
+             <SovereignInsights gameId={activeAdapter?.id?.toLowerCase() || currentlyPlaying?.gameCode || 'iracing'} />
           </TabsContent>
 
           <TabsContent value="automation" className="space-y-6 mt-0">

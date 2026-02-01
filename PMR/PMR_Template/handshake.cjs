@@ -4,8 +4,10 @@ const schema = require('../../src/shared/handshake/schema.json');
 
 function generateHandshake() {
     const payload = {
-        gameId: 'PMR',
+        gameId: 'pmr',
         displayName: 'Project Motor Racing',
+        version: '3.0.0-sovereign',
+        heartbeatIntervalMs: 2000,
         capabilities: {
             telemetry: true,
             aiCoaching: true,

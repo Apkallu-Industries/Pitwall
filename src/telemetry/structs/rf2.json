@@ -148,6 +148,46 @@
                     "name": "mFuelCapacity",
                     "type": "double",
                     "offset": 576
+                },
+                {
+                    "name": "mRideHeight_FL",
+                    "type": "double",
+                    "offset": 716
+                },
+                {
+                    "name": "mRideHeight_FR",
+                    "type": "double",
+                    "offset": 724
+                },
+                {
+                    "name": "mRideHeight_RL",
+                    "type": "double",
+                    "offset": 732
+                },
+                {
+                    "name": "mRideHeight_RR",
+                    "type": "double",
+                    "offset": 740
+                },
+                {
+                    "name": "mERSBatteryLevel",
+                    "type": "double",
+                    "offset": 1380
+                },
+                {
+                    "name": "mERSDeploymentLevel",
+                    "type": "double",
+                    "offset": 1388
+                },
+                {
+                    "name": "mERSDeploymentRate",
+                    "type": "double",
+                    "offset": 1396
+                },
+                {
+                    "name": "mERSRecoveryRate",
+                    "type": "double",
+                    "offset": 1404
                 }
             ]
         }

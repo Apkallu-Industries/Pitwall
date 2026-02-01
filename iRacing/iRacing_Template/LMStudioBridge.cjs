@@ -11,7 +11,8 @@ const backendEmitter = require('../../shared/services/backendEmitter.cjs');
 class LMStudioBridge {
   constructor(gameId) {
     this.gameId = gameId;
-    this.apiUrl = 'http://localhost:1234/v1/chat/completions';
+    this.apiUrl = 'http://localhost:1234/api/v1/chat'; // Updated to Native v1 API
+    this.fallbackUrl = 'http://localhost:1234/v1/chat/completions'; // OpenAI Compat
     this.lastSent = 0;
     this.throttleMs = 500; // Default throttle
     this.isEnabled = true;
@@ -97,23 +98,34 @@ STRICT persona rules: Speak DIRECTLY to the driver as "You". No third-person nar
   /**
    * Internal call to LM Studio API
    */
+  /**
+   * Core inference loop - Native API Upgrade
+   */
   async _callLMStudio(context) {
     try {
+      // Construct Standard Payload
+      const messages = [
+            { role: 'system', content: this.systemPrompt },
+            { role: 'user', content: JSON.stringify(context) }
+      ];
+
       const response = await fetch(this.apiUrl, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           model: this.activeModel,
-          messages: [
-            { role: 'system', content: this.systemPrompt },
-            { role: 'user', content: JSON.stringify(context) }
-          ],
+          messages: messages,
           temperature: 0.7,
-          max_tokens: 150
+          max_tokens: 150,
+          // Native optimization: Explicit prediction
+          prediction: { type: "content", content: "The driver" }
         })
       });
 
-      if (!response.ok) return null;
+      if (!response.ok) {
+          // Fallback logic could go here, but for now we failed fast
+          return null;
+      }
 
       const data = await response.json();
       return data.choices?.[0]?.message?.content || null;

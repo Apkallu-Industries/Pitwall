@@ -70,7 +70,7 @@ export function SimBanner({ frame, session, state }) {
             <span className="text-sm text-white font-medium">{normalizeName(session.trackName)}</span>
           </div>
         )}
-        {frame.position.lap !== 0 && (
+        {frame?.position?.lap !== undefined && frame.position.lap !== 0 && (
           <div className="flex items-center gap-2">
             <Clock className="w-4 h-4 text-amber-400" />
             <span className="text-sm text-white font-mono">Lap {frame.position.lap}</span>

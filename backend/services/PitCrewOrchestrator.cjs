@@ -18,15 +18,9 @@ let currentRoster = {
  * Initialize the orchestrator
  */
 async function init() {
-    try {
-        const stored = await PersistenceService.get('pitcrew_roster');
-        if (stored) {
-            currentRoster = { ...currentRoster, ...stored };
-            console.log('[PitCrewOrchestrator] Roster loaded from database.');
-        }
-    } catch (e) {
-        console.warn('[PitCrewOrchestrator] Failed to load roster:', e.message);
-    }
+    // Single-model mode: no roster load, no DB dependency
+    currentRoster = { ...currentRoster, powerMode: false, advisor: null, coach: null, analyst: null };
+    console.log('[PitCrewOrchestrator] Single-model mode enabled.');
 }
 
 /**

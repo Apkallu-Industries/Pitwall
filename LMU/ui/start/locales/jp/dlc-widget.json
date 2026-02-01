@@ -1,0 +1,80 @@
+﻿{
+  "2024Pack1": {
+    "header": {
+      "short": "ハイパーカー2車種+新サーキット1種（Imola）",
+      "title": "イタリアの熱狂",
+      "long": "2024シーズンパック1"
+    },
+    "content": {
+      "description": "<b>2024シーズンパック1</b>が登場。絵画のように美しい<b>Imola Circuit</b>、華々しい<b>Lamborghini SC63</b>、2024年に進化を遂げたハイパーカー<b>Peugeot 9X8</b>を手に入れよう。"
+    }
+  },
+  "2024Pack2": {
+    "header": {
+      "short": "ハイパーカー2車種+新サーキット（COTA）",
+      "title": "赤、白、青",
+      "long": "2024シーズンパック2"
+    },
+    "content": {
+      "description": "<b>Circuit of Americas（COTA）</b>の登場をもってル・マンの精神がアメリカへ。さらに、<b>Alpine</b>のフランスらしい気品と<b>Isotta Fraschini</b>の独立精神が激突する。"
+    }
+  },
+  "2024SeasonPack4": {
+    "header": {
+      "short": "新たなLMGT3！",
+      "title": "Porsche V Aston",
+      "long": "2024シーズンパック4"
+    },
+    "content": {
+      "description": "<b>2024シーズンパック4</b>が登場。ル・マンの伝説的なブランドである<b>Porsche</b>と<b>Aston Martin</b>から新たに2車種の<b>LMGT3</b>がやってくる。好評配信中！"
+    }
+  },
+  "freeLMGT3": {
+    "header": {
+      "title": "無料のLMGT3",
+      "long": "McLaren 720S LMGT3 Evo <br>& Ford Mustang LMGT3"
+    },
+    "content": {
+      "description": "<b>LMGT3ランク</b>に加わり、<b>無料のLMGT3 2車種</b>をダウンロードしよう！"
+    }
+  },
+  "2024Pack5": {
+    "header": {
+      "short": "新たなLMGT3 2車種+Lusail！",
+      "title": "自然吸気",
+      "long": "2024シーズンパック5"
+    },
+    "content": {
+      "description": "<b>2024シーズンパック5</b>が、2024シーズンの締めくくりにふさわしい<b>2車種のLMGT3</b>と<b>1コース</b>を引っさげて登場！<b>好評配信中！</b>"
+    }
+  },
+  "ELMSPack1": {
+    "header": {
+      "short": "LMP3 クラス + Silverstone",
+      "title": "ELMS開催！",
+      "long": "ELMSパック1"
+    },
+    "content": {
+      "description": "<b>ヨーロピアン・ル・マン・シリーズ</b>が新たな<b>LMP3クラス</b>と象徴的な<b>Silverstone International Circuit</b>と共に登場！"
+    }
+  },
+  "ELMSSeasonPass": {
+    "header": {
+      "title": "今すぐお得に購入！",
+      "long": "ELMSシーズンパス"
+    },
+    "content": {
+      "description": "<b>ELMSコンテンツ</b>をリリース直後から解除可能に！ <b>新たな3車種</b>と<b>魅力的なコース3種</b>が追加！"
+    }
+  },
+  "ELMSPack2": {
+    "header": {
+      "short": "Ginetta LMP3 + Paul Ricard!",
+      "title": "ELMS パック 2 がリリースされました!",
+      "long": "ELMS パック 2"
+    },
+    "content": {
+      "description": "フランスの古典とイギリスの弱者！ ヨーロッパでの経験は、新たな LMP3 シャーシと、マスターすべきテストと挑戦の新しいサーキットで続きます。"
+    }
+  }
+}

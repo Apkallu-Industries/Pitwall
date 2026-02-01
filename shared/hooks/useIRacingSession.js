@@ -2,6 +2,7 @@
  * useIRacingSession - Global hook for iRacing session context
  * 
  * Provides the full IRacingSessionContext to any React component.
+ * Subscribes to per-lap corner metrics.
  */
 
 import { useEffect, useState, useCallback, useRef } from 'react';
@@ -11,6 +12,7 @@ export function useIRacingSession() {
   const [telemetryFrame, setTelemetryFrame] = useState(null);
   const [lastLapComplete, setLastLapComplete] = useState(null);
   const [lastAnalysis, setLastAnalysis] = useState(null);
+  const [lastCorners, setLastCorners] = useState(null);
   const mountedRef = useRef(true);
 
   useEffect(() => {
@@ -67,6 +69,16 @@ export function useIRacingSession() {
       const unsub = window.electronAPI.iracing.onAnalysisUpdated((update) => {
         if (mountedRef.current) {
           setLastAnalysis(update);
+        }
+      });
+      unsubscribers.push(unsub);
+    }
+
+    // Subscribe to per-corner metrics (per lap)
+    if (window.electronAPI.iracing.onCorners) {
+      const unsub = window.electronAPI.iracing.onCorners((cornerPayload) => {
+        if (mountedRef.current) {
+          setLastCorners(cornerPayload);
         }
       });
       unsubscribers.push(unsub);
@@ -131,6 +143,7 @@ export function useIRacingSession() {
     },
     isConnected: ctx.live?.onTrack || ctx.live?.inPits || ctx.lap?.currentLap !== null,
     lastAnalysis,
+    lastCorners,
     setCoachingMode,
     refreshContext,
   };

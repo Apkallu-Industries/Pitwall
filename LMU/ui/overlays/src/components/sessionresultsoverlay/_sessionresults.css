@@ -1,0 +1,221 @@
+.session-results-overlay {
+    position: absolute;
+    top: 0;
+    right: 20em;
+    bottom: 0;
+    left: 0;
+    text-transform: uppercase;
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Heebo';
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+session-results-overlay {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 43.7em;
+    max-height: 43.7em;
+    
+}
+
+session-results-overlay .result-header {
+    margin-top: 0;
+    margin-bottom: auto;
+}
+
+.session-results-overlay .results-list {
+    margin-top: 0.2em;
+}
+
+.session-results-overlay .driver-box-container {
+    padding-right: 1em;
+    height: 2.5em;
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.session-results-overlay entry-data-field {
+    margin-left: 0;
+}
+
+.session-results-overlay entry-data-field .image-wrapper {
+    min-width: 3.5em;
+    max-width: 3.5em;
+}
+
+.session-results-overlay position-field {
+    margin-left: 0.5em;
+    min-width: 3.5em;
+    max-width: 3.5em;
+    text-align: left;
+}
+
+.session-results-overlay .position-indicator, .position-indicator-small {
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+.session-results-overlay .position-indicator-small {
+	vertical-align:top;
+    margin-left:-0.2em;
+    margin-top: 0.4em;
+    font-size: 0.6em;
+}
+
+.session-results-overlay entry-data-field {
+    min-width: 6em;
+    max-width: 6em;
+    margin-left: -0.7em;
+    text-align: left;
+    padding-right: 3em;
+}
+
+.session-results-overlay .border {
+    height:50%;
+    position: relative;
+    left: 6.2em;
+}
+
+.session-results-overlay entry-info {
+    margin-left: 0.5em;
+    white-space: nowrap;
+    overflow: visible;
+    padding-right: 0.5em;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.session-results-overlay .entry-info-big {
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+    font-weight: bold;
+    font-size: 1.3em;
+}
+
+.session-results-overlay .entry-info-small {
+    font-weight: bold;
+    font-style: normal;
+    font-size: 1em;
+    padding-left: 1em;
+    visibility: hidden;
+}
+
+.session-results-overlay .car-image-wrapper {
+    margin-left: auto;
+    margin-right: 0;
+    visibility: hidden;
+}
+
+.session-results-overlay .data-column {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    margin-left: 1em;
+}
+
+.session-results-overlay .data-column,
+.session-results-overlay .gap-column {
+    font-size: 1.1em;
+    font-weight: bold;
+}
+
+.session-results-overlay .leader-data {
+    font-size: 0.6em;
+}
+
+.session-results-overlay .gap-column {
+    text-align: right;
+}
+
+.session-results-overlay .results-list .car-number-indicator {
+    min-width: 0;
+    font-size: 1.3em;
+}
+
+.session-results-overlay .results-list li {
+    opacity: 1;
+}
+
+.session-results-overlay .footer {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.8em;
+    font-family: 'Heebo';
+    font-weight: 600;
+    margin-top: 10px;
+    padding-top: 20px;
+    border-top: 2px solid white;
+}
+
+.session-results-overlay .footer .footer-right {
+    display: flex;
+    justify-content: flex-end;
+}
+
+.session-results-overlay .footer .footer-right .footer-text {
+    width: 220px;
+    display: flex;
+    justify-content: flex-end;
+}
+
+.session-results-overlay .fa {
+    font-size: 1.5em;
+    margin: 0px 10px;
+}
+
+
+/* Overlay show/hide transition */
+.session-results-overlay.ng-enter {
+    transition: opacity 250ms;
+    opacity: 0;
+}
+
+.session-results-overlay.ng-enter-active {
+    opacity: 1;
+}
+
+.session-results-overlay.ng-leave {
+    transition: opacity 250ms;
+    opacity: 1;
+}
+
+.session-results-overlay.ng-leave-active {
+    opacity: 0;
+}
+
+/* Row animation for flipping pages */
+@keyframes enter-row {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes leave-row {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+
+.session-results-overlay .results-list li.ng-enter {
+    animation: enter-row 500ms;
+}
+
+.session-results-overlay .results-list li.ng-leave {
+    animation: leave-row 250ms;    
+}
+

@@ -24,6 +24,29 @@ async function startSovereignApp(gameId = 'iracing') {
   console.info('═══════════════════════════════════════════════════════════════');
 
   try {
+    // 🏛️ SOVEREIGN PROTOCOL v3: PERFORM SWITCHBOARD HANDSHAKE
+    if (parentPort) {
+      const { generateHandshake } = require('./handshake.cjs');
+      const handshake = generateHandshake();
+      parentPort.postMessage({ type: 'handshake', data: handshake });
+      console.log(`[Sovereign: ${gameId}] 🤝 Handshake v${handshake.version} issued. Establishing Link...`);
+      // Immediately inform backend that we are ready
+      parentPort.postMessage({ type: 'handshake:update', data: { ready: true } });
+      console.log(`[Sovereign: ${gameId}] 🚀 Handshake READY sent immediately.`);
+
+      // ACTIVATE MISSION CONTROL HEARTBEAT
+      const heartbeatInterval = setInterval(() => {
+        parentPort.postMessage({
+          type: 'handshake:heartbeat',
+          data: { timestamp: Date.now() }
+        });
+      }, handshake.heartbeatIntervalMs || 2000);
+
+      // Clean up on exit
+      process.on('SIGINT', () => clearInterval(heartbeatInterval));
+      process.on('SIGTERM', () => clearInterval(heartbeatInterval));
+    }
+
     // 1. Start the API Server (Bridge for LM Studio & UI Polls)
     const port = process.env.TELEMETRY_PORT || 3001;
     await startServer({ port });
@@ -165,18 +188,12 @@ async function startSovereignApp(gameId = 'iracing') {
       });
 
       // Signal readiness to Electron Main
-      parentPort.postMessage('ready');
+
     }
 
     console.log(`[Sovereign: ${gameId}] 🏛️ Cathedral Loop Fully Synchronized.`);
 
-    // 4. PERFORM SWITCHBOARD HANDSHAKE (Sovereign Protocol v1)
-    if (parentPort) {
-      const { generateHandshake } = require('./handshake.cjs');
-      const handshake = generateHandshake();
-      parentPort.postMessage({ type: 'handshake', data: handshake });
-      console.log(`[Sovereign: ${gameId}] 🤝 Switchboard Handshake sent.`);
-    }
+
 
   } catch (err) {
     console.error(`[Sovereign: ${gameId}] 💥 Startup Failure:`, err);

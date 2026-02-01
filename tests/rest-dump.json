@@ -1,0 +1,266 @@
+
+🔍 Probing: http://[::1]:6397/rest/watch/standings
+✅ Success! Status: 200
+👤 Player Data (Full):
+{
+  "attackMode": {
+    "remainingCount": 0,
+    "timeRemaining": 0,
+    "totalCount": 0
+  },
+  "bestLapSectorTime1": -1,
+  "bestLapSectorTime2": -1,
+  "bestLapTime": -1,
+  "bestSectorTime1": -1,
+  "bestSectorTime2": -1,
+  "carAcceleration": {
+    "velocity": 0.00004754843394039199,
+    "x": -0.000002906444024119992,
+    "y": 0.000029947694201837294,
+    "z": 0.00003681768066599034
+  },
+  "carClass": "GT3",
+  "carId": "4def2e887c1606f5743db8d0078889dc1cbc3e68",
+  "carNumber": "",
+  "carPosition": {
+    "type": -1,
+    "x": -140.9087371826172,
+    "y": 8.010842323303223,
+    "z": 1180.5050048828125
+  },
+  "carVelocity": {
+    "velocity": 0.01064207125455141,
+    "x": 0.01062176562845707,
+    "y": 0.00013351406960282475,
+    "z": -0.0006433915114030242
+  },
+  "countLapFlag": "COUNT_LAP_ONLY",
+  "currentSectorTime1": -1,
+  "currentSectorTime2": -1,
+  "driverName": "Dany Mitchel#1525",
+  "drsActive": false,
+  "estimatedLapTime": 241.17044067382812,
+  "finishStatus": "FSTAT_NONE",
+  "flag": "GREEN",
+  "focus": true,
+  "fuelFraction": 0.8313726186752319,
+  "fullTeamName": "",
+  "gamePhase": "GREEN",
+  "hasFocus": true,
+  "headlights": false,
+  "inControl": 1,
+  "inGarageStall": true,
+  "lapDistance": 119.6814956665039,
+  "lapStartET": 407.2918395996094,
+  "lapsBehindLeader": 0,
+  "lapsBehindNext": 0,
+  "lapsCompleted": 1,
+  "lastLapTime": -1,
+  "lastSectorTime1": -1,
+  "lastSectorTime2": -1,
+  "pathLateral": 16.619436264038086,
+  "penalties": 0,
+  "pitGroup": "Group24",
+  "pitLapDistance": 120.82727813720703,
+  "pitState": "EXITING",
+  "pitstops": 0,
+  "pitting": true,
+  "player": true,
+  "position": 1,
+  "qualification": 1,
+  "sector": "SECTOR1",
+  "serverScored": true,
+  "slotID": 0,
+  "steamID": 0,
+  "timeBehindLeader": 0,
+  "timeBehindNext": 0,
+  "timeIntoLap": 2.328885078430176,
+  "trackEdge": 12.425000190734863,
+  "underYellow": false,
+  "upgradePack": "84900400000000000000000000000000",
+  "vehicleFilename": "27_25_THORD0898B77",
+  "vehicleName": "Heart of Racing Team 2025 #27:LM"
+}
+
+🔍 Probing: http://[::1]:6397/rest/watch/sessionInfo
+✅ Success! Status: 200
+📊 Session Info:
+{
+  "ambientTemp": 30,
+  "averagePathWetness": 0,
+  "currentEventTime": 1819,
+  "darkCloud": 0,
+  "endEventTime": 3600,
+  "gameMode": "UNKNOWN",
+  "gamePhase": 5,
+  "inRealtime": false,
+  "lapDistance": 13623.9677734375,
+  "maxPathWetness": 0,
+  "maxPlayers": 0,
+  "maxTime": 7200,
+  "maximumLaps": 4294967295,
+  "minPathWetness": 0,
+  "numRedLights": 5,
+  "numberOfPlayers": 0,
+  "numberOfVehicles": 1,
+  "passwordProtected": false,
+  "playerFileName": "Settings",
+  "playerName": "Dany Mitchel#1525",
+  "raceCompletion": {
+    "timeCompletion": 0.2519444525241852
+  },
+  "raining": 0,
+  "sectorFlag": [
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN"
+  ],
+  "serverName": "-none-",
+  "serverPort": 0,
+  "session": "PRACTICE1",
+  "startEventTime": 5,
+  "startLightFrame": 0,
+  "timeRemainingInGamePhase": 5386.9248046875,
+  "trackName": "Circuit de la Sarthe",
+  "trackTemp": 49.401337653760265,
+  "windSpeed": {
+    "velocity": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "yellowFlagState": "NONE"
+}
+
+🔍 Probing: http://localhost:6397/rest/watch/standings
+✅ Success! Status: 200
+👤 Player Data (Full):
+{
+  "attackMode": {
+    "remainingCount": 0,
+    "timeRemaining": 0,
+    "totalCount": 0
+  },
+  "bestLapSectorTime1": -1,
+  "bestLapSectorTime2": -1,
+  "bestLapTime": -1,
+  "bestSectorTime1": -1,
+  "bestSectorTime2": -1,
+  "carAcceleration": {
+    "velocity": 0.00004754843394039199,
+    "x": -0.000002906444024119992,
+    "y": 0.000029947694201837294,
+    "z": 0.00003681768066599034
+  },
+  "carClass": "GT3",
+  "carId": "4def2e887c1606f5743db8d0078889dc1cbc3e68",
+  "carNumber": "",
+  "carPosition": {
+    "type": -1,
+    "x": -140.9087371826172,
+    "y": 8.010842323303223,
+    "z": 1180.5050048828125
+  },
+  "carVelocity": {
+    "velocity": 0.01064207125455141,
+    "x": 0.01062176562845707,
+    "y": 0.00013351406960282475,
+    "z": -0.0006433915114030242
+  },
+  "countLapFlag": "COUNT_LAP_ONLY",
+  "currentSectorTime1": -1,
+  "currentSectorTime2": -1,
+  "driverName": "Dany Mitchel#1525",
+  "drsActive": false,
+  "estimatedLapTime": 241.17044067382812,
+  "finishStatus": "FSTAT_NONE",
+  "flag": "GREEN",
+  "focus": true,
+  "fuelFraction": 0.8313726186752319,
+  "fullTeamName": "",
+  "gamePhase": "GREEN",
+  "hasFocus": true,
+  "headlights": false,
+  "inControl": 1,
+  "inGarageStall": true,
+  "lapDistance": 119.6814956665039,
+  "lapStartET": 407.2918395996094,
+  "lapsBehindLeader": 0,
+  "lapsBehindNext": 0,
+  "lapsCompleted": 1,
+  "lastLapTime": -1,
+  "lastSectorTime1": -1,
+  "lastSectorTime2": -1,
+  "pathLateral": 16.619436264038086,
+  "penalties": 0,
+  "pitGroup": "Group24",
+  "pitLapDistance": 120.82727813720703,
+  "pitState": "EXITING",
+  "pitstops": 0,
+  "pitting": true,
+  "player": true,
+  "position": 1,
+  "qualification": 1,
+  "sector": "SECTOR1",
+  "serverScored": true,
+  "slotID": 0,
+  "steamID": 0,
+  "timeBehindLeader": 0,
+  "timeBehindNext": 0,
+  "timeIntoLap": 2.328885078430176,
+  "trackEdge": 12.425000190734863,
+  "underYellow": false,
+  "upgradePack": "84900400000000000000000000000000",
+  "vehicleFilename": "27_25_THORD0898B77",
+  "vehicleName": "Heart of Racing Team 2025 #27:LM"
+}
+
+🔍 Probing: http://localhost:6397/rest/watch/sessionInfo
+✅ Success! Status: 200
+📊 Session Info:
+{
+  "ambientTemp": 30,
+  "averagePathWetness": 0,
+  "currentEventTime": 1819,
+  "darkCloud": 0,
+  "endEventTime": 3600,
+  "gameMode": "UNKNOWN",
+  "gamePhase": 5,
+  "inRealtime": false,
+  "lapDistance": 13623.9677734375,
+  "maxPathWetness": 0,
+  "maxPlayers": 0,
+  "maxTime": 7200,
+  "maximumLaps": 4294967295,
+  "minPathWetness": 0,
+  "numRedLights": 5,
+  "numberOfPlayers": 0,
+  "numberOfVehicles": 1,
+  "passwordProtected": false,
+  "playerFileName": "Settings",
+  "playerName": "Dany Mitchel#1525",
+  "raceCompletion": {
+    "timeCompletion": 0.2519444525241852
+  },
+  "raining": 0,
+  "sectorFlag": [
+    "UNKNOWN",
+    "UNKNOWN",
+    "UNKNOWN"
+  ],
+  "serverName": "-none-",
+  "serverPort": 0,
+  "session": "PRACTICE1",
+  "startEventTime": 5,
+  "startLightFrame": 0,
+  "timeRemainingInGamePhase": 5386.91015625,
+  "trackName": "Circuit de la Sarthe",
+  "trackTemp": 49.401337653760265,
+  "windSpeed": {
+    "velocity": 0,
+    "x": 0,
+    "y": 0,
+    "z": 0
+  },
+  "yellowFlagState": "NONE"
+}

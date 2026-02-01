@@ -31,10 +31,33 @@ function mapRF2(data, ts) {
         Math.pow(data.mLocalVel_z, 2)
     );
 
+    // Extract session metadata (strings from shared memory)
+    // These come in as raw char arrays, clean them up
+    let trackName = null;
+    let vehicleName = null;
+
+    if (data.mTrackName) {
+        trackName = typeof data.mTrackName === 'string'
+            ? data.mTrackName.replace(/\0/g, '').trim()
+            : String.fromCharCode(...data.mTrackName.filter(c => c !== 0)).trim();
+    }
+
+    if (data.mVehicleName) {
+        vehicleName = typeof data.mVehicleName === 'string'
+            ? data.mVehicleName.replace(/\0/g, '').trim()
+            : String.fromCharCode(...data.mVehicleName.filter(c => c !== 0)).trim();
+    }
+
     return {
         game: 'rf2',
         ts: ts,
         packetId: data.mID,
+        // Session metadata for Legend Engine
+        session: {
+            trackName: trackName || null,
+            carName: vehicleName || null,
+            vehicleName: vehicleName || null
+        },
         sample: {
             speedKmh: speedMs * 3.6,
             gear: data.mGear,
@@ -45,11 +68,30 @@ function mapRF2(data, ts) {
             fuel: data.mFuel,
             clutch: data.mFilteredClutch,
             // rFactor 2 position and laps
-            position: 0, // In telemetry block, position is not included, need Scoring map
-            laps: data.mLapNumber
+            position: 0,
+            laps: data.mLapNumber,
+            lapDistance: data.mLapStartET > 0 ? (data.mElapsedTime - data.mLapStartET) : 0, // Fallback if lapDist not in struct
+
+            // Physical Motion
+            gLong: data.mLocalAccel_z / 9.81,
+            gLat: data.mLocalAccel_x / 9.81,
+            gVert: data.mLocalAccel_y / 9.81,
+
+            // Aero/Suspension
+            rideHeightFL: data.mRideHeight_FL * 1000, // to mm
+            rideHeightFR: data.mRideHeight_FR * 1000,
+            rideHeightRL: data.mRideHeight_RL * 1000,
+            rideHeightRR: data.mRideHeight_RR * 1000,
+
+            // ERS / Hybrid
+            ersBatteryLevel: data.mERSBatteryLevel * 100, // to %
+            ersDeploymentLevel: data.mERSDeploymentLevel,
+            ersDeploymentRate: data.mERSDeploymentRate,
+            ersRecoveryRate: data.mERSRecoveryRate
         }
     };
 }
+
 
 
 function mapR3E(data, ts) {

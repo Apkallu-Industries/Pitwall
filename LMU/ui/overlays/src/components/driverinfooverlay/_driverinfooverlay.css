@@ -1,0 +1,156 @@
+driver-info-overlay {
+    font-size: 1rem;
+    position: absolute;
+    margin:auto;
+    bottom:1em;
+    align-self: flex-end;
+    display: flex;
+    justify-content: center;
+    background: transparent;
+    overflow: visible;
+    align-items:center ;
+}
+
+.driver-box {
+    display: flex;
+    align-items: center;
+    padding-right: 1em;
+    position: relative;
+    opacity: 0;
+    min-width: 35em;
+    height: 8em;
+}
+
+.driver-box .driver-box-container {
+    position: relative;
+    height: 100%;
+    border-bottom: 2px solid white;
+    left: 1.5em;
+    display: flex;
+}
+
+.driver-box entry-info {
+    flex: 1;
+    margin-left: 0;
+}
+
+.driver-box entry-info .entry-info-big {
+    font-size: 1.3em;
+    font-style: normal;
+    font-weight: bold;
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+    height: 1.9em;
+    margin-top: 1.5em;
+    margin-right: 0.5em;
+}
+
+.driver-box entry-info .entry-info-small {
+    font-style: normal;
+    font-weight: bold;
+    left: 0.8em;
+    top: 6.5em;
+    position: absolute;
+}
+
+.driver-box .car-image-wrapper {
+    margin-right: 1em;
+    left: -1em;
+    position: absolute;
+    bottom: 4em;
+    min-width: 3em;
+    min-height: 3em;
+    max-width: 9em;
+    max-height: 9em;
+    height: 6em;
+}
+
+.driver-box .border {
+    width: 0.2em;
+    height: 20%;
+    left: 2.9em;
+    bottom: 2.4em;
+    position: absolute;
+}
+
+.driver-box entry-data-field {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    position: relative;
+    left: -0.7em;
+    top: 0.7em;
+}
+
+.driver-box entry-data-field .car-manufacturer-indicator {
+    margin-right: 0.8em;
+    min-width: 2em;
+    max-width: 2em;
+    min-height: 5em;
+    max-height: 5em;
+}
+
+.driver-box entry-data-field .car-number-indicator {
+    font-size: 1.4em;
+}
+
+.driver-box .circle-cont-border {
+    border-bottom: 2px solid white;
+    width: 110px;
+    height: 160px;
+    margin-left: 0.8em;
+    position: absolute;
+}
+
+.driver-box .circle-cont {
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    overflow: visible;
+    animation: rotation 10s linear infinite;
+}
+
+.driver-box circle {
+    fill:none;
+    stroke: white;
+    stroke-width: 3px;
+    stroke-dasharray: 312;
+    stroke-dashoffset: 115;
+    stroke-linecap: butt;
+}
+
+.driver-box circle:nth-child(2) {
+    fill:none;
+    stroke: white;
+    stroke-width: 8px;
+    stroke-dasharray: 100 230;
+    stroke-dashoffset: 125;
+    stroke-linecap: butt;
+    transform: translate(10);
+    box-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+}
+
+.driver-box svg {
+    position: absolute;
+    top:0;
+    left:0;
+}
+
+.driver-box position-field {
+    width:4.2em;
+    margin-left: 1.5em;
+    text-align: center;
+    
+}
+
+.driver-box .position-indicator, .position-indicator-small {
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+    font-weight: bold;
+    font-size: 1.8em;
+}
+
+.driver-box .position-indicator-small {
+	vertical-align:top;
+    margin-left:-0.2em;
+    margin-top: 0.4em;
+    font-size: 0.7em;
+}

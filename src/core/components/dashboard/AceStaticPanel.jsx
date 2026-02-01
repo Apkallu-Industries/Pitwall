@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import ArcheologyPanel from "../../sims/ACE/components/ArcheologyPanel.jsx";
+import ArcheologyPanel from "@/sims/ACE/components/ArcheologyPanel.jsx";
 import { toast } from 'sonner';
 
 /**

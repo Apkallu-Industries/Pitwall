@@ -1,0 +1,61 @@
+<result-header config="$ctrl.config"
+               custom-config="$ctrl.customConfig"
+               overlay-info="$ctrl.overlayInfo"
+               topic="$ctrl.displayHeaderTopic()"
+               schedule="$ctrl.schedule"
+               session-info="$ctrl.sessionInfo"
+               track-name="$ctrl.sessionInfo.trackName"
+>
+</result-header>
+<ul class="results-list"
+    ng-class="{ 'has-car-number-with-three-chars': $ctrl.hasCarNumberWithThreeChars($ctrl.displayedResults) }"
+>
+    <li ng-repeat="entry in $ctrl.displayedResults | limitTo:$ctrl.getLimitTo():$ctrl.getStartIndex() track by entry.resultsPosition"
+        class="overlay-element entry-info-large"
+        ng-class="$ctrl.getCssCarClassName(entry.carClass)"
+        style="{{
+            '--index: ' + $index + '; ' +
+            '--dynamic-row-count: ' + $ctrl.getDynamicRowCount()
+        }}"
+    >
+    
+        <div class="driver-box-container">
+            <span class="border" style="{{'border-left: ' + $ctrl.getDriverBorderLeftStyle(entry)}}"></span>
+            <position-field entry="entry" selected-car-class="$ctrl.getSelectedCarClass()"></position-field>
+            <entry-data-field config="$ctrl.entryDataField"
+                              driver="entry"
+                              cars="$ctrl.cars"
+                              custom-config="$ctrl.customConfig"
+            >
+            </entry-data-field>
+            <entry-info entry="entry" selected-info="$ctrl.selectedEntryInfo"></entry-info>
+            <div class="car-image-wrapper">
+                <img ng-src="{{ $ctrl.getCarImageSrc(entry) }}" alt="">
+            </div>
+            <div ng-if="!$ctrl.isRaceResult()" class="data-column">
+                <span ng-bind="$ctrl.displayBestLapTime(entry)"></span>
+                <span ng-if="$ctrl.insertBestLapTimeText(entry)" class="leader-data">Best lap time</span>
+            </div>
+            <div class="gap-column">
+                <span ng-bind="$ctrl.displayGap(entry)"></span>
+            </div>
+        </div>
+    </li>
+    <div class="footer">
+        <a>lemansultimate.com</a>
+        <div class="footer-right">
+            <div class="footer-text">
+                <a class="fa fa-brands fa-facebook-f"></a>
+                <a>@lemansultimate</a>
+            </div>
+            <div class="footer-text">
+                <a class="fa fa-brands fa-instagram"></a>
+                <a>@lemansultimate</a>
+            </div>
+            <div class="footer-text">
+                <a class="fa fa-brands fa-x-twitter"></a>
+                <a>@lemansultimate</a>
+            </div>
+        </div>
+    </div>
+</ul>

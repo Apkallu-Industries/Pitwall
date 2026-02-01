@@ -3,7 +3,9 @@ const si = require('systeminformation');
 const os = require('os');
 const { exec } = require('child_process');
 const { matchDevice } = require('./DeviceRegistry.cjs');
-const { getMozaHardwareProfile, pollMozaTelemetry } = require('../../MOZA_SDK/adapter/moza-adapter-native.cjs');
+const path = require('path');
+const mozaNativePath = path.resolve(__dirname, '..', '..', 'MOZA_SDK', 'adapter', 'moza-adapter-native.cjs');
+const { getMozaHardwareProfile, pollMozaTelemetry } = require(mozaNativePath);
 
 /**
  * Timeout wrapper for Promise
@@ -135,16 +137,16 @@ async function getSystemInfo() {
     info.ram.totalGb = info.ram.total;
 
     // Parallel Sensor Sweep
-    const [graphics, cpu, memLayout, disk, blockDevs, usbRaw, controllersRaw, mozaProfile] = await Promise.allSettled([
+    const [graphics, cpu, memLayout, disk, blockDevs, usbRaw, controllersRaw] = await Promise.allSettled([
       withTimeout(si.graphics(), 5000),
       withTimeout(si.cpu(), 5000),
       withTimeout(si.memLayout(), 4000),
       withTimeout(si.diskLayout(), 4000),
       withTimeout(si.blockDevices(), 4000),
       withTimeout(si.usb(), 5000),
-      withTimeout(si.controllers ? si.controllers.controller() : Promise.resolve([]), 5000),
-      withTimeout(getMozaHardwareProfile(), 3000)
+      withTimeout(si.controllers ? si.controllers.controller() : Promise.resolve([]), 5000)
     ]);
+    const mozaProfile = { status: 'fulfilled', value: null };
 
     // --- GPU LOGIC ---
     if (graphics.status === 'fulfilled' && graphics.value.status !== 'timed_out') {

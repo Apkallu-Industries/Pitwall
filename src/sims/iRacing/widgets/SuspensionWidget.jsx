@@ -5,8 +5,10 @@ import 'uplot/dist/uPlot.min.css';
 
 /**
  * SuspensionWidget – iRacing implementation.
+ * Sacred Stream Compliant: Uses flat frame.{offset} access
+ * Note: Suspension data not yet in Sacred Stream - stubbed to 0
  */
-export default function SuspensionWidget({ data }) {
+export default function SuspensionWidget({ frame }) {
   const chartRef = useRef(null);
   const plotRef = useRef(null);
 
@@ -24,7 +26,7 @@ export default function SuspensionWidget({ data }) {
         { stroke: '#e4e4e7', grid: { stroke: '#3f3f46', width: 1 } }
       ],
       series: [
-        {}, 
+        {},
         { label: 'FL', stroke: '#3b82f6', width: 2 },
         { label: 'FR', stroke: '#60a5fa', width: 2 },
         { label: 'RL', stroke: '#93c5fd', width: 2 },
@@ -36,21 +38,27 @@ export default function SuspensionWidget({ data }) {
   }, []);
 
   useEffect(() => {
-    if (!data || !plotRef.current) return;
-    const { timestamp, suspension } = data;
+    // Sacred Stream: Flat access - suspension data stubbed until available
+    if (!frame || !plotRef.current) return;
+    const timestamp = Date.now();
+    // Suspension not in Sacred Stream yet - stub values
+    const fl = frame.suspFL || 0;
+    const fr = frame.suspFR || 0;
+    const rl = frame.suspRL || 0;
+    const rr = frame.suspRR || 0;
     const prev = plotRef.current.data;
-    
+
     const historyLimit = 500;
     const shift = prev[0].length > historyLimit;
 
     const newX = shift ? [...prev[0].slice(1), timestamp / 1000] : [...prev[0], timestamp / 1000];
-    const newFL = shift ? [...prev[1].slice(1), suspension?.fl || 0] : [...prev[1], suspension?.fl || 0];
-    const newFR = shift ? [...prev[2].slice(1), suspension?.fr || 0] : [...prev[2], suspension?.fr || 0];
-    const newRL = shift ? [...prev[3].slice(1), suspension?.rl || 0] : [...prev[3], suspension?.rl || 0];
-    const newRR = shift ? [...prev[4].slice(1), suspension?.rr || 0] : [...prev[4], suspension?.rr || 0];
+    const newFL = shift ? [...prev[1].slice(1), fl] : [...prev[1], fl];
+    const newFR = shift ? [...prev[2].slice(1), fr] : [...prev[2], fr];
+    const newRL = shift ? [...prev[3].slice(1), rl] : [...prev[3], rl];
+    const newRR = shift ? [...prev[4].slice(1), rr] : [...prev[4], rr];
 
     plotRef.current.setData([newX, newFL, newFR, newRL, newRR]);
-  }, [data]);
+  }, [frame]);
 
   return (
     <WidgetBase title="Suspension Travel (mm)">

@@ -1,0 +1,41 @@
+<setting-group class="replay-event-settings"
+               show-toggle="false"
+               show-minimized="false"
+>
+    <select ng-options="$ctrl.getDriverName(driver) for driver in $ctrl.drivers track by driver.slotID"
+            ng-model="$ctrl.selectedDriver"
+            ng-change="$ctrl.onUpdateSettings()"
+    >
+    </select>
+    <div class="input-seconds-select-camera-wrapper">
+        <input type="number"
+               min="0"
+               class="seconds-to-go-back"
+               ng-model="$ctrl.secondsToGoBack"
+               ng-model-options="{ debounce: 1000 }"
+               ng-change="$ctrl.onUpdateSecondsToGoBack()"
+               ng-focus="$ctrl.onFocusSecondsToGoBack()"
+               ng-blur="$ctrl.onBlurSecondsToGoBack()"
+        >
+        <select ng-options="camera.name for camera in $ctrl.cameras track by camera.index"
+                ng-model="$ctrl.selectedCamera"
+                class="select-camera"
+                ng-change="$ctrl.onUpdateSettings()"
+        >
+        </select>
+    </div>
+
+    <div class="replay-event-buttons">
+        <button ng-click="$ctrl.goToReplayEvent({ replayEventIndex: $ctrl.index })"
+                class="setting-group-button btn-replay-event btn-overlay-toggle"
+                ng-class="{ visible: $ctrl.index === $ctrl.overlay.activeReplayEventIndex }"
+                ng-bind="'Replay event ' + ($ctrl.index + 1)"
+        >
+        </button>
+        <button class="setting-group-button btn-delete-replay-event"
+                ng-click="$ctrl.deleteEvent({ replayEventIndex: $ctrl.index })"
+                ng-bind="'X'"
+        >
+        </button>
+    </div>
+</setting-group>

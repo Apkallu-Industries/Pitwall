@@ -4,8 +4,10 @@ const schema = require('../../src/shared/handshake/schema.json');
 
 function generateHandshake() {
     const payload = {
-        gameId: 'Rennsport',
+        gameId: 'rennsport',
         displayName: 'Rennsport',
+        version: '3.0.0-sovereign',
+        heartbeatIntervalMs: 2000,
         capabilities: {
             telemetry: true,
             aiCoaching: false,

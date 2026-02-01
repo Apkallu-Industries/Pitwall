@@ -4,8 +4,10 @@ const schema = require('../../src/shared/handshake/schema.json');
 
 function generateHandshake() {
     const payload = {
-        gameId: 'LMU',
-        displayName: 'Le Mans Unlimited',
+        gameId: 'lmu',
+        displayName: 'Le Mans Ultimate',
+        version: '3.0.0-sovereign',
+        heartbeatIntervalMs: 2000,
         capabilities: {
             telemetry: true,
             aiCoaching: true,

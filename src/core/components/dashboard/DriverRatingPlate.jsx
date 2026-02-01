@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
 
 export default function DriverRatingPlate({ score, gameCode, onClick, className }) {
   const level = useMemo(() => getRatingLevel(score), [score]);
-  
+
   // Game-specific glows
   const gameColors = {
     acc: 'rgba(168, 85, 247, 0.4)',      // Purple
@@ -32,7 +32,7 @@ export default function DriverRatingPlate({ score, gameCode, onClick, className 
   }, [score]);
 
   return (
-    <motion.div 
+    <motion.div
       whileHover={{ scale: 1.05 }}
       whileTap={{ scale: 0.95 }}
       onClick={onClick}
@@ -62,7 +62,7 @@ export default function DriverRatingPlate({ score, gameCode, onClick, className 
             }}
           />
           {/* Inner pulse */}
-          <motion.div 
+          <motion.div
             animate={{ opacity: [0.1, 0.3, 0.1] }}
             transition={{ duration: 3, repeat: Infinity }}
             className="absolute inset-0 bg-white/5 pointer-events-none"
@@ -77,10 +77,10 @@ export default function DriverRatingPlate({ score, gameCode, onClick, className 
             <motion.div
               key={p.id}
               initial={{ y: 60, opacity: 0 }}
-              animate={{ 
-                y: -10, 
+              animate={{
+                y: -10,
                 opacity: [0, 1, 1, 0],
-                x: [0, (Math.random() - 0.5) * 20] 
+                x: [0, (Math.random() - 0.5) * 20]
               }}
               transition={{
                 duration: p.duration,
@@ -96,7 +96,7 @@ export default function DriverRatingPlate({ score, gameCode, onClick, className 
       )}
 
       {/* Decorative background glow */}
-      <div 
+      <div
         className="absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity blur-xl rounded-xl"
         style={{ backgroundColor: glowColor }}
       />
@@ -111,16 +111,16 @@ export default function DriverRatingPlate({ score, gameCode, onClick, className 
             <Sparkles className={`w-4 h-4 ${level.color}`} />
           )}
         </div>
-        
+
         <div className="flex flex-col">
           <div className="flex items-center gap-1.5 text-nowrap">
             <span className="text-[8px] uppercase tracking-widest font-bold text-white/60">
-              Driver Rating
+              Sim Rating
             </span>
             {score >= 588 && (
-               <Badge className="h-3 text-[8px] bg-purple-500/20 text-purple-400 border-purple-500/30 px-1 py-0 uppercase animate-pulse">
-                 Cathedral
-               </Badge>
+              <Badge className="h-3 text-[8px] bg-purple-500/20 text-purple-400 border-purple-500/30 px-1 py-0 uppercase animate-pulse">
+                Cathedral
+              </Badge>
             )}
           </div>
           <div className="flex items-baseline gap-2">
@@ -136,7 +136,7 @@ export default function DriverRatingPlate({ score, gameCode, onClick, className 
 
       {/* Level bar indicator */}
       <div className="absolute bottom-0 left-0 right-0 h-0.5 bg-white/10 overflow-hidden rounded-b-xl">
-        <motion.div 
+        <motion.div
           initial={{ width: 0 }}
           animate={{ width: `${(score / 600) * 100}%` }}
           className={`h-full bg-gradient-to-r from-transparent via-current to-current ${level.color.replace('text-', 'bg-')}`}

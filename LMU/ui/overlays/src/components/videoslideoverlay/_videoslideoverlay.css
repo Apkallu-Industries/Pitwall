@@ -1,0 +1,40 @@
+.video-slide-overlay {
+    width: 100vw;
+    height: 100vh;
+    background: var(--video-slide-background-color);
+    animation: fade-in-video-slide 1s;
+}
+
+@keyframes fade-out-video-slide {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in-video-slide {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.video-slide-overlay .video.play-next-video {
+    opacity: 0;
+    animation: fade-out-video-slide 1s;
+}
+
+.video-slide-overlay video.play-next-video-remove {
+    animation: fade-in-video-slide 1s;
+}
+
+.video-slide-overlay-container.ng-leave .video-slide-overlay {
+    opacity: 0;
+    animation: fade-out-video-slide 1s;
+}

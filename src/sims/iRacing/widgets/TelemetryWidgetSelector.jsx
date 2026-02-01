@@ -59,7 +59,7 @@ export default function TelemetryWidgetSelector({ data }) {
       {/* Grid Render */}
       <WidgetContainer 
         enabledWidgetIds={enabledWidgets} 
-        telemetrySample={data?.sample} 
+        telemetrySample={data?.sample || data} 
       />
     </div>
   );

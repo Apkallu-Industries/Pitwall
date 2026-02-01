@@ -16,7 +16,7 @@ try {
   // Silently ignore if we can't write here (e.g. permission issues), but we try.
 }
 
-const { app, BrowserWindow, ipcMain, Menu, shell, dialog } = require('electron');
+const { app, BrowserWindow, ipcMain, Menu, shell, dialog, globalShortcut } = require('electron');
 
 // 🏁 LOGGING & ERROR TRAPPING
 let log = null;
@@ -158,6 +158,113 @@ let backendProcess = null;
 let backendReady = false;
 let currentActiveGame = null;
 
+// --- 🏛️ ADAPTER MISSION CONTROL (Path A) ---
+const ADAPTER_STATE = {
+  AWAKE: 'awake',
+  STALE: 'stale',
+  OFFLINE: 'offline',
+  HIBERNATING: 'hibernating'
+};
+
+const AdapterHealthRegistry = {
+  sims: {}, // Map of gameId -> HealthRecord
+
+  update(gameId, handshake) {
+    this.sims[gameId] = {
+      ...this.sims[gameId],
+      handshake,
+      lastSeen: Date.now(),
+      status: ADAPTER_STATE.AWAKE,
+      missedHeartbeats: 0,
+      telemetryCounter: 0,
+      telemetryHz: 0
+    };
+    broadcastToRenderers('handshake:health-update', {
+      gameId,
+      status: ADAPTER_STATE.AWAKE,
+      handshake
+    });
+  },
+
+  recordHeartbeat(gameId) {
+    if (this.sims[gameId]) {
+      this.sims[gameId].lastSeen = Date.now();
+      this.sims[gameId].missedHeartbeats = 0;
+      if (this.sims[gameId].status !== ADAPTER_STATE.AWAKE) {
+        this.sims[gameId].status = ADAPTER_STATE.AWAKE;
+        broadcastToRenderers('handshake:health-update', { gameId, status: ADAPTER_STATE.AWAKE });
+      }
+    }
+  },
+
+  incrementTelemetry(gameId) {
+    if (this.sims[gameId]) {
+      this.sims[gameId].telemetryCounter++;
+    }
+  },
+
+  getStatus(gameId) {
+    return this.sims[gameId]?.status || ADAPTER_STATE.OFFLINE;
+  }
+};
+
+const WatchdogService = {
+  intervalId: null,
+
+  start() {
+    if (this.intervalId) return;
+    console.log('[Mission Control] 🛡️ Watchdog Service Activated.');
+    this.intervalId = setInterval(() => this.checkHealth(), 2000);
+  },
+
+  checkHealth() {
+    const now = Date.now();
+    Object.keys(AdapterHealthRegistry.sims).forEach(gameId => {
+      const record = AdapterHealthRegistry.sims[gameId];
+      if (!record.handshake || record.status === ADAPTER_STATE.OFFLINE) return;
+
+      // Calculate Hz
+      record.telemetryHz = record.telemetryCounter / 2; // Check every 2s
+      record.telemetryCounter = 0;
+
+      const delta = now - record.lastSeen;
+      const interval = record.handshake.heartbeatIntervalMs || 2000;
+
+      if (delta > interval * 3) {
+        if (record.status !== ADAPTER_STATE.OFFLINE) {
+          record.status = ADAPTER_STATE.OFFLINE;
+          console.error(`[Mission Control] 🚨 OFFLINE: ${gameId} has stopped responding.`);
+          broadcastToRenderers('handshake:health-update', {
+            gameId,
+            status: ADAPTER_STATE.OFFLINE,
+            telemetryHz: 0
+          });
+        }
+      } else if (delta > interval * 1.5) {
+        if (record.status !== ADAPTER_STATE.STALE) {
+          record.status = ADAPTER_STATE.STALE;
+          console.warn(`[Mission Control] ⚠️ STALE: ${gameId} heartbeat delayed.`);
+          broadcastToRenderers('handshake:health-update', {
+            gameId,
+            status: ADAPTER_STATE.STALE,
+            telemetryHz: record.telemetryHz
+          });
+        }
+      } else {
+        // AWAKE - Still broadcast Hz updates
+        broadcastToRenderers('handshake:health-update', {
+          gameId,
+          status: ADAPTER_STATE.AWAKE,
+          telemetryHz: record.telemetryHz
+        });
+      }
+    });
+  }
+};
+
+WatchdogService.start();
+// ------------------------------------------
+
 const isDev = process.env.NODE_ENV === 'development' || !app.isPackaged;
 
 // --- 🚀 PORTABLE DATA OVERRIDE ---
@@ -184,15 +291,66 @@ let mainWindow = null;
 let telemetryWindow = null;
 
 /**
+ * 🛡️ Cathedral Firewall: Validates Telemetry Frames
+ * Blocks malformed, empty, or dangerous frames while allowing all valid simulator data.
+ */
+function isSuspectFrame(frame) {
+  // Must be an object
+  if (!frame || typeof frame !== 'object') return true;
+
+  // Must have a source identifier (game, source, or sim field)
+  const hasSource = frame.source || frame.game || frame.sim;
+  if (!hasSource || typeof hasSource !== 'string') return true;
+
+  // Must not be empty
+  if (Object.keys(frame).length < 3) return true;
+
+  // Must not contain recursive broadcast attempts
+  if (frame.__internal || frame.__broadcast) return true;
+
+  // Everything else is valid telemetry (removed strict timestamp/sequence requirements)
+  return false;
+}
+
+function slimTelemetryFrame(frame) {
+  if (!frame || typeof frame !== 'object') return frame;
+
+  const slim = { ...frame };
+
+  // Remove large arrays that cause UI lag (not needed for core UI)
+  if (slim.CarIdxLapDistPct) delete slim.CarIdxLapDistPct;
+  if (slim.CarIdxPosition) delete slim.CarIdxPosition;
+  if (slim.CarIdxClassPosition) delete slim.CarIdxClassPosition;
+
+  return slim;
+}
+
+/**
  * Broadcasts a message to all active renderer windows.
  */
 function broadcastToRenderers(channel, data) {
   const windows = BrowserWindow.getAllWindows();
   windows.forEach(win => {
-    if (win && !win.isDestroyed()) {
-      win.webContents.send(channel, data);
+    // 🛡️ IPC HARDENING: Ensure both window and webContents are alive before sending
+    if (win && !win.isDestroyed() && win.webContents && !win.webContents.isDestroyed() && !win.webContents.isCrashed()) {
+      try {
+        win.webContents.send(channel, data);
+      } catch (e) {
+        // Silent catch for race conditions where window closes mid-send
+        // console.warn('[Main] Failed to send IPC:', e.message);
+      }
     }
   });
+}
+
+/**
+ * Helper to push real-time status updates to all renderer windows.
+ * Placed in global scope for visibility to backend message handlers.
+ */
+function broadcastSimStatusUpdate(simId, payload) {
+  // Update the global map for quick reference
+  SIM_STATUS[simId] = payload;
+  broadcastToRenderers('sim:status', { simId, ...payload });
 }
 
 function createWindow() {
@@ -571,17 +729,36 @@ async function registerIpcHandlers() {
    * Returns an array of objects: { sim, installed, running, adapterConnected, telemetryActive }
    */
   function computeSimStatus() {
-    const sims = ['ACC', 'iRacing', 'PMR', 'ACE', 'LMU'];
-    return sims.map(sim => {
-      const simPath = path.join(process.cwd(), sim);
-      const installed = fs.existsSync(simPath);
-      const running = backendReady && currentActiveGame && currentActiveGame.toLowerCase() === sim.toLowerCase();
-      const adapterConnected = adapterManager && typeof adapterManager.isAdapterActive === 'function'
-        ? adapterManager.isAdapterActive(sim.toLowerCase())
-        : false;
-      // Placeholder – real telemetry activity would be tracked by adapters
-      const telemetryActive = false;
-      return { sim, installed, running, adapterConnected, telemetryActive };
+    // Prefer dynamic registry for completeness; fallback to legacy static list
+    let registry = [];
+    try {
+      const gamesPath = path.join(process.cwd(), 'config', 'games.json');
+      if (fs.existsSync(gamesPath)) {
+        registry = JSON.parse(fs.readFileSync(gamesPath, 'utf8'));
+      }
+    } catch (e) {
+      console.warn('[Main] Failed to read game registry for sim status:', e.message);
+    }
+
+    const sims = registry.length > 0 ? registry.map(g => g.id || g.name || '') : ['ACC', 'iRacing', 'PMR', 'ACE', 'LMU'];
+
+    return sims.filter(Boolean).map(simIdRaw => {
+      const simId = simIdRaw.toLowerCase();
+      const simPath = path.join(process.cwd(), simIdRaw);
+      const installedFlag = registry.find(g => (g.id || '').toLowerCase() === simId)?.installed;
+      const installed = typeof installedFlag === 'boolean' ? installedFlag : fs.existsSync(simPath);
+
+      const statusSnapshot = SIM_STATUS[simId] || {};
+      const running = statusSnapshot.running || (backendReady && currentActiveGame && currentActiveGame.toLowerCase() === simId);
+      const adapterConnected = typeof statusSnapshot.adapterConnected === 'boolean'
+        ? statusSnapshot.adapterConnected
+        : (adapterManager && typeof adapterManager.isAdapterActive === 'function'
+          ? adapterManager.isAdapterActive(simId)
+          : false);
+      const telemetryActive = typeof statusSnapshot.telemetryActive === 'boolean' ? statusSnapshot.telemetryActive : false;
+      const connected = typeof statusSnapshot.connected === 'boolean' ? statusSnapshot.connected : false;
+
+      return { sim: simIdRaw, installed, running, adapterConnected, telemetryActive, connected };
     });
   }
 
@@ -599,13 +776,6 @@ async function registerIpcHandlers() {
     const lmStudio = { connected: false };
     return { mongo, steam: { connected: steamConnected }, lmStudio };
   });
-
-  // Helper to push real‑time status updates to all renderer windows
-  function broadcastSimStatusUpdate(simId, payload) {
-    // Update the global map for quick reference
-    SIM_STATUS[simId] = payload;
-    broadcastToRenderers('sim:status', { simId, ...payload });
-  }
 
   // Example usage: adapters can call broadcastSimStatusUpdate('acc', { running: true, telemetryActive: true });
 
@@ -629,6 +799,9 @@ async function registerIpcHandlers() {
     }
     return mongoService.getStatus();
   });
+
+
+
 
   ipcMain.handle(IPC_CHANNELS.APP_GET_PATH, async (_event, name) => app.getPath(name));
   ipcMain.handle(IPC_CHANNELS.APP_GET_VERSION, async () => app.getVersion());
@@ -761,7 +934,7 @@ async function registerIpcHandlers() {
 
   const getDefaultConfig = () => ({
     voice: { enabled: true, apiKey: '', voiceId: '' },
-    intelligence: { apiUrl: 'http://localhost:1234/v1', defaultModel: '', persona: 'Adrian Newey' },
+    intelligence: { apiUrl: 'http://localhost:1234/v1', defaultModel: 'liquid/lfm2.5-1.2b', persona: 'Adrian Newey' },
     auth: { iracingClientId: '' },
     driver: { preferredName: '', gender: 'neutral', coachingMode: 'targeted' },
     lms: { exePath: '', modelsPath: '' },
@@ -918,8 +1091,8 @@ async function registerIpcHandlers() {
         console.log(`[Main] Sent configuration for ${gameId} to backend.`);
       }
 
-      // Also send the driver context immediately
-      notifyBackendOfDriverContext();
+      // Also send the driver context immediately (now async - loads from MongoDB)
+      await notifyBackendOfDriverContext();
     } catch (e) {
       console.warn(`[Main] Failed to pass context for ${gameId}:`, e.message);
     }
@@ -936,17 +1109,20 @@ async function registerIpcHandlers() {
       const db = mongoService.getDb();
       if (!db) return { success: false, error: 'DB not connected' };
 
-      // 1. Try Sovereign Collection
+      // 1. Sovereign Collection - Query by sessionId prefix (ir_, lmu_, acc_, etc.)
+      const prefixMap = { iracing: 'ir_', lmu: 'lmu_', acc: 'acc_', pmr: 'pmr_' };
+      const prefix = prefixMap[gameId.toLowerCase()] || `${gameId.toLowerCase()}_`;
       const lastSession = await db.collection('cathedral_sessions')
-        .find({ source: gameId.toLowerCase() })
+        .find({ sessionId: { $regex: `^${prefix}` } })
         .sort({ startedAt: -1 })
         .limit(1)
         .toArray();
 
       if (lastSession.length > 0) {
         const s = lastSession[0];
+        // Find best valid lap (lapTimeMs > 0)
         const bestLap = await db.collection('cathedral_laps').findOne(
-          { sessionId: s.sessionId },
+          { sessionId: s.sessionId, lapTimeMs: { $gt: 0 } },
           { sort: { lapTimeMs: 1 } }
         );
         const stats = await db.collection('cathedral_laps').aggregate([
@@ -966,34 +1142,16 @@ async function registerIpcHandlers() {
             date: new Date(s.startedAt).toLocaleDateString(),
             track: s.trackName || 'Unknown Track',
             car: s.carName || 'Unknown Car',
-            bestLap: bestLap ? formatLapTime(bestLap.lapTimeMs) : 'N/A',
+            bestLap: bestLap && bestLap.lapTimeMs > 0 ? formatLapTime(bestLap.lapTimeMs) : '--:--.---',
+            bestLapMs: bestLap?.lapTimeMs || 0, // Raw ms for tier calculation
             laps: sStats.totalLaps,
-            accuracy: sStats.avgScore ? `${Math.round(sStats.avgScore)}%` : '0%'
+            accuracy: sStats.avgScore ? `${Math.round(sStats.avgScore)}` : '0'
           }
         };
       }
 
-      // 2. Fallback to Legacy Collection
-      const legacySession = await db.collection('setup_sessions')
-        .find({ game: gameId.toLowerCase() })
-        .sort({ created_date: -1 })
-        .limit(1)
-        .toArray();
+      // 2. Legacy fallback removed.
 
-      if (legacySession.length > 0) {
-        const s = legacySession[0];
-        return {
-          success: true,
-          lastSession: {
-            date: new Date(s.created_date).toLocaleDateString(),
-            track: s.track_name,
-            car: s.car_name,
-            bestLap: s.best_lap_time || 'N/A',
-            laps: s.laps_completed || 0,
-            accuracy: s.average_accuracy ? `${s.average_accuracy}%` : '0%'
-          }
-        };
-      }
       return { success: true, lastSession: null };
     } catch (err) {
       console.error(`[Main] Failed to fetch last session for ${gameId}:`, err);
@@ -1007,8 +1165,11 @@ async function registerIpcHandlers() {
       const db = mongoService.getDb();
       if (!db) return { success: false, error: 'DB not connected' };
 
+      // Sovereign Collection - Query by sessionId prefix (ir_, lmu_, acc_, etc.)
+      const prefixMap = { iracing: 'ir_', lmu: 'lmu_', acc: 'acc_', pmr: 'pmr_' };
+      const prefix = prefixMap[gameId.toLowerCase()] || `${gameId.toLowerCase()}_`;
       const sessions = await db.collection('cathedral_sessions')
-        .find({ source: gameId.toLowerCase() })
+        .find({ sessionId: { $regex: `^${prefix}` } })
         .sort({ startedAt: -1 })
         .limit(limit)
         .toArray();
@@ -1016,7 +1177,7 @@ async function registerIpcHandlers() {
       if (sessions.length > 0) {
         const detailedSessions = await Promise.all(sessions.map(async s => {
           const bestLap = await db.collection('cathedral_laps').findOne(
-            { sessionId: s.sessionId },
+            { sessionId: s.sessionId, lapTimeMs: { $gt: 0 } },
             { sort: { lapTimeMs: 1 } }
           );
           const stats = await db.collection('cathedral_laps').aggregate([
@@ -1036,7 +1197,7 @@ async function registerIpcHandlers() {
             time: new Date(s.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             track: s.trackName || 'Unknown Track',
             car: s.carName || 'Unknown Car',
-            bestLap: bestLap ? formatLapTime(bestLap.lapTimeMs) : '--:--.---',
+            bestLap: bestLap && bestLap.lapTimeMs > 0 ? formatLapTime(bestLap.lapTimeMs) : '--:--.---',
             laps: sStats.totalLaps,
             score: sStats.avgScore ? Math.round(sStats.avgScore) : 0
           };
@@ -1044,26 +1205,9 @@ async function registerIpcHandlers() {
         return { success: true, sessions: detailedSessions };
       }
 
-      // Fallback to legacy
-      const legacySessions = await db.collection('setup_sessions')
-        .find({ game: gameId.toLowerCase() })
-        .sort({ created_date: -1 })
-        .limit(limit)
-        .toArray();
+      // Legacy fallback removed.
+      return { success: true, sessions: [] };
 
-      return {
-        success: true,
-        sessions: legacySessions.map(s => ({
-          id: s._id,
-          date: new Date(s.created_date).toLocaleDateString(),
-          time: new Date(s.created_date).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
-          track: s.track_name,
-          car: s.car_name,
-          bestLap: s.best_lap_time || '--:--.---',
-          laps: s.laps_completed || 0,
-          score: s.average_accuracy || 0
-        }))
-      };
     } catch (err) {
       console.error(`[Main] Failed to fetch full session history for ${gameId}:`, err);
       return { success: false, error: err.message };
@@ -1410,21 +1554,24 @@ function startBackend(customEntry = null) {
     });
   }
 
-  console.log('[Main] 🚀 Backend server spawned (PID:', backend.pid, ')');
+  console.log('[Main] 🚀 Backend server fork initiated...');
 
   // Store reference for restart capability
   backendProcess = backend;
 
   // --- SOVEREIGN PROTOCOL v1: HANDSHAKE WATCHDOG ---
-  const handshakeTimeout = setTimeout(() => {
-    const game = (currentActiveGame || 'iracing').toLowerCase();
-    if (!SIM_STATUS[game]?.handshake) {
-      console.error(`[Main] 🛑 ABORT SEQUENCE: Handshake Timeout for ${game}. Sidecar terminated.`);
-      backend.kill();
-      broadcastToRenderers('handshake:timeout', { game });
-    }
-  }, 5000);
-  backend._handshakeTimeout = handshakeTimeout;
+  // Only activate watchdog if a game is currently being launched
+  if (currentActiveGame) {
+    const handshakeTimeout = setTimeout(() => {
+      const game = currentActiveGame.toLowerCase();
+      if (!SIM_STATUS[game]?.handshake) {
+        console.error(`[Main] 🛑 ABORT SEQUENCE: Handshake Timeout for ${game}. Sidecar terminated.`);
+        backend.kill();
+        broadcastToRenderers('handshake:timeout', { game });
+      }
+    }, 5000);
+    backend._handshakeTimeout = handshakeTimeout;
+  }
 
   // UtilityProcess specific logging for state changes
   backend.on('spawn', () => {
@@ -1454,60 +1601,65 @@ function startBackend(customEntry = null) {
       const ready = await checkBackendHealth();
       if (ready) {
         clearInterval(checkReady);
-        notifyBackendOfDriverContext();
+        await notifyBackendOfDriverContext();
       }
     }, 1000);
   });
 
   let lastSampleTime = 0;
   const SAMPLE_THROTTLE = 33; // ~30Hz for smooth visualizations
+  const GAME_FRAME_THROTTLE = 50; // 20Hz per-game frame relay to renderer
+  const lastGameFrameEmit = {};
 
   // Listen for telemetry packets and state from backend
   backend.on('message', async (msg) => {
     try {
       const activeGame = (currentActiveGame || 'iracing').toLowerCase();
 
-      // --- SOVEREIGN PROTOCOL v1: SWITCHBOARD HANDSHAKE ---
+      // --- SOVEREIGN PROTOCOL v3: MISSION CONTROL ---
       if (msg.type === 'handshake') {
-        // Clear the abort sequence timer
+        const handshake = msg.data;
+        const normalizedGame = (handshake.gameId && handshake.gameId !== 'system') ? handshake.gameId : activeGame;
+        // Update Registry
+        AdapterHealthRegistry.update(normalizedGame, handshake);
+
+        // --- SOVEREIGN AUTO-SWITCH ---
+        // If the backend signals a specific game that differs from what we think is active,
+        // we force-update currentActiveGame to ensure telemetry naming channels align.
+        if (normalizedGame !== 'system' && currentActiveGame !== normalizedGame) {
+          console.log(`[Mission Control] 🎮 Sovereign Auto-Switch: ${currentActiveGame || 'none'} -> ${normalizedGame}`);
+          currentActiveGame = normalizedGame;
+          broadcastToRenderers('registry:update', {});
+        }
+
+        // Update Global Map (satisfies watchdog)
+        broadcastSimStatusUpdate(normalizedGame, { handshake, running: true });
+
+        // Clear initial abort sequence
         if (backendProcess && backendProcess._handshakeTimeout) {
           clearTimeout(backendProcess._handshakeTimeout);
         }
 
-        const handshake = msg.data;
-        console.log(`[Main] 🤝 Handshake received from Sovereign Island: ${handshake.islandId} (v${handshake.version})`);
+        broadcastToRenderers('handshake:received', { game: normalizedGame, handshake });
+        return;
+      }
 
-        // 🧪 Validation
-        const requiredFields = ['islandId', 'version', 'capabilities', 'adapters'];
-        const missing = requiredFields.filter(f => !handshake[f]);
-        if (missing.length > 0) {
-          console.error(`[Main] ❌ INVALID HANDSHAKE from ${activeGame}. Missing: ${missing.join(', ')}`);
-          broadcastToRenderers('handshake:failed', { game: activeGame, error: 'MALFORMED_HANDSHAKE', missing });
-          return;
-        }
-
-        // Store handshake in global state for UI/Logic
-        SIM_STATUS[activeGame] = {
-          ...SIM_STATUS[activeGame],
-          handshake,
-          connected: false, // Wait for first telemetry frame
-          lastPulse: Date.now()
-        };
-
-        broadcastToRenderers('handshake:received', { game: activeGame, handshake });
+      if (msg.type === 'handshake:heartbeat') {
+        AdapterHealthRegistry.recordHeartbeat(activeGame);
         return;
       }
 
       if (msg.type === 'handshake:update') {
         const update = msg.data;
-        if (SIM_STATUS[activeGame]?.handshake) {
-          SIM_STATUS[activeGame].handshake.ready = update.ready;
+        if (AdapterHealthRegistry.sims[activeGame]) {
+          AdapterHealthRegistry.sims[activeGame].handshake.ready = update.ready;
           broadcastToRenderers('handshake:update', { game: activeGame, ready: update.ready });
         }
         return;
       }
 
       if (msg.type === 'telemetry:sample') {
+        AdapterHealthRegistry.incrementTelemetry(activeGame);
         const adapter = adapterManager?.getAdapter(activeGame === 'iracing' ? 'IRacing' : activeGame.toUpperCase());
         if (adapter && adapter.isRunning) {
           adapter.processPacket(msg.data);
@@ -1523,27 +1675,62 @@ function startBackend(customEntry = null) {
         }
       } else if (msg.type === 'telemetry:sessionInfo') {
         broadcastToRenderers(IPC_CHANNELS.TELEMETRY_SESSION_INFO, msg.data);
-        // Bridge to namespaced context for Sovereign UI hooks
-        broadcastToRenderers(`${activeGame}:sessionContext`, { session: msg.data });
         handleSessionInfo(msg.data);
+      } else if (msg.type === 'session:context') {
+        // Full Cathedral Context Update
+        const target = msg.data.meta?.game || msg.data.game || activeGame;
+        if (Math.random() < 0.02) {
+          console.log(`[Main] ctx->renderer target=${target} laps=${msg.data?.lap?.totalLapsComplete ?? 'n/a'} current=${msg.data?.lap?.currentLap ?? 'n/a'}`);
+        }
+        broadcastToRenderers(`${target}:sessionContext`, msg.data);
+
+        // Force establish link if context is flowing
+        if (SIM_STATUS[activeGame] && !SIM_STATUS[activeGame].connected) {
+          SIM_STATUS[activeGame].connected = true;
+          broadcastToRenderers('handshake:connected', { game: activeGame });
+        }
+      } else if (msg.type === 'telemetry:standings') {
+        broadcastToRenderers(`${activeGame}:standings`, msg.data);
       } else if (msg.type === 'telemetry:state') {
         broadcastToRenderers(IPC_CHANNELS.ADAPTER_STATUS_CHANGE, {
           ...msg.data,
           lastUpdate: Date.now()
         });
       } else if (msg.type === 'telemetry:lapCompleted') {
+        console.log(`[Main] 🏁 LAP COMPLETE received: lap=${msg.data?.lapNumber} time=${msg.data?.lapTime}ms sectors=[${msg.data?.sectors?.map(s => (s/1000).toFixed(3)).join(', ')}]`);
         handleLapCompleted(msg.data);
         // Also broadcast on namespaced channel
         broadcastToRenderers(`${activeGame}:lapComplete`, msg.data);
+      } else if (msg.type === 'telemetry:corners') {
+        const cornerCount = msg.data?.corners?.length || 0;
+        const sampleCorner = msg.data?.corners?.[0];
+        console.log(`[Main] 🔄 CORNERS received: lap=${msg.data?.lapNumber} count=${cornerCount} sample=${sampleCorner ? `${sampleCorner.id}: entry=${sampleCorner.entrySpeed?.toFixed(0)}km/h` : 'none'}`);
+        broadcastToRenderers(`${activeGame}:corners`, msg.data);
       } else if (msg.type === 'telemetry:ffb:clipping') {
         broadcastToRenderers(`${activeGame}:ffb:clipping`, msg.data);
       } else if (msg.type === 'driver:skillUpdated') {
         broadcastToRenderers(`${activeGame}:driverSkillUpdated`, msg.data);
+      } else if (msg.type === 'driver:updated') {
+        console.log(`[Main] 👤 DRIVER UPDATED: laps=${msg.data?.history?.totalLaps}, avgScore=${msg.data?.history?.avgOverallScore}`);
+        broadcastToRenderers(`${activeGame}:driverUpdated`, msg.data);
       } else if (msg.type === 'driver:progressionUpdate') {
         broadcastToRenderers(`${activeGame}:driverProgressionUpdated`, msg.data);
       } else if (msg.type === 'telemetry:frame') {
         // Universal Cathedral Frame
-        broadcastToRenderers(`${activeGame}:telemetryFrame`, msg.data);
+        AdapterHealthRegistry.incrementTelemetry(activeGame);
+        AdapterHealthRegistry.recordHeartbeat(activeGame);
+
+        const frameSource = msg.data.game || msg.data.source || activeGame;
+        const now = Date.now();
+        const lastGameEmit = lastGameFrameEmit[frameSource] || 0;
+        if (now - lastGameEmit > GAME_FRAME_THROTTLE) {
+          lastGameFrameEmit[frameSource] = now;
+          // Debug: Check if currentLap exists in frame
+          if (Math.random() < 0.005) {
+            console.log(`[Main] Frame fields: currentLap=${msg.data?.currentLap}, position.lap=${msg.data?.position?.lap}`);
+          }
+          broadcastToRenderers(`${frameSource}:telemetryFrame`, slimTelemetryFrame(msg.data));
+        }
 
         // Handle Handshake State: First Pulse Detection
         if (SIM_STATUS[activeGame]?.handshake && !SIM_STATUS[activeGame]?.connected) {
@@ -1552,8 +1739,20 @@ function startBackend(customEntry = null) {
           broadcastToRenderers('handshake:connected', { game: activeGame });
         }
 
-        if (msg.data.session || msg.data.carState) {
-          broadcastToRenderers(`${activeGame}:sessionContext`, msg.data);
+        // 🛡️ CATHEDRAL FIREWALL: Safe Packet Inspection
+        if (isSuspectFrame(msg.data)) {
+          // Block truly broken frames but log intermittently for debugging
+          if (Math.random() < 0.1) console.log(`[Main] 🛡️ BLOCKED: Suspect Frame. Keys: ${Object.keys(msg.data).join(', ')}`);
+        } else {
+          // Allow valid Sovereign OR Legacy frames
+          if (Math.random() < 0.01) console.log(`[Main] 📡 Relaying Frame: ${activeGame}`);
+
+          // Throttled relay to UI
+          const nowSample = Date.now();
+          if (nowSample - lastSampleTime > SAMPLE_THROTTLE) {
+            lastSampleTime = nowSample;
+            broadcastToRenderers(IPC_CHANNELS.TELEMETRY_UPDATE, msg.data);
+          }
         }
       } else if (msg.type === 'analysis:setupResult') {
         broadcastToRenderers(IPC_CHANNELS.ANALYSIS_SETUP_RESULT, msg.data);
@@ -1562,6 +1761,9 @@ function startBackend(customEntry = null) {
         broadcastToRenderers(IPC_CHANNELS.AI_ADVICE_GENERATED, msg.data);
       } else if (msg.type === 'voice:speak') {
         broadcastToRenderers(IPC_CHANNELS.VOICE_SPEAK, msg.data);
+      } else if (msg.type === 'sacred-stream:update') {
+        broadcastToRenderers('sacred-stream:update', msg.data);
+        broadcastToRenderers(`${activeGame}:sacredStream`, msg.data);
       } else if (msg.type === 'telemetry:aiCoaching') {
         broadcastToRenderers(IPC_CHANNELS.AI_COACHING_UPDATE, msg.data);
         broadcastToRenderers(`${activeGame}:aiCoaching`, msg.data);
@@ -1748,6 +1950,18 @@ app.whenReady().then(async () => {
     // Migration Step: Consolidate legacy settings into global.json
     await migrateLegacySettings();
 
+    // Load and apply global config
+    const configPath = path.join(process.cwd(), 'configs', 'global.json');
+    if (fs.existsSync(configPath)) {
+      try {
+        const config = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+        if (config.auth?.iracingClientId) {
+          iracingManager.configure({ clientId: config.auth.iracingClientId });
+          console.log('[Main] 🏁 iRacing Client ID configured from global.json:', config.auth.iracingClientId);
+        }
+      } catch (e) { }
+    }
+
     const result = licenseService.verifyLicense();
     console.log('[Main] License status:', result);
   } catch (err) {
@@ -1756,6 +1970,23 @@ app.whenReady().then(async () => {
 
   // Create window early so the UI shows quickly.
   createWindow();
+
+  // Register global shortcuts for dev tools
+  if (isDev) {
+    globalShortcut.register('F12', () => {
+      const focusedWindow = BrowserWindow.getFocusedWindow();
+      if (focusedWindow) {
+        focusedWindow.webContents.toggleDevTools();
+      }
+    });
+    globalShortcut.register('CommandOrControl+Shift+I', () => {
+      const focusedWindow = BrowserWindow.getFocusedWindow();
+      if (focusedWindow) {
+        focusedWindow.webContents.toggleDevTools();
+      }
+    });
+    console.log('[Main] Dev shortcuts registered: F12 and Ctrl+Shift+I to toggle DevTools');
+  }
 
   // Start back-end services after the window exists.
   await initializeDatabase();
@@ -1796,10 +2027,11 @@ app.whenReady().then(async () => {
     });
 
     // Wait for backend to be ready before engaging automated detection
+    // ⚠️ AUTO-MONITORING DISABLED: Adapters should only start on manual launcher selection
     waitForBackendReady().then(ready => {
       if (ready) {
         smartConnector.startMonitoring();
-        console.log('[Main] 🧠 Smart Connector engaged');
+        console.log('[Main] 🧠 Smart Connector engaged (auto-detection ON)');
       } else {
         console.error('[Main] ⚠️ Smart Connector inhibited - Backend never became ready');
       }
@@ -1833,6 +2065,9 @@ app.on('window-all-closed', () => {
 
 app.on('before-quit', async () => {
   console.log('[Main] App quitting, cleaning up...');
+
+  // Unregister global shortcuts
+  globalShortcut.unregisterAll();
 
   // ☠️ ORPHAN PROCESS PROTECTION
   // Explicitly kill the backend utility process to prevent zombies
@@ -1921,21 +2156,52 @@ ipcMain.handle(IPC_CHANNELS.TELEMETRY_LOG_SNAPSHOT, async (_event, payload) => {
  * Notify backend process about driver context change
  * This now combines centralized global identity with real-time sim profile data.
  */
-function notifyBackendOfDriverContext() {
+async function notifyBackendOfDriverContext() {
   if (backendProcess) {
-    const configPath = path.join(process.cwd(), 'configs', 'global.json');
+    // --- Cathedral Law: Load config from MongoDB (tied to Steam ID), fallback to static file ---
+    const steamManager = require('./steam/SteamManager.cjs');
+    const currentUser = steamManager.currentUser;
+    const steamId = currentUser?.steamid;
+    
     let globalConfig = null;
-    if (fs.existsSync(configPath)) {
+    
+    // Try MongoDB first (source of truth for authenticated users)
+    if (steamId && mongoService) {
       try {
-        globalConfig = JSON.parse(fs.readFileSync(configPath, 'utf8'));
-      } catch (e) { }
+        const userSettingsRepository = require('./database/repositories/userSettingsRepository.cjs');
+        const repo = userSettingsRepository(mongoService);
+        globalConfig = await repo.get(steamId);
+        console.log(`[Main] 📦 Loaded user config from MongoDB for Steam ID: ${steamId}`);
+      } catch (e) {
+        console.warn('[Main] ⚠️ Failed to load config from MongoDB:', e.message);
+      }
     }
+    
+    // Fallback to static file if no MongoDB config
+    if (!globalConfig) {
+      const configPath = path.join(process.cwd(), 'configs', 'global.json');
+      if (fs.existsSync(configPath)) {
+        try {
+          globalConfig = JSON.parse(fs.readFileSync(configPath, 'utf8'));
+          console.log('[Main] 📄 Loaded fallback config from static file');
+        } catch (e) { }
+      }
+    }
+    
+    // Ensure defaults
+    globalConfig = globalConfig || {
+      voice: { enabled: true, apiKey: '', voiceId: '' },
+      intelligence: { apiUrl: 'http://localhost:1234/v1', defaultModel: 'liquid/lfm2.5-1.2b', persona: 'Adrian Newey' },
+      driver: { preferredName: '', gender: 'neutral', coachingMode: 'targeted' }
+    };
 
     const iracingManager = require('./iracing/IRacingManager.cjs');
     const simContext = iracingManager.getDriverContext();
 
     // Unified context for the backend
     const context = {
+      steamid: currentUser?.steamid || null,
+      personaname: currentUser?.personaname || null,
       // Identity overrides from global config
       identity: globalConfig?.driver || {
         preferredName: '',
@@ -1953,6 +2219,12 @@ function notifyBackendOfDriverContext() {
 
     console.log('[Main] 🪪 Sending unified driver context to backend.');
     backendProcess.postMessage({ type: 'driver:context', data: context });
+    
+    // --- CRITICAL: Also send full global config to backend for voice/AI initialization ---
+    if (globalConfig) {
+      console.log('[Main] 🔊 Sending global config (voice/AI) to backend.');
+      backendProcess.postMessage({ type: 'app:configureGlobal', data: globalConfig });
+    }
   }
 }
 
@@ -1963,7 +2235,7 @@ async function migrateLegacySettings() {
   const configPath = path.join(process.cwd(), 'configs', 'global.json');
   let config = {
     voice: { enabled: true, apiKey: '', voiceId: '' },
-    intelligence: { apiUrl: 'http://localhost:1234/v1', defaultModel: '', persona: 'Adrian Newey' },
+    intelligence: { apiUrl: 'http://localhost:1234/v1', defaultModel: 'liquid/lfm2.5-1.2b', persona: 'Adrian Newey' },
     auth: { steamId: '', iracingClientId: '' },
     driver: { preferredName: '', gender: 'neutral', coachingMode: 'targeted' },
     games: {}

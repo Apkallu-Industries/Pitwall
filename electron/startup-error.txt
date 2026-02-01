@@ -4,3 +4,10 @@ TypeError: Cannot read properties of null (reading 'off')
     at listOnTimeout (node:internal/timers:588:17)
     at process.processTimers (node:internal/timers:523:7)
 
+[2026-01-28T18:35:39.274Z] UNCAUGHT EXCEPTION:
+Error: listen EADDRINUSE: address already in use 0.0.0.0:4000
+    at Server.setupListenHandle [as _listen2] (node:net:1939:16)
+    at listenInCluster (node:net:1996:12)
+    at node:net:2205:7
+    at process.processTicksAndRejections (node:internal/process/task_queues:90:21)
+

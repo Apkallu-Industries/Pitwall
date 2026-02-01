@@ -12,8 +12,9 @@ import RigContextStrip from '../components/RigContextStrip';
 export function LapStrip({ frame, session, state }) {
   if (!state || !state.isConnected) return null;
 
-  const { position } = frame;
-  const { lastLapTime, bestLapTime, lastLapComplete } = session;
+  const safeFrame = frame || {};
+  const position = safeFrame.position || {};
+  const { lastLapTime, bestLapTime, lastLapComplete } = session || {};
   const lapDistPct = position.lapDistPct || 0;
 
   // Format lap time

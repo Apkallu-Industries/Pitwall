@@ -1,0 +1,33 @@
+<div class="intro-slide-overlay">
+    <result-header config="$ctrl.config"
+                   custom-config="$ctrl.customConfig"
+                   overlay-info="$ctrl.overlayInfo"
+                   topic="$ctrl.displayHeaderTopic()"
+                   track-name="$ctrl.headerTrackName"
+    >
+    </result-header>
+
+    <footer>
+        <div ng-if="$ctrl.commentators.length > 0"
+             class="footer-title border-right-light bg-element"
+             ng-style="$ctrl.getFooterTitleStyle()"
+        >
+            <span ng-if="$ctrl.commentators.length === 1">Commentator</span>
+            <span ng-if="$ctrl.commentators.length > 1">Commentators</span>
+        </div>
+        <ul ng-if="$ctrl.commentators.length > 0" class="footer-values commentators bg-element">
+            <li ng-repeat="commentator in $ctrl.commentators track by $index" ng-bind="commentator"></li>
+        </ul>
+        <div ng-if="$ctrl.commentators.length > 0" class="footer-spacing bg-element"></div>
+        <div ng-if="$ctrl.broadcastDirector"
+             class="footer-title border-right-light bg-element gap-left"
+             ng-style="$ctrl.getFooterTitleStyle()"
+        >
+            <span>Broadcast director</span>
+        </div>
+        <ul ng-if="$ctrl.broadcastDirector" class="footer-values bg-element">
+            <li ng-bind="$ctrl.broadcastDirector"></li>
+        </ul>
+        <div ng-if="$ctrl.broadcastDirector" class="footer-spacing bg-element"></div>
+    </footer>
+</div>

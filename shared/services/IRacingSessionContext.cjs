@@ -61,6 +61,11 @@ class IRacingSessionContext {
         confidence: 0,
         pressure: 'low'
       },
+      emotion: {
+        stress: 0,
+        focus: 80,
+        flow: 0
+      },
       skillProfile: null
     };
 
@@ -69,6 +74,7 @@ class IRacingSessionContext {
       combatBuffer: [], // Frames with tactical interaction
       currentLap: 1,
       currentLapTime: 0,
+      currentSectors: [0, 0, 0], // Current lap sector splits in ms
       lastCompletedLap: null, // { lapNumber, lapTime, lapTimeSeconds, drivingScore, classification, aiSummary }
       bestLap: null,          // { lapNumber, lapTime, lapTimeSeconds }
       bestSectors: [],        // [s1, s2, s3, ...] - All-time session bests
@@ -111,6 +117,10 @@ class IRacingSessionContext {
       onTrack: false,
       inPits: false,
       isReplay: false,
+      // Extended Sacred Stream fields
+      fuelLevel: 0,
+      latAccel: 0,
+      longAccel: 0,
     };
 
     // 7. Rig Profile (Hardware Context)
@@ -145,6 +155,17 @@ class IRacingSessionContext {
       this.live.brake = Math.round((frame.carState.brake || 0) * 100);
       this.live.clutch = Math.round((frame.carState.clutch || 0) * 100);
       this.live.steering = frame.carState.steering;
+    }
+
+    // Extended Sacred Stream: Fuel level
+    if (frame.raw && typeof frame.raw.fuel === 'number') {
+      this.live.fuelLevel = frame.raw.fuel;
+    }
+
+    // Extended Sacred Stream: G-forces
+    if (frame.raw) {
+      this.live.latAccel = frame.raw.latAccel || frame.raw.LatAccel || 0;
+      this.live.longAccel = frame.raw.longAccel || frame.raw.LongAccel || 0;
     }
 
     if (frame.position) {

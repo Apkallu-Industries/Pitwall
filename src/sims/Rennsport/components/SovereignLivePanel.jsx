@@ -47,7 +47,7 @@ export function SovereignLivePanel({ gameId, frame, session, state, compact = fa
               <div className="flex flex-col">
                 <span className="text-[9px] font-black text-white/30 uppercase tracking-widest">Current Lap</span>
                 <span className="text-sm font-mono font-black text-white tracking-tighter leading-none mt-1">
-                  L{frame.currentLap || '0'}
+                  L{frame?.currentLap || '0'}
                 </span>
               </div>
               <div className="flex flex-col">
@@ -58,10 +58,10 @@ export function SovereignLivePanel({ gameId, frame, session, state, compact = fa
               </div>
               <div className="flex flex-col">
                 <span className="text-[9px] font-black text-white/30 uppercase tracking-widest">Live Delta</span>
-                <span className={`text-sm font-mono font-black tracking-tighter leading-none mt-1 ${frame.delta > 0 ? 'text-rose-500' :
-                    frame.delta < 0 ? 'text-emerald-500' : 'text-white/40'
+                <span className={`text-sm font-mono font-black tracking-tighter leading-none mt-1 ${(frame?.delta || 0) > 0 ? 'text-rose-500' :
+                    (frame?.delta || 0) < 0 ? 'text-emerald-500' : 'text-white/40'
                   }`}>
-                  {frame.delta > 0 ? '+' : ''}{frame.delta?.toFixed(3) || '0.000'}
+                  {(frame?.delta || 0) > 0 ? '+' : ''}{(frame?.delta || 0)?.toFixed(3) || '0.000'}
                 </span>
               </div>
             </div>

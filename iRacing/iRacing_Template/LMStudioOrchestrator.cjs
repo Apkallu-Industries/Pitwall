@@ -80,11 +80,42 @@ class LMStudioOrchestrator {
   }
 
   /**
-   * Dummy request to trigger LM Studio model loading
+   * Request model loading via LM Studio API
+   * Uses Native v1 API for explicit loading control
    */
   async _warmupModel(modelId) {
     try {
-      // We don't wait for completion, just trigger the load
+      console.log(`[AI:Orchestrator] Sending load request for ${modelId}...`);
+      
+      // Native v1 Load Endpoint
+      // This is superior to inferred loading via chat
+      const loadRes = await fetch(`${this.apiUrl}/api/v1/models/load`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          model: modelId,
+          identifier: modelId, // Use ID as identifier
+          config: {
+             gpu_offload_ratio: 0.9, // Aggressive GPU usage for lower latency
+             context_length: 8192    // Cathedral Standard Context
+          }
+        })
+      });
+
+      if (loadRes.ok) {
+        console.log(`[AI:Orchestrator] ✅ Load command accepted by LM Studio Native API.`);
+      } else {
+        // Fallback to OpenAI inference warmup if Native API fails or is older version
+        this._fallbackWarmup(modelId);
+      }
+    } catch (e) {
+      console.warn(`[AI:Orchestrator] Native load failed, trying legacy warmup: ${e.message}`);
+      this._fallbackWarmup(modelId);
+    }
+  }
+
+  async _fallbackWarmup(modelId) {
+     try {
       fetch(`${this.apiUrl}/v1/chat/completions`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -94,10 +125,11 @@ class LMStudioOrchestrator {
           max_tokens: 1
         })
       });
-      console.log(`[AI:Orchestrator] Warmup signal sent for ${modelId}`);
-    } catch (e) {
-      // Ignore errors during warmup
-    }
+      console.log(`[AI:Orchestrator] Legacy warmup signal sent for ${modelId}`);
+     } catch (e) {
+         // Ignore
+     }
+  }
   }
 
   /**

@@ -85,6 +85,7 @@ class LapRepository {
       isValid: true,
       isOutlap: false,
       isInlap: false,
+      lapTimeMs: { $gt: 0 }
     };
 
     if (filters.carModel) query.carModel = filters.carModel;

@@ -126,6 +126,43 @@ function registerDatabaseHandlers() {
     }
   });
 
+  ipcMain.handle('lap:getLastSectors', async (_event, gameId) => {
+    try {
+      let sectors = [];
+
+      if (gameId === 'iracing') {
+        // iRacing laps are stored in cathedral_laps collection
+        const db = mongoService.getDb();
+        const cathedralLaps = db.collection('cathedral_laps');
+        const laps = await cathedralLaps
+          .find({ source: 'iracing' })
+          .sort({ completedAt: -1 })
+          .limit(1)
+          .toArray();
+
+        if (laps.length > 0) {
+          const lap = laps[0];
+          sectors = [
+            lap.sector1Ms,
+            lap.sector2Ms,
+            lap.sector3Ms
+          ].filter(s => s !== null && s !== undefined);
+        }
+      } else {
+        // Other games use the laps collection
+        const laps = await lapRepository.list({ game: gameId }, { limit: 1, sort: { createdAt: -1 } });
+        if (laps.length > 0) {
+          sectors = laps[0].sectors || [];
+        }
+      }
+
+      return { success: true, data: sectors };
+    } catch (error) {
+      console.error('[IPC] Lap getLastSectors error:', error);
+      return { success: false, error: error.message };
+    }
+  });
+
   // ============================================================================
   // Telemetry Handlers
   // ============================================================================
@@ -195,6 +232,173 @@ function registerDatabaseHandlers() {
     } catch (error) {
       console.error('[IPC] DB delete error:', error);
       return { success: false, error: error.message };
+    }
+  });
+
+  // ============================================================================
+  // Global Switchboard Stats - Aggregated Cross-Sim Metrics
+  // ============================================================================
+
+  ipcMain.handle('stats:getSwitchboardStats', async (_event, driverId) => {
+    try {
+      const db = mongoService.getDb();
+      const cathedralLaps = db.collection('cathedral_laps');
+      
+      // Build match query - optional driver filter
+      const matchQuery = driverId ? { driverId: driverId.toString() } : {};
+      
+      // 1. TOTAL LAPS - All valid laps across all sims
+      const totalLapsResult = await cathedralLaps.aggregate([
+        { $match: { ...matchQuery, isValid: true } },
+        { $group: { _id: null, totalLaps: { $sum: 1 } } }
+      ]).toArray();
+      const totalLaps = totalLapsResult[0]?.totalLaps || 0;
+      
+      // 2. DRIVE TIME - Sum of lap times (only valid laps count as clean driving)
+      const driveTimeResult = await cathedralLaps.aggregate([
+        { $match: { ...matchQuery, isValid: true, lapTimeMs: { $gt: 5000 } } },
+        { $group: { _id: null, totalDriveTimeMs: { $sum: '$lapTimeMs' } } }
+      ]).toArray();
+      const totalDriveTimeMs = driveTimeResult[0]?.totalDriveTimeMs || 0;
+      
+      // Format drive time as "XH YM"
+      const hours = Math.floor(totalDriveTimeMs / (1000 * 60 * 60));
+      const minutes = Math.floor((totalDriveTimeMs % (1000 * 60 * 60)) / (1000 * 60));
+      const driveTime = `${hours}H ${minutes}M`;
+      
+      // 3. STREAK - Consecutive days with valid laps
+      // Get distinct dates with valid laps, sorted descending
+      const distinctDatesResult = await cathedralLaps.aggregate([
+        { $match: { ...matchQuery, isValid: true } },
+        { 
+          $group: { 
+            _id: { 
+              $dateToString: { format: '%Y-%m-%d', date: '$completedAt' } 
+            } 
+          } 
+        },
+        { $sort: { _id: -1 } }
+      ]).toArray();
+      
+      let streak = 0;
+      if (distinctDatesResult.length > 0) {
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        
+        // Check if the most recent lap was today or yesterday (allow 1 day grace)
+        const lastLapDate = new Date(distinctDatesResult[0]._id);
+        const daysSinceLastLap = Math.floor((today - lastLapDate) / (1000 * 60 * 60 * 24));
+        
+        if (daysSinceLastLap <= 1) {
+          streak = 1;
+          let expectedDate = new Date(lastLapDate);
+          
+          // Walk backwards through dates counting consecutive days
+          for (let i = 1; i < distinctDatesResult.length; i++) {
+            expectedDate.setDate(expectedDate.getDate() - 1);
+            const expectedDateStr = expectedDate.toISOString().split('T')[0];
+            
+            if (distinctDatesResult[i]._id === expectedDateStr) {
+              streak++;
+            } else {
+              break; // Streak broken
+            }
+          }
+        }
+      }
+      
+      // 4. ACTIVE SIMS - Count of distinct sources with valid laps
+      const activeSimsResult = await cathedralLaps.aggregate([
+        { $match: { ...matchQuery, isValid: true } },
+        { $group: { _id: '$source' } }
+      ]).toArray();
+      const activeSims = activeSimsResult.length;
+      
+      // 5. PER-SIM BREAKDOWN - Laps per sim
+      const perSimResult = await cathedralLaps.aggregate([
+        { $match: { ...matchQuery, isValid: true } },
+        { 
+          $group: { 
+            _id: '$source', 
+            laps: { $sum: 1 },
+            driveTimeMs: { $sum: '$lapTimeMs' }
+          } 
+        }
+      ]).toArray();
+      
+      const perSimStats = {};
+      perSimResult.forEach(r => {
+        if (r._id) {
+          perSimStats[r._id] = {
+            laps: r.laps,
+            driveTimeMs: r.driveTimeMs
+          };
+        }
+      });
+      
+      console.log(`[IPC] Switchboard stats: ${totalLaps} laps, ${driveTime} drive time, ${streak} day streak, ${activeSims} sims`);
+      
+      return { 
+        success: true, 
+        data: {
+          streak,
+          driveTime,
+          driveTimeMs: totalDriveTimeMs,
+          totalLaps,
+          activeSims,
+          perSimStats
+        } 
+      };
+    } catch (error) {
+      console.error('[IPC] Get switchboard stats error:', error);
+      return { 
+        success: false, 
+        error: error.message, 
+        data: { streak: 0, driveTime: '0H 0M', totalLaps: 0, activeSims: 0 } 
+      };
+    }
+  });
+
+  // ============================================================================
+  // Score Handlers (Session-to-Score Pipeline)
+  // ============================================================================
+
+  ipcMain.handle('scores:getPerGame', async (_event, driverId) => {
+    try {
+      const db = mongoService.getDb();
+      const pipeline = [
+        {
+          $match: {
+            $or: [
+              { driverId: driverId },
+              { driverId: { $regex: /^ir_/ } },
+              { driverId: { $regex: /^lmu_/ } }
+            ]
+          }
+        },
+        { $sort: { score: -1 } },
+        {
+          $group: {
+            _id: '$game',
+            score: { $first: '$score' },
+            laps: { $sum: '$laps' },
+            sessionCount: { $sum: 1 }
+          }
+        }
+      ];
+      const results = await db.collection('sessions').aggregate(pipeline).toArray();
+
+      // Convert to object keyed by game
+      const scores = {};
+      results.forEach(r => {
+        if (r._id) scores[r._id] = r.score;
+      });
+
+      console.log(`[IPC] Driver scores loaded for ${driverId}:`, scores);
+      return { success: true, data: scores };
+    } catch (error) {
+      console.error('[IPC] Get driver scores error:', error);
+      return { success: false, error: error.message, data: {} };
     }
   });
 

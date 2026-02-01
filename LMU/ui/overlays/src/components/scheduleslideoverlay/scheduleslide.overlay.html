@@ -1,0 +1,23 @@
+<div class="schedule-slide-overlay">
+    <result-header config="$ctrl.config"
+                   custom-config="$ctrl.customConfig"
+                   overlay-info="$ctrl.overlayInfo"
+                   topic="$ctrl.displayHeaderTopic()"
+                   track-name="''"
+    >
+    </result-header>
+    <section class="schedule">
+        <schedule-list custom-config="$ctrl.customConfig"
+                       schedule="$ctrl.schedule"
+                       overlay-info="$ctrl.overlayInfo"
+                       config="$ctrl.leftListConfig"
+        >
+        </schedule-list>
+        <schedule-list custom-config="$ctrl.customConfig"
+                       schedule="$ctrl.schedule"
+                       overlay-info="$ctrl.overlayInfo"
+                       config="$ctrl.rightListConfig"
+        >
+        </schedule-list>
+    </section>
+</div>

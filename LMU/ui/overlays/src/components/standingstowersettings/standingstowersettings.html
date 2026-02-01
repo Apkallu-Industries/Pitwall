@@ -1,0 +1,77 @@
+<div>
+    <div class="side-by-side-controls">
+        <button ng-click="$ctrl.showName = 'Driver'; $ctrl.update();" class="btn-overlay-toggle" ng-class="{'visible': $ctrl.showName === 'Driver'}"><span class="circle-toggle" ng-class="{'visible': $ctrl.showName === 'Driver'}" ng-class="{'active': $ctrl.showName === 'Driver'}"></span>
+            <span ng-bind="'Driver'"></span>
+        </button>
+    
+        <button ng-click="$ctrl.showName = 'Team'; $ctrl.update();" class="btn-overlay-toggle" ng-class="{'visible': $ctrl.showName === 'Team'}"><span class="circle-toggle" ng-class="{'visible': $ctrl.showName === 'Team'}"></span>
+            <span ng-bind="'Team'"></span>
+        </button>
+    </div>
+    
+    <select ng-model="$ctrl.carClass" ng-change="$ctrl.update()">
+        <option ng-value="'Mixed'" ng-bind="'Mixed'"></option>
+        <option ng-value="'Multiclass'" ng-bind="'Multiclass'"></option>
+        <option ng-repeat="carClass in $ctrl.carClasses" ng-value="carClass" ng-bind="carClass"></option>
+    </select>
+
+    <div>
+        <ul class="dynamic-data-input-list grouped-list"
+            ng-class="{ 'auto-cycling-enabled': $ctrl.dynamicDataAutocycleIsEnabled }"
+        >
+            <li class="auto-cycle">
+                <button ng-click="$ctrl.dynamicDataAutocycleIsEnabled = !$ctrl.dynamicDataAutocycleIsEnabled; $ctrl.onDynamicDataAutocycleToggled();" 
+                        class="btn-overlay-toggle-no-bg" 
+                        ng-class="{'active': $ctrl.dynamicDataAutocycleIsEnabled}">
+                    <span class="circle-toggle" ng-class="{'visible': $ctrl.dynamicDataAutocycleIsEnabled}"></span>
+                    <span ng-bind="'Auto-Cycle'"></span>
+                </button>
+                
+                <label>
+                    <input type="number"
+                           min="1"
+                           class="input-auto-cycle-interval"
+                           ng-model="$ctrl.dynamicDataAutocycleIntervalSeconds"
+                           ng-change="$ctrl.onChangeDynamicDataAutocycleInterval()"
+                    >
+                </label>
+            </li>
+            <li ng-repeat="input in $ctrl.dynamicDataInputs track by input.valueName"
+                class="dynamic-data-input-item"
+                ng-class="{ 'current-auto-cycle': $ctrl.dynamicDataAutocycleIsEnabled && $ctrl.dynamicData === input.valueName }"
+            > 
+                <button class="btn-overlay-toggle-no-bg" ng-click="$ctrl.dynamicData = input.valueName; $ctrl.update();" 
+                        ng-class="{'active': $ctrl.dynamicData === input.valueName}">
+                    <span class="circle-toggle" ng-class="{'visible': $ctrl.dynamicData === input.valueName}"></span>
+                    <span ng-bind="input.description"></span>
+                </button>
+            </li>
+        </ul>
+        <ul class="grouped-list">
+            <li>
+                <button ng-click="$ctrl.hideField = null; $ctrl.update();" 
+                class="btn-overlay-toggle-no-bg" 
+                ng-class="{'active': $ctrl.hideField === null}">
+                    <span class="circle-toggle" ng-class="{'visible': $ctrl.hideField === null}"></span>
+                    <span ng-bind="'Show all Fields'"></span>
+                </button>
+            </li>
+            <li>
+                <button ng-click="$ctrl.hideField = 'field2'; $ctrl.update();" 
+                class="btn-overlay-toggle-no-bg" 
+                ng-class="{'active': $ctrl.hideField === 'field2'}">
+                    <span class="circle-toggle" ng-class="{'visible': $ctrl.hideField === 'field2'}"></span>
+                    <span ng-bind="'Hide Field 2'"></span>
+                </button>
+            </li>
+            <li>
+                <button ng-click="$ctrl.hideField = 'field3'; $ctrl.update();" 
+                        class="btn-overlay-toggle-no-bg" 
+                        ng-class="{'active': $ctrl.hideField === 'field3'}">
+                    <span class="circle-toggle" ng-class="{'visible': $ctrl.hideField === 'field3'}"></span>
+                    <span ng-bind="'Hide Field 3'"></span>
+                </button>
+            </li>
+        </ul>
+    </div>
+</div>

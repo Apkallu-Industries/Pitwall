@@ -1,4 +1,4 @@
-const AdaptiveDecoder = require('../ACE_Template/archeology/AdaptiveDecoder.cjs');
+const AdaptiveDecoder = require('../../Game_Template/archeology/AdaptiveDecoder.cjs');
 
 /**
  * ACEVO Metadata Decoder

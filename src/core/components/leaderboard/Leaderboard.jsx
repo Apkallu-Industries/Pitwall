@@ -1,5 +1,5 @@
 import React from 'react';
-import { getGameIcon, getScoreColor } from '../../utils/sessionCardUtils';
+import { getGameIcon, getScoreColor } from '@/utils/sessionCardUtils';
 
 /**
  * Leaderboard - A clean, high-performance ranking component
@@ -17,11 +17,11 @@ const Leaderboard = ({ entries, title, source, track, car, currentUserDriverId }
             maxWidth: '800px'
         }}>
             {/* Header */}
-            <div style={{ 
-                padding: '20px', 
-                background: 'rgba(255, 255, 255, 0.05)', 
-                display: 'flex', 
-                alignItems: 'center', 
+            <div style={{
+                padding: '20px',
+                background: 'rgba(255, 255, 255, 0.05)',
+                display: 'flex',
+                alignItems: 'center',
                 gap: '16px',
                 borderBottom: '1px solid rgba(255, 255, 255, 0.1)'
             }}>
@@ -50,9 +50,9 @@ const Leaderboard = ({ entries, title, source, track, car, currentUserDriverId }
                             const scoreColor = getScoreColor(entry.avgScore);
 
                             return (
-                                <tr 
+                                <tr
                                     key={entry.driverId}
-                                    style={{ 
+                                    style={{
                                         borderBottom: '1px solid rgba(255, 255, 255, 0.05)',
                                         background: isCurrentUser ? 'rgba(255, 255, 255, 0.08)' : 'transparent',
                                         transition: 'background 0.2s'
@@ -78,10 +78,10 @@ const Leaderboard = ({ entries, title, source, track, car, currentUserDriverId }
                                         {entry.totalLaps}
                                     </td>
                                     <td style={{ padding: '16px 20px', textAlign: 'center' }}>
-                                        <span style={{ 
-                                            padding: '4px 8px', 
-                                            borderRadius: '6px', 
-                                            background: `${scoreColor}22`, 
+                                        <span style={{
+                                            padding: '4px 8px',
+                                            borderRadius: '6px',
+                                            background: `${scoreColor}22`,
                                             color: scoreColor,
                                             fontWeight: '700',
                                             fontSize: '12px'

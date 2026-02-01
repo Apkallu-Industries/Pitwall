@@ -7,7 +7,7 @@ import { Server, Database, Cpu, Terminal } from 'lucide-react';
  */
 export function SovereignFooter({ gameId, state }) {
   return (
-    <footer className="fixed bottom-0 left-0 right-0 border-t border-white/5 bg-black/80 backdrop-blur-3xl px-8 py-3 z-50">
+    <footer className="fixed bottom-0 left-0 right-0 h-16 border-t border-white/5 bg-black/80 backdrop-blur-3xl px-8 py-3 z-50">
       <div className="flex items-center justify-between">
 
         {/* Left: App Metadata */}

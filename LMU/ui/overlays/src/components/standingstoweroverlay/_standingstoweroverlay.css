@@ -1,0 +1,367 @@
+:root {
+    --row-height: 36px;
+}
+
+.standings-tower-overlay-container {
+    position: absolute;
+    top: 0;
+    left: 0;
+    height:100%;
+    background-image: linear-gradient(90deg, rgba(27,36,63,0.7) 0%, rgba(27,36,63,0) 85%);
+}
+
+standings-tower-overlay {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    display: block;
+	left: 2.6em;
+	top: 10em;
+}
+
+.standings-tower-overlay .standings.multi-class-mode .standings-entry .border {
+    left: 5em;
+}
+
+.standings-tower-overlay .standings-group:not(.first) {
+    margin-top: 0.2em;
+}
+
+.standings-tower-overlay .standings-group ul {
+    width: 35em;
+}
+
+.standings-tower-overlay .standings-group ul li {
+    width: 26em;
+    box-sizing: content-box;
+    height:var(--row-height);
+}
+
+.standings-tower-overlay .standings-group-name-wrapper.hide-field2,
+.standings-tower-overlay .standings-group ul.hide-field2,
+.standings-tower-overlay .standings-group ul.hide-field2 li {
+    width: 22em;
+}
+
+.standings-tower-overlay .standings-group-name-wrapper.hide-field3,
+.standings-tower-overlay .standings-group ul.hide-field3,
+.standings-tower-overlay .standings-group ul.hide-field3 li,
+.standings-tower-overlay .standings-group-name-wrapper.hide-field3 {
+    width: 13em;
+}
+
+.standings-tower-overlay .standings-group-name-wrapper {
+    height: var(--row-height);
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    white-space: nowrap;
+    width: 140px;
+	line-height:50px;
+	font-size:14px;
+	text-transform: uppercase;
+}
+
+.standings-tower-overlay .standings-group-name {
+    font-size: 1.1em;
+    font-style: italic;
+    font-weight: 700;
+}
+
+.standings-tower-overlay .standings-group-name[condense-text] {
+    transform-origin: center;
+}
+
+.standings-tower-overlay .scrolling-list .list-animation-wrapper {
+    position: absolute;
+    top: 0;
+    left: 0;
+    display: flex;
+    align-items: center;
+    height: var(--row-height);
+    width: 100%;
+    opacity: 0;
+}
+
+.standings header {
+    background: #000;
+    padding: 0.5rem 1rem;
+    display: flex;
+    justify-content: space-between;
+    font-style: italic;
+    text-transform: uppercase;
+    z-index: 10;
+}
+
+.standings-tower-overlay dynamic-data-field {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.standings-tower-overlay .dynamic-data-field {
+    white-space: nowrap;
+}
+
+.standings-tower-overlay entry-data-field {
+    margin-right: 0.8em;
+    transition: min-width 500ms, max-width 500ms, margin-right 500ms;
+}
+
+.standings-tower-overlay entry-data-field.hide-field {
+    min-width: 0;
+    max-width: 0;
+    margin-right: 0;
+}
+
+.standings-tower-overlay entry-data-field > div,
+.standings-tower-overlay entry-data-field > span {
+    opacity: 1;
+    transition: opacity 500ms;
+}
+
+.standings-tower-overlay entry-data-field.hide-field > div,
+.standings-tower-overlay entry-data-field.hide-field > span {
+    opacity: 0;
+}
+
+.standings-tower-overlay entry-name-field {
+    opacity: 1;
+    flex: 1;
+}
+
+.standings-tower-overlay .hide-field2 entry-name-field > span {
+    margin-left: 0.8rem;
+}
+
+.overlay-number-centered {
+    margin: auto;
+}
+
+.standings header .header-session-name:first-letter {
+    text-transform: uppercase;
+}
+
+.class-heading {
+    padding-top: 0.8em;
+    font-size: 1.5em;
+    font-family: 'Antonio';
+    font-weight: 700;
+    text-transform: uppercase;
+    width: 100%;
+    padding-bottom: 0.25em;
+    margin-bottom: 0.35em;
+    border-bottom: 2px solid;
+    border-image: linear-gradient(to right, #aaa 0%, transparent 60%) 1;
+    display: inline-block;
+}
+
+/* Animations */
+
+/* Toggle on/off animation */
+@keyframes enter-standings-tower {
+    from {
+        opacity: 0;
+        left:-100%;
+    }
+
+    50% {
+        opacity: 1;
+        left: -100%;
+    }
+
+    to {
+        opacity: 1;
+        left:0;
+    }
+}
+
+@keyframes enter-standings-tower-data {
+    from {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes leave-standings-tower {
+    from {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes leave-standings-tower-data {
+    from {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.standings-tower-overlay {
+    animation-name: enter-standings-tower-data;
+    animation-fill-mode: both;
+    animation-duration: 1s;
+    animation-delay: 0.4s;
+}
+
+.standings-tower-overlay-container.ng-enter {
+    animation-name: enter-standings-tower;
+    animation-duration: 1s;
+    animation-fill-mode: both;
+}
+
+.standings-tower-overlay-container.ng-leave {
+    animation-name: leave-standings-tower;
+    animation-duration: 1s;
+    animation-fill-mode: both;
+}
+
+/* Page cycling animation */
+@keyframes enter-row {
+    from {
+        opacity: 0;
+        height: 0;
+        transform: translateX(0);
+    }
+
+    50% {
+        opacity: 0;
+        height: 0;
+        transform: translateX(0);
+    }
+
+    51% {
+        opacity: 0;
+        height: var(--row-height);
+        transform: translateX(0);
+    }
+
+    to {
+        opacity: 1;
+        height: var(--row-height);
+        transform: translateX(0);
+    }
+}
+
+@keyframes leave-row {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.standings-tower-overlay .standings {
+    --leave-anim-duration: 90ms;
+}
+
+.standings-tower-overlay .standings .standings-slot {
+    --leave-anim-delay-per-row: 30ms;
+    --enter-anim-delay-per-row: 50ms;
+}
+
+.standings-tower-overlay .standings .standings-slot.ng-enter {
+    --leave-anim-total-duration: calc(var(--dynamic-scroll-row-count) * var(--leave-anim-delay-per-row) + var(--leave-anim-duration));
+    --enter-anim-duration: calc(var(--leave-anim-total-duration) * 2);
+    opacity: 0;
+    height: 0;
+    transform: translateX(5em);
+    animation: enter-row ease var(--enter-anim-duration);
+    animation-delay: calc(var(--single-class-mode-row-index) * var(--enter-anim-delay-per-row));
+}
+
+.standings-tower-overlay .standings .standings-slot.ng-leave {
+    --total-duration: calc(var(--dynamic-scroll-row-count) * var(--leave-anim-delay-per-row));
+    --current-duration: calc(var(--single-class-mode-row-index) * var(--leave-anim-delay-per-row));
+    opacity: 1;
+    animation: leave-row ease var(--leave-anim-duration);
+    animation-delay: calc(var(--total-duration) - var(--current-duration));
+}
+
+/* Animations for showing/hiding field 3 (entry name field) */
+@keyframes show-field3 {
+    from {
+        opacity: 0;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes expand-field3 {
+    from {
+        margin-right: 0;
+        flex: 0;
+    }
+
+    100% {
+        margin-right: 0.5em;
+        flex: 1;
+    }
+}
+
+@keyframes hide-field3 {
+    from {
+        margin-right: 0.5em;
+        opacity: 1;
+        flex: 1;
+    }
+
+    100% {
+        margin-right: 0;
+        opacity: 0;
+        flex: 0;
+    }
+}
+
+.standings-tower-overlay entry-name-field.ng-enter {
+    /* Separate animation for expanding the field, so that after expanding the field we can condense/scale the text to
+       it's proper width when needed, and after that show the field by setting opacity to 1. */
+    animation: show-field3 1s, expand-field3 500ms;
+}
+
+.standings-tower-overlay entry-name-field.ng-leave {
+    animation: hide-field3 500ms;
+}
+
+/* Transitions when showing/hiding fields. Transition duration should be at most the same as --leave-anim-duration to
+   avoid interfering with the page cycling animation.
+ */
+.standings-tower-overlay .standings-group ul {
+    transition: width var(--leave-anim-duration);
+}
+
+.standings-tower-overlay .standings-group ul li {
+    transition: width var(--leave-anim-duration);
+}
+
+.standings-tower-overlay .standings-group-name-wrapper {
+    transition: width var(--leave-anim-duration);
+}

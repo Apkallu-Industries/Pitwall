@@ -120,7 +120,7 @@ class PmrTemplateAdapter extends EventEmitter {
                     const newRaceInfo = structs.decodeRaceInfo(buffer);
                     if (this._hasRaceInfoChanged(newRaceInfo)) {
                         this.sessionState.raceInfo = newRaceInfo;
-                        this._emitSessionInfo();
+                        this._emitSessionInfo(true);
                     }
                     // console.log(`[PmrTemplateAdapter] 🏁 RaceInfo packet received (source=${source})`);
                     break;
@@ -179,10 +179,20 @@ class PmrTemplateAdapter extends EventEmitter {
             this.sessionState.identity.platformId !== newIdentity.platformId;
     }
 
-    _emitSessionInfo() {
+    _emitSessionInfo(regenId = false) {
         const player = Array.from(this.sessionState.participants.values()).find(p => p.isPlayer);
+
+        // 🏛️ Sovereign Session ID Generation
+        // Generate new ID only if explicitly requested (track change) or missing
+        if (regenId || !this.sessionState.sessionId) {
+            const cleanTrack = (this.sessionState.raceInfo.track || 'unknown').replace(/[^a-z0-9]/gi, '_').toLowerCase();
+            this.sessionState.sessionId = `pmr_${Date.now()}_${cleanTrack}`;
+            console.log(`[PmrTemplateAdapter] 🆔 New Session Identity: ${this.sessionState.sessionId}`);
+        }
+
         const info = {
             game: 'pmr',
+            sessionId: this.sessionState.sessionId,
             trackName: this.sessionState.raceInfo.track || 'Unknown Track',
             carName: player?.vehicleName || 'Unknown Car',
             sessionType: this.sessionState.raceInfo.session || 'Practice',

@@ -1,0 +1,60 @@
+{
+  "2024SeasonPack4": {
+    "header": {
+      "short": "Nuove auto LMGT3",
+      "title": "Porsche VS Aston",
+      "long": "2024 Season Pack 4"
+    },
+    "content": {
+      "description": "Il <b>Season Pack 4 del 2024</b>&nbsp;è qui con due nuovi <b>contendenti LMGT3</b> dei leggendari marchi di Le Mans: <b>Porsche</b> e <b>Aston Martin</b>. Disponibile ora!"
+    }
+  },
+  "freeLMGT3": {
+    "header": {
+      "title": "LMGT3 GRATIS ",
+      "long": "McLaren 720S LMGT3 Evo <br>& Ford Mustang LMGT3"
+    },
+    "content": {
+      "description": "Unisciti ai <b>ranghi LMGT3</b> e scarica subito <b>GRATIS due vetture!</b>"
+    }
+  },
+  "2024Pack5": {
+    "header": {
+      "short": "2 NUOVE AUTO LMGT3 + LUSAIL!",
+      "title": "Naturalmente aspirato",
+      "long": "2024 Season Pack 5"
+    },
+    "content": {
+      "description": "È arrivato il Season Pack 5 della Stagione 2024, con le ultime due LMGT3 e un tracciato per la stagione 2024. Disponibile ora!"
+    }
+  },
+  "ELMSPack1": {
+    "header": {
+      "short": "LMP3 Class + Silverstone",
+      "title": "ELMS è qui!",
+      "long": "Pacchetto ELMS 1"
+    },
+    "content": {
+      "description": "Arriva la <b>European Le Mans Series</b> con la nuovissima <b>classe LMP3</b> e l'iconico <b>Silverstone International Circuit!</b>"
+    }
+  },
+  "ELMSSeasonPass": {
+    "header": {
+      "title": "Acquista ora e risparmia!",
+      "long": "Abbonamento stagionale ELMS"
+    },
+    "content": {
+      "description": "Le tue chiavi per sbloccare i <b>contenuti di ELMS</b> non appena saranno disponibili! <b>3 nuove auto</b> e <b>3 tracciati mozzafiato!</b>"
+    }
+  },
+  "ELMSPack2": {
+    "header": {
+      "short": "Ginetta LMP3 + Paul Ricard!",
+      "title": "ELMS Pack 2 è ora disponibile!",
+      "long": "Pacchetto ELMS 2"
+    },
+    "content": {
+      "description": "Un <b>classico francese</b> e un <b>outsider britannico</b>! L'esperienza europea continua con un altro nuovo <b>telaio LMP3</b> e un nuovo circuito impegnativo e impegnativo da padroneggiare!"
+    }
+  }
+}

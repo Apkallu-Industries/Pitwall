@@ -2,6 +2,90 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ═══════════════════════════════════════════════════════════════════════════
+   🏎️ DDRE Racing Fonts - Cathedral Typography System
+   Fonts sourced from /iRacing/assets/fonts/ (sovereign, no cross-sim deps)
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* Antonio - Condensed bold, perfect for lap times and headlines */
+@font-face {
+  font-family: 'Antonio';
+  src: url('/iRacing/assets/fonts/Antonio/Antonio.ttf') format('truetype');
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Heebo - Modern sans-serif for UI text */
+@font-face {
+  font-family: 'Heebo';
+  src: url('/iRacing/assets/fonts/Heebo/Heebo.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* Sansation - Multiple weights for general purpose */
+@font-face {
+  font-family: 'Sansation';
+  src: url('/iRacing/assets/fonts/Sansation/Sansation_Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sansation';
+  src: url('/iRacing/assets/fonts/Sansation/Sansation_Bold.ttf') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Sansation';
+  src: url('/iRacing/assets/fonts/Sansation/Sansation_Light.ttf') format('truetype');
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* LCD Bold - Digital dashboard aesthetic for telemetry */
+@font-face {
+  font-family: 'LCD';
+  src: url('/src/assets/fonts/LCD-BOLD.TTF') format('truetype');
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   CSS Custom Properties for Racing Typography
+   ═══════════════════════════════════════════════════════════════════════════ */
+:root {
+  --font-racing: 'Antonio', 'Bahnschrift', sans-serif;
+  --font-ui: 'Heebo', 'Segoe UI', sans-serif;
+  --font-telemetry: 'LCD', 'Consolas', monospace;
+  --font-mono: 'Cascadia Code', 'Consolas', monospace;
+}
+
+/* Utility classes for racing typography */
+.font-racing {
+  font-family: var(--font-racing);
+}
+
+.font-ui {
+  font-family: var(--font-ui);
+}
+
+.font-telemetry {
+  font-family: var(--font-telemetry);
+}
+
+.font-mono-racing {
+  font-family: var(--font-mono);
+}
+
 
 /* :root {
   font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
@@ -158,8 +242,8 @@ button:focus-visible {
 }
 @layer utilities {
   .mask-image-gradient {
-    mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
     -webkit-mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
+    mask-image: linear-gradient(to right, transparent, black 20%, black 80%, transparent);
   }
   
   .font-outline-2 {

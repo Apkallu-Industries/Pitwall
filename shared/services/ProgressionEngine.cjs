@@ -32,10 +32,19 @@ class ProgressionEngine {
                 steeringDiscipline: last.steeringDiscipline - first.steeringDiscipline,
                 throttleDiscipline: last.throttleDiscipline - first.throttleDiscipline,
                 consistency: last.consistency - first.consistency,
-                adaptability: last.adaptability - first.adaptability
+                adaptability: last.adaptability - first.adaptability,
+                avgStress: last.avgStress - first.avgStress,
+                avgFocus: last.avgFocus - first.avgFocus
             };
             const plateaus = Object.entries(deltas).filter(([axis, val]) => Math.abs(val) < 2).map(([axis]) => axis);
-            return { window: `${days}d`, snapshotCount: snapshots.length, deltas, plateaus, activePath: 'perfectionist' };
+            return {
+                window: `${days}d`,
+                snapshotCount: snapshots.length,
+                deltas,
+                plateaus,
+                activePath: 'perfectionist',
+                peakFlowOverall: Math.max(...snapshots.map(s => s.peakFlow || 0))
+            };
         } catch (e) {
             console.error('[ProgressionEngine] Error analyzing evolution:', e.message);
             return null;
@@ -48,11 +57,16 @@ class ProgressionEngine {
         const unlocked = [];
         const recentLaps = ctx.lap.lastNLaps || [];
         if (recentLaps.length >= 5) {
-            const highQualityCount = recentLaps.slice(0,5).filter(l => l.drivingScore?.overall >= 85).length;
+            const highQualityCount = recentLaps.slice(0, 5).filter(l => l.drivingScore?.overall >= 85).length;
             if (highQualityCount === 5) unlocked.push('disciple_of_precision');
         }
         if (ctx.stint.stintLaps >= 10 && snapshot.consistency >= 90) unlocked.push('metronome');
         if (snapshot.steeringDiscipline >= 90) unlocked.push('absolute_control');
+
+        // Emotional Milestones (Path B)
+        if (snapshot.peakFlow >= 95) unlocked.push('zen_master');
+        if (snapshot.avgStress <= 10 && ctx.stint.stintLaps > 5) unlocked.push('stoic_pilot');
+
         return unlocked;
     }
 }

@@ -7,16 +7,21 @@
  * - telemetry:frame (30Hz) - Live telemetry for gauges
  * - lap:complete - Lap completion events
  * - analysis:updated - Analysis results
+ * - telemetry:corners - Per-lap corner metrics (entry/apex/exit)
  */
 
 import { useEffect, useState, useCallback, useRef } from 'react';
+import { cornersPayloadToPerformances } from '@/sims/iRacing/utils/cornerPerformanceAdapter';
 
 export function useIRacingSession() {
   const [ctx, setCtx] = useState(null);
   const [telemetryFrame, setTelemetryFrame] = useState(null);
   const [lastLapComplete, setLastLapComplete] = useState(null);
   const [lastAnalysis, setLastAnalysis] = useState(null);
+  const [lastCorners, setLastCorners] = useState(null);
+  const [cornerPerformances, setCornerPerformances] = useState([]);
   const mountedRef = useRef(true);
+  const sessionKeyRef = useRef(null);
 
   useEffect(() => {
     mountedRef.current = true;
@@ -77,13 +82,40 @@ export function useIRacingSession() {
       unsubscribers.push(unsub);
     }
 
+    // Subscribe to per-corner metrics (per lap)
+    if (window.electronAPI.iracing.onCorners) {
+      const unsub = window.electronAPI.iracing.onCorners((cornerPayload) => {
+        if (mountedRef.current) {
+          setLastCorners(cornerPayload);
+          
+          // Convert and accumulate corner performances for useSessionSummary
+          const currentKey = `${cornerPayload.sessionId}:${ctx?.driver?.driverId || 'unknown'}`;
+          
+          // Reset accumulator if session changed
+          if (sessionKeyRef.current !== currentKey) {
+            sessionKeyRef.current = currentKey;
+            setCornerPerformances([]);
+          }
+          
+          // Convert backend format to CornerPerformance[] and append
+          try {
+            const newPerformances = cornersPayloadToPerformances(cornerPayload);
+            setCornerPerformances(prev => [...prev, ...newPerformances]);
+          } catch (error) {
+            console.warn('[useIRacingSession] Failed to convert corner payload:', error);
+          }
+        }
+      });
+      unsubscribers.push(unsub);
+    }
+
     return () => {
       mountedRef.current = false;
       unsubscribers.forEach((unsub) => {
         if (typeof unsub === 'function') unsub();
       });
     };
-  }, []);
+  }, [ctx?.driver?.driverId]); // Re-subscribe if driver changes (session transition)
 
   // Coaching mode setter
   const setCoachingMode = useCallback((mode) => {
@@ -91,6 +123,12 @@ export function useIRacingSession() {
       return window.electronAPI.iracing.setCoachingMode(mode);
     }
     return Promise.reject(new Error('API not available'));
+  }, []);
+
+  // Reset session (useful for testing/dev)
+  const resetSession = useCallback(() => {
+    setCornerPerformances([]);
+    sessionKeyRef.current = null;
   }, []);
 
   // Force refresh context
@@ -127,8 +165,6 @@ export function useIRacingSession() {
     // Live frame (minimal payload for gauges, 30Hz)
     liveFrame: {
       speed: cs.speedKph ?? tf.speed ?? raw.speed ?? ctx.live?.speed ?? 0,
-      gear: cs.gear ?? tf.gear ?? raw.gear ?? ctx.live?.gear ?? 0,
-      rpm: cs.rpm ?? tf.rpm ?? raw.rpm ?? ctx.live?.rpm ?? 0,
       throttle: Math.round((cs.throttle ?? tf.throttle ?? raw.throttle ?? ctx.live?.throttle ?? 0) * (cs.throttle <= 1 ? 100 : 1)),
       brake: Math.round((cs.brake ?? tf.brake ?? raw.brake ?? ctx.live?.brake ?? 0) * (cs.brake <= 1 ? 100 : 1)),
       clutch: Math.round((cs.clutch ?? tf.clutch ?? raw.clutch ?? ctx.live?.clutch ?? 0) * (cs.clutch <= 1 ? 100 : 1)),
@@ -144,12 +180,24 @@ export function useIRacingSession() {
     // Connection status
     isConnected: ctx.live?.onTrack || ctx.live?.inPits || ctx.lap?.currentLap !== null,
 
+    // Lap info
+    lastLapComplete: lastLapComplete || ctx.lap?.lastCompletedLap || null,
+    lastLapTime: ctx.lap?.lastLapTime || ctx.lap?.lastCompletedLap?.lapTime || null,
+    bestLapTime: ctx.lap?.bestLapTime || ctx.lap?.bestLap?.lapTime || null,
+
     // Last analysis event
     lastAnalysis,
+
+    // Latest per-corner metrics payload from SessionEngine (per completed lap)
+    lastCorners,
+
+    // Accumulated corner performances for session summary (bridges backend -> useSessionSummary)
+    cornerPerformances,
 
     // Helper methods
     setCoachingMode,
     refreshContext,
+    resetSession,
   };
 }
 

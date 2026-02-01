@@ -5,8 +5,9 @@ import 'uplot/dist/uPlot.min.css';
 
 /**
  * GMeter – iRacing implementation using unified gForce data.
+ * Sacred Stream Compliant: Uses flat frame.{offset} access
  */
-export default function GMeter({ data }) {
+export default function GMeter({ frame }) {
   const chartRef = useRef(null);
   const plotRef = useRef(null);
 
@@ -34,20 +35,22 @@ export default function GMeter({ data }) {
   }, []);
 
   useEffect(() => {
-    if (!data || !plotRef.current) return;
-    const { timestamp, gForce } = data;
+    // Sacred Stream: Flat access - latAccel/longAccel when available
+    if (!frame || !plotRef.current) return;
+    const latG = frame.latAccel || 0;
+    const longG = frame.longAccel || 0;
     const prev = plotRef.current.data;
-    
+
     // Limits history
     const historyLimit = 100;
     const shift = prev[0].length > historyLimit;
-    
-    const newX = shift ? [...prev[0].slice(1), gForce?.lat || 0] : [...prev[0], gForce?.lat || 0];
-    const newLat = shift ? [...prev[1].slice(1), gForce?.lat || 0] : [...prev[1], gForce?.lat || 0];
-    const newLong = shift ? [...prev[2].slice(1), gForce?.long || 0] : [...prev[2], gForce?.long || 0];
-    
+
+    const newX = shift ? [...prev[0].slice(1), latG] : [...prev[0], latG];
+    const newLat = shift ? [...prev[1].slice(1), latG] : [...prev[1], latG];
+    const newLong = shift ? [...prev[2].slice(1), longG] : [...prev[2], longG];
+
     plotRef.current.setData([newX, newLat, newLong]);
-  }, [data]);
+  }, [frame]);
 
   return (
     <WidgetBase title="G‑Meter">

@@ -5,7 +5,7 @@ const { exec, spawn } = require('child_process');
 class OnboardingService {
   constructor() {
     this.installationPath = null;
-    this.apiBase = 'http://localhost:1234/v1';
+    this.apiBase = 'http://localhost:1234';
   }
 
   /**
@@ -288,10 +288,18 @@ class OnboardingService {
    */
   async getApiStatus() {
     try {
-      const response = await fetch(`${this.apiBase}/models`, { method: 'GET', signal: AbortSignal.timeout(2000) });
+      // Try Native API first for most accurate model list
+      let response = await fetch(`${this.apiBase}/api/v1/models`, { method: 'GET', signal: AbortSignal.timeout(2000) });
       if (response.ok) {
         const data = await response.json();
-        return { online: true, models: data.data || [] };
+        return { online: true, models: data.data || [], apiVersion: 'native' };
+      }
+      
+      // Fallback to OpenAI-compatible endpoint
+      response = await fetch(`${this.apiBase}/v1/models`, { method: 'GET', signal: AbortSignal.timeout(2000) });
+      if (response.ok) {
+        const data = await response.json();
+        return { online: true, models: data.data || [], apiVersion: 'openai-compat' };
       }
       return { online: false, error: `HTTP ${response.status}` };
     } catch (e) {

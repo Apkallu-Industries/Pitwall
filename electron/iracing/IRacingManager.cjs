@@ -47,7 +47,7 @@ class IRacingManager {
       this.legacyConfigPath = path.join(app.getPath('userData'), 'iracing_config.json');
       this.loadConfig();
     }
-    
+
     // Auth state cleanup
     setInterval(() => {
       const now = Date.now();
@@ -68,11 +68,11 @@ class IRacingManager {
       this.config.clientId = options.clientId;
       changed = true;
     }
-    
+
     if (changed) {
       this.saveConfig();
     }
-    
+
     console.log(`[IRacingManager] Configured: OAuth=${!!this.config.clientId}`);
   }
 
@@ -111,19 +111,19 @@ class IRacingManager {
    */
   startCallbackServer() {
     if (this.authServer) return;
-    
+
     const app = express();
-    
+
     // OAuth callback
     app.get('/auth/iracing/callback', async (req, res) => {
       await this.handleOAuthCallback(req, res);
     });
-    
+
     // Legacy auth callback
     app.get('/auth/iracing/legacy/callback', async (req, res) => {
       await this.handleLegacyCallback(req, res);
     });
-    
+
     // Success page
     app.get('/auth/iracing/success', (req, res) => {
       res.send(`
@@ -138,7 +138,7 @@ class IRacingManager {
         </html>
       `);
     });
-    
+
     this.authServer = app.listen(CALLBACK_PORT, () => {
       console.log(`[IRacingManager] Callback server on port ${CALLBACK_PORT}`);
     }).on('error', (err) => {
@@ -163,7 +163,7 @@ class IRacingManager {
   async loginLegacy(email, password) {
     try {
       const hashedPassword = this.hashPassword(email, password);
-      
+
       const response = await fetch(IRACING_AUTH_URL, {
         method: 'POST',
         headers: {
@@ -174,20 +174,20 @@ class IRacingManager {
           password: hashedPassword
         })
       });
-      
+
       if (!response.ok) {
         const text = await response.text();
         return { success: false, error: `Auth failed: ${response.status} - ${text}` };
       }
-      
+
       // Get session cookie
       const cookies = response.headers.get('set-cookie');
       if (cookies) {
         this.sessionCookie = cookies;
       }
-      
+
       const data = await response.json();
-      
+
       if (data.authcode) {
         // Fetch member info
         const profile = await this.fetchMemberInfo();
@@ -196,9 +196,9 @@ class IRacingManager {
           return { success: true, user: this.currentUser };
         }
       }
-      
+
       return { success: false, error: 'Authentication failed' };
-      
+
     } catch (err) {
       console.error('[IRacingManager] Legacy login error:', err);
       return { success: false, error: err.message };
@@ -212,18 +212,18 @@ class IRacingManager {
     try {
       this.sessionCookie = cookieString;
       console.log('[IRacingManager] Using captured cookies for profile fetch');
-      
+
       // Fetch member info using the session cookies
       const profile = await this.fetchMemberInfo();
-      
+
       if (profile.success) {
         this.currentUser = profile.data;
         console.log('[IRacingManager] Login successful:', this.currentUser.displayName);
         return { success: true, user: this.currentUser };
       }
-      
+
       return { success: false, error: profile.error || 'Failed to fetch profile' };
-      
+
     } catch (err) {
       console.error('[IRacingManager] Cookie login error:', err);
       return { success: false, error: err.message };
@@ -238,13 +238,13 @@ class IRacingManager {
     const codeVerifier = crypto.randomBytes(32).toString('base64url');
     const codeChallenge = crypto.createHash('sha256')
       .update(codeVerifier).digest('base64url');
-    
+
     const state = crypto.randomBytes(16).toString('hex');
-    this.authStates.set(state, { 
-      createdAt: Date.now(), 
-      codeVerifier 
+    this.authStates.set(state, {
+      createdAt: Date.now(),
+      codeVerifier
     });
-    
+
     const params = new URLSearchParams({
       client_id: this.config.clientId || 'YOUR_CLIENT_ID', // Placeholder if not set
       redirect_uri: this.config.redirectUri,
@@ -254,19 +254,19 @@ class IRacingManager {
       code_challenge: codeChallenge,
       code_challenge_method: 'S256'
     });
-    
+
     const clientId = this.config.clientId || '';
     if (!clientId || clientId === 'YOUR_CLIENT_ID') {
-      return { 
-        success: false, 
+      return {
+        success: false,
         error: 'CLIENT_ID_NOT_CONFIGURED',
-        message: 'No OAuth client ID configured. Please register your app at oauth.iracing.com or use the fallback login.' 
+        message: 'No OAuth client ID configured. Please register your app at oauth.iracing.com or use the fallback login.'
       };
     }
 
-    return { 
-      success: true, 
-      authUrl: `${OAUTH_AUTHORIZE_URL}?${params.toString()}` 
+    return {
+      success: true,
+      authUrl: `${OAUTH_AUTHORIZE_URL}?${params.toString()}`
     };
   }
 
@@ -275,13 +275,13 @@ class IRacingManager {
    */
   async handleOAuthCallback(req, res) {
     const { code, state } = req.query;
-    
+
     const authState = this.authStates.get(state);
     if (!authState) {
       return res.status(400).send('Invalid state');
     }
     this.authStates.delete(state);
-    
+
     try {
       // Exchange code for tokens
       const tokenResponse = await fetch(OAUTH_TOKEN_URL, {
@@ -295,15 +295,15 @@ class IRacingManager {
           code_verifier: authState.codeVerifier
         })
       });
-      
+
       if (!tokenResponse.ok) {
         return res.status(400).send('Token exchange failed');
       }
-      
+
       const tokens = await tokenResponse.json();
       this.accessToken = tokens.access_token;
       this.refreshToken = tokens.refresh_token;
-      
+
       // Fetch member info
       const profile = await this.fetchMemberInfoOAuth();
       if (profile.success) {
@@ -312,7 +312,7 @@ class IRacingManager {
       } else {
         res.status(500).send('Failed to fetch profile');
       }
-      
+
     } catch (err) {
       console.error('[IRacingManager] OAuth callback error:', err);
       res.status(500).send('OAuth error');
@@ -331,60 +331,77 @@ class IRacingManager {
   }
 
   /**
+   * Universal Data API Fetcher
+   * Handles authentication (OAuth or Cookie) and Link redirection
+   */
+  async fetchData(endpoint, params = {}) {
+    try {
+      const url = new URL(`${IRACING_DATA_URL}/${endpoint}`);
+      Object.keys(params).forEach(key => url.searchParams.append(key, params[key]));
+
+      const headers = {};
+      if (this.accessToken) {
+        headers['Authorization'] = `Bearer ${this.accessToken}`;
+      } else if (this.sessionCookie) {
+        headers['Cookie'] = this.sessionCookie;
+      } else {
+        return { success: false, error: 'NOT_AUTHENTICATED' };
+      }
+
+      let response = await fetch(url.toString(), { headers });
+
+      if (!response.ok) {
+        return { success: false, error: `API Error: ${response.status}` };
+      }
+
+      let data = await response.json();
+
+      // Handle "Link" redirection (S3 signed URL)
+      if (data.link) {
+        const linkResponse = await fetch(data.link); // No auth needed for signed links usually, but headers won't hurt
+        if (!linkResponse.ok) return { success: false, error: 'Failed to follow data link' };
+        data = await linkResponse.json();
+      }
+
+      return { success: true, data };
+    } catch (err) {
+      console.error(`[IRacingManager] Error fetching ${endpoint}:`, err.message);
+      return { success: false, error: err.message };
+    }
+  }
+
+  /**
    * Fetch member info using session cookie (legacy)
    */
   async fetchMemberInfo() {
-    try {
-      const response = await fetch(`${IRACING_DATA_URL}/member/info`, {
-        headers: {
-          'Cookie': this.sessionCookie || ''
-        }
-      });
-      
-      if (!response.ok) {
-        return { success: false, error: `Fetch failed: ${response.status}` };
-      }
-      
-      const data = await response.json();
-      
-      // Handle potential link redirect
-      if (data.link) {
-        const linkResponse = await fetch(data.link, {
-          headers: { 'Cookie': this.sessionCookie || '' }
-        });
-        const linkData = await linkResponse.json();
-        return { success: true, data: this.normalizeProfile(linkData) };
-      }
-      
-      return { success: true, data: this.normalizeProfile(data) };
-      
-    } catch (err) {
-      console.error('[IRacingManager] Fetch member info error:', err);
-      return { success: false, error: err.message };
+    const result = await this.fetchData('member/info');
+    if (result.success) {
+      result.data = this.normalizeProfile(result.data);
     }
+    return result;
   }
 
   /**
    * Fetch member info using OAuth token
    */
   async fetchMemberInfoOAuth() {
-    try {
-      const response = await fetch(`${IRACING_DATA_URL}/member/info`, {
-        headers: {
-          'Authorization': `Bearer ${this.accessToken}`
-        }
-      });
-      
-      if (!response.ok) {
-        return { success: false, error: `Fetch failed: ${response.status}` };
-      }
-      
-      const data = await response.json();
-      return { success: true, data: this.normalizeProfile(data) };
-      
-    } catch (err) {
-      return { success: false, error: err.message };
-    }
+    return this.fetchMemberInfo();
+  }
+
+  /**
+   * Fetch career stats for the logged-in member
+   */
+  async fetchCareerStats() {
+    if (!this.currentUser) return { success: false, error: 'NOT_LOGGED_IN' };
+    return await this.fetchData('stats/member_career', { cust_id: this.currentUser.custId });
+  }
+
+  /**
+   * Fetch member summary (recent activity, etc.)
+   */
+  async fetchMemberSummary() {
+    if (!this.currentUser) return { success: false, error: 'NOT_LOGGED_IN' };
+    return await this.fetchData('stats/member_summary', { cust_id: this.currentUser.custId });
   }
 
   /**
@@ -399,7 +416,7 @@ class IRacingManager {
       licenseClass: this.getLicenseClass(lic.license_level),
       licenseLevel: lic.license_level
     }));
-    
+
     return {
       custId: raw.cust_id,
       displayName: raw.display_name,
@@ -407,8 +424,8 @@ class IRacingManager {
       lastLogin: raw.last_login,
       licenses: licenses,
       // Primary iRating (Road category preferred)
-      primaryIRating: licenses.find(l => l.categoryId === 2)?.iRating || 
-                      licenses[0]?.iRating || 0
+      primaryIRating: licenses.find(l => l.categoryId === 2)?.iRating ||
+        licenses[0]?.iRating || 0
     };
   }
 
@@ -441,10 +458,10 @@ class IRacingManager {
    */
   getDriverContext() {
     if (!this.currentUser) return null;
-    
+
     const primaryIRating = this.currentUser.primaryIRating || 0;
     const coachingMode = this.determineCoachingMode(primaryIRating);
-    
+
     return {
       profile: this.currentUser,
       coachingMode,
@@ -486,9 +503,9 @@ class IRacingManager {
     if (!BrowserWindow) {
       return { success: false, error: 'Electron not available' };
     }
-    
+
     console.log('[IRacingManager] Starting browser login flow...');
-    
+
     return new Promise((resolve) => {
       const loginWindow = new BrowserWindow({
         width: 1000,
@@ -503,7 +520,7 @@ class IRacingManager {
           sandbox: true
         }
       });
-      
+
       const session = loginWindow.webContents.session;
       let foundCookie = false;
       let interval = null;
@@ -513,56 +530,56 @@ class IRacingManager {
         try {
           // Get ALL cookies to avoid domain filtering issues
           const cookies = await session.cookies.get({});
-          
+
           // Look for the auth cookie
           const authCookie = cookies.find(c => c.name === 'irsso_members');
           const tokenCookie = cookies.find(c => c.name === 'authtoken_members');
-          
+
           if (authCookie || tokenCookie) {
-             foundCookie = true;
-             console.log('[IRacingManager] Auth cookie found via browser!');
-             
-             // Construct cookie string for API calls (include everything to be safe)
-             const cookieStr = cookies.map(c => `${c.name}=${c.value}`).join('; ');
-             
-             // Verify with a profile fetch
-             const result = await this.loginWithCookies(cookieStr);
-             
-             if (result.success) {
-               console.log('[IRacingManager] Browser login verified successfully');
-               loginWindow.destroy(); // Force close
-               resolve(result);
-             } else {
-               console.warn('[IRacingManager] Cookie found but validation failed:', result.error);
-               foundCookie = false; // Retry
-             }
+            foundCookie = true;
+            console.log('[IRacingManager] Auth cookie found via browser!');
+
+            // Construct cookie string for API calls (include everything to be safe)
+            const cookieStr = cookies.map(c => `${c.name}=${c.value}`).join('; ');
+
+            // Verify with a profile fetch
+            const result = await this.loginWithCookies(cookieStr);
+
+            if (result.success) {
+              console.log('[IRacingManager] Browser login verified successfully');
+              loginWindow.destroy(); // Force close
+              resolve(result);
+            } else {
+              console.warn('[IRacingManager] Cookie found but validation failed:', result.error);
+              foundCookie = false; // Retry
+            }
           }
         } catch (err) {
-           console.error('[IRacingManager] Cookie check failed:', err);
+          console.error('[IRacingManager] Cookie check failed:', err);
         }
       };
 
       // Poll cookies every second
       interval = setInterval(checkCookies, 1000);
-      
+
       loginWindow.on('closed', async () => {
         if (interval) clearInterval(interval);
-        
+
         if (!foundCookie) {
-           console.log('[IRacingManager] Window closed without prior detection. Attempting last-ditch verification...');
-           try {
-             const cookies = await session.cookies.get({});
-             const cookieStr = cookies.map(c => `${c.name}=${c.value}`).join('; ');
-             const result = await this.loginWithCookies(cookieStr);
-             if (result.success) {
-               console.log('[IRacingManager] Closed-window verification SUCCESS!');
-               resolve(result);
-               return;
-             }
-           } catch (e) {
-             console.error('Last ditch check failed', e);
-           }
-           resolve({ success: false, error: 'Login window closed without verification' });
+          console.log('[IRacingManager] Window closed without prior detection. Attempting last-ditch verification...');
+          try {
+            const cookies = await session.cookies.get({});
+            const cookieStr = cookies.map(c => `${c.name}=${c.value}`).join('; ');
+            const result = await this.loginWithCookies(cookieStr);
+            if (result.success) {
+              console.log('[IRacingManager] Closed-window verification SUCCESS!');
+              resolve(result);
+              return;
+            }
+          } catch (e) {
+            console.error('Last ditch check failed', e);
+          }
+          resolve({ success: false, error: 'Login window closed without verification' });
         }
       });
 

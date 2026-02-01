@@ -1,13 +1,15 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom';
 import { Badge } from "./ui/badge";
-import { Shield, Wifi, Zap, Hexagon, Globe } from 'lucide-react';
+import { Shield, Wifi, Zap, Hexagon, Globe, Home } from 'lucide-react';
 import { SovereignBackendStatus } from './SovereignBackendStatus';
-import ddreLogo from '../assets/game-icons/DDRE.ico';
+import ddreLogo from '../../../assets/game-icons/DDRE.ico';
 
 /**
  * SovereignHeader - The "Mythic" Universal Header (Legend Engine Version)
  */
 export function SovereignHeader({ gameId, simName, session, state }) {
+  const navigate = useNavigate();
   const [showConnectedBanner, setShowConnectedBanner] = useState(false);
 
   useEffect(() => {
@@ -101,6 +103,11 @@ export function SovereignHeader({ gameId, simName, session, state }) {
               </span>
             </div>
           </div>
+
+          <button onClick={() => navigate('/')} className="relative group p-3 bg-white/5 border border-white/10 rounded-xl hover:border-game-color overflow-hidden transition-all" title="Return to Launcher">
+            <div className="absolute inset-0 bg-game-color/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+            <Home className="w-4 h-4 text-white/40 group-hover:text-game-color relative transition-colors" />
+          </button>
 
           <button className="relative group p-3 bg-white/5 border border-white/10 rounded-xl hover:border-game-color overflow-hidden transition-all">
             <div className="absolute inset-0 bg-game-color/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>

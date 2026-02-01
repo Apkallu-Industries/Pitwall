@@ -1,0 +1,16 @@
+entry-info {
+    display: flex;
+    flex-direction: column;
+    margin-left: 1.3em;
+    text-transform: uppercase;
+}
+
+entry-info .entry-info-big {
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+entry-info .entry-info-small {
+    font-size: 0.85em;
+    font-style: italic;
+}

@@ -8,7 +8,6 @@
 const { connectMongo } = require('../../shared/utils/mongo.cjs');
 const mongoose = require('mongoose');
 
-const iracingAdapter = require('../../iRacing/adapter/iracing-adapter-native.cjs');
 const setupAnalyzer = require('../../shared/services/setup-analyzer.cjs');
 
 class SessionCardService {

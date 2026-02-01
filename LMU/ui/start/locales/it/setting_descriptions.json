@@ -1,0 +1,2355 @@
+﻿{
+  "PLACEHOLDER": {
+    "name": "PLACEHOLDER name",
+    "description": "Placeholder description"
+  },
+  "EMPTY_ELEMENT": " ",
+  "VIDEOOPT_VIDdriver": {
+    "name": "Monitor",
+    "description": "Scegli il monitor su cui giocare."
+  },
+  "VIDEOOPT_VIDwindowMode": {
+    "name": "Modalità finestra",
+    "description": "Modalità di visualizzazione per Le Mans Ultimate.",
+    "options": [
+      {
+        "name": "Finestra",
+        "description": "Visualizzazione in modalità finestra."
+      },
+      {
+        "name": "Senza bordi",
+        "description": "Visualizzazione in modalità finestra senza bordi."
+      },
+      {
+        "name": "Schermo intero",
+        "description": "Visualizzazione in modalità schermo intero."
+      }
+    ]
+  },
+  "VIDEOOPT_VIDEOMODE": {
+    "name": "Risoluzione",
+    "description": "Seleziona una risoluzione con cui visualizzare LMU."
+  },
+  "VIDEOOPT_VIDrefresh": {
+    "name": "Frequenza di aggiornamento",
+    "description": "Modifica la frequenza di aggiornamento."
+  },
+  "VIDEOOPT_VIDvsync": {
+    "name": "Sincronizzazione verticale",
+    "description": "Usa la sincronizzazione verticale (V-Sync) per limitare la frequenza di aggiornamento a un certo numero di FPS e contenere lo screen tearing.",
+    "options": [
+      {
+        "name": "No",
+        "description": "Niente V-Sync."
+      },
+      {
+        "name": "Software",
+        "description": "V-Sync calcolata in base al software."
+      },
+      {
+        "name": "Video",
+        "description": "V-Sync gestita da DirectX."
+      }
+    ]
+  },
+  "VIDEOOPT_postprocess_level": {
+    "name": "Effetti di post processing",
+    "description": "Modifica gli effetti di post-processing per bilanciare realismo e prestazioni.",
+    "options": [
+      {
+        "name": "Nessuno",
+        "description": "Post-processing minimo per una gamma di colori ottimale."
+      },
+      {
+        "name": "Basso",
+        "description": "Migliorie di base: mappatura dei toni, esposizione, correzione del colore."
+      },
+      {
+        "name": "Medio",
+        "description": "Aggiunge fasci di luce ed effetti di profondità di campo."
+      },
+      {
+        "name": "Alto",
+        "description": "Maggior livello di dettaglio sugli effetti medi."
+      },
+      {
+        "name": "Ultra",
+        "description": "Post-processing massimo per un risultato ultra-realistico. Richiede un PC di fascia alta."
+      }
+    ]
+  },
+  "GRAPHOPT_motionblur": {
+    "name": "Sfocatura di movimento",
+    "description": "Regola la sfocatura di movimento per alcune o tutte le visuali."
+  },
+  "VIDEOOPT_VIDfsaa": {
+    "name": "FSAA",
+    "description": "Imposta il livello di anti-aliasing a schermo intero, bilanciando la levigatura delle immagini e il carico sul PC.",
+    "options": [
+      {
+        "name": "No",
+        "description": "Nessun anti-aliasing applicato."
+      },
+      {
+        "name": "MSAA 2x/MSAA 4x/MSAA 8x",
+        "description": "Anti-aliasing multicampione: ogni livello raddoppia il campionamento dei pixel."
+      }
+    ]
+  },
+  "VIDEOOPT_POSTFXAA": {
+    "name": "FXAA",
+    "description": "Una modalità anti-aliasing meno precisa e meno esigente."
+  },
+  "VIDEOOPT_VR_setting": {
+    "name": "Mostra output (VR)",
+    "description": "Mostra l'output della realtà virtuale sui tuoi monitor esterni."
+  },
+  "GRAPHOPT_VR_hud_scale": {
+    "name": "Dimensioni HUD (VR)",
+    "description": "Regola il ridimensionamento dell'HUD in realtà virtuale."
+  },
+  "GRAPHOPT_VR_hud_depth": {
+    "name": "Profondità HUD (VR)",
+    "description": "Regola la profondità e la quantità di curvatura dell'HUD in realtà virtuale."
+  },
+  "GRAPHOPT_VR_menu_scale": {
+    "name": "Dimensioni menu (VR)",
+    "description": "Regola il ridimensionamento dei menu in realtà virtuale."
+  },
+  "GRAPHOPT_VR_menu_depth": {
+    "name": "Profondità menu (VR)",
+    "description": "Regola la profondità e la quantità di curvatura dei menu in realtà virtuale."
+  },
+  "GRAPHOPT_VR_IPD_scale": {
+    "name": "Dimensioni mondo (VR)",
+    "description": "Regola il ridimensionamento del mondo che ti circonda. Equiparabile alle opzioni del FOV per il monitor."
+  },
+  "GRAPHIC_PRESET": {
+    "name": "Grafica predefinita",
+    "description": "Modifica rapidamente il livello di fedeltà grafica."
+  },
+  "GRAPHOPT_track": {
+    "name": "Dettagli circuito",
+    "description": "Modifica il livello di dettaglio sul circuito."
+  },
+  "GRAPHOPT_opponent_detail": {
+    "name": "Dettagli avversario",
+    "description": "Imposta il livello di dettaglio per le auto degli avversari."
+  },
+  "GRAPHOPT_texture": {
+    "name": "Dettagli texture",
+    "description": "Regola il livello di rendering delle texture."
+  },
+  "GRAPHOPT_TextureFilter": {
+    "name": "Filtro texture",
+    "description": "Regola il livello di filtro delle texture."
+  },
+  "GRAPHOPT_specialfx": {
+    "name": "Effetti speciali",
+    "description": "Imposta la quantità di effetti speciali come fumo, spray ecc."
+  },
+  "GRAPHOPT_shadows": {
+    "name": "Ombre",
+    "description": "Imposta la qualità di rendering delle ombre."
+  },
+  "GRAPHOPT_shadow_blur": {
+    "name": "Sfocatura ombre",
+    "description": "Regola la levigatura delle ombre."
+  },
+  "GRAPHOPT_soft_particles": {
+    "name": "Particelle morbide",
+    "description": "Determina le interazioni con gli elementi morbidi."
+  },
+  "GRAPHOPT_rain_drops": {
+    "name": "Gocce di pioggia",
+    "description": "Imposta il realismo e il livello di rendering della pioggia."
+  },
+  "GRAPHOPT_road_reflections": {
+    "name": "Riflessi strada",
+    "description": "Regola il livello di dettaglio dei riflessi sulle superfici bagnate."
+  },
+  "GRAPHOPT_env_reflections": {
+    "name": "Riflessi ambiente",
+    "description": "Regola il livello di dettaglio dei riflessi sulle superfici."
+  },
+  "GRAPHOPT_stabilize_horizon": {
+    "name": "Stabilizza orizzonte",
+    "description": "Stabilizzare l'orizzonte può contribuire ad attenuare il senso di nausea, specialmente in realtà virtuale."
+  },
+  "DISPLAYOPT_showroom": {
+    "name": "Salone",
+    "description": "Attiva/Disattiva gli stili del salone per la personalizzazione dell'auto."
+  },
+  "GRAPHOPT_live_tv_displays": {
+    "name": "Riprese TV in diretta",
+    "description": "Attiva/Disattiva le riprese TV in diretta sul circuito."
+  },
+  "": {
+    "name": "Centro messaggi",
+    "description": "Attiva/Disattiva il centro messaggi sullo schermo."
+  },
+  "GAMEOPT_kph": {
+    "name": "Unità di misura velocità",
+    "description": "Modifica l'unità di misura della velocità in km/h o mph."
+  },
+  "GAMEOPT_kw": {
+    "name": "Unità di misura batteria",
+    "description": "Modifica la visualizzazione della batteria dell'auto in % o kW/kWh."
+  },
+  "GAMEOPT_units": {
+    "name": "Unità di misura sistema",
+    "description": "Scegli tra un sistema di unità di misura metrico o imperiale."
+  },
+  "GRAPHOPT_driver_overlay_hud": {
+    "name": "Tipo di HUD",
+    "description": "Scegli il tipo di HUD e visualizzalo o nascondilo."
+  },
+  "": {
+    "name": "Selezione HUD",
+    "description": "Seleziona diversi tipi di visualizzazione dell'HUD."
+  },
+  "GRAPHOPT_starting_view": {
+    "name": "Visuale predefinita",
+    "description": "Imposta la visuale di guida predefinita."
+  },
+  "GRAPHOPT_rearview": {
+    "name": "Specchietti",
+    "description": "Attiva/Disattiva gli specchietti dell'auto per regolare le prestazioni."
+  },
+  "GRAPHOPT_steering_wheel": {
+    "name": "Visualizza volante",
+    "description": "Attiva/Disattiva la visualizzazione del volante sullo schermo."
+  },
+  "GRAPHOPT_vfov": {
+    "name": "Campo visivo verticale (FOV)",
+    "description": "Imposta il campo visivo verticale."
+  },
+  "MULTI_download_custom_skins": {
+    "name": "Scarica skin personalizzate",
+    "description": "Attiva il download delle skin giocatore in modalità multigiocatore."
+  },
+  "GAMEOPT_wait_for_plugins": {
+    "name": "Attendi il caricamento di tutti i plug-in",
+    "description": "Ritarda l'inizio della gara in modalità giocatore singolo fino al caricamento dei plug-in."
+  },
+  "GAMEOPT_transparent_trainer_lap": {
+    "name": "Trainer trasparente",
+    "description": "Attiva/Disattiva l'immagine fantasma del tuo giro migliore nelle prove."
+  },
+  "GAMEOPT_transparent_trainer_lead_time": {
+    "name": "Tempo da battere",
+    "description": "Imposta il tempo da battere per l'auto d'allenamento nelle gare autonome."
+  },
+  "": {
+    "name": "Posizione informazioni bassa velocità",
+    "description": "Regola la posizione del riquadro con le informazioni sui box e sul circuito."
+  },
+  "": {
+    "name": "Posizione verticale limiti tracciato",
+    "description": "Modifica la posizione verticale del pannello informativo sui limiti del circuito."
+  },
+  "": {
+    "name": "Posizione orizzontale limiti tracciato",
+    "description": "Modifica la posizione orizzontale del pannello informativo sui limiti del circuito."
+  },
+  "DRIVEAIDS_vis_fast_line": {
+    "name": "Traiettoria di gara",
+    "description": "Mostra la traiettoria di gara ottimale sul circuito fornendo assistenza alla guida."
+  },
+  "DRIVEAIDS_auto_clutch": {
+    "name": "Frizione automatica",
+    "description": "Preme automaticamente la frizione durante i cambi di marcia."
+  },
+  "GAMEOPT_damagemultiplier": {
+    "name": "Moltiplicatore danni",
+    "description": "Regola la quantità di danni subiti dalla tua auto."
+  },
+  "GAMEOPT_ai_driverstrength": {
+    "name": "Forza IA",
+    "description": "Imposta la velocità degli avversari controllati dall'IA in base alle tue prestazioni."
+  },
+  "GAMEOPT_ai_aggression": {
+    "name": "Aggressività IA",
+    "description": "Determina lo stile di guida e il comportamento durante i sorpassi dell'IA."
+  },
+  "GAMEOPT_ai_limiter": {
+    "name": "Limitatore IA",
+    "description": "Controlla le prestazioni in pista dell'IA per una gara più combattuta."
+  },
+  "DRIVEAIDS_opposite_lock": {
+    "name": "Controsterzo",
+    "description": "Impedisce il testacoda dell'auto durante manovre ad alto rischio."
+  },
+  "DRIVEAIDS_brake_help": {
+    "name": "Frenata assistita",
+    "description": "Aiuta a mantenere la traiettoria di gara ideale attraverso i freni."
+  },
+  "DRIVEAIDS_stability_control": {
+    "name": "Controllo stabilità",
+    "description": "Contribuisce a evitare lo slittamento e la perdita di controllo dell'auto."
+  },
+  "DRIVEAIDS_spin_recovery": {
+    "name": "Recupero da testacoda",
+    "description": "Corregge automaticamente la direzione dell'auto dopo un testacoda."
+  },
+  "DRIVEAIDS_invulnerable": {
+    "name": "Invulnerabilità",
+    "description": "Ignora i danni causati dalle collisioni, ma non l'usura."
+  },
+  "DRIVEAIDS_shift_mode": {
+    "name": "Cambio automatico",
+    "description": "Cambia automaticamente la marcia in diverse modalità."
+  },
+  "DRIVEAIDS_throttle_control": {
+    "name": "TC",
+    "description": "Limita l'accelerazione per evitare la perdita di trazione."
+  },
+  "DRIVEAIDS_antilock_brakes": {
+    "name": "Freni antibloccaggio",
+    "description": "Impedisce il blocco delle ruote durante la frenata."
+  },
+  "DRIVEAIDS_autopit": {
+    "name": "Corsia dei box automatica",
+    "description": "Controlla automaticamente l'auto nella corsia dei box."
+  },
+  "DRIVEAIDS_auto_blip": {
+    "name": "Punta-tacco automatico",
+    "description": "Ottimizza i giri del motore dopo aver ridotto la marcia."
+  },
+  "DRIVEAIDS_auto_lift": {
+    "name": "Sollevamento automatico",
+    "description": "Solleva automaticamente l'acceleratore in modalità frizione automatica manuale."
+  },
+  "DRIVEAIDS_hold_brakes": {
+    "name": "Mantieni freni",
+    "description": "Tiene automaticamente premuti i freni fino alla pressione di un pedale."
+  },
+  "DRIVEAIDS_hold_clutch": {
+    "name": "Mantieni frizione",
+    "description": "Tiene automaticamente premuta la frizione fino alla pressione di un pedale."
+  },
+  "DRIVEAIDS_repeat_shifts": {
+    "name": "Marce ripetute",
+    "description": "Aggiunge un ritardo per evitare cambi doppi accidentali della marcia."
+  },
+  "DRIVEAIDS_auto_wipers": {
+    "name": "Tergicristalli automatici",
+    "description": "Attiva automaticamente i tergicristalli quando piove."
+  },
+  "DRIVEAIDS_auto_headlights": {
+    "name": "Fari automatici",
+    "description": "Accende automaticamente i fari quando è buio."
+  },
+  "CONTROL_auto_reverse": {
+    "name": "Retromarcia automatica",
+    "description": "Passa automaticamente alla retromarcia quando le opzioni Mantieni freni e Cambio automatico sono attive."
+  },
+  "CONTROL_track_ir": {
+    "name": "TrackIR",
+    "description": "Abilita il supporto a TrackIR per la gestione del movimento della visuale."
+  },
+  "REPLAYOPT_record_replays": {
+    "name": "Registra replay",
+    "description": "Se attivata, registra i dati del replay."
+  },
+  "REPLAYOPT_replay_fidelity": {
+    "name": "Fedeltà replay",
+    "description": "Regola il livello di dettaglio dei replay. Influisce sulla dimensione dei file."
+  },
+  "REPLAYOPT_record_hotlaps": {
+    "name": "Registra giri lanciati",
+    "description": "Registra i giri più veloci. Se i replay sono attivi, registrerà tutti i giri."
+  },
+  "REPLAYOPT_instant_replay": {
+    "name": "Replay istantaneo",
+    "description": "Imposta la durata del replay istantaneo."
+  },
+  "MP_NETWORK_upstream": {
+    "name": "Upstream",
+    "description": "Limita la larghezza di banda della rete durante il caricamento dei dati di gioco."
+  },
+  "MP_NETWORK_downstream": {
+    "name": "Downstream",
+    "description": "Limita la larghezza di banda della rete durante lo scaricamento dei dati di gioco."
+  },
+  "MP_NETWORK_connection_type": {
+    "name": "Tipo di connessione",
+    "description": "Gestisce la larghezza di banda della rete per migliorare l'efficienza del gioco."
+  },
+  "SOUNDOPT_master_vol": {
+    "name": "Volume generale",
+    "description": "Regola il livello sonoro generale del gioco."
+  },
+  "SOUNDOPT_onboard_vol": {
+    "name": "Volume a bordo",
+    "description": "Controlla il livello sonoro della visuale sull'abitacolo."
+  },
+  "SOUNDOPT_spotter_vol": {
+    "name": "Volume spotter",
+    "description": "Regola il volume della voce dello spotter durante il gioco."
+  },
+  "UI music volume": {
+    "name": "Volume musica interfaccia",
+    "description": "Imposta il livello sonoro della musica nei menu."
+  },
+  "UI button click volume": {
+    "name": "Volume clic pulsanti interfaccia",
+    "description": "Regola il livello sonoro alla pressione dei pulsanti nell'interfaccia."
+  },
+  "UI button hover volume": {
+    "name": "Volume puntamento pulsanti interfaccia",
+    "description": "Imposta il livello sonoro al puntamento dei pulsanti nell'interfaccia."
+  },
+  "SOUNDOPT_soundfx_vol": {
+    "name": "Volume effetti sonori",
+    "description": "Regola il volume degli effetti sonori ambientali durante il gioco."
+  },
+  "SOUNDOPT_engine_vol": {
+    "name": "Volume motore",
+    "description": "Regola il livello sonoro del motore dell'auto."
+  },
+  "SOUNDOPT_tire_vol_ratio": {
+    "name": "Volume gomme",
+    "description": "Controlla il volume del rumore delle gomme."
+  },
+  "SOUNDOPT_external_vol_ratio": {
+    "name": "Coefficiente volume esterno",
+    "description": "Bilancia i livelli sonori all'esterno e a bordo dell'auto."
+  },
+  "GAMEOPT_enable_plugins": {
+    "name": "Abilita i plugin",
+    "description": "Abilita o disabilita i plugin esterni. Nota: la modifica di questa impostazione richiede il riavvio del gioco per avere effetto."
+  },
+  "GAMEOPT_spotter_detail": {
+    "name": "Dettagli spotter",
+    "description": "Regola il livello di informazioni fornite dallo spotter."
+  },
+  "GAMEOPT_spotter_laptimes": {
+    "name": "Tempi sul giro spotter",
+    "description": "Controlla la frequenza degli aggiornamenti forniti dallo spotter in relazione ai tempi sul giro."
+  },
+  "GAMEOPT_telemetry": {
+	"name": "Registra automaticamente la telemetria",
+    "description": "Abilita la registrazione automatica della telemetria ogni volta che guidi. Le registrazioni possono essere avviate manualmente quando questa opzione è disattivata o interrotte tramite il tasto dedicato alla registrazione della telemetria."
+  },
+  "SOUNDOPT_Channels": {
+    "name": "Configurazione altoparlanti",
+    "description": "Seleziona la configurazione audio ottimale per altoparlanti e cuffie."
+  },
+  "Calibrate": {
+    "name": "Comandi calibrati",
+    "description": "Ottimizza la sensibilità del controller."
+  },
+  "steering": {
+    "name": "Sensibilità volante",
+    "description": "Regola la reattività del volante."
+  },
+  "": {
+    "name": "Zona morta sterzata",
+    "description": "Regola la zona nulla prima di registrare i comandi di sterzata."
+  },
+  "throttle": {
+    "name": "Sensibilità acceleratore",
+    "description": "Regola la reattività dell'acceleratore."
+  },
+  "brake": {
+    "name": "Sensibilità frenata",
+    "description": "Regola la reattività dei freni."
+  },
+  "clutch": {
+    "name": "Sensibilità frizione",
+    "description": "Regola la reattività della frizione."
+  },
+  "": {
+    "name": "Tipo",
+    "description": "Seleziona il tipo di dispositivo di guida."
+  },
+  "Steering torque filter": {
+    "name": "Attenuazione force feedback",
+    "description": "Attenua il force feedback per una sensazione migliore."
+  },
+  "Range From Vehicle": {
+    "name": "Moltiplicatore specifico per auto",
+    "description": "Imposta un moltiplicatore specifico del force feedback in base all'auto."
+  },
+  "Steering Bump Stop Degrees": {
+    "name": "Gradi tamponi di fine corsa sterzata",
+    "description": "Imposta l'intervallo di applicazione per il fine corsa del software."
+  },
+  "Steering torque minimum": {
+    "name": "Coppia sterzante minima",
+    "description": "Imposta l'intensità minima per il force feedback. Utilizzare per compensare la frizione statica dei volanti a ingranaggi e a cinghia. Non utilizzare per volanti a trasmissione diretta."
+  },
+  "Steering torque sensitivity": {
+    "name": "Sensibilità Coppia Sterzo",
+    "description": "I valori superiori a 100% aumentano l'intensità del force feedback ai livelli più bassi senza causare fenomeni di clipping. Questi valori vengono utilizzati solitamente su volanti a potenza ridotta; non utilizzare su volanti a trasmissione diretta."
+  },
+  "Steering effects strength": {
+    "name": "Intensità force feedback",
+    "description": "Imposta l'intensità generale del force feedback."
+  },
+  "": {
+    "name": "Modalità rotazione limitata",
+    "description": "Consente al gioco di regolare la rotazione del volante in base all'auto."
+  },
+  "": {
+    "name": "Modalità angolo di sterzata massimo",
+    "description": "Imposta la modalità di lettura dei limiti dell'angolo di sterzata."
+  },
+  "": {
+    "name": "Angolo di sterzata massimo predefinito",
+    "description": "Imposta l'angolo massimo predefinito per la rotazione del volante."
+  },
+  "Steer Torque Multiplier": {
+    "name": "Force feedback specifico per auto",
+    "description": "Imposta automaticamente l'intervallo di sterzata in base all'auto."
+  },
+  "Steering Wheel Range": {
+    "name": "Raggio di rotazione volante",
+    "description": "Definisce i gradi di rotazione del volante."
+  },
+  "Steering Wheel Maximum Rotation": {
+    "name": "Rotazione massima volante",
+    "description": "Imposta l'angolo massimo per la rotazione del volante."
+  },
+  "Jolt magnitude": {
+    "name": "Forza collisioni",
+    "description": "Regola la forza d'urto durante le collisioni."
+  },
+  "Rumble strip magnitude": {
+    "name": "Intensità di vibrazione cordoli",
+    "description": "Regola l'intensità delle vibrazioni sui cordoli."
+  },
+  "Rumble strip pull factor": {
+    "name": "Forza di attrazione cordoli",
+    "description": "Regola l'intensità di attrazione quando vengono colpiti i cordoli."
+  },
+  "": {
+    "name": "Tasso di sterzata",
+    "description": "Imposta la rapidità di sterzata dell'auto in risposta al comando."
+  },
+  "": {
+    "name": "Moltiplicatore tasso di ritorno",
+    "description": "Controlla la velocità di ritorno al centro del volante."
+  },
+  "": {
+    "name": "Fattore di reazione",
+    "description": "Regola la reattività della sterzata in risposta al comando."
+  },
+  "": {
+    "name": "Tipo di filtro",
+    "description": "Seleziona il tipo di filtro della sterzata in base al feedback o alla sensibilità."
+  },
+  "": {
+    "name": "Aggressività sterzata",
+    "description": "Imposta il livello di aggressività dell'auto all'ingresso in curva."
+  },
+  "": {
+    "name": "Sensibilità velocità",
+    "description": "Regola la sensibilità della sterzata in base alla velocità."
+  },
+  "": {
+    "name": "Imbardata eccessiva",
+    "description": "Sposta la visuale verso la direzione d'imbardata dell'auto."
+  },
+  "": {
+    "name": "Guarda avanti",
+    "description": "Sposta la visuale verso la direzione di guida."
+  },
+  "": {
+    "name": "Fisica anteriore",
+    "description": "Sposta la visuale dell'abitacolo in base alle forze motrici."
+  },
+  "": {
+    "name": "Vibrazioni anteriori",
+    "description": "Controlla gli effetti di vibrazione dell'abitacolo."
+  },
+  "Throttle": {
+    "name": "Acceleratore",
+    "description": "Assegna il comando per il pedale dell'acceleratore."
+  },
+  "Brake": {
+    "name": "Freno",
+    "description": "Assegna il comando per il pedale del freno."
+  },
+  "Steer Left": {
+    "name": "Sterzo (sinistra)",
+    "description": "Assegna il comando per la svolta a sinistra."
+  },
+  "Steer Right": {
+    "name": "Sterzo (destra)",
+    "description": "Assegna il comando per la svolta a destra."
+  },
+  "Shift Up": {
+    "name": "Marcia su",
+    "description": "Assegna l'aumento sequenziale della marcia."
+  },
+  "Shift Down": {
+    "name": "Marcia giù",
+    "description": "Assegna la riduzione sequenziale della marcia."
+  },
+  "Clutch In": {
+    "name": "Frizione",
+    "description": "Assegna il comando per il pedale della frizione manuale."
+  },
+  "Neutral": {
+    "name": "Passaggio in folle",
+    "description": "Attiva il passaggio diretto alla folle."
+  },
+  "": {
+    "name": "Freno a mano anteriore",
+    "description": "Controlla il freno a mano anteriore, principalmente per i rally."
+  },
+  "": {
+    "name": "Freno a mano",
+    "description": "Assegna il comando per il freno a mano posteriore."
+  },
+  "": {
+    "name": "Flap anteriore",
+    "description": "Gestisce i flap del DRS per ridurre l'attrito."
+  },
+  "": {
+    "name": "Flap posteriore",
+    "description": "Controlla i flap posteriori del DRS per ottenere un vantaggio aerodinamico."
+  },
+  "": {
+    "name": "Retromarcia",
+    "description": "Assegna il comando per la retromarcia nei cambi ad H."
+  },
+  "": {
+    "name": "Prima",
+    "description": "Assegna il comando per la prima nei cambi ad H."
+  },
+  "": {
+    "name": "Seconda",
+    "description": "Assegna il comando per la seconda nei cambi ad H."
+  },
+  "": {
+    "name": "Terza",
+    "description": "Assegna il comando per la terza nei cambi ad H."
+  },
+  "": {
+    "name": "Quarta",
+    "description": "Assegna il comando per la quarta nei cambi ad H."
+  },
+  "": {
+    "name": "Quinta",
+    "description": "Assegna il comando per la quinta nei cambi ad H."
+  },
+  "": {
+    "name": "Sesta",
+    "description": "Assegna il comando per la sesta nei cambi ad H."
+  },
+  "": {
+    "name": "Settima",
+    "description": "Assegna il comando per la settima nei cambi ad H."
+  },
+  "": {
+    "name": "Ottava",
+    "description": "Assegna il comando per l'ottava nei cambi ad H."
+  },
+  "": {
+    "name": "Nona",
+    "description": "Assegna il comando per la nona nei cambi ad H."
+  },
+  "": {
+    "name": "Acceleratore alternativo",
+    "description": "Imposta assegnazioni alternative al comando dell'acceleratore."
+  },
+  "": {
+    "name": "Freno alternativo",
+    "description": "Imposta assegnazioni alternative al comando del freno."
+  },
+  "": {
+    "name": "Svolta a sinistra alternativa",
+    "description": "Comando alternativo per la svolta a sinistra. Utile per effettuare test rapidi."
+  },
+  "": {
+    "name": "Svolta a destra alternativa",
+    "description": "Comando alternativo per la svolta a destra. Utile per effettuare test rapidi."
+  },
+  "": {
+    "name": "Aumento marcia alternativo",
+    "description": "Imposta un comando alternativo per l'aumento della marcia."
+  },
+  "": {
+    "name": "Riduzione marcia alternativa",
+    "description": "Imposta un comando alternativo per la riduzione della marcia."
+  },
+  "": {
+    "name": "Miscela per aumento",
+    "description": "Regola il rapporto tra carburante e ossigeno per bilanciare potenza ed efficienza."
+  },
+  "": {
+    "name": "Miscela per riduzione",
+    "description": "Ottimizza la miscela del motore per aumentare le prestazioni o risparmiare il carburante."
+  },
+  "": {
+    "name": "Spinta per aumento",
+    "description": "Aumenta momentaneamente la potenza del motore. Influisce su usura e consumo del carburante."
+  },
+  "": {
+    "name": "Spinta per riduzione",
+    "description": "Riduce la spinta del motore per consentire una gestione controllata della potenza."
+  },
+  "": {
+    "name": "Spinta momentanea",
+    "description": "Attiva un breve aumento della potenza nei veicoli compatibili."
+  },
+  "": {
+    "name": "Richiesta di potenza",
+    "description": "Fornisce momentaneamente una quantità extra di potenza su richiesta."
+  },
+  "": {
+    "name": "Aumento mappa freno motore",
+    "description": "Regola l'effetto del freno motore in diverse condizioni di guida."
+  },
+  "": {
+    "name": "Diminuzione mappa freno motore",
+    "description": "Ottimizza l'intensità del freno motore."
+  },
+  "Increment Regeneration": {
+    "name": "Aumenta rigenerazione",
+    "description": "Seleziona il profilo di rigenerazione successivo per i motori elettrici."
+  },
+  "Decrement Regeneration": {
+    "name": "Diminuisci rigenerazione",
+    "description": "Seleziona il profilo di rigenerazione precedente per i motori elettrici."
+  },
+  "Increment Motor Map": {
+    "name": "Aumenta mappa motore",
+    "description": "Seleziona i profili di potenza successivi per i motori elettrici."
+  },
+  "Decrement Motor Map": {
+    "name": "Diminuisci mappa motore",
+    "description": "Seleziona i profili di potenza precedenti per i motori elettrici."
+  },
+  "": {
+    "name": "Mappa push-to-pass per aumento",
+    "description": "Seleziona i profili push-to-pass successivi per le spinte di potenza regolabili."
+  },
+  "": {
+    "name": "Mappa push-to-pass per riduzione",
+    "description": "Seleziona i profili push-to-pass precedenti per consentire un utilizzo strategico della potenza."
+  },
+  "": {
+    "name": "Attiva push-to-pass",
+    "description": "Attiva un aumento momentaneo della potenza nelle auto compatibili."
+  },
+  "": {
+    "name": "Controlla tempo rimasto per push-to-pass",
+    "description": "Monitora il tempo rimasto per l'attivazione del push-to-pass."
+  },
+  "": {
+    "name": "Prepara modalità di attacco",
+    "description": "Prepara la modalità di attacco nelle auto di Formula E prima della zona di attivazione."
+  },
+  "Bias Forward": {
+    "name": "Aumenta ripartizione frenata",
+    "description": "Regola la distribuzione della pressione dei freni verso la parte anteriore dell'auto."
+  },
+  "Bias Rearward": {
+    "name": "Diminuisci ripartizione frenata",
+    "description": "Regola la distribuzione della pressione dei freni verso la parte posteriore dell'auto."
+  },
+  "Brake Migration Forward": {
+    "name": "Migra i freni verso l'anteriore",
+    "description": "Controlla lo spostamento in avanti del bilanciamento dei freni."
+  },
+  "Brake Migration Rearward": {
+    "name": "Migra i freni verso il posteriore",
+    "description": "Controlla lo spostamento all'indietro del bilanciamento dei freni."
+  },
+  "Inc Front ARB": {
+    "name": "Irrigidisci barra antirollio anteriore",
+    "description": "Aumenta la rigidità della barra antirollio anteriore per regolare la manovrabilità."
+  },
+  "Dec Front ARB": {
+    "name": "Ammorbidisci barra antirollio anteriore",
+    "description": "Diminuisce la rigidità della barra antirollio anteriore per addolcire le curve."
+  },
+  "Inc Rear ARB": {
+    "name": "Irrigidisci barra antirollio posteriore",
+    "description": "Regola la rigidità della barra antirollio posteriore per aumentare la manovrabilità."
+  },
+  "Dec Rear ARB": {
+    "name": "Ammorbidisci barra antirollio posteriore",
+    "description": "Diminuisce la rigidità della barra antirollio posteriore per gestire meglio le curve."
+  },
+  "": {
+    "name": "Irrigidisci barra antirollio anteriore",
+    "description": "Aumenta la rigidità della barra antirollio anteriore per regolare la manovrabilità."
+  },
+  "": {
+    "name": "Ammorbidisci barra antirollio anteriore",
+    "description": "Diminuisce la rigidità della barra antirollio anteriore per addolcire le curve."
+  },
+  "": {
+    "name": "Irrigidisci barra antirollio posteriore",
+    "description": "Regola la rigidità della barra antirollio posteriore per aumentare la manovrabilità."
+  },
+  "": {
+    "name": "Ammorbidisci barra antirollio posteriore",
+    "description": "Diminuisce la rigidità della barra antirollio posteriore per gestire meglio le curve."
+  },
+  "": {
+    "name": "Solleva track bar",
+    "description": "Modifica l'altezza della track bar per regolare la manovrabilità del veicolo."
+  },
+  "": {
+    "name": "Abbassa track bar",
+    "description": "Riduce l'altezza della track bar per personalizzare la manovrabilità."
+  },
+  "": {
+    "name": "Aumenta incuneamento",
+    "description": "Modifica la distribuzione del peso per stabilizzare il veicolo nei circuiti ovali."
+  },
+  "": {
+    "name": "Riduci incuneamento",
+    "description": "Modifica la distribuzione del peso per migliorare la stabilità del veicolo."
+  },
+  "Ignition": {
+    "name": "Accensione",
+    "description": "Comando per accendere o spegnere l'auto."
+  },
+  "Starter": {
+    "name": "Avviamento",
+    "description": "Avvia manualmente il motore. Utile soprattutto dopo lo spegnimento."
+  },
+  "Pit Request": {
+    "name": "Richiedi pit stop",
+    "description": "Comunica al team di prepararsi al pit stop e consente di navigare nel menu dei box."
+  },
+  "Headlights": {
+    "name": "Fari",
+    "description": "Accende, spegne o imposta i fari in modalità automatica."
+  },
+  "Headlights Pulse": {
+    "name": "Fari lampeggianti",
+    "description": "Imposta il lampeggiamento dei fari in caso di avvertimento."
+  },
+  "Wipers": {
+    "name": "Tergicristalli",
+    "description": "Imposta i tergicristalli su varie velocità in base alle condizioni della pioggia."
+  },
+  "": {
+    "name": "Clacson",
+    "description": "Suona il clacson. Viene utilizzato raramente nei veicoli da corsa."
+  },
+  "": {
+    "name": "Launch control",
+    "description": "Attiva il launch control per ottimizzare le partenze nelle auto dotate di questo sistema."
+  },
+  "Toggle AI Control": {
+    "name": "Attiva/Disattiva controllo IA",
+    "description": "Alterna il controllo dell'auto da parte del giocatore o dell'IA."
+  },
+  "Steering Help": {
+    "name": "Sterzata assistita",
+    "description": "Fornisce un aiuto alla sterzata per mantenere la traiettoria di gara ideale."
+  },
+  "Opposite Lock": {
+    "name": "Controsterzo",
+    "description": "Impedisce il testacoda limitando il controsterzo."
+  },
+  "Braking Help": {
+    "name": "Frenata assistita",
+    "description": "Fornisce un aiuto alla frenata per entrare in curva a velocità sicura."
+  },
+  "Stability Control": {
+    "name": "Controllo stabilità",
+    "description": "Migliora la stabilità dell'auto attraverso un sistema basato su algoritmi."
+  },
+  "Spin Recovery": {
+    "name": "Recupero da testacoda",
+    "description": "Orienta nuovamente l'auto dopo un testacoda."
+  },
+  "Invulnerability": {
+    "name": "Invulnerabilità",
+    "description": "Protegge l'auto dai danni causati da collisioni e incidenti."
+  },
+  "Auto Shifting": {
+    "name": "Cambio automatico",
+    "description": "Cambia automaticamente la marcia. Personalizzabile a proprio piacimento."
+  },
+  "": {
+    "name": "Controllo trazione",
+    "description": "Mantiene l'aderenza delle gomme per evitare lo slittamento o il pattinamento."
+  },
+  "Anti-lock Brakes": {
+    "name": "ABS",
+    "description": "Impedisce il blocco delle ruote e lo slittamento durante le frenate più brusche."
+  },
+  "Auto Pit Lane": {
+    "name": "Corsia dei box automatica",
+    "description": "Controlla automaticamente l'auto nella corsia dei box per effettuare pit stop ottimali."
+  },
+  "Auto Clutch": {
+    "name": "Frizione automatica",
+    "description": "Preme automaticamente la frizione per evitare lo spegnimento."
+  },
+  "": {
+    "name": "Traiettoria di guida",
+    "description": "Mostra la traiettoria ottimale sul circuito con sfumature di colore dinamiche."
+  },
+  "": {
+    "name": "Cambio pilota in corsa",
+    "description": "Effettua il cambio tra pilota e passeggero durante la gara."
+  },
+  "": {
+    "name": "Seleziona passeggero",
+    "description": "Sceglie uno spettatore della squadra come possibile passeggero."
+  },
+  "Load Vehicles": {
+    "name": "Carica veicoli",
+    "description": "Forza il caricamento delle nuove auto entrate a gara in corso."
+  },
+  "Instant Replay": {
+    "name": "Replay istantaneo",
+    "description": "Riavvolge e riproduce gli ultimi eventi della gara."
+  },
+  "Pause": {
+    "name": "Sospendi gioco",
+    "description": "Sospende il gioco in modalità giocatore singolo."
+  },
+  "Skip Formation": {
+    "name": "Salta giro di formazione",
+    "description": "Manda avanti rapidamente il giro di formazione."
+  },
+  "": {
+    "name": "Riavvia gara",
+    "description": "Riavvia la gara dall'inizio in modalità giocatore singolo."
+  },
+  "Screenshot": {
+    "name": "Cattura schermo",
+    "description": "Cattura e salva una schermata all'interno del gioco."
+  },
+  "Time Acceleration": {
+    "name": "Avanzamento rapido",
+    "description": "Accelera la simulazione in modalità giocatore singolo."
+  },
+  "Alternate Esc": {
+    "name": "ESC alternativo",
+    "description": "Assegna un tasto alternativo alla funzione di ESC."
+  },
+  "Start/Stop Telemetry Recording": {
+    "name": "Registra Telemetria",
+    "description": "Avvia la registrazione della telemetria oppure interrompe la sessione di registrazione in corso."
+  },
+  "Framerate": {
+    "name": "Frequenza fotogrammi",
+    "description": "Attiva/Disattiva la visualizzazione a schermo della frequenza dei fotogrammi."
+  },
+  "CPU Time": {
+    "name": "Tempo CPU",
+    "description": "Mostra i grafici delle prestazioni di CPU e GPU."
+  },
+  "Push To change camera view": {
+    "name": "Cambia visuale di guida",
+    "description": "Scorre tra le varie visuali di guida disponibili."
+  },
+  "Driving Cameras": {
+    "name": "Visuali di guida",
+    "description": "Alterna le varie visuali all'interno dell'auto."
+  },
+  "Onboard Cameras": {
+    "name": "Visuali a bordo",
+    "description": "Scorre tra le varie visuali disponibili a bordo."
+  },
+  "Swingman Camera": {
+    "name": "Visuale panoramica",
+    "description": "Attiva la visuale panoramica."
+  },
+  "Spectator Cameras": {
+    "name": "Telecamere spettatore",
+    "description": "Scorre tra le varie telecamere poste intorno al circuito."
+  },
+  "Tracking Cameras": {
+    "name": "Telecamere di tracciamento",
+    "description": "Alterna le telecamere televisive di tracciamento."
+  },
+  "Rear Look": {
+    "name": "Guarda dietro",
+    "description": "Cambia la visuale per guardare dietro."
+  },
+  "Look Left": {
+    "name": "Guarda a sinistra",
+    "description": "Cambia la visuale per guardare a sinistra."
+  },
+  "Look Right": {
+    "name": "Guarda a destra",
+    "description": "Cambia la visuale per guardare a destra."
+  },
+  "": {
+    "name": "Guarda in alto",
+    "description": "Cambia la visuale per guardare in alto."
+  },
+  "": {
+    "name": "Guarda in basso",
+    "description": "Cambia la visuale per guardare in basso."
+  },
+  "": {
+    "name": "Sposta visuale a sinistra",
+    "description": "Sposta la visuale verso sinistra."
+  },
+  "": {
+    "name": "Sposta visuale a destra",
+    "description": "Sposta la visuale verso destra."
+  },
+  "Adjust Seat Fore": {
+    "name": "Regola sedile in avanti",
+    "description": "Sposta in avanti il sedile del pilota."
+  },
+  "Adjust Seat Aft": {
+    "name": "Regola sedile all'indietro",
+    "description": "Sposta all'indietro il sedile del pilota."
+  },
+  "Adjust Seat Up": {
+    "name": "Regola sedile in alto",
+    "description": "Solleva la postazione di guida del pilota."
+  },
+  "Adjust Seat Down": {
+    "name": "Regola sedile in basso",
+    "description": "Abbassa la postazione di guida del pilota."
+  },
+  "Swingman Up": {
+    "name": "Visuale panoramica in alto",
+    "description": "Sposta manualmente la visuale panoramica verso l'alto."
+  },
+  "Swingman Down": {
+    "name": "Visuale panoramica in basso",
+    "description": "Sposta manualmente la visuale panoramica verso il basso."
+  },
+  "Swingman Left": {
+    "name": "Visuale panoramica a sinistra",
+    "description": "Sposta manualmente la visuale panoramica verso sinistra."
+  },
+  "Swingman Right": {
+    "name": "Visuale panoramica a destra",
+    "description": "Sposta manualmente la visuale panoramica verso destra."
+  },
+  "Swingman Zoom In": {
+    "name": "Avvicina visuale panoramica",
+    "description": "Aumenta lo zoom per la visuale panoramica."
+  },
+  "Swingman Zoom Out": {
+    "name": "Allontana visuale panoramica",
+    "description": "Riduce lo zoom per la visuale panoramica."
+  },
+  "Swingman Reset": {
+    "name": "Ripristina visuale panoramica",
+    "description": "Ripristina la visuale panoramica alla posizione predefinita."
+  },
+  "Reset Force Feedback": {
+    "name": "Ripristino force feedback",
+    "description": "Ripristina il sistema di force feedback quando è necessario."
+  },
+  "": {
+    "name": "Attiva/Disattiva plug-in hardware",
+    "description": "Attiva/Disattiva il sistema di plug-in dell'hardware."
+  },
+  "": {
+    "name": "Plug-in personalizzato 1",
+    "description": "Attiva la funzione del primo plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 2",
+    "description": "Attiva la funzione del secondo plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 3",
+    "description": "Attiva la funzione del terzo plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 4",
+    "description": "Attiva la funzione del quarto plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 5",
+    "description": "Attiva la funzione del quinto plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 6",
+    "description": "Attiva la funzione del sesto plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 7",
+    "description": "Attiva la funzione del settimo plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 8",
+    "description": "Attiva la funzione dell'ottavo plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 9",
+    "description": "Attiva la funzione del nono plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 10",
+    "description": "Attiva la funzione del decimo plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 11",
+    "description": "Attiva la funzione dell'undicesimo plug-in personalizzato."
+  },
+  "": {
+    "name": "Plug-in personalizzato 12",
+    "description": "Attiva la funzione del dodicesimo plug-in personalizzato."
+  },
+  "VR : Re-Center head position": {
+    "name": "Ricentra posizione testa",
+    "description": "Assicura che la visualizzazione in realtà virtuale sia correttamente centrata rispetto alla tua testa."
+  },
+  "VR : Increase IPD": {
+    "name": "Aumenta IPD (scala mondo)   ",
+    "description": "Aumenta la scala di visualizzazione per il mondo che ti circonda. Equiparabile alle opzioni del campo visivo per il monitor."
+  },
+  "VR : Decrease IPD": {
+    "name": "Diminuisci IPD (scala mondo)   ",
+    "description": "Riduce la scala di visualizzazione per il mondo che ti circonda. Equiparabile alle opzioni del campo visivo per il monitor."
+  },
+  "VR : Reset IPD": {
+    "name": "Ripristina IPD (scala mondo)   ",
+    "description": "Ripristina ai valori predefiniti."
+  },
+  "View Next Vehicle": {
+    "name": "Vedi veicolo davanti",
+    "description": "Sposta la visuale sull'auto posizionata davanti o dietro di te nella gara in corso."
+  },
+  "View Previous Vehicle": {
+    "name": "Vedi veicolo dietro",
+    "description": "Mostra l'auto posizionata dietro di te nella gara in corso."
+  },
+  "View Original Vehicle": {
+    "name": "Vedi veicolo originale",
+    "description": "Riporta la visuale sulla tua auto."
+  },
+  "Hold TV Camera": {
+    "name": "Mantieni telecamera TV",
+    "description": "Tieni premuto il tasto per mantenere la telecamera TV attuale e impedire il cambio automatico della visuale."
+  },
+  "Pause TV Tracking": {
+    "name": "Sospendi tracciamento TV",
+    "description": "Se tenuto premuto, sospende il tracciamento sulle telecamere TV. Quando il tasto è premuto, premi Maiusc per impostare il tracciamento sull'auto più vicina alla visuale che stai osservando."
+  },
+  "Camera Zoom In": {
+    "name": "Ingrandisci visuale",
+    "description": "Aumenta lo zoom per la visuale attuale."
+  },
+  "Camera Zoom Out": {
+    "name": "Riduci visuale",
+    "description": "Riduce lo zoom per la visuale attuale."
+  },
+  "Camera Zoom Reset": {
+    "name": "Ripristina visuale",
+    "description": "Ripristina lo zoom ai valori predefiniti."
+  },
+  "GAMEOPT_broadcast_trackingchange_blend": {
+    "name": "Cambio fluido tracciamento",
+    "description": "Sposta gradualmente il punto focale delle telecamere di tracciamento da un'auto all'altra."
+  },
+  "GAMEOPT_broadcast_trackingchange_maxtimediff": {
+    "name": "Differenza massima cambio tracciamento",
+    "description": "La differenza temporale massima per il passaggio fluido del tracciamento da un'auto all'altra."
+  },
+  "GAMEOPT_broadcast_trackingchange_timedelay": {
+    "name": "Ritardo cambio auto tracciata",
+    "description": "L'intervallo di tempo prima del cambio dell'auto tracciata."
+  },
+  "GAMEOPT_broadcast_group_mode": {
+    "name": "Modalità tracciamento di gruppo",
+    "description": "Le telecamere di tracciamento si regoleranno automaticamente sul centro del gruppo di veicoli e la visuale si allontanerà secondo le esigenze. Attivata per impostazione predefinita solo nelle sessioni di gara."
+  },
+  "GAMEOPT_broadcast_group_range": {
+    "name": "Intervallo tracciamento di gruppo",
+    "description": "L'intervallo di tempo rispetto all'auto attualmente visualizzata entro cui vengono tracciate le auto."
+  },
+  "GAMEOPT_broadcast_group_lap1range": {
+    "name": "Intervallo tracciamento di gruppo, giro 1",
+    "description": "L'intervallo di tempo rispetto all'auto attualmente visualizzata entro cui vengono tracciate le auto, ma solo nel primo giro di una gara."
+  },
+  "GAMEOPT_broadcast_group_zoomstrength": {
+    "name": "Intensità zoom tracciamento di gruppo",
+    "description": "Regola l'allontanamento della visuale per riprendere un maggior numero di auto sullo schermo."
+  },
+  "GAMEOPT_broadcast_group_zoommax": {
+    "name": "Zoom massimo tracciamento di gruppo",
+    "description": "Il limite massimo per l'allontanamento della visuale."
+  },
+  "GAMEOPT_broadcast_persistent_zoom": {
+    "name": "Zoom persistente",
+    "description": "Personalizza i valori di zoom delle telecamere TV in modo che vengano trasferiti alle altre visuali. Utile per controllare manualmente le telecamere TV (agisce come uno scalare, in aggiunta al funzionamento di base della telecamera TV). Inoltre, ingrandendo la visuale, le compensazioni della telecamera vengono smorzate per ridurre la probabilità che un'auto finisca fuori campo. Nota: non influisce sulle compensazioni per il tracciamento di gruppo."
+  },
+  "GAMEOPT_broadcast_custom_cameras": {
+    "name": "Telecamere personalizzate",
+    "description": "Carica telecamere personalizzate da Dati utente e Telecamere. Deve essere attivata prima di caricare i contenuti. I file di registro del gioco mostrano i nomi dei file della telecamera di ciascuna auto durante il caricamento."
+  },
+  "Toggle Free Move": {
+    "name": "Attiva telecamera libera",
+    "description": "Conferisce pieno controllo sui movimenti della telecamera attuale. Questa modalità viene attivata automaticamente quando selezioni Telecamere spettatore. Per sfruttare appieno questa modalità, imposta i comandi di spostamento, inclinazione e zoom, oltre alle opzioni sottostanti dedicate a movimento libero e visuale libera."
+  },
+  "Zero Free Move": {
+    "name": "Ripristina telecamera libera",
+    "description": "Ripristina la telecamera attuale alla posizione e alle opzioni iniziali."
+  },
+  "FreeLook Mouse Control Toggle": {
+    "name": "Attiva/Disattiva mouse per telecamera libera",
+    "description": "Attiva/Disattiva l'utilizzo forzato del mouse per modificare la direzione d'inquadramento quando Movimento libero è attivo."
+  },
+  "Toggle Free Lens": {
+    "name": "Attiva lente libera",
+    "description": "Consente di effettuare regolazioni limitate della lente con i tasti sottostanti, oltre ad attivare Movimento libero. Nota: non può essere attivata con l'auto in movimento o in modalità foto."
+  },
+  "FreeLens Tracking Focus Toggle": {
+    "name": "Tracciamento focalizzato lente libera",
+    "description": "Attiva/Disattiva l'agganciamento dell'inquadratura sul veicolo attualmente visualizzato."
+  },
+  "FreeLens Focus Increase": {
+    "name": "Aumento messa a fuoco lente libera",
+    "description": "Regola la distanza di messa a fuoco. Quando il tracciamento è attivo, questa opzione è una compensazione rispetto al veicolo visualizzato. Quando il tracciamento è disattivato, è una distanza statica."
+  },
+  "FreeLens Focus Decrease": {
+    "name": "Riduzione messa a fuoco lente libera",
+    "description": "Regola la distanza di messa a fuoco. Quando il tracciamento è attivo, questa opzione è una compensazione rispetto al veicolo visualizzato. Quando il tracciamento è disattivato, è una distanza statica."
+  },
+  "FreeLens Aperture Increase": {
+    "name": "Aumento apertura lente libera",
+    "description": "Regola il coefficiente di apertura della telecamera. Un valore inferiore aumenta la sfocatura all'esterno del punto focale."
+  },
+  "FreeLens Aperture Decrease": {
+    "name": "Riduzione apertura lente libera",
+    "description": "Regola il coefficiente di apertura della telecamera. Un valore inferiore aumenta la sfocatura all'esterno del punto focale."
+  },
+  "FreeLens Exposure Increase": {
+    "name": "Aumento esposizione lente libera",
+    "description": "Regola i livelli di esposizione della telecamera. Rende l'immagine più scura o più luminosa entro certi limiti."
+  },
+  "FreeLens Exposure Decrease": {
+    "name": "Riduzione esposizione lente libera",
+    "description": "Regola i livelli di esposizione della telecamera. Rende l'immagine più scura o più luminosa entro certi limiti."
+  },
+  "Camera Slow Move": {
+    "name": "Sposta lentamente telecamera libera",
+    "description": "Sposta lentamente la telecamera attualmente controllata."
+  },
+  "Camera Move Forward": {
+    "name": "Sposta avanti telecamera libera",
+    "description": "Sposta la telecamera in avanti. Richiesto anche in modalità Visuale libera."
+  },
+  "Camera Move Backward": {
+    "name": "Sposta indietro telecamera libera",
+    "description": "Sposta la telecamera all'indietro. Richiesto anche in modalità Visuale libera."
+  },
+  "Camera Move Left": {
+    "name": "Sposta a sinistra telecamera libera",
+    "description": "Sposta la telecamera verso sinistra. Richiesto anche in modalità Visuale libera."
+  },
+  "Camera Move Right": {
+    "name": "Sposta a destra telecamera libera",
+    "description": "Sposta la telecamera verso destra. Richiesto anche in modalità Visuale libera."
+  },
+  "Camera Move Up": {
+    "name": "Sposta in alto telecamera libera",
+    "description": "Sposta la telecamera verso l'alto. Richiesto anche in modalità Visuale libera."
+  },
+  "Camera Move Down": {
+    "name": "Sposta in basso telecamera libera",
+    "description": "Sposta la telecamera verso il basso. Richiesto anche in modalità Visuale libera."
+  },
+  "Camera Tilt Up": {
+    "name": "Inclina in alto telecamera libera",
+    "description": "Inclina la telecamera verso l'alto. Richiesto anche in modalità Visuale libera. Se non configuri l'inclinazione verso l'alto/il basso e la rotazione, puoi effettuare questi movimenti con il mouse."
+  },
+  "Camera Tilt Down": {
+    "name": "Inclina in basso telecamera libera",
+    "description": "Inclina la telecamera verso il basso. Richiesto anche in modalità Visuale libera. Se non configuri l'inclinazione verso l'alto/il basso e la rotazione, puoi effettuare questi movimenti con il mouse."
+  },
+  "Camera Tilt Left": {
+    "name": "Inclina a sinistra telecamera libera",
+    "description": "Inclina la telecamera verso sinistra. Richiesto anche in modalità Visuale libera."
+  },
+  "Camera Tilt Right": {
+    "name": "Inclina a destra telecamera libera",
+    "description": "Inclina la telecamera verso destra. Richiesto anche in modalità Visuale libera."
+  },
+  "Camera Turn Left": {
+    "name": "Ruota a sinistra telecamera libera",
+    "description": "Questi comandi servono a spostare la telecamera attuale e sono richiesti in modalità Visuale libera."
+  },
+  "Camera Turn Right": {
+    "name": "Ruota a destra telecamera libera",
+    "description": "Questi comandi servono a spostare la telecamera attuale e sono richiesti in modalità Visuale libera."
+  },
+  "Toggle Mirror": {
+    "name": "Scorri specchietto",
+    "description": "Attiva/Disattiva la visualizzazione dello specchietto. Disattivare questa opzione può migliorare la frequenza dei fotogrammi."
+  },
+  "": {
+    "name": "Attiva/Disattiva statistiche HUD    ",
+    "description": "Attiva/Disattiva la visualizzazione delle statistiche sull'HUD."
+  },
+  "": {
+    "name": "Attiva/Disattiva HUD tach    ",
+    "description": "Toggles the HUD tach (items such as speedo, tach, revs, etc.) on or off."
+  },
+  "": {
+    "name": "Attiva/Disattiva DMF HUD    ",
+    "description": "Attiva/Disattiva la visualizzazione del display multifunzione (DMF) sull'HUD."
+  },
+  "": {
+    "name": "Attiva/Disattiva sovrimpressioni    ",
+    "description": "Attiva/Disattiva un altro strato di informazioni."
+  },
+  "": {
+    "name": "Modalità di visualizzazione    ",
+    "description": "Scorri le diverse pagine del menu sullo schermo."
+  },
+  "": {
+    "name": "Cronologia messaggi   ",
+    "description": "Utilizzando il comando della *modalità schermo*, puoi scorrere tutte le varie visualizzazioni."
+  },
+  "": {
+    "name": "Visualizzazione standard   ",
+    "description": "Utilizzando il comando della *modalità schermo*, puoi scorrere tutte le varie visualizzazioni."
+  },
+  "": {
+    "name": "Visualizzazione box   ",
+    "description": "Utilizzando il comando della *modalità schermo*, puoi scorrere tutte le varie visualizzazioni."
+  },
+  "": {
+    "name": "Stato veicolo   ",
+    "description": "Utilizzando il comando della *modalità schermo*, puoi scorrere tutte le varie visualizzazioni."
+  },
+  "": {
+    "name": "Aiuti di guida   ",
+    "description": "Utilizzando il comando della *modalità schermo*, puoi scorrere tutte le varie visualizzazioni."
+  },
+  "": {
+    "name": "Informazioni extra   ",
+    "description": "Utilizzando il comando della *modalità schermo*, puoi scorrere tutte le varie visualizzazioni."
+  },
+  "": {
+    "name": "Informazioni gara   ",
+    "description": "Utilizzando il comando della *modalità schermo*, puoi scorrere tutte le varie visualizzazioni."
+  },
+  "": {
+    "name": "Visualizzazione classifica",
+    "description": "Utilizzando il comando della *modalità schermo*, puoi scorrere tutte le varie visualizzazioni."
+  },
+  "": {
+    "name": "Visualizzazione penalità",
+    "description": "Utilizzando il comando della *modalità schermo*, puoi scorrere tutte le varie visualizzazioni."
+  },
+  "": {
+    "name": "Mostra etichette veicoli    ",
+    "description": "Attiva/Disattiva la visualizzazione dei nomi dei piloti sopra ciascuna auto."
+  },
+  "Toggle Cursor": {
+    "name": "Attiva/Disattiva cursore",
+    "description": "Rimuove il cursore dallo schermo. Può essere utilizzato durante la registrazione/trasmissione dello schermo."
+  },
+  "": {
+    "name": "Menu dei box in alto   ",
+    "description": "Sposta il menu dei box per il pit stop verso l'alto.    "
+  },
+  "": {
+    "name": "Menu dei box in basso    ",
+    "description": "Sposta il menu dei box per il pit stop verso il basso.    "
+  },
+  "": {
+    "name": "Valore aumento menu dei box    ",
+    "description": "Aumenta il valore nel menu dei box per il pit stop.    "
+  },
+  "": {
+    "name": "Valore riduzione menu dei box    ",
+    "description": "Riduce il valore nel menu dei box per il pit stop.    "
+  },
+  "UI : Mouse Up": {
+    "name": "Mouse in alto interfaccia",
+    "description": "Assegna dei tasti per simulare gli spostamenti del mouse verso l'alto nell'interfaccia."
+  },
+  "UI : Mouse Down": {
+    "name": "Mouse in basso interfaccia",
+    "description": "Assegna dei tasti per simulare gli spostamenti del mouse verso il basso nell'interfaccia."
+  },
+  "UI : Mouse Left": {
+    "name": "Mouse a sinistra interfaccia",
+    "description": "Assegna dei tasti per simulare gli spostamenti del mouse verso sinistra nell'interfaccia."
+  },
+  "UI : Mouse Right": {
+    "name": "Mouse a destra interfaccia",
+    "description": "Assegna dei tasti per simulare gli spostamenti del mouse verso destra nell'interfaccia."
+  },
+  "UI : Mouse Click": {
+    "name": "Clic mouse interfaccia",
+    "description": "Assegna dei tasti per simulare i clic del mouse nell'interfaccia."
+  },
+  "Replay Fast Forward": {
+    "name": "Replay in avanzamento veloce",
+    "description": "Riproduci il replay a una velocità aumentata. "
+  },
+  "Replay Reverse": {
+    "name": "Riavvolgi replay",
+    "description": "Riavvolgi il replay a un punto precedente della gara."
+  },
+  "Realtime Chat": {
+    "name": "Chat in tempo reale",
+    "description": "Apre la finestra della chat."
+  },
+  "": {
+    "name": "PTT chat vocale",
+    "description": "N/D"
+  },
+  "Quick Chat #10": {
+    "name": "Vota sì",
+    "description": "Vota \"sì\" in una sessione online."
+  },
+  "Quick Chat #11": {
+    "name": "Vota no",
+    "description": "Vota \"no\" in una sessione online."
+  },
+  "Quick Chat #12": {
+    "name": "Ping",
+    "description": "Crea un ping di rete per verificare la connessione al server richiesto."
+  },
+  "Driver Overlay Cycle Track Map": {
+    "name": "Scorri mappa circuito",
+    "description": "Consente di alternare la visualizzazione del circuito completo o ingrandita."
+  },
+  "": {
+    "name": "Opzioni ",
+    "description": "Definisci i parametri per le tue sessioni in modalità giocatore singolo, tra cui configurazioni predefinite per il meteo, avversari, ora del giorno, residui di gomma sul circuito e altro ancora. "
+  },
+  "": {
+    "name": "Prove ",
+    "description": "Il momento perfetto per imparare la configurazione del circuito. "
+  },
+  "": {
+    "name": "Qualifiche ",
+    "description": "Fai registrare il miglior tempo sul giro possibile per guadagnarti una buona posizione di partenza in gara. "
+  },
+  "": {
+    "name": "Riscaldamento ",
+    "description": "Svolgi i controlli finali sull'auto e preparati alla gara. "
+  },
+  "": {
+    "name": "Gara",
+    "description": "Sfida gli avversari per conquistare la vittoria! "
+  },
+  "SESSSET_race_timescale": {
+    "name": "Velocità di avanzamento",
+    "description": "Moltiplicare la velocità di avanzamento accelererà il ciclo giorno/notte. "
+  },
+  "SESSSET_flag_rules": {
+    "name": "Regole bandiere ",
+    "description": "Modifica l'applicazione delle regole delle bandiere. \"Tutte le regole senza squalifiche\" ti mostrerà messaggi di avvertimento per violazioni come l'eccesso di velocità nella corsia dei box, ma potrai continuare a guidare senza subire squalifiche. "
+  },
+  "SESSSET_cut_rules": {
+    "name": "Regole limiti tracciato ",
+    "description": "Imposta soglie di penalità e avvertimenti per le violazioni. Nelle sessioni non di gara, la penalità renderà nullo il tuo giro attuale e, in alcuni casi, quello successivo. In gara, accumulerai punti limiti circuito. Una volta superata la quantità massima di punti limiti circuito consentita, ti verrà assegnata una penalità di drive through. Quando sei a rischio di violazione, ti verrà mostrato un avvertimento. Durante il calcolo della situazione, avrai una breve opportunità di rallentare per evitare una penalità. Se sorpassi un altro pilota mentre sei irregolarmente fuori dal circuito, riceverai un avviso che ti inviterà a restituire la posizione. Utilizzando l'impostazione Rigida, le soglie per la guida fuori dal circuito e contro il muro vengono ridotte, i punti di penalità vengono aumentati e qualsiasi uscita dal circuito durante le sessioni non di gara renderà nullo il tuo giro. "
+  },
+  "": {
+    "name": "Consumo carburante",
+    "description": "Moltiplicare il consumo del carburante aumenterà la quantità di carburante consumata dal motore. "
+  },
+  "SESSSET_Mech_Failures": {
+    "name": "Guasti meccanici",
+    "description": "\"Velocità di avanzamento modificata\" regolerà l'affidabilità dei componenti dell'auto (motore, freni) in base alla durata della sessione. Ciò significa che, impostando il valore su \"Normale\", sarà più probabile riscontrare guasti nelle sessioni di durata inferiore. "
+  },
+  "": {
+    "name": "Usura gomme ",
+    "description": "Moltiplicare l'usura delle gomme aumenterà il deterioramento delle gomme causato dallo slittamento e dal surriscaldamento. "
+  },
+  "": {
+    "name": "Meteo predefinito ",
+    "description": "Seleziona un meteo predefinito da applicare a tutte le sessioni. Puoi personalizzare separatamente il meteo in ciascuna sessione. "
+  },
+  "": {
+    "name": "Moltiplicatore danni ",
+    "description": "Consente di regolare la quantità di danni subiti dall'auto durante le collisioni e gli incidenti. "
+  },
+  "SESSSET_Num_Opponents": {
+    "name": "Piloti IA ",
+    "description": "N/D "
+  },
+  "": {
+    "name": "Forza IA ",
+    "description": "Determina la velocità relativa a cui gareggeranno gli avversari controllati dall'IA. Potrebbe essere necessario effettuare più tentativi prima di trovare l'impostazione migliore per fare pratica. "
+  },
+  "SESSSET_AI_Aggression": {
+    "name": "Aggressività IA ",
+    "description": "Determina l'aggressività con cui gareggeranno gli avversari controllati dall'IA (ingressi in curva e sorpassi). "
+  },
+  "SESSSET_AI_Limiter": {
+    "name": "Limitatore IA ",
+    "description": "Un valore più alto ridurrà la differenza delle prestazioni tra i piloti controllati dall'IA, restituendo raggruppamenti più compatti. "
+  },
+  "": {
+    "name": "Prove ",
+    "description": "In una sessione di prove, puoi effettuare giri di pista e imparare la configurazione del circuito. "
+  },
+  "": {
+    "name": "Qualifiche ",
+    "description": "In una sessione di qualifiche, devi far registrare il miglior tempo sul giro possibile per determinare la tua posizione di partenza in gara. "
+  },
+  "": {
+    "name": "Riscaldamento ",
+    "description": "In una sessione di riscaldamento, puoi svolgere i controlli finali sull'auto e prepararti alla gara. "
+  },
+  "": {
+    "name": "Gara ",
+    "description": "La sessione di gara è dove si decide tutto: sfida gli avversari per conquistare la vittoria! "
+  },
+  "SESSSET_practice1_starting_time": {
+    "name": "Ora d'inizio ",
+    "description": "Imposta l'orario d'inizio della sessione. "
+  },
+  "SESSSET_private_prac": {
+    "name": "Prove private ",
+    "description": "Attivare le prove private renderà invisibili tutti gli avversari. "
+  },
+  "": {
+    "name": "Durata prove ",
+    "description": "Imposta la durata della sessione di prove. "
+  },
+  "SESSSET_private_qual": {
+    "name": "Qualifiche private ",
+    "description": "Attivare le qualifiche private renderà invisibili tutti gli avversari. "
+  },
+  "SESSSET_Qualify_Laps": {
+    "name": "Giri qualifiche ",
+    "description": "N/D "
+  },
+  "": {
+    "name": "Durata qualifiche ",
+    "description": "Imposta la durata della sessione di qualifiche. "
+  },
+  "": {
+    "name": "Orario d'inizio riscaldamento ",
+    "description": "Imposta l'orario d'inizio della sessione di riscaldamento. "
+  },
+  "SESSSET_formation": {
+    "name": "Tipo di partenza ",
+    "description": "Determina il tipo di partenza per la sessione di gara. "
+  },
+  "SESSSET_Grid_Position": {
+    "name": "Posizione in griglia ",
+    "description": "Determina la tua posizione di partenza in gara. "
+  },
+  "": {
+    "name": "Criteri di fine gara ",
+    "description": "La gara terminerà al raggiungimento dei criteri impostati (giri o tempo)."
+  },
+  "": {
+    "name": "Giri gara ",
+    "description": "Imposta la durata della sessione di gara in termini di giri. "
+  },
+  "": {
+    "name": "Durata gara ",
+    "description": "Imposta la durata della sessione di gara in termini di minuti. "
+  },
+  "SESSSET_cuts_allowed": {
+    "name": "Max violazioni limiti pista ",
+    "description": "Nelle sessioni di gara, in caso di violazioni dei limiti del circuito vengono assegnati dei punti di avvertimento. Se il numero di punti ottenuto per una violazione supera la soglia indicata, il pilota riceve automaticamente una penalità di drive through. In alternativa, i punti vengono sommati a un totale. Superare il numero di punti impostato comporterà una penalità di drive through. Se superi nettamente il totale dei punti, riceverai una penalità di stop and go di durata proporzionale. "
+  },
+  "": {
+    "name": "Meteo predefinito ",
+    "description": "Seleziona un meteo predefinito. "
+  },
+  "": {
+    "name": "Real Road ",
+    "description": "Seleziona una configurazione predefinita di Real Road per modificare l'aderenza. Configurazioni più pesanti comporteranno un maggior accumulo di residui di gomma e un'aderenza aumentata. L'impostazione è disattivata, a meno che l'opzione **Meteo predefinito** non sia configurata su **Preparata**. "
+  },
+  "SESSSET_pract1_realroad_wet": {
+    "name": "Umidità ",
+    "description": "Seleziona la quantità d'acqua presente sul circuito all'inizio della sessione. L'impostazione è disattivata, a meno che l'opzione **Meteo predefinito** non sia configurata su **Preparata**. "
+  },
+  "SESSSET_realroad_timescale_practice": {
+    "name": "Velocità di avanzamento ",
+    "description": "Moltiplicare la velocità di avanzamento di Real Road accelererà l'asciugatura del circuito, l'accumulo di residui di gomma e l'umidità della pista. "
+  },
+  "SESSSET_pract1_realroad_temperatures": {
+    "name": "Temperature ",
+    "description": "Configurare questa opzione tramite caricamenti **Da file** rileva le temperature da un file Real Road, anziché generarle in maniera dinamica. "
+  },
+  "WNV_SKY": {
+    "name": "Cielo ",
+    "description": "Seleziona il tipo di nuvolosità del cielo. "
+  },
+  "WNV_RAIN_CHANCE": {
+    "name": "Probabilità di pioggia ",
+    "description": "Ogni sessione è divisa in cinque slot, che ti permettono di creare un meteo altamente dinamico. "
+  },
+  "": {
+    "name": "Umidità ",
+    "description": "L'umidità influisce sull'evaporazione dell'acqua quando il circuito è bagnato. "
+  },
+  "WNV_TEMPERATURE": {
+    "name": "Temperatura ",
+    "description": "Modifica la temperatura ambientale. Una temperatura maggiore rende più caldo il motore. "
+  },
+  "": {
+    "name": "Velocità del vento ",
+    "description": "Modifica la velocità del vento."
+  },
+  "": {
+    "name": "Direzione del vento ",
+    "description": "Modifica la direzione del vento. "
+  },
+  "powertrain": {
+    "name": "Trasmissione",
+    "description": "Regola le opzioni del cambio e del motore per sfruttare al massimo la coppia e i cavalli su un determinato circuito. Gli aiuti elettronici (freni antibloccaggio, controllo della trazione) riducono gli errori in fase di frenata e di accelerazione. Le opzioni del differenziale (potenza, veleggiamento e precarico) comportano diversi effetti sulla manovrabilità dell'auto, soprattutto durante le fasi di ingresso e uscita dalla curva."
+  },
+  "": {
+    "name": "Motore ed elettronica",
+    "description": "Questa sezione ti consente di regolare le opzioni di potenza associate al motore, che sono specifiche per ciascuna auto. L'effetto prodotto varia a seconda del veicolo."
+  },
+  "VM_FUEL_LEVEL": {
+    "name": "Carburante iniziale",
+    "description": "La quantità di carburante presente nell'auto prima di iniziare a guidare. Solitamente il valore viene espresso in litri o galloni. Il numero tra parentesi è la stima dei giri che puoi completare con la quantità di carburante indicata."
+  },
+  "VM_VIRTUAL_ENERGY": {
+    "name": "Energia virtuale",
+    "description": "Regola il livello di energia virtuale per la gara. L'energia virtuale rappresenta la potenza generata dal motore a combustione e dal sistema ibrido elettrico della tua auto. Questa energia determina quanto a lungo puoi restare sul circuito senza dover fare rifornimento. Metti a punto la tua strategia inserendo la quantità precisa di carburante necessaria per consumare tutta l'energia virtuale senza trasportare peso extra. Nota: impostare un valore di energia virtuale pari a 100% carica automaticamente la tua auto con la capacità massima di carburante."
+  },
+  "VM_FUEL_CAPACITY": {
+    "name": "Rapporto EV/carburante",
+    "description": "Imposta la capacità del carburante per il veicolo."
+  },
+  "VM_WATER_RADIATOR": {
+    "name": "Copertura radiatore dell'acqua",
+    "description": "Applica del nastro adesivo al vano dell'acqua per mantenerlo nell'intervallo di temperatura corretto per diverse condizioni del circuito."
+  },
+  "VM_OIL_RADIATOR": {
+    "name": "Copertura radiatore dell'olio",
+    "description": "Applica del nastro adesivo al vano dell'olio per mantenerlo nell'intervallo di temperatura corretto per diverse condizioni del circuito."
+  },
+  "VM_RATIO_SET": {
+    "name": "Imposta rapporti",
+    "description": "Imposta i rapporti di trasmissione per questa auto."
+  },
+  "VM_REV_LIMITER": {
+    "name": "Limitatore giri motore",
+    "description": "Il numero massimo di giri raggiungibile dal tuo motore."
+  },
+  "VM_ENGINE_MIXTURE": {
+    "name": "Mappa motore",
+    "description": "Scegli diverse mappe del carburante per il motore, influenzandone la potenza e il risparmio di carburante."
+  },
+  "": {
+    "name": "Mappatura spinte",
+    "description": "Scegli diversi profili di spinta per i motori dotati di compressione regolabile del turbo."
+  },
+  "": {
+    "name": "Mappa freni",
+    "description": "Scegli diversi profili per determinare l'intensità con cui il motore rallenta l'auto al rilascio dell'acceleratore."
+  },
+  "": {
+    "name": "Dimensione radiatore",
+    "description": "Influisce sul raffreddamento del motore, oltre che sulla quantità di attrito percepita dall'auto."
+  },
+  "VM_TRACTIONCONTROLMAP": {
+    "name": "Onboard TC",
+    "description": "Nelle auto più recenti, dotate di un sistema di controllo della trazione (TC) aggiornato, questa opzione controlla lo scorrimento longitudinale (simile allo slittamento delle ruote)."
+  },
+  "VM_TRACTIONCONTROLPOWERCUTMAP": {
+    "name": "TC Power Cut",
+    "description": "La quantità di potenza tagliata all'attivazione del controllo della trazione. Disponibile solo per i sistemi di TC aggiornati. Questa opzione può essere associata al controllo di trazione (TC) in modo da non permetterne il controllo individuale. Il valore può anche essere regolato in maniera dinamica durante la guida, quando è disponibile."
+  },
+  "VM_TRACTIONCONTROLSLIPANGLEMAP": {
+    "name": "TC Slip Angle",
+    "description": "Controlla l'angolo di deriva (scorrimento laterale) consentito prima di attivare il controllo della trazione. Disponibile solo per i sistemi di TC aggiornati. Questa opzione può essere associata al controllo di trazione (TC) in modo da non permetterne il controllo individuale. Il valore può anche essere regolato in maniera dinamica durante la guida, quando è disponibile."
+  },
+  "": {
+    "name": "Onboard ABS",
+    "description": "Il livello di aiuto fornito dai sistemi di frenata antibloccaggio per le auto che ne sono dotate. Può anche essere regolato in maniera dinamica durante la guida."
+  },
+  "VM_REGEN_LEVEL": {
+    "name": "Livello rigenerazione",
+    "description": "Consente di scegliere diversi profili di rigenerazione per i motori elettrici dotati di livelli di rigenerazione regolabili."
+  },
+  "VM_ELECTRIC_MOTOR_MAP": {
+    "name": "Mappa motore elettrico",
+    "description": "Consente di scegliere diversi profili per i motori elettrici dotati di livelli di potenza regolabili."
+  },
+  "": {
+    "name": "Mappa push-to-pass",
+    "description": "Consente di scegliere diversi profili push-to-pass per i veicoli dotati di livelli di spinta regolabili."
+  },
+  "": {
+    "name": "Prima",
+    "description": "Consente di regolare i rapporti di trasmissione per la prima marcia (nelle auto che ne consentono la regolazione). "
+  },
+  "": {
+    "name": "Seconda",
+    "description": "Consente di regolare i rapporti di trasmissione per la seconda marcia (nelle auto che ne consentono la regolazione). "
+  },
+  "": {
+    "name": "Terza",
+    "description": "Consente di regolare i rapporti di trasmissione per la terza marcia (nelle auto che ne consentono la regolazione)."
+  },
+  "": {
+    "name": "Quarta",
+    "description": "Consente di regolare i rapporti di trasmissione per la quarta marcia (nelle auto che ne consentono la regolazione)."
+  },
+  "": {
+    "name": "Quinta",
+    "description": "Consente di regolare i rapporti di trasmissione per la quinta marcia (nelle auto che ne consentono la regolazione)."
+  },
+  "": {
+    "name": "Sesta",
+    "description": "Consente di regolare i rapporti di trasmissione per la sesta marcia (nelle auto che ne consentono la regolazione)."
+  },
+  "": {
+    "name": "Settima",
+    "description": "Consente di regolare i rapporti di trasmissione per la settima marcia (nelle auto che ne consentono la regolazione)."
+  },
+  "": {
+    "name": "Ottava",
+    "description": "Consente di regolare i rapporti di trasmissione per l'ottava marcia (nelle auto che ne consentono la regolazione)."
+  },
+  "": {
+    "name": "Nona",
+    "description": "Consente di regolare i rapporti di trasmissione per la nona marcia (nelle auto che ne consentono la regolazione)."
+  },
+  "": {
+    "name": "Finale",
+    "description": "Consente di modificare il differenziale dell'auto, per le vetture dotate di questa funzione. Applica questo valore finale al rapporto di trasmissione di ciascuna marcia individuale."
+  },
+  "": {
+    "name": "Retromarcia",
+    "description": "Consente di modificare il rapporto di trasmissione per la retromarcia, nelle (relativamente poche) auto che ne consentono la regolazione."
+  },
+  "": {
+    "name": "Cambio automatico",
+    "description": "Questa sezione ti consente di attivare e disattivare il cambio automatico per gli aumenti e le riduzioni di marcia nelle poche auto che supportano questa funzione."
+  },
+  "": {
+    "name": "Aumento marcia automatico",
+    "description": "Attiva/Disattiva l'aumento automatico della marcia."
+  },
+  "": {
+    "name": "Riduzione marcia automatica",
+    "description": "Attiva/Disattiva la riduzione automatica della marcia."
+  },
+  "": {
+    "name": "Pompa",
+    "description": "Per le auto dotate di differenziali \"a scorrimento limitato\", come le vetture di Formula 1, questo selettore ti consente di determinare la percentuale di coppia massima disponibile trasferita alla ruota con la trazione minore. La coppia effettiva ricevuta da ciascuna ruota dipende da questa percentuale, dalla differenza nella velocità di scorrimento tra le ruote e dalla coppia massima a disposizione dell'auto."
+  },
+  "VM_DIFF_POWER": {
+    "name": "Potenza",
+    "description": "La quantità di coppia trasferita alla ruota esterna in fase di curva e accelerazione."
+  },
+  "VM_DIFF_COAST": {
+    "name": "Coppia",
+    "description": "La quantità di coppia trasferita alla ruota interna in fase di curva e rilascio dell'acceleratore."
+  },
+  "VM_DIFF_PRELOAD": {
+    "name": "Precarico",
+    "description": "La quantità di coppia richiesta prima che il differenziale inizi a trasferire la coppia su un lato."
+  },
+  "VM_FRONT_DIFF_POWER": {
+    "name": "Potenza anteriore",
+    "description": "La quantità di coppia trasferita alla ruota esterna in fase di curva e accelerazione."
+  },
+  "VM_FRONT_DIFF_COAST": {
+    "name": "Coppia anteriore",
+    "description": "La quantità di coppia trasferita alla ruota interna in fase di curva e rilascio dell'acceleratore."
+  },
+  "VM_FRONT_DIFF_PRELOAD": {
+    "name": "Precarico anteriore",
+    "description": "La quantità di coppia richiesta prima che il differenziale inizi a trasferire la coppia su un lato."
+  },
+  "": {
+    "name": "Ripartizione di coppia",
+    "description": "La distribuzione della coppia tra le ruote anteriori e posteriori nelle auto a trazione integrale."
+  },
+  "": {
+    "name": "Strategia",
+    "description": "Metti a punto la tua strategia ai box."
+  },
+  "": {
+    "name": "Numero di pit stop",
+    "description": "Determina la tua strategia di rifornimento durante i pit stop. L'opzione \"Numero di pit stop\" ti consente di inserire fino a tre pit stop programmati. Per ogni pit stop programmato puoi determinare la quantità di carburante da aggiungere alla tua auto."
+  },
+  "": {
+    "name": "Pit stop 1",
+    "description": "Determina la tua strategia di rifornimento durante il primo pit stop. "
+  },
+  "": {
+    "name": "Pit stop 2",
+    "description": "Determina la tua strategia di rifornimento durante il secondo pit stop. "
+  },
+  "": {
+    "name": "Pit stop 3",
+    "description": "Determina la tua strategia di rifornimento durante il terzo pit stop. "
+  },
+  "wheels-and-brakes": {
+    "name": "Ruote e freni",
+    "description": "La mescola delle gomme influisce sui livelli generali di aderenza e usura. Regola la pressione e la campanatura per ottenere la migliore aderenza delle gomme in qualifica e la resistenza massima durante le parti di gara più lunghe."
+  },
+  "": {
+    "name": "Simmetrico",
+    "description": "Puoi attivare e disattivare la simmetria cliccando sul simbolo del collegamento. Quando l'icona mostra un collegamento spezzato, puoi impostare valori diversi per il lato sinistro e destro dell'auto."
+  },
+  "WM_COMPOUND-W_FL": {
+    "name": "Mescola",
+    "description": "Una selezione di diverse mescole per le gomme. Scegliere le gomme giuste in base al meteo e alle condizioni del circuito è fondamentale."
+  },
+  "WM_PRESSURE-W_FL": {
+    "name": "Pressione gomme",
+    "description": "La pressione delle tue gomme, espressa in \"psi\"."
+  },
+  "WM_CAMBER-W_FL": {
+    "name": "Campanatura",
+    "description": "L'angolo a cui una ruota pende verso l'interno o l'esterno rispetto al telaio."
+  },
+  "WM_BRAKEDISC-W_FL": {
+    "name": "Disco del freno",
+    "description": "Lo spessore dei dischi installati sui freni della tua auto. Dischi più spessi comportano una massa maggiore e assorbono più calore, riducendo così la propensione al surriscaldamento."
+  },
+  "WM_COMPOUND-W_RL": {
+    "name": "Mescola",
+    "description": "Una selezione di diverse mescole per le gomme, quando è disponibile. Scegliere le gomme giuste in base al meteo e alle condizioni del circuito è fondamentale."
+  },
+  "WM_PRESSURE-W_RL": {
+    "name": "Pressione gomme",
+    "description": "La pressione delle tue gomme, espressa in \"psi\". "
+  },
+  "WM_CAMBER-W_RL": {
+    "name": "Campanatura",
+    "description": "L'angolo a cui una ruota pende verso l'interno o l'esterno rispetto al telaio."
+  },
+  "WM_BRAKEDISC-W_RL": {
+    "name": "Disco del freno",
+    "description": "Lo spessore dei dischi installati sui freni della tua auto. Dischi più spessi comportano una massa maggiore e assorbono più calore, riducendo così la propensione al surriscaldamento."
+  },
+  "VM_BRAKE_BALANCE": {
+    "name": "B-BIAS",
+    "description": "La distribuzione della potenza di frenata tra le ruote anteriori e posteriori in fase di frenata."
+  },
+  "VM_BRAKE_MIGRATION": {
+    "name": "Adattamento dinamico della frenata",
+    "description": "N/D"
+  },
+  "VM_BRAKE_PRESSURE": {
+    "name": "Forza pedale max",
+    "description": "Lo sforzo massimo applicabile per premere il pedale del freno. Il primo valore è la forza effettiva applicata, mentre tra le parentesi viene mostrato il valore selezionato come percentuale della forza massima possibile disponibile nell'auto."
+  },
+  "VM_BRAKE_DUCTS": {
+    "name": "Condotto freni anteriori",
+    "description": "La quantità di raffreddamento applicata ai freni anteriori. Il valore fa riferimento al diametro del condotto di raffreddamento, che influisce sulla quantità d'aria che attraversa il condotto e raggiunge i freni."
+  },
+  "VM_BRAKE_DUCTS_REAR": {
+    "name": "Condotto freni posteriori",
+    "description": "La quantità di raffreddamento applicata ai freni posteriori. Il valore fa riferimento al diametro del condotto di raffreddamento, che influisce sulla quantità d'aria che attraversa il condotto e raggiunge i freni."
+  },
+  "": {
+    "name": "Pressione freno a mano",
+    "description": "La forza massima applicata dal freno a mano dell'auto."
+  },
+  "suspension": {
+    "name": "Sospensione",
+    "description": "Nelle auto a deportanza elevata, queste opzioni sono fondamentali per mantenere il telaio all'altezza corretta per garantire la deportanza massima ed effettuare curve veloci."
+  },
+  "WM_SPRING-W_FL": {
+    "name": "Flessibilità molle",
+    "description": "Influisce sulla rigidità delle molle presenti nella sospensione."
+  },
+  "WM_TENDERSPRING-W_FL": {
+    "name": "Flessibilità molle tender",
+    "description": "Influisce sulla rigidità (e sulla lunghezza) delle molle tender."
+  },
+  "WM_PACKERS-W_FL": {
+    "name": "Distanziatori",
+    "description": "Lo spessore dei distanziatori, ovvero elementi rigidi simili a rondelle. Solitamente, i distanziatori vengono impiegati per evitare che la parte inferiore dell'auto colpisca la strada quando viene spinta verso il basso."
+  },
+  "WM_RIDEHEIGHT-W_FL": {
+    "name": "Altezza assetto",
+    "description": "L'altezza da terra per ogni angolo dell'auto. I valori impostati corrispondono alle distanze dal suolo prima che l'auto venga rifornita."
+  },
+  "WM_SRUBBER-W_FL": {
+    "name": "Guaina molle",
+    "description": "La presenza e il funzionamento delle guaine sulle molle aggiunge un effetto \"cuscinetto\" al modo in cui limitano la compressione delle molle. Queste guaine non vengono utilizzate spesso."
+  },
+  "WM_SPRING-W_RL": {
+    "name": "Flessibilità molle",
+    "description": "Influisce sulla rigidità delle molle presenti nella sospensione. Utile soprattutto nelle auto che devono sopportare una forte deportanza a velocità elevate."
+  },
+  "WM_TENDERSPRING-W_RL": {
+    "name": "Flessibilità molle tender",
+    "description": "Influisce sulla rigidità (e sulla lunghezza) delle molle tender."
+  },
+  "WM_PACKERS-W_RL": {
+    "name": "Distanziatori",
+    "description": "Lo spessore dei distanziatori, ovvero elementi rigidi che limitano la distanza di compressione della sospensione. Solitamente, i distanziatori vengono impiegati per evitare che la parte inferiore dell'auto colpisca la strada quando viene spinta verso il basso."
+  },
+  "WM_RIDEHEIGHT-W_RL": {
+    "name": "Altezza assetto",
+    "description": "L'altezza da terra per ogni angolo dell'auto. I valori impostati corrispondono alle distanze dal suolo prima che l'auto venga rifornita."
+  },
+  "WM_SRUBBER-W_RL": {
+    "name": "Guaina molle",
+    "description": "La presenza e il funzionamento delle guaine sulle molle, simili ai distanziatori ma più morbide, aggiunge un effetto \"cuscinetto\" al modo in cui limitano la compressione delle molle. Queste guaine non vengono utilizzate spesso."
+  },
+  "VM_FRONT_ANTISWAY": {
+    "name": "Barra antirollio",
+    "description": "La rigidità della barra antirollio che collega la ruota sinistra e quella destra. Un valore più alto comporta una maggiore limitazione dei movimenti indipendenti di una ruota rispetto all'altra durante le curve."
+  },
+  "VM_FRONT_TOEIN": {
+    "name": "Convergenza",
+    "description": "La risposta di sterzata delle ruote all'ingresso in curva."
+  },
+  "VM_REAR_ANTISWAY": {
+    "name": "Barra antirollio",
+    "description": "La rigidità della barra antirollio che collega la ruota sinistra e quella destra. Un valore più alto comporta una maggiore limitazione dei movimenti indipendenti di una ruota rispetto all'altra durante le curve."
+  },
+  "VM_REAR_TOEIN": {
+    "name": "Convergenza",
+    "description": "La risposta di sterzata delle ruote all'ingresso in curva."
+  },
+  "": {
+    "name": "Compensazione convergenza",
+    "description": "La compensazione della convergenza delle ruote. Consente di impostare una compensazione verso destra o sinistra quando il volante è in posizione neutrale, ovvero quando si suppone che l'auto proceda in linea retta."
+  },
+  "VM_FRONT_WING": {
+    "name": "Diffusore anteriore",
+    "description": "L'angolo del diffusore anteriore. Influisce sulla deportanza e sull'attrito percepiti dall'auto."
+  },
+  "VM_REAR_WING": {
+    "name": "Alettone posteriore",
+    "description": "L'angolo dell'alettone posteriore. Influisce sulla deportanza e sull'attrito percepiti dall'auto."
+  },
+  "dampers": {
+    "name": "Ammortizzatori",
+    "description": "Gli ammortizzatori (compressione/estensione lenta o veloce) possono essere utilizzati per calibrare la manovrabilità all'ingresso e all'uscita dalle curve, così come all'attraversamento di cordoli e dossi."
+  },
+  "": {
+    "name": "Ammortizzatori anteriori",
+    "description": "La rigidità degli ammortizzatori dell'auto può rallentare i movimenti delle molle nella sospensione. Solitamente, più alto è il numero, maggiore è la resistenza opposta dall'ammortizzatore al movimento della molla, con conseguente rallentamento. Queste opzioni influiscono sull'equilibrio dell'auto."
+  },
+  "": {
+    "name": "Ammortizzatori posteriori",
+    "description": "La rigidità degli ammortizzatori dell'auto può rallentare i movimenti delle molle nella sospensione. Solitamente, più alto è il numero, maggiore è la resistenza opposta dall'ammortizzatore al movimento della molla, con conseguente rallentamento. Queste opzioni influiscono sull'equilibrio dell'auto."
+  },
+  "WM_SLOWBUMP-W_FL": {
+    "name": "Compressione lenta",
+    "description": "L'impostazione \"Lenta\" influisce sul movimento della carrozzeria dell'auto (verso l'alto, verso il basso, laterale e rollio) nei momenti di trasferimento del peso, per esempio in fase di frenata, accelerazione e ingresso in curva. Queste opzioni influiscono sull'equilibrio dell'auto. L'impostazione \"Compressione\" influisce sul rallentamento provocato dall'ammortizzatore sulla *compressione* delle molle nella sospensione."
+  },
+  "WM_SLOWREBOUND-W_FL": {
+    "name": "Estensione lenta",
+    "description": "L'impostazione \"Lenta\" influisce sul movimento della carrozzeria dell'auto (verso l'alto, verso il basso, laterale e rollio) nei momenti di trasferimento del peso, per esempio in fase di frenata, accelerazione e ingresso in curva. Queste opzioni influiscono sull'equilibrio dell'auto. L'impostazione \"Estensione\" rallenta l'*espansione* delle molle nella sospensione."
+  },
+  "WM_FASTBUMP-W_FL": {
+    "name": "Compressione veloce",
+    "description": "L'impostazione \"Veloce\" influisce sul movimento delle ruote quando percorri dossi e irregolarità della strada. Queste opzioni influiscono sul comportamento dell'auto quando percorri superfici dissestate. L'impostazione \"Compressione\" influisce sul rallentamento provocato dall'ammortizzatore sulla *compressione* delle molle nella sospensione."
+  },
+  "WM_FASTREBOUND-W_FL": {
+    "name": "Estensione veloce",
+    "description": "L'impostazione \"Veloce\" influisce sul movimento delle ruote quando percorri dossi e irregolarità della strada. Queste opzioni influiscono sul comportamento dell'auto quando percorri superfici dissestate. L'impostazione \"Estensione\" rallenta l'*espansione* delle molle nella sospensione."
+  },
+  "WM_SLOWBUMP-W_RL": {
+    "name": "Compressione lenta",
+    "description": "L'impostazione \"Lenta\" influisce sul movimento della carrozzeria dell'auto (verso l'alto, verso il basso, laterale e rollio) nei momenti di trasferimento del peso, per esempio in fase di frenata, accelerazione e ingresso in curva. L'impostazione \"Compressione\" influisce sul rallentamento provocato dall'ammortizzatore sulla *compressione* delle molle nella sospensione."
+  },
+  "WM_SLOWREBOUND-W_RL": {
+    "name": "Estensione lenta",
+    "description": "L'impostazione \"Lenta\" influisce sul movimento della carrozzeria dell'auto (verso l'alto, verso il basso, laterale e rollio) nei momenti di trasferimento del peso, per esempio in fase di frenata, accelerazione e ingresso in curva. L'impostazione \"Estensione\" rallenta l'*espansione* delle molle nella sospensione."
+  },
+  "WM_FASTBUMP-W_RL": {
+    "name": "Compressione veloce",
+    "description": "L'impostazione \"Veloce\" influisce sul movimento delle ruote quando percorri dossi e irregolarità della strada. L'impostazione \"Compressione\" influisce sul rallentamento provocato dall'ammortizzatore sulla *compressione* delle molle nella sospensione."
+  },
+  "WM_FASTREBOUND-W_RL": {
+    "name": "Estensione veloce",
+    "description": "L'impostazione \"Veloce\" influisce sul movimento delle ruote quando percorri dossi e irregolarità della strada. L'impostazione \"Estensione\" rallenta l'*espansione* delle molle nella sospensione."
+  },
+  "chassis-and-aero": {
+    "name": "Telaio e aerodinamica",
+    "description": "Regola l'equilibrio dell'auto attraverso la distribuzione dei pesi e la sensazione della sterzata tramite l'angolo d'incidenza e il raggio di rotazione del volante."
+  },
+  "": {
+    "name": "Alette",
+    "description": "Consente di posizionare una o più alette sugli alettoni per modificare leggermente l'aerodinamica dell'auto."
+  },
+  "": {
+    "name": "Track bar",
+    "description": "N/D"
+  },
+  "VM_LEFT_CASTER": {
+    "name": "Angolo d'incidenza",
+    "description": "L'angolo d'incidenza. Influisce sull'allineamento delle ruote modificando l'angolo della sospensione durante le curve. Nota: modificare le opzioni d'incidenza influisce anche sulla campanatura dinamica dell'auto."
+  },
+  "VM_FRONT_WHEEL_TRACK": {
+    "name": "Carreggiata anteriore",
+    "description": "La carreggiata (distanza) tra le ruote anteriori o tra quelle posteriori."
+  },
+  "VM_REAR_WHEEL_TRACK": {
+    "name": "Carreggiata posteriore",
+    "description": "La carreggiata (distanza) tra le ruote anteriori o tra quelle posteriori."
+  },
+  "VM_STEER_LOCK": {
+    "name": "Raggio di rotazione volante (blocco)",
+    "description": "Modifica la reattività del volante, o \"rapporto di sterzo\", cambiando il numero di denti presenti nel pignone dello sterzo."
+  },
+  "VM_WEIGHT_VERTICAL": {
+    "name": "Verticale",
+    "description": "La distanza verticale tra il baricentro dell'auto e il terreno. Qui è possibile modificarne il valore, nelle poche auto che ne consentono la regolazione."
+  },
+  "VM_WEIGHT_LATERAL": {
+    "name": "Laterale",
+    "description": "La distribuzione laterale del peso, ottenuta spostando il baricentro dell'auto verso sinistra o verso destra. In quasi tutti i casi, la distribuzione laterale è 50/50. La distribuzione laterale può essere modificata anche attraverso penalità di peso. Queste penalità vengono applicate posizionando lastre di metallo sull'auto, in un punto stabilito dalla squadra tecnica, al fine di ottenere prestazioni ottimali. "
+  },
+  "VM_WEIGHT_DISTRIB": {
+    "name": "Distribuzione peso",
+    "description": "La distribuzione del peso dell'auto, ottenuta spostando il baricentro della vettura in avanti o all'indietro. Questa distribuzione è spesso regolamentata e non può essere modificata."
+  },
+  "": {
+    "name": "Incuneamento",
+    "description": "Utilizzato soprattutto nelle stock car e nelle IndyCar sui circuiti ovali. Influisce sulla distribuzione del peso nell'auto. Ridurre questo valore manda maggiormente in sovrasterzo l'auto nei circuiti ovali (con curve a sinistra)."
+  },
+  "VM_CHASSIS_ADJ_00": {
+    "name": "Regolazione telaio 0",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "VM_CHASSIS_ADJ_01": {
+    "name": "Regolazione telaio 1",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "VM_CHASSIS_ADJ_02": {
+    "name": "Regolazione telaio 2",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "VM_CHASSIS_ADJ_03": {
+    "name": "Regolazione telaio 3",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "VM_CHASSIS_ADJ_04": {
+    "name": "Regolazione telaio 4",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "VM_CHASSIS_ADJ_05": {
+    "name": "Regolazione telaio 5",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "VM_CHASSIS_ADJ_06": {
+    "name": "Regolazione telaio 6",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "VM_CHASSIS_ADJ_07": {
+    "name": "Regolazione telaio 7",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "VM_CHASSIS_ADJ_08": {
+    "name": "Regolazione telaio 8",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "VM_CHASSIS_ADJ_09": {
+    "name": "Regolazione telaio 9",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "": {
+    "name": "Regolazione telaio 10",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "": {
+    "name": "Regolazione telaio 11",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "": {
+    "name": "Regolazione telaio 12",
+    "description": "Le opzioni modificabili e i relativi effetti dipendono interamente dalla progettazione e dal modello dell'auto."
+  },
+  "Driver Overlay Next MFD": {
+    "name": "MFD pagina successiva",
+    "description": "La pagina successiva del display multifunzione."
+  },
+  "Driver Overlay Previous MFD": {
+    "name": "MFD pagina precedente",
+    "description": "La pagina precedente del display multifunzione."
+  },
+  "Pit Menu Up": {
+    "name": "MFD su",
+    "description": "Spostati in alto nella pagina attuale del display multifunzione."
+  },
+  "Pit Menu Down": {
+    "name": "MFD giù",
+    "description": "Spostati in basso nella pagina attuale del display multifunzione."
+  },
+  "Pit Menu Inc": {
+    "name": "MFD aumenta valore",
+    "description": "Aumenta il valore della voce selezionata nella pagina attuale del display multifunzione."
+  },
+  "Pit Menu Dec": {
+    "name": "MFD riduci valore",
+    "description": "Riduci il valore della voce selezionata nella pagina attuale del display multifunzione."
+  },
+  "Alternate Neutral Activation": {
+    "name": "Attivazione della folle",
+    "description": "Tira entrambe le leve delle marce per attivare la folle."
+  },
+  "Stop Sequential if Neutral Configured": {
+    "name": "Impedisci riduzione in folle",
+    "description": "Impedisce la riduzione della marcia fino alla folle quando hai assegnato a quest'ultima un comando dedicato."
+  },
+  "use leds": {
+    "name": "LED volante",
+    "description": "Utilizza le luci di retromarcia sui dispositivi supportati."
+  },
+  "Hardware 3Digit Display": {
+    "name": "Display a 3 cifre",
+    "description": "Utilizza il display a 3 cifre sui dispositivi supportati."
+  },
+  "Brake Bias Axis": {
+    "name": "Regolazione ripartizione di frenata",
+    "description": "Attiva l'utilizzo delle manopole per la ripartizione di frenata."
+  },
+  "Gear Select Button Hold": {
+    "name": "Selezione marcia con pulsante premuto",
+    "description": "Tenendo premuto il pulsante assegnato è possibile selezionare la marcia."
+  },
+  "Never Release Device": {
+    "name": "Mantieni connessione",
+    "description": "Impedisce al dispositivo di disconnettersi per motivi di inattività."
+  },
+  "Steering Wheel Maximum Rotation From Driver": {
+    "name": "Rotazione massima volante da pilota",
+    "description": "Utilizza il software del produttore per determinare la rotazione massima del volante."
+  },
+  "Auto Reverse": {
+    "name": "Retromarcia automatica",
+    "description": "Passa automaticamente alla retromarcia quando le opzioni Mantieni freni e Cambio automatico sono attive."
+  },
+  "GRAPHOPT_car_vibration_mult1": {
+    "name": "Vibrazioni anteriori",
+    "description": "Controlla gli effetti di vibrazione dell'abitacolo."
+  },
+  "DRIVEAIDS_automatic_pit_speed_limit": {
+    "name": "Limitatore di velocità automatico ai box",
+    "description": "All'ingresso o all'uscita dai box, il limitatore di velocità si attiva/disattiva automaticamente. Nota: la tua velocità non verrà portata entro i limiti della corsia dei box; dovrai ridurla manualmente prima di accedere ai box."
+  },
+  "GRAPHOPT_lookahead_radians": {
+    "name": "Sguardo in curva",
+    "description": "Ruota la visuale verso la direzione della sterzata."
+  },
+  "GRAPHOPT_head_physics": {
+    "name": "Dinamica della visuale",
+    "description": "Sposta la visuale dell'abitacolo seguendo le sollecitazioni della guida."
+  },
+  "GRAPHOPT_exaggerate_yaw": {
+    "name": "Enfatizza rotazione visuale",
+    "description": "Modifica la rotazione della telecamera verso la direzione del retrotreno."
+  },
+  "GRAPHOPT_HUD_ultrawide_ratio": {
+    "name": "Posizione sullo schermo",
+    "description": "Regola la posizione degli elementi dell'HUD, in relazione al rapporto schermo (wide/triplo)."
+  },
+  "GRAPHOPT_driver_overlay_info_car": {
+    "name": "Tachimetro",
+    "description": "Mostra/Nasconde il tachimetro sull'HUD."
+  },
+  "GRAPHOPT_driver_overlay_standings": {
+    "name": "Tipo di classifica",
+    "description": "Mostra/Nasconde le posizioni sull'HUD"
+  },
+  "GRAPHOPT_driver_overlay_info_timing": {
+    "name": "Intertempi",
+    "description": "Mostra/Nasconde gli intertempi sull'HUD"
+  },
+  "GRAPHOPT_driver_overlay_notifications_chat": {
+    "name": "Chat",
+    "description": "Mostra/Nasconde la chat sull'HUD"
+  },
+  "GRAPHOPT_driver_overlay_radar": {
+    "name": "Radar",
+    "description": "Mostra/Nasconde il radar sull'HUD"
+  },
+  "GRAPHOPT_driver_overlay_trackmap": {
+    "name": "Tipo di mappa",
+    "description": "Alterna le modalità della mappa sull'HUD"
+  },
+  "GRAPHOPT_driver_labels": {
+    "name": "Etichette piloti",
+    "description": "Alterna le modalità delle etichette dei piloti sull'HUD"
+  },
+  "Display Vehicle Labels": {
+    "name": "Etichette veicoli",
+    "description": "Mostra/Nasconde le etichette dei veicoli"
+  },
+  "Reset Delta Target Laptime": {
+    "name": "Ripristina tempo riferimento delta",
+    "description": "Ripristina il tempo di riferimento del delta, in modo che il prossimo giro valido venga impostato come nuovo giro di riferimento."
+  },
+  "Driver Overlay Cycle Standings Data": {
+    "name": "Cambia dati classifica",
+    "description": "Permette di visualizzare o meno dati della classifica aggiuntivi."
+  },
+  "VM_ANTILOCKBRAKESYSTEMMAP": {
+    "name": "ABS",
+    "description": "Regola la forza del sistema antibloccaggio integrato."
+  },
+  "VIDEOOPT_MULTIVIEW": {
+    "name": "Multiview",
+    "description": "Attiva la configurazione su più monitor. Per attivare questa modalità, la risoluzione dello schermo deve essere 3,7 volte più larga che alta."
+  },
+  "GRAPHOPT_player_detail": {
+    "name": "Dettagli giocatore",
+    "description": "Modifica il livello di dettaglio all'interno e all'esterno dell'auto del giocatore."
+  },
+  "GRAPHOPT_visible_vehicles": {
+    "name": "Veicoli visibili",
+    "description": "Imposta il numero di auto visibili sul circuito. Non influisce sul numero di veicoli renderizzati dalle telecamere a bordo pista nei replay o nelle modalità live."
+  },
+  "DIFFICULTY_PRESET": {
+    "name": "Difficoltà predefinita",
+    "description": "Modifica rapidamente il livello di aiuti alla guida."
+  },
+  "DRIVEAIDS_steering_help": {
+    "name": "Sterzata assistita",
+    "description": "Aiuta a mantenere l'auto nella traiettoria di gara ideale."
+  },
+  "DRIVEAIDS_start_engine": {
+    "name": "Accensione motore automatica",
+    "description": "Il motore si accende automaticamente nel garage, nella corsia dei box e all'inizio della gara."
+  },
+  "SOUNDOPT_max_effects": {
+    "name": "Numero di effetti",
+    "description": "Imposta il numero massimo di effetti sonori contemporanei durante il gioco. Ridurre questo valore può alleviare il carico sulla CPU nei sistemi più deboli."
+  },
+  "SOUNDOPT_hrtf": {
+    "name": "Selezione HRTF",
+    "description": "Sceglie la funzione di trasferimento per i suoni binaurali 3D. Una funzione di trasferimento correlata alla testa (HRTF) è una risposta che caratterizza la ricezione del suono proveniente da un punto nello spazio da parte dell'orecchio. Puoi scegliere tra le opzioni incluse o aggiungerne una nuova in Le Mans Ultimate\\UserData\\HRTF."
+  },
+  "SOUNDOPT_mic_mode": {
+    "name": "Modalità bordo pista",
+    "description": "Regola la prospettiva dei suoni per le telecamere a bordo pista. Con Immersivo, il microfono virtuale viene posizionato in corrispondenza della telecamera. Con Trasmissione, vengono utilizzate le posizioni predefinite del microfono."
+  },
+  "Keyboard Throttle": {
+    "name": "Tasso acceleratore",
+    "description": "La velocità necessaria per premere fino in fondo l'acceleratore utilizzando la tastiera."
+  },
+  "Keyboard Brake": {
+    "name": "Tasso freno",
+    "description": "La velocità necessaria per premere fino in fondo il freno utilizzando la tastiera."
+  },
+  "Keyboard Clutch": {
+    "name": "Tasso frizione",
+    "description": "La velocità necessaria per premere fino in fondo la frizione utilizzando la tastiera."
+  },
+  "Speed Limiter": {
+    "name": "Limitatore di velocità",
+    "description": "Attiva il limitatore di velocità per la corsia dei box, senza far rallentare automaticamente l'auto entro la velocità della corsia dei box."
+  },
+  "TCOverride": {
+    "name": "Ignora controllo trazione",
+    "description": "Assegna un tasto che, una volta premuto, disattiva il controllo della trazione per la durata della pressione del tasto."
+  },
+  "Traction Control Up": {
+    "name": "Aumenta controllo trazione",
+    "description": "Aumenta la soglia per lo scorrimento longitudinale"
+  },
+  "Traction Control Down": {
+    "name": "Diminuisci controllo trazione",
+    "description": "Riduce la soglia per lo scorrimento longitudinale"
+  },
+  "Traction Control 2 Up": {
+    "name": "Aumenta taglio controllo trazione",
+    "description": "Aumenta la quantità di accelerazione tagliata"
+  },
+  "Traction Control 2 Down": {
+    "name": "Riduci taglio controllo trazione",
+    "description": "Riduce la quantità di accelerazione tagliata"
+  },
+  "Traction Control Slip Angle Up": {
+    "name": "Aumenta angolo di deriva controllo trazione",
+    "description": "Aumenta la soglia per lo scorrimento laterale"
+  },
+  "Traction Control Slip Angle Down": {
+    "name": "Diminuisci angolo di deriva controllo trazione",
+    "description": "Riduce la soglia per lo scorrimento laterale"
+  },
+  "Antilock Brake System Up": {
+    "name": "Aumenta ABS",
+    "description": "Regola l'intensità del sistema di frenata antibloccaggio."
+  },
+  "Antilock Brake System Down": {
+    "name": "Diminuisci ABS",
+    "description": "Riduce il controllo del sistema di frenata antibloccaggio."
+  },
+"Triples And Tires": {
+    "name": "Configurazione triplo schermo",
+    "description": "Premi Ctrl + il tasto assegnato quando ti trovi in pista nell'abitacolo per aprire lo strumento di configurazione del triplo schermo"
+  },
+  "Increase Vertical FOV": {
+    "name": "Aumenta campo visivo",
+    "description": "Espande il campo visivo verticale. Tieni premuto Maiusc per modificare la visuale."
+  },
+  "Decrease Vertical FOV": {
+    "name": "Riduci campo visivo",
+    "description": "Restringe il campo visivo verticale. Tieni premuto Maiusc per modificare la visuale."
+  },
+  "Replay Play": {
+    "name": "Riproduci/Sospendi replay",
+    "description": "Riproduci o sospendi la registrazione del replay nella posizione attuale."
+  },
+  "Replay Slowmotion": {
+    "name": "Replay in slow motion",
+    "description": "Riproduci il replay a una velocità ridotta. Per attivare lo slow motion, è necessario riprodurre il replay e tenere premuto questo tasto."
+  },
+  "Replay Fast Rewind": {
+    "name": "Riavvolgi velocemente replay",
+    "description": "Modifica la velocità di riavvolgimento del replay utilizzando l'apposito tasto. Non fa niente autonomamente."
+  },
+  "Replay Stop": {
+    "name": "Ferma replay",
+    "description": "Ferma il replay per la durata della pressione del tasto."
+  },
+  "Replay Save Location": {
+    "name": "Posizione salvataggio replay",
+    "description": "Scegli dove salvare i replay nel tuo computer."
+  },
+  "Quick Chat #1": {
+    "name": "Chat veloce 1",
+    "description": "Gli slot della chat veloce sono elementi segnaposto in cui puoi inserire le risposte che utilizzerai più frequentemente durante una gara. Le risposte possono essere cambiate modificando il file qui: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nIl messaggio predefinito è: \"Rallenta per fermarti ai box\"."
+  },
+  "Quick Chat #2": {
+    "name": "Chat veloce 2",
+    "description": "Gli slot della chat veloce sono elementi segnaposto in cui puoi inserire le risposte che utilizzerai più frequentemente durante una gara. Le risposte possono essere cambiate modificando il file qui: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nIl messaggio predefinito è: \"Uscita dai box\"."
+  },
+  "Quick Chat #3": {
+    "name": "Chat veloce 3",
+    "description": "Gli slot della chat veloce sono elementi segnaposto in cui puoi inserire le risposte che utilizzerai più frequentemente durante una gara. Le risposte possono essere cambiate modificando il file qui: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nIl messaggio predefinito è: \"Vai a sinistra\"."
+  },
+  "Quick Chat #4": {
+    "name": "Chat veloce 4",
+    "description": "Gli slot della chat veloce sono elementi segnaposto in cui puoi inserire le risposte che utilizzerai più frequentemente durante una gara. Le risposte possono essere cambiate modificando il file qui: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nIl messaggio predefinito è: \"Vai a destra\"."
+  },
+  "Quick Chat #5": {
+    "name": "Chat veloce 5",
+    "description": "Gli slot della chat veloce sono elementi segnaposto in cui puoi inserire le risposte che utilizzerai più frequentemente durante una gara. Le risposte possono essere cambiate modificando il file qui: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nIl messaggio predefinito è: \"Grazie\"."
+  },
+  "Quick Chat #6": {
+    "name": "Chat veloce 6",
+    "description": "Gli slot della chat veloce sono elementi segnaposto in cui puoi inserire le risposte che utilizzerai più frequentemente durante una gara. Le risposte possono essere cambiate modificando il file qui: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nIl messaggio predefinito è: \"Spiacente\"."
+  },
+  "Quick Chat #7": {
+    "name": "Chat veloce 7",
+    "description": "Gli slot della chat veloce sono elementi segnaposto in cui puoi inserire le risposte che utilizzerai più frequentemente durante una gara. Le risposte possono essere cambiate modificando il file qui: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nIl messaggio predefinito è: \"Fai attenzione alla prima curva\"."
+  },
+  "Quick Chat #8": {
+    "name": "Chat veloce 8",
+    "description": "Gli slot della chat veloce sono elementi segnaposto in cui puoi inserire le risposte che utilizzerai più frequentemente durante una gara. Le risposte possono essere cambiate modificando il file qui: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nIl messaggio predefinito è: \"Ben fatto\"."
+  },
+  "Quick Chat #9": {
+    "name": "Chat veloce 9",
+    "description": "Gli slot della chat veloce sono elementi segnaposto in cui puoi inserire le risposte che utilizzerai più frequentemente durante una gara. Le risposte possono essere cambiate modificando il file qui: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nIl messaggio predefinito è: \"Bella gara\"."
+  },
+  "Driver Overlay Toggle HUD": {
+    "name": "Attiva/Disattiva HUD",
+    "description": "Attiva di base la visualizzazione dell'HUD e la disattiva quando sei in pista."
+  },
+  "Timezone": {
+    "name": "Timezone",
+    "description": "Seleziona il fuso orario in cui vivi."
+  }
+}

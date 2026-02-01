@@ -8,6 +8,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
   // Launcher status helpers
   launcher: {
     getSimStatus: () => ipcRenderer.invoke('launcher:getSimStatus'),
+    getHealth: () => ipcRenderer.invoke('launcher:getHealth'),
     onSimStatus: (callback) => {
       const handler = (_event, data) => callback(data);
       ipcRenderer.on('sim:status', handler);
@@ -54,6 +55,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
     list: (filters) => ipcRenderer.invoke(IPC_CHANNELS.LAP_LIST, filters),
     getBest: (trackName, filters) => ipcRenderer.invoke(IPC_CHANNELS.LAP_GET_BEST, trackName, filters),
     compare: (lapId1, lapId2) => ipcRenderer.invoke(IPC_CHANNELS.LAP_COMPARE, lapId1, lapId2),
+    getLastSectors: (gameId) => ipcRenderer.invoke('lap:getLastSectors', gameId),
   },
 
   // Telemetry Operations
@@ -187,6 +189,8 @@ contextBridge.exposeInMainWorld('electronAPI', {
     logout: () => ipcRenderer.invoke(IPC_CHANNELS.IRACING_LOGOUT),
     getConfig: () => ipcRenderer.invoke(IPC_CHANNELS.IRACING_GET_CONFIG || 'iracing:getConfig'),
     configure: (config) => ipcRenderer.invoke(IPC_CHANNELS.IRACING_CONFIGURE, config),
+    getCareerStats: () => ipcRenderer.invoke('iracing:getCareerStats'),
+    getMemberSummary: () => ipcRenderer.invoke('iracing:getMemberSummary'),
 
     // Session Context API
     getContext: () => ipcRenderer.invoke('iracing:getContext'),
@@ -208,6 +212,16 @@ contextBridge.exposeInMainWorld('electronAPI', {
       ipcRenderer.on('iracing:lapComplete', handler);
       return () => ipcRenderer.removeListener('iracing:lapComplete', handler);
     },
+    onCorners: (callback) => {
+      const handler = (_event, data) => callback(data);
+      ipcRenderer.on('iracing:corners', handler);
+      return () => ipcRenderer.removeListener('iracing:corners', handler);
+    },
+    onCornerPerformance: (callback) => {
+      const handler = (_event, data) => callback(data);
+      ipcRenderer.on('iracing:cornerPerformance', handler);
+      return () => ipcRenderer.removeListener('iracing:cornerPerformance', handler);
+    },
     onAnalysisUpdated: (callback) => {
       const handler = (_event, data) => callback(data);
       ipcRenderer.on('iracing:analysisUpdated', handler);
@@ -227,6 +241,11 @@ contextBridge.exposeInMainWorld('electronAPI', {
       const handler = (_event, data) => callback(data);
       ipcRenderer.on('iracing:driverProgressionUpdated', handler);
       return () => ipcRenderer.removeListener('iracing:driverProgressionUpdated', handler);
+    },
+    onDriverUpdated: (callback) => {
+      const handler = (_event, data) => callback(data);
+      ipcRenderer.on('iracing:driverUpdated', handler);
+      return () => ipcRenderer.removeListener('iracing:driverUpdated', handler);
     },
   },
 
@@ -252,6 +271,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
       ipcRenderer.on(channel, handler);
       return () => ipcRenderer.removeListener(channel, handler);
     },
+    onCorners: (gameId, callback) => {
+      const channel = `${gameId.toLowerCase()}:corners`;
+      const handler = (_event, data) => callback(data);
+      ipcRenderer.on(channel, handler);
+      return () => ipcRenderer.removeListener(channel, handler);
+    },
     onAnalysisUpdated: (gameId, callback) => {
       const channel = `${gameId.toLowerCase()}:analysisUpdated`;
       const handler = (_event, data) => callback(data);
@@ -260,6 +285,12 @@ contextBridge.exposeInMainWorld('electronAPI', {
     },
     onAiCoaching: (gameId, callback) => {
       const channel = `${gameId.toLowerCase()}:aiCoaching`;
+      const handler = (_event, data) => callback(data);
+      ipcRenderer.on(channel, handler);
+      return () => ipcRenderer.removeListener(channel, handler);
+    },
+    onStandings: (gameId, callback) => {
+      const channel = `${gameId.toLowerCase()}:standings`;
       const handler = (_event, data) => callback(data);
       ipcRenderer.on(channel, handler);
       return () => ipcRenderer.removeListener(channel, handler);
@@ -287,6 +318,24 @@ contextBridge.exposeInMainWorld('electronAPI', {
   dna: {
     getSnapshots: (steamId, limit) => ipcRenderer.invoke('dna:getSnapshots', steamId, limit),
     updateSnapshot: (sessionId, dnaSnapshot) => ipcRenderer.invoke('dna:updateSnapshot', sessionId, dnaSnapshot),
+  },
+
+  // Session-to-Score Pipeline: Driver Scores
+  scores: {
+    getPerGame: (driverId) => ipcRenderer.invoke('scores:getPerGame', driverId),
+  },
+
+  // Global Switchboard Stats (Cross-Sim Aggregation)
+  stats: {
+    getSwitchboardStats: (driverId) => ipcRenderer.invoke('stats:getSwitchboardStats', driverId),
+  },
+
+  // Outlap Coaching (Track Whisper)
+  outlap: {
+    getState: () => ipcRenderer.invoke('outlap:getState'),
+    setThresholds: (thresholds) => ipcRenderer.invoke('outlap:setThresholds', thresholds),
+    configureLLM: (config) => ipcRenderer.invoke('outlap:configureLLM', config),
+    clearPhrases: () => ipcRenderer.invoke('outlap:clearPhrases'),
   },
 
   // Telemetry Diagnostics & Compliance (Phase 10)
@@ -327,6 +376,7 @@ contextBridge.exposeInMainWorld('electronAPI', {
       'iracing:telemetryFrame',
       'iracing:sessionContext',
       'iracing:lapComplete',
+      'iracing:corners',
       'iracing:analysisUpdated',
       'iracing:ffb:clipping',
       'iracing:driverSkillUpdated',
@@ -336,6 +386,27 @@ contextBridge.exposeInMainWorld('electronAPI', {
       'telemetry:metadata',
       'acevo:telemetryFrame',
       'acevo:sessionContext',
+      'sacred-stream:update',
+      'acc:sacredStream',
+      'ace:sacredStream',
+      'acevo:sacredStream',
+      'iracing:sacredStream',
+      'lmu:sacredStream',
+      'pmr:sacredStream',
+      'rennsport:sacredStream',
+      // LMU Pit Stop & Race Control
+      'telemetry:pitState',
+      'telemetry:raceControl',
+      'telemetry:liveDeltas',
+      'lmu:pitState',
+      'lmu:raceControl',
+      'lmu:liveDeltas',
+      'lmu:telemetryFrame',
+      'lmu:sessionContext',
+      'telemetry:trackMap',
+      'lmu:trackMap',
+      'telemetry:vehicleInfo',
+      'lmu:vehicleInfo'
     ];
 
     if (validChannels.includes(channel)) {

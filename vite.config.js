@@ -13,7 +13,7 @@ export default defineConfig(({ command }) => {
       react(),
       isProd && obfuscator({
         include: [/\.(js|jsx|ts|tsx)$/],
-        exclude: [/node_modules/, /src\/components\/ui/], // Exclude UI components to reduce warnings and improve build speed
+        exclude: [/node_modules/, /src\/core\/components\/ui/], // Exclude UI components to reduce warnings and improve build speed
         options: {
           compact: true,
           controlFlowFlattening: false,

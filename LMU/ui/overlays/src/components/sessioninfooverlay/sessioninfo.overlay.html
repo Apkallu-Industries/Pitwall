@@ -1,0 +1,21 @@
+<div class="timing-box" ng-class="{ hide: !$ctrl.overlayInfo.visible }">
+    <div class="session-info overlay-element"
+         ng-class="{ checkered: $ctrl.getCheckeredClass() }"
+         style="{{
+         '--timing-bar-bg-color: ' + $ctrl.getTimingBarBgColor() + '; ' +
+         '--timing-bar-color: ' + $ctrl.getTimingBarBgColor(true)
+         }}"
+    >
+        <span class="session-info-text" ng-bind="$ctrl.displaySessionInfoText()"></span>
+        <span ng-if="$ctrl.isSessionYellow()" class="session-info-text yellow" ng-bind="$ctrl.displayYellowText()"></span>
+    </div>
+
+    <div class="timing-animation"
+         ng-class="{checkered: $ctrl.getCheckeredClass() }"
+         style="{{
+         '--time-remaining-percentage: ' + $ctrl.getTimeRemainingPercentage()
+         }}"
+    >
+    </div>
+    <div class="session-title"  ng-bind="$ctrl.displaySessionInfoTitle()"></div>
+</div>

@@ -6,6 +6,8 @@
 const backendEmitter = require('../../shared/services/backendEmitter.cjs');
 const nrv = require('./nonRepetitionVault.cjs');
 const { buildLMContext, buildSystemPrompt: buildAISystemPrompt } = require('./buildLMContext.cjs');
+const { normalizeLapForLM } = require('./lap-normalizer.cjs');
+const persistenceService = require('../../shared/services/PersistenceService.cjs');
 
 // LM Studio configuration
 // LM Studio configuration
@@ -37,13 +39,25 @@ function configure(config = {}) {
 
 /**
  * Query LM Studio API for loaded models
+ * Updated for LM Studio 0.4.0+ Native API
  */
 async function getLmStudioModelsFromApi() {
     try {
-        const res = await fetch(`${LM_STUDIO_BASE_URL}/v1/models`);
-        if (!res.ok) return [];
-        const data = await res.json();
-        return data.data || [];
+        // Try Native v1 API first
+        const res = await fetch(`${LM_STUDIO_BASE_URL}/api/v1/models`);
+        if (res.ok) {
+            const data = await res.json();
+            return data.data || [];
+        }
+        
+        // Fallback to OpenAI Compatible API
+        const fallbackRes = await fetch(`${LM_STUDIO_BASE_URL}/v1/models`);
+        if (fallbackRes.ok) {
+            const data = await fallbackRes.json();
+            return data.data || [];
+        }
+        
+        return [];
     } catch {
         return [];
     }
@@ -105,7 +119,7 @@ async function getActiveModelId() {
     return models[0]?.id || null;
 }
 
-const DEFAULT_MODEL = 'tinyllama-1.1b-chat-v1.0';
+const DEFAULT_MODEL = 'liquid/lfm2.5-1.2b';
 const MAX_RETRY_ATTEMPTS = 3;
 
 /**
@@ -114,7 +128,7 @@ const MAX_RETRY_ATTEMPTS = 3;
 async function callLMStudio(systemPrompt, userPrompt, attempt = 1, role = 'advisor') {
     const Orchestrator = require('./PitCrewOrchestrator.cjs');
     // Default to lightweight model for coaching to prevent lag
-    let targetModel = (role === 'coach') ? 'tinyllama-1.1b-chat-v1.0' : await Orchestrator.routeTask(role, DEFAULT_MODEL);
+    let targetModel = await Orchestrator.routeTask(role, DEFAULT_MODEL);
 
     for (const endpoint of LM_STUDIO_ENDPOINTS) {
         try {
@@ -307,6 +321,44 @@ function init() {
         }
     });
 
+    // Offline/normalized lap analysis for LM Studio (raw frames)
+    backendEmitter.on('lap:complete:raw', async ({ lapSummary, frames }) => {
+        try {
+            if (!lapSummary || !Array.isArray(frames) || frames.length === 0) return;
+
+            const SessionEngine = require('../../shared/services/SessionEngine.cjs');
+            const ctx = SessionEngine.getContext();
+            const lmContext = buildLMContext(ctx, lapSummary.source || 'iracing');
+
+            const normalizedLap = normalizeLapForLM(lapSummary, frames, { maxSamples: 300 });
+
+            const systemPrompt = `You are a race engineer analyzing a single lap from telemetry.
+Output STRICT JSON with keys: summary, strengths, weaknesses, cornerNotes, actionItems.
+Use ONLY the provided normalized telemetry. No guesses.`;
+
+            const userPrompt = `Context:\n${JSON.stringify(lmContext)}\n\nLapNormalized:\n${JSON.stringify(normalizedLap)}\n\nTask: Provide concise analysis for offline review.`;
+
+            const result = await callLMStudio(systemPrompt, userPrompt, 1, 'advisor');
+            if (result.success) {
+                const analysis = result.data || { raw: result.raw || '' };
+                await persistenceService.updateLapAnalysis({
+                    driverId: ctx.driver?.driverId?.toString(),
+                    sessionId: lapSummary.sessionId,
+                    lapNumber: lapSummary.lapNumber,
+                    analysis
+                });
+
+                backendEmitter.emit('ai:lapAnalysisGenerated', {
+                    sessionId: lapSummary.sessionId,
+                    lapNumber: lapSummary.lapNumber,
+                    analysis
+                });
+            }
+        } catch (e) {
+            console.error('[AIAdvisor] Error generating normalized lap analysis:', e.message);
+        }
+    });
+
     // Gen 2: Listen for strategy predictions to trigger pit window alerts
     backendEmitter.on('strategy:prediction', async (prediction) => {
         try {
@@ -345,9 +397,35 @@ function init() {
     console.log('[AIAdvisor] Initialized - listening for lap completion and strategy windows');
 }
 
+/**
+ * Get corner-specific coaching line from LLM
+ * Used by RealTimeCoach for dynamic, physics-based feedback
+ * @param {string} contextPrompt - The corner analysis context
+ * @param {string} systemPrompt - The Track Whisper persona
+ */
+async function getCornerCoachingLine(contextPrompt, systemPrompt) {
+    const result = await callLMStudio(systemPrompt, contextPrompt, 1, 'coach');
+    
+    if (result.success) {
+        let text = (typeof result.data === 'string' ? result.data : result.raw).trim();
+        // Cleanup artifacts
+        text = text.replace(/^["']|["']$/g, '')
+            .replace(/^(Track Whisper|Race Engineer|Coach):/i, '')
+            .replace(/^\*.*?\*\s*/g, '') // Remove *action* markers
+            .trim();
+        
+        // Validate it's actually coaching (not empty or too long)
+        if (text.length > 5 && text.length < 200) {
+            return text;
+        }
+    }
+    return null;
+}
+
 module.exports = {
     getSetupAdvice,
     getQuickCoachingLine,
+    getCornerCoachingLine,
     getAvailableLocalModels,
     getActiveModelId,
     configure,
