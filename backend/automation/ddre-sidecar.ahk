@@ -89,6 +89,16 @@ ProcessCommand(json) {
             Sim_iRacing_SetFuel(amount)
         } else if (command = "OPEN_MFD") {
             Sim_iRacing_OpenBlackBox(4)
+        } else if (command = "SET_PIT_TIRES") {
+            location := GetJsonField(json, "location") ; "all", "left", "right"
+            Sim_iRacing_SetTires("soft", location)     ; Compound ignored for iRacing chat macros currently
+        } else if (command = "SET_PIT_EXTRAS") {
+            if InStr(json, '"windshield":true')
+                Sim_iRacing_SetWindshield(true)
+            if InStr(json, '"fastRepair":true')
+                Sim_iRacing_SetFastRepair(true)
+        } else if (command = "CLEAR_PIT_COMMANDS") {
+            Sim_iRacing_ClearPitCommands()
         }
     }
 

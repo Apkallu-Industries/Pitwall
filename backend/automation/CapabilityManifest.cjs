@@ -18,6 +18,9 @@ const Capabilities = {
     iracing: {
         supportedCommands: [
             'SET_PIT_FUEL',
+            'SET_PIT_TIRES',
+            'SET_PIT_EXTRAS',
+            'CLEAR_PIT_COMMANDS',
             'EXECUTE_PITSTOP',
             'OPEN_MFD'
         ],
