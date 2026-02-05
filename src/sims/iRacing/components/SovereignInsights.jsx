@@ -27,8 +27,8 @@ import { TierChalice } from '@/components/ui/TierChalice';
 import { SessionTierSummary } from '@/components/session/SessionTierSummary';
 
 // --- MONZA CORNER DEFINITIONS (Frontend Map) ---
-// In a real app, this should come from a backend 'TrackMap' service
-const TRACK_MAP = [
+// Monza GP layout
+const MONZA_GP_MAP = [
   { id: 'T1', name: 'Variante del Rettifilo (Entry)', shortName: 'T1 Rettifilo', startPct: 0.165, endPct: 0.175 },
   { id: 'T2', name: 'Variante del Rettifilo (Exit)', shortName: 'T2 Rettifilo', startPct: 0.175, endPct: 0.185 },
   { id: 'T3', name: 'Curva Grande', shortName: 'T3 Grande', startPct: 0.20, endPct: 0.26 },
@@ -42,10 +42,47 @@ const TRACK_MAP = [
   { id: 'T11', name: 'Curva Alboreto', shortName: 'T11 Parabolica', startPct: 0.88, endPct: 0.94 }
 ];
 
+// Monza Combined layout (GP + Oval) - scaled by ~0.58 ratio
+const MONZA_COMBINED_MAP = [
+  { id: 'T1', name: 'Variante del Rettifilo (Entry)', shortName: 'T1 Rettifilo', startPct: 0.096, endPct: 0.102 },
+  { id: 'T2', name: 'Variante del Rettifilo (Exit)', shortName: 'T2 Rettifilo', startPct: 0.102, endPct: 0.107 },
+  { id: 'T3', name: 'Curva Grande', shortName: 'T3 Grande', startPct: 0.116, endPct: 0.151 },
+  { id: 'T4', name: 'Variante della Roggia (Entry)', shortName: 'T4 Roggia', startPct: 0.220, endPct: 0.226 },
+  { id: 'T5', name: 'Variante della Roggia (Exit)', shortName: 'T5 Roggia', startPct: 0.226, endPct: 0.238 },
+  { id: 'T6', name: 'Lesmo 1', shortName: 'T6 Lesmo 1', startPct: 0.267, endPct: 0.278 },
+  { id: 'T7', name: 'Lesmo 2', shortName: 'T7 Lesmo 2', startPct: 0.307, endPct: 0.319 },
+  { id: 'T8', name: 'Variante Ascari (Entry)', shortName: 'T8 Ascari', startPct: 0.418, endPct: 0.423 },
+  { id: 'T9', name: 'Variante Ascari (Mid)', shortName: 'T9 Ascari', startPct: 0.423, endPct: 0.429 },
+  { id: 'T10', name: 'Variante Ascari (Exit)', shortName: 'T10 Ascari', startPct: 0.429, endPct: 0.441 },
+  { id: 'T11', name: 'Curva Alboreto', shortName: 'T11 Parabolica', startPct: 0.510, endPct: 0.545 }
+];
+
+/**
+ * Select the appropriate track map based on track name
+ */
+function selectTrackMap(trackName = '') {
+  const name = (trackName || '').toLowerCase();
+  
+  if (name.includes('monza') && name.includes('combined')) {
+    return MONZA_COMBINED_MAP;
+  }
+  
+  if (name.includes('monza')) {
+    return MONZA_GP_MAP;
+  }
+  
+  return null;
+}
+
 export default function SovereignInsights({ gameId = 'iracing' }) {
   const { lastCorners, session, state, frame } = useIracingTelemetry();
   const [selectedCornerId, setSelectedCornerId] = useState(null);
   const [liveSync, setLiveSync] = useState(true);
+
+  // Dynamically select track map based on track name
+  const trackMap = useMemo(() => {
+    return selectTrackMap(session?.trackName);
+  }, [session?.trackName]);
 
   // --- FETCH ALL-TIME PERSONAL BEST ---
   const { data: personalBest } = useQuery({
@@ -97,13 +134,13 @@ export default function SovereignInsights({ gameId = 'iracing' }) {
   const currentPct = frame?.position?.lapDistPct ?? 0;
   
   useEffect(() => {
-    if (liveSync && state?.isConnected) {
-      const active = TRACK_MAP.find(c => currentPct >= c.startPct && currentPct <= c.endPct);
+    if (liveSync && state?.isConnected && trackMap) {
+      const active = trackMap.find(c => currentPct >= c.startPct && currentPct <= c.endPct);
       if (active) {
         setSelectedCornerId(active.id);
       }
     }
-  }, [currentPct, liveSync, state?.isConnected]);
+  }, [currentPct, liveSync, state?.isConnected, trackMap]);
 
   // Get data for the selected corner
   const selectedCornerData = useMemo(() => {
@@ -227,7 +264,7 @@ export default function SovereignInsights({ gameId = 'iracing' }) {
               </div>
               <ScrollArea className="flex-1">
                   <div className="flex flex-col">
-                      {TRACK_MAP.map((corner, idx) => {
+                      {(trackMap || []).map((corner, idx) => {
                           const isActive = selectedCornerId === corner.id;
                           return (
                               <button

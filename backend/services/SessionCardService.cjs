@@ -1,8 +1,8 @@
 /**
- * SessionCardService - The Cathedral's Query Brain
+ * SessionCardService - Historical Data Query Service
  * 
  * Provides high-performance queries for Session Cards and Leaderboards.
- * Sources data from cathedral_laps, cathedral_sessions, and cathedral_drivers.
+ * All data is keyed by steamId for unified user identity.
  */
 
 const { connectMongo } = require('../../shared/utils/mongo.cjs');
@@ -49,21 +49,30 @@ class SessionCardService {
 
     async _ensureIndexes() {
         if (!this.isConnected) return;
-        const laps = this.db.collection('cathedral_laps');
+        
+        try {
+            const laps = this.db.collection('laps');
 
-        // Best lap for GAME-TRACK-CAR-USER
-        await laps.createIndex({ source: 1, trackName: 1, carName: 1, driverId: 1, lapTimeMs: 1 });
+            // Best lap for GAME-TRACK-CAR-USER (by steamId) - ignore if exists
+            await laps.createIndex({ source: 1, trackName: 1, carName: 1, steamId: 1, lapTimeMs: 1 }).catch(() => {});
 
-        // Leaderboard for GAME-TRACK-CAR
-        await laps.createIndex({ source: 1, trackName: 1, carName: 1, lapTimeMs: 1 });
+            // Leaderboard for GAME-TRACK-CAR
+            await laps.createIndex({ source: 1, trackName: 1, carName: 1, lapTimeMs: 1 }).catch(() => {});
 
-        // Driver history
-        await laps.createIndex({ driverId: 1, completedAt: -1 });
+            // Driver history by steamId
+            await laps.createIndex({ steamId: 1, completedAt: -1 }).catch(() => {});
 
-        // Session laps
-        await laps.createIndex({ sessionId: 1, lapNumber: 1 });
+            // Session laps - skip if exists with different options
+            await laps.createIndex({ sessionId: 1, lapNumber: 1 }).catch(() => {});
 
-        console.log('[SessionCardService] ✅ Database indexes verified');
+            // Sessions by steamId
+            const sessions = this.db.collection('sessions');
+            await sessions.createIndex({ steamId: 1, startTime: -1 }).catch(() => {});
+
+            console.log('[SessionCardService] ✅ Database indexes verified (steamId-based)');
+        } catch (e) {
+            console.log('[SessionCardService] Index setup completed (some may already exist)');
+        }
     }
 
     /**
@@ -73,17 +82,17 @@ class SessionCardService {
         await this._initPromise;
         if (!this.isConnected) throw new Error('Database not connected');
 
-        const session = await this.db.collection('cathedral_sessions').findOne({ sessionId });
+        const session = await this.db.collection('sessions').findOne({ sessionId });
         if (!session) return null;
 
         // Get best lap for this session
-        const bestLap = await this.db.collection('cathedral_laps').findOne(
+        const bestLap = await this.db.collection('laps').findOne(
             { sessionId },
             { sort: { lapTimeMs: 1 } }
         );
 
         // Get session stats
-        const stats = await this.db.collection('cathedral_laps').aggregate([
+        const stats = await this.db.collection('laps').aggregate([
             { $match: { sessionId } },
             {
                 $group: {
@@ -108,13 +117,15 @@ class SessionCardService {
     }
 
     /**
-     * Get all Session Cards for a specific driver
+     * Get all Session Cards for a user by Steam ID
      */
-    async getDriverHistory(driverId, limit = 50) {
+    async getDriverHistory(steamId, limit = 50) {
         await this._initPromise;
-        const sessions = await this.db.collection('cathedral_sessions')
-            .find({ driverId })
-            .sort({ startedAt: -1 })
+        
+        // Query by steamId - the canonical user key
+        const sessions = await this.db.collection('sessions')
+            .find({ steamId })
+            .sort({ startTime: -1, createdAt: -1 })
             .limit(limit)
             .toArray();
 
@@ -128,12 +139,12 @@ class SessionCardService {
     async getLeaderboard(source, trackName, carName, limit = 100) {
         await this._initPromise;
 
-        const leaderboard = await this.db.collection('cathedral_laps').aggregate([
+        const leaderboard = await this.db.collection('laps').aggregate([
             { $match: { source, trackName, carName } },
             { $sort: { lapTimeMs: 1 } },
             {
                 $group: {
-                    _id: "$driverId",
+                    _id: "$steamId",
                     bestLapTimeMs: { $first: "$lapTimeMs" },
                     driverName: { $first: "$driverName" },
                     totalLaps: { $sum: 1 },
@@ -147,12 +158,12 @@ class SessionCardService {
 
         return leaderboard.map((entry, index) => ({
             position: index + 1,
-            driverId: entry._id,
+            steamId: entry._id,
             driverName: entry.driverName,
             bestLapTimeMs: entry.bestLapTimeMs,
             bestLapFormatted: this._formatLapTime(entry.bestLapTimeMs),
             totalLaps: entry.totalLaps,
-            avgScore: Math.round(entry.avgScore),
+            avgScore: Math.round(entry.avgScore || 0),
             lastImprovement: entry.lastImprovement
         }));
     }
@@ -161,20 +172,22 @@ class SessionCardService {
      * Internal: Format data into the Session Card schema
      */
     _formatSessionCard(data) {
-        const date = new Date(data.completedAt || data.startedAt);
+        // Handle different date field names
+        const timestamp = data.completedAt || data.startTime || data.startedAt || data.createdAt;
+        const date = new Date(timestamp);
         const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
 
         return {
             sessionId: data.sessionId,
-            game: data.source,
+            steamId: data.steamId,
+            game: data.source || data.game,
             track: data.trackName,
-            car: data.carName,
+            car: data.carName || data.carModel,
 
-            bestLapTimeMs: data.bestLapTimeMs,
-            bestLapFormatted: this._formatLapTime(data.bestLapTimeMs),
+            bestLapTimeMs: data.bestLapTimeMs || data.bestLapTime,
+            bestLapFormatted: this._formatLapTime(data.bestLapTimeMs || data.bestLapTime),
 
             driverName: data.driverName || 'Unknown Driver',
-            driverId: data.driverId,
 
             date: {
                 day: date.getDate(),
@@ -182,9 +195,9 @@ class SessionCardService {
                 year: date.getFullYear()
             },
 
-            totalLaps: data.totalLaps,
-            avgScore: Math.round(data.avgScore),
-            bestScore: Math.round(data.bestScore)
+            totalLaps: data.totalLaps || 0,
+            avgScore: Math.round(data.avgScore || 0),
+            bestScore: Math.round(data.bestScore || 0)
         };
     }
 

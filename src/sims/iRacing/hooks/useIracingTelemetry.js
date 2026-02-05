@@ -13,11 +13,20 @@ export function useIracingTelemetry() {
     const [heartbeat, setHeartbeat] = useState({ count: 0, ts: 0 });
     const [lastLapCompleteEvent, setLastLapCompleteEvent] = useState(null);
     const [lastCorners, setLastCorners] = useState(null);
+    const [lastCompleteCorners, setLastCompleteCorners] = useState(null);
+    const [cornerHistory, setCornerHistory] = useState([]);
+    const [selectedCornerLap, setSelectedCornerLap] = useState(null);
+    const [liveCornerDraft, setLiveCornerDraft] = useState(null);
     const [cornerPerformances, setCornerPerformances] = useState([]);
     const mountedRef = useRef(true);
     const sessionRef = useRef(null); // Stable session reference
     const lastUiCommitRef = useRef(performance.now());
     const cornerSessionKeyRef = useRef(null);
+    const cornerHistoryRef = useRef([]);
+    const lastCompleteRef = useRef(null);
+    const liveCornerDraftRef = useRef(null);
+    const selectedCornerLapRef = useRef(null);
+    const cornerViewSessionRef = useRef(null);
 
     useEffect(() => {
         mountedRef.current = true;
@@ -99,10 +108,30 @@ export function useIracingTelemetry() {
                 // DIAGNOSTIC: Log corner payload arrival
                 const sampleCorner = cornerPayload.corners?.[0];
                 console.log(`[useIracingTelemetry] 🔄 CORNERS received: lap=${cornerPayload.lapNumber} count=${cornerPayload.corners?.length || 0} sample=${sampleCorner ? `${sampleCorner.id}: entry=${sampleCorner.entrySpeed?.toFixed(0)}` : 'none'}`);
-                
-                setLastCorners(cornerPayload);
 
-                const currentKey = `${cornerPayload.sessionId}:${ctx?.driver?.driverId || 'unknown'}`;
+                const normalizedCornerPayload = {
+                    ...cornerPayload,
+                    sessionId: cornerPayload.sessionId || ctx?.session?.sessionId || sessionRef.current?.sessionId || 'unknown',
+                    orderedCorners: cornerPayload.orderedCorners || cornerPayload.corners
+                };
+
+                lastCompleteRef.current = normalizedCornerPayload;
+                setLastCompleteCorners(normalizedCornerPayload);
+                setLiveCornerDraft(null);
+                liveCornerDraftRef.current = null;
+
+                setCornerHistory(prev => {
+                    const filtered = prev.filter(entry => !(entry.sessionId === normalizedCornerPayload.sessionId && entry.lapNumber === normalizedCornerPayload.lapNumber));
+                    const next = [normalizedCornerPayload, ...filtered].slice(0, 20);
+                    cornerHistoryRef.current = next;
+                    return next;
+                });
+
+                if (!selectedCornerLapRef.current || selectedCornerLapRef.current === normalizedCornerPayload.lapNumber) {
+                    setLastCorners(normalizedCornerPayload);
+                }
+
+                const currentKey = `${normalizedCornerPayload.sessionId}:${ctx?.driver?.driverId || 'unknown'}`;
                 if (cornerSessionKeyRef.current !== currentKey) {
                     cornerSessionKeyRef.current = currentKey;
                     setCornerPerformances([]);
@@ -131,10 +160,10 @@ export function useIracingTelemetry() {
             const unsubCornerLive = window.electronAPI.iracing.onCornerPerformance((data) => {
                 if (!mountedRef.current || !data) return;
 
-                // Update lastCorners incrementally
-                setLastCorners(prev => {
+                // Maintain a live draft of the in-progress lap without replacing the last completed lap view
+                setLiveCornerDraft(prev => {
                     const base = prev || {
-                        sessionId: ctx?.session?.sessionId,
+                        sessionId: data.sessionId || ctx?.session?.sessionId || sessionRef.current?.sessionId,
                         lapNumber: data.lapNumber,
                         corners: [],
                         orderedCorners: []
@@ -161,7 +190,15 @@ export function useIracingTelemetry() {
                         updatedCorners.push(metrics);
                     }
 
-                    return { ...base, corners: updatedCorners };
+                    const draft = { ...base, corners: updatedCorners };
+                    liveCornerDraftRef.current = draft;
+
+                    // Only show live drafts when there is no completed lap yet, or when the user explicitly selected this lap
+                    if ((!lastCompleteRef.current && selectedCornerLapRef.current === null) || selectedCornerLapRef.current === draft.lapNumber) {
+                        setLastCorners(draft);
+                    }
+
+                    return draft;
                 });
             });
             unsub_list.push(unsubCornerLive);
@@ -253,6 +290,50 @@ export function useIracingTelemetry() {
         };
     }, []);
 
+    // Reset corner caches when the sim session changes
+    useEffect(() => {
+        const sessionId = ctx?.session?.sessionId || ctx?.session?.SessionID;
+        if (!sessionId) return;
+
+        if (cornerViewSessionRef.current !== sessionId) {
+            cornerViewSessionRef.current = sessionId;
+            lastCompleteRef.current = null;
+            liveCornerDraftRef.current = null;
+            cornerHistoryRef.current = [];
+            setLastCorners(null);
+            setLastCompleteCorners(null);
+            setLiveCornerDraft(null);
+            setCornerHistory([]);
+            setSelectedCornerLap(null);
+            selectedCornerLapRef.current = null;
+        }
+    }, [ctx?.session?.sessionId, ctx?.session?.SessionID]);
+
+    const selectCornerLap = (lapNumber) => {
+        selectedCornerLapRef.current = lapNumber;
+        setSelectedCornerLap(lapNumber);
+
+        if (lapNumber === null || lapNumber === undefined) {
+            setLastCorners(lastCompleteRef.current || liveCornerDraftRef.current || null);
+            return;
+        }
+
+        const fromHistory = cornerHistoryRef.current.find(entry => entry.lapNumber === lapNumber);
+        if (fromHistory) {
+            setLastCorners(fromHistory);
+            return;
+        }
+
+        if (lastCompleteRef.current && lastCompleteRef.current.lapNumber === lapNumber) {
+            setLastCorners(lastCompleteRef.current);
+            return;
+        }
+
+        if (liveCornerDraftRef.current && liveCornerDraftRef.current.lapNumber === lapNumber) {
+            setLastCorners(liveCornerDraftRef.current);
+        }
+    };
+
     return {
         frame,
         session: {
@@ -299,6 +380,11 @@ export function useIracingTelemetry() {
         },
 
         lastCorners,
+        lastCompleteCorners,
+        cornerHistory,
+        liveCornerDraft,
+        selectedCornerLap,
+        selectCornerLap,
         cornerPerformances
     };
 }

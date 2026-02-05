@@ -15,7 +15,23 @@ class AutomationManager extends EventEmitter {
         super();
         this.sidecar = null;
         this.currentSim = null;
+        this.ahkEnabled = true; // Global AHK enable flag
         this.sidecarPath = path.join(__dirname, '..', 'automation', 'ddre-sidecar.ahk');
+    }
+
+    /**
+     * Set the AHK automation enabled state
+     */
+    setAhkEnabled(enabled) {
+        this.ahkEnabled = !!enabled;
+        console.log(`[AutomationManager] AHK automation ${this.ahkEnabled ? 'ENABLED' : 'DISABLED'}`);
+    }
+
+    /**
+     * Check if AHK automation is enabled
+     */
+    isAhkEnabled() {
+        return this.ahkEnabled;
     }
 
     /**
@@ -103,6 +119,12 @@ class AutomationManager extends EventEmitter {
      * @param {Object} params - Command parameters (flat object with sim, amount, location, etc.)
      */
     async dispatch(command, params = {}) {
+        // Check if AHK automation is enabled
+        if (!this.ahkEnabled) {
+            console.log(`[AutomationManager] AHK disabled - blocking command: ${command}`);
+            return { ok: false, error: 'AHK_DISABLED', message: 'AHK automation is currently disabled' };
+        }
+
         // Allow override of sim context via params (for testbed compatibility)
         const targetSim = params.sim || this.currentSim;
         
@@ -274,6 +296,7 @@ class AutomationManager extends EventEmitter {
         return {
             activeSim: this.currentSim,
             sidecarConnected: !!this.sidecar,
+            ahkEnabled: this.ahkEnabled,
             supportedCommands: this.currentSim ? Capabilities[this.currentSim]?.supportedCommands : []
         };
     }

@@ -5,8 +5,115 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Button } from "@core/components/ui/button";
 import { Switch } from "@core/components/ui/switch";
 import { Badge } from "@core/components/ui/badge";
-import { Mic, Volume2, RefreshCw, Keyboard, Gamepad2, Circle } from 'lucide-react';
+import { Mic, Volume2, RefreshCw, Keyboard, Gamepad2, Circle, Play } from 'lucide-react';
 import { toast } from 'sonner';
+
+// Test audio function to verify speaker output
+const testAudioOutput = async (deviceId) => {
+  try {
+    // Create a simple test tone using Web Audio API
+    const audioContext = new (window.AudioContext || window.webkitAudioContext)();
+    const oscillator = audioContext.createOscillator();
+    const gainNode = audioContext.createGain();
+    
+    oscillator.connect(gainNode);
+    
+    // If a specific device is selected, we need to use an Audio element approach
+    // Web Audio API doesn't support setSinkId directly on AudioContext
+    if (deviceId && deviceId !== 'default' && deviceId !== '') {
+      // Create a short beep audio blob for device-specific playback
+      const sampleRate = 44100;
+      const duration = 0.5;
+      const frequency = 440; // A4 note
+      const numSamples = sampleRate * duration;
+      const buffer = audioContext.createBuffer(1, numSamples, sampleRate);
+      const channelData = buffer.getChannelData(0);
+      
+      for (let i = 0; i < numSamples; i++) {
+        // Generate a pleasant beep with fade in/out
+        const t = i / sampleRate;
+        const envelope = Math.min(t * 20, 1) * Math.min((duration - t) * 20, 1);
+        channelData[i] = Math.sin(2 * Math.PI * frequency * t) * 0.3 * envelope;
+      }
+      
+      // Convert to WAV blob
+      const wavBlob = audioBufferToWav(buffer);
+      const audioUrl = URL.createObjectURL(wavBlob);
+      const audio = new Audio(audioUrl);
+      
+      if (audio.setSinkId) {
+        await audio.setSinkId(deviceId);
+      }
+      
+      audio.onended = () => URL.revokeObjectURL(audioUrl);
+      await audio.play();
+    } else {
+      // Use default device with Web Audio API
+      gainNode.connect(audioContext.destination);
+      oscillator.frequency.value = 440;
+      gainNode.gain.value = 0.3;
+      oscillator.start();
+      
+      // Fade out and stop
+      gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + 0.5);
+      setTimeout(() => {
+        oscillator.stop();
+        audioContext.close();
+      }, 500);
+    }
+    
+    toast.success('Test audio played!');
+  } catch (error) {
+    console.error('Test audio failed:', error);
+    toast.error('Audio test failed: ' + error.message);
+  }
+};
+
+// Helper to convert AudioBuffer to WAV Blob
+const audioBufferToWav = (buffer) => {
+  const numChannels = buffer.numberOfChannels;
+  const sampleRate = buffer.sampleRate;
+  const format = 1; // PCM
+  const bitDepth = 16;
+  const bytesPerSample = bitDepth / 8;
+  const blockAlign = numChannels * bytesPerSample;
+  const data = buffer.getChannelData(0);
+  const dataLength = data.length * bytesPerSample;
+  const bufferLength = 44 + dataLength;
+  const arrayBuffer = new ArrayBuffer(bufferLength);
+  const view = new DataView(arrayBuffer);
+  
+  // WAV header
+  const writeString = (offset, string) => {
+    for (let i = 0; i < string.length; i++) {
+      view.setUint8(offset + i, string.charCodeAt(i));
+    }
+  };
+  
+  writeString(0, 'RIFF');
+  view.setUint32(4, 36 + dataLength, true);
+  writeString(8, 'WAVE');
+  writeString(12, 'fmt ');
+  view.setUint32(16, 16, true);
+  view.setUint16(20, format, true);
+  view.setUint16(22, numChannels, true);
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * blockAlign, true);
+  view.setUint16(32, blockAlign, true);
+  view.setUint16(34, bitDepth, true);
+  writeString(36, 'data');
+  view.setUint32(40, dataLength, true);
+  
+  // Write audio data
+  let offset = 44;
+  for (let i = 0; i < data.length; i++) {
+    const sample = Math.max(-1, Math.min(1, data[i]));
+    view.setInt16(offset, sample < 0 ? sample * 0x8000 : sample * 0x7FFF, true);
+    offset += 2;
+  }
+  
+  return new Blob([arrayBuffer], { type: 'audio/wav' });
+};
 
 export default function AudioDeviceSettings() {
   const [audioInputs, setAudioInputs] = useState([]);
@@ -250,6 +357,16 @@ export default function AudioDeviceSettings() {
               Refresh Devices
             </>
           )}
+        </Button>
+
+        {/* Test Audio Button */}
+        <Button
+          onClick={() => testAudioOutput(selectedOutput)}
+          variant="outline"
+          className="w-full border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
+        >
+          <Play className="w-4 h-4 mr-2" />
+          Test Audio Output
         </Button>
 
         {/* Push-to-Talk Settings */}

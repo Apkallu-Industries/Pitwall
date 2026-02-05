@@ -15,6 +15,7 @@ const EventEmitter = require('events');
 
 // Static fallback maps (developer baselines)
 const monzaMap = require('./corner-maps/monza.cjs');
+const monzaCombinedMap = require('./corner-maps/monza_combined.cjs');
 
 class BenchmarkService extends EventEmitter {
     constructor() {
@@ -34,8 +35,12 @@ class BenchmarkService extends EventEmitter {
         // Static developer baselines (fallback when DB unavailable)
         this.developerBaselines = {
             'monza': {
-                'porsche_911_gt3r_992': this._extractBenchmarkFromMap(monzaMap),
-                'porsche_911_gt3_r': this._extractBenchmarkFromMap(monzaMap), // Alias
+                'porsche_911_gt3r_992': this._extractBenchmarkFromMap(monzaMap, 'monza'),
+                'porsche_911_gt3_r': this._extractBenchmarkFromMap(monzaMap, 'monza'), // Alias
+            },
+            'monza combined': {
+                'porsche_911_gt3r_992': this._extractBenchmarkFromMap(monzaCombinedMap, 'monza combined'),
+                'porsche_911_gt3_r': this._extractBenchmarkFromMap(monzaCombinedMap, 'monza combined'), // Alias
             }
         };
     }
@@ -68,7 +73,7 @@ class BenchmarkService extends EventEmitter {
     /**
      * Extract benchmark data from static corner map
      */
-    _extractBenchmarkFromMap(cornerMap) {
+    _extractBenchmarkFromMap(cornerMap, trackId = 'monza') {
         const corners = Array.isArray(cornerMap) ? cornerMap : cornerMap.corners || [];
         const apexSpeeds = {};
         const exitSpeeds = {};
@@ -82,15 +87,19 @@ class BenchmarkService extends EventEmitter {
             }
         });
         
+        // Adjust lap time for combined layout (longer track)
+        const isCombined = trackId.toLowerCase().includes('combined');
+        const lapTimeMs = isCombined ? 181000 : 105298; // ~3:01 for combined, ~1:45 for GP
+        
         return {
-            trackId: 'monza',
+            trackId: trackId,
             carId: 'porsche_911_gt3r_992',
-            lapTimeMs: 105298, // Track Titan reference ~1:45.298
+            lapTimeMs, 
             apexSpeeds,
             exitSpeeds,
             gears,
             source: 'developer',
-            sourceName: 'Track Titan Coaching Lap',
+            sourceName: isCombined ? 'Estimated Combined Baseline' : 'Track Titan Coaching Lap',
             isActive: true,
             createdAt: new Date('2026-01-01')
         };
@@ -127,7 +136,15 @@ class BenchmarkService extends EventEmitter {
         }
         
         // Fall back to developer baseline
-        const trackBaselines = this.developerBaselines[trackId.toLowerCase()];
+        // Check for Monza Combined specifically
+        let baselineKey = trackId.toLowerCase();
+        if (baselineKey.includes('monza') && baselineKey.includes('combined')) {
+            baselineKey = 'monza combined';
+        } else if (baselineKey.includes('monza')) {
+            baselineKey = 'monza';
+        }
+        
+        const trackBaselines = this.developerBaselines[baselineKey];
         if (trackBaselines) {
             const normalizedCarId = this._normalizeCarId(carId);
             const baseline = trackBaselines[normalizedCarId] || Object.values(trackBaselines)[0];

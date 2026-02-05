@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="glow_engineer" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.4"/>
+      <stop offset="70%" stop-color="#10b981" stop-opacity="0.1"/>
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="clipboard_fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#064e3b"/>
+      <stop offset="100%" stop-color="#022c22"/>
+    </linearGradient>
+    <linearGradient id="check_mark" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#059669"/>
+    </linearGradient>
+  </defs>
+  <!-- Background glow -->
+  <circle cx="32" cy="32" r="30" fill="url(#glow_engineer)"/>
+  <!-- Outer ring -->
+  <circle cx="32" cy="32" r="26" stroke="#10b981" stroke-width="1" stroke-opacity="0.3" fill="none"/>
+  <!-- Clipboard body -->
+  <rect x="18" y="14" width="28" height="38" rx="3" fill="url(#clipboard_fill)" stroke="#10b981" stroke-width="1" stroke-opacity="0.5"/>
+  <!-- Clipboard clip -->
+  <rect x="26" y="10" width="12" height="6" rx="2" fill="#064e3b" stroke="#10b981" stroke-width="1" stroke-opacity="0.6"/>
+  <rect x="29" y="11" width="6" height="4" rx="1" fill="#10b981" opacity="0.3"/>
+  <!-- Run plan lines -->
+  <line x1="23" y1="24" x2="41" y2="24" stroke="#10b981" stroke-width="1" stroke-opacity="0.6" stroke-linecap="round"/>
+  <line x1="23" y1="30" x2="38" y2="30" stroke="#10b981" stroke-width="1" stroke-opacity="0.4" stroke-linecap="round"/>
+  <line x1="23" y1="36" x2="40" y2="36" stroke="#10b981" stroke-width="1" stroke-opacity="0.4" stroke-linecap="round"/>
+  <line x1="23" y1="42" x2="35" y2="42" stroke="#10b981" stroke-width="1" stroke-opacity="0.3" stroke-linecap="round"/>
+  <!-- Checkmarks -->
+  <polyline points="23,24 24.5,25.5 27,22" stroke="url(#check_mark)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(-5, 0)"/>
+  <polyline points="23,30 24.5,31.5 27,28" stroke="url(#check_mark)" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none" transform="translate(-5, 0)"/>
+  <!-- Radio wave (pit chief voice) -->
+  <path d="M44,16 Q50,20 44,24" stroke="#34d399" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.5"/>
+  <path d="M47,14 Q55,20 47,26" stroke="#34d399" stroke-width="0.8" stroke-linecap="round" fill="none" opacity="0.3"/>
+</svg>

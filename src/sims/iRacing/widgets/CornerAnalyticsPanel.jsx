@@ -1,51 +1,116 @@
-import React, { useState, useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef, useMemo } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from "@core/components/ui/card";
 import { Badge } from "@core/components/ui/badge";
-import { TrendingUp, TrendingDown, Activity, AlertCircle } from 'lucide-react';
-import { useIracingTelemetry } from '../hooks/useIracingTelemetry';
+import { Activity, AlertCircle } from 'lucide-react';
 
 /**
- * CornerAnalyticsPanel - Per-corner metrics display for Monza
+ * CornerAnalyticsPanel - Per-corner metrics display for supported tracks
  * Shows entry/apex/exit speeds, score, delta vs session best
  * Rendered in canonical track order (with blanks for missing corners)
  */
-export default function CornerAnalyticsPanel() {
-  const { lastCorners, session, state, frame } = useIracingTelemetry();
+
+// Monza GP Corner Windows
+const MONZA_GP_MAP = [
+  { id: 'T1', name: 'Variante del Rettifilo (R)', startPct: 0.98, endPct: 0.02, wrap: true },
+  { id: 'T2', name: 'Variante del Rettifilo (L)', startPct: 0.02, endPct: 0.06 },
+  { id: 'T3', name: 'Curva Grande', startPct: 0.06, endPct: 0.16 },
+  { id: 'T4', name: 'Variante della Roggia (R)', startPct: 0.16, endPct: 0.19 },
+  { id: 'T5', name: 'Variante della Roggia (L)', startPct: 0.19, endPct: 0.22 },
+  { id: 'T6', name: 'Lesmo 1', startPct: 0.22, endPct: 0.28 },
+  { id: 'T7', name: 'Lesmo 2', startPct: 0.28, endPct: 0.34 },
+  { id: 'T8', name: 'Variante Ascari (L)', startPct: 0.36, endPct: 0.44 },
+  { id: 'T9', name: 'Variante Ascari (R)', startPct: 0.44, endPct: 0.50 },
+  { id: 'T10', name: 'Variante Ascari (L exit)', startPct: 0.50, endPct: 0.58 },
+  { id: 'T11', name: 'Curva Alboreto (Parabolica)', startPct: 0.58, endPct: 0.82 }
+];
+
+// Monza Combined (GP + Oval) Corner Windows - scaled by ~0.58 ratio
+const MONZA_COMBINED_MAP = [
+  { id: 'T1', name: 'Variante del Rettifilo (R)', startPct: 0.988, endPct: 0.012, wrap: true },
+  { id: 'T2', name: 'Variante del Rettifilo (L)', startPct: 0.012, endPct: 0.035 },
+  { id: 'T3', name: 'Curva Grande', startPct: 0.035, endPct: 0.093 },
+  { id: 'T4', name: 'Variante della Roggia (R)', startPct: 0.093, endPct: 0.110 },
+  { id: 'T5', name: 'Variante della Roggia (L)', startPct: 0.110, endPct: 0.128 },
+  { id: 'T6', name: 'Lesmo 1', startPct: 0.128, endPct: 0.163 },
+  { id: 'T7', name: 'Lesmo 2', startPct: 0.163, endPct: 0.197 },
+  { id: 'T8', name: 'Variante Ascari (L)', startPct: 0.209, endPct: 0.255 },
+  { id: 'T9', name: 'Variante Ascari (R)', startPct: 0.255, endPct: 0.290 },
+  { id: 'T10', name: 'Variante Ascari (L exit)', startPct: 0.290, endPct: 0.337 },
+  { id: 'T11', name: 'Curva Alboreto (Parabolica)', startPct: 0.337, endPct: 0.476 }
+];
+
+/**
+ * Select the appropriate corner map based on track name
+ */
+function selectCornerMap(trackName = '') {
+  const name = (trackName || '').toLowerCase();
+  
+  // Check for Monza Combined first (more specific match)
+  if (name.includes('monza') && name.includes('combined')) {
+    return MONZA_COMBINED_MAP;
+  }
+  
+  // Default Monza GP
+  if (name.includes('monza')) {
+    return MONZA_GP_MAP;
+  }
+  
+  return null;
+}
+
+export default function CornerAnalyticsPanel({
+  session,
+  state,
+  frame,
+  lastCorners,
+  lastCompleteCorners,
+  cornerHistory = [],
+  selectedCornerLap = null,
+  onSelectLap
+}) {
   const [cornerCards, setCornerCards] = useState([]);
-  const [buffer, setBuffer] = useState([]);
   const updateTimerRef = useRef(null);
   const sessionKeyRef = useRef(null);
+  const buffer = cornerHistory || [];
 
-  // Monza Corner Windows for Live Hinting
-  const MONZA_MAP = [
-    { id: 'T1', name: 'Variante del Rettifilo (R)', startPct: 0.98, endPct: 0.02, wrap: true },
-    { id: 'T2', name: 'Variante del Rettifilo (L)', startPct: 0.02, endPct: 0.06 },
-    { id: 'T3', name: 'Curva Grande', startPct: 0.06, endPct: 0.16 },
-    { id: 'T4', name: 'Variante della Roggia (R)', startPct: 0.16, endPct: 0.19 },
-    { id: 'T5', name: 'Variante della Roggia (L)', startPct: 0.19, endPct: 0.22 },
-    { id: 'T6', name: 'Lesmo 1', startPct: 0.22, endPct: 0.28 },
-    { id: 'T7', name: 'Lesmo 2', startPct: 0.28, endPct: 0.34 },
-    { id: 'T8', name: 'Variante Ascari (L)', startPct: 0.36, endPct: 0.44 },
-    { id: 'T9', name: 'Variante Ascari (R)', startPct: 0.44, endPct: 0.50 },
-    { id: 'T10', name: 'Variante Ascari (L exit)', startPct: 0.50, endPct: 0.58 },
-    { id: 'T11', name: 'Curva Alboreto (Parabolica)', startPct: 0.58, endPct: 0.82 }
-  ];
+  // Corner source priority:
+  // - If user manually selected a lap → show that lap's data from lastCorners
+  // - If following latest (no selection) → ALWAYS prefer lastCompleteCorners (survives pitting mid-lap)
+  // - Only fall back to lastCorners (live draft) when no completed lap exists yet (first lap scenario)
+  const cornerSource = selectedCornerLap
+    ? lastCorners
+    : (lastCompleteCorners || lastCorners || null);
+
+  const displayedLap = selectedCornerLap ?? cornerSource?.lapNumber ?? null;
+  const viewingLabel = displayedLap ? `Lap ${displayedLap}` : 'No lap yet';
+
+  // Dynamically select corner map based on track name
+  const cornerMap = useMemo(() => {
+    return selectCornerMap(session?.trackName);
+  }, [session?.trackName]);
 
   const currentPct = frame?.position?.lapDistPct ?? 0;
-  const activeCornerId = MONZA_MAP.find(c => {
+  const activeCornerId = cornerMap?.find(c => {
     if (c.wrap) return currentPct >= c.startPct || currentPct <= c.endPct;
     return currentPct >= c.startPct && currentPct <= c.endPct;
   })?.id;
 
   useEffect(() => {
     const isMonza = session?.trackName?.toLowerCase()?.includes('monza');
-    
+    const isCombined = session?.trackName?.toLowerCase()?.includes('combined');
+
     // DIAGNOSTIC: Log corner data state
-    console.log(`[CornerAnalyticsPanel] 📊 RENDER: trackName="${session?.trackName}" isMonza=${isMonza} lastCorners=${lastCorners ? `lap=${lastCorners.lapNumber} count=${lastCorners.corners?.length}` : 'null'}`);
+    console.log(`[CornerAnalyticsPanel] 📊 RENDER: trackName="${session?.trackName}" isMonza=${isMonza} isCombined=${isCombined} showing=${cornerSource ? `lap=${cornerSource.lapNumber} count=${cornerSource.corners?.length}` : 'none'} selected=${selectedCornerLap ?? 'auto'} buffer=${buffer.length}`);
+
+    // If no map available, clear cards
+    if (!cornerMap) {
+      setCornerCards([]);
+      return;
+    }
 
     // If no data yet but at Monza, show the slots
-    if (!lastCorners && isMonza) {
-      const initial = MONZA_MAP.map((c, idx) => ({
+    if (!cornerSource && isMonza) {
+      const initial = cornerMap.map((c, idx) => ({
         id: c.id,
         name: c.name,
         order: idx,
@@ -56,29 +121,23 @@ export default function CornerAnalyticsPanel() {
       return;
     }
 
-    if (!lastCorners) return;
+    if (!cornerSource) return;
 
-    const { sessionId, lapNumber, corners, orderedCorners } = lastCorners;
+    const { sessionId, lapNumber, corners, orderedCorners } = cornerSource;
     const currentKey = `${sessionId}:${session?.driverId || 'unknown'}`;
 
-    // Reset buffer if session changed
+    // Reset mapping if session changed
     if (sessionKeyRef.current !== currentKey) {
       sessionKeyRef.current = currentKey;
-      setBuffer([]);
+      setCornerCards([]);
     }
-
-    // Update buffer (rolling 10 laps)
-    setBuffer((prev) => {
-      const updated = [{ lap: lapNumber, corners: orderedCorners || corners || [] }, ...prev];
-      return updated.slice(0, 10);
-    });
 
     // Debounced UI update (200ms) - faster response for live updates
     if (updateTimerRef.current) clearTimeout(updateTimerRef.current);
     updateTimerRef.current = setTimeout(() => {
-      // For Monza, always prefer the canonical list if we're at the track
+      // Use the dynamic corner map based on track variant
       // Merge live results into the map slots
-      const mapped = MONZA_MAP.map((item, idx) => {
+      const mapped = cornerMap.map((item, idx) => {
         // Find existing metrics in lastCorners
         const m = (corners || []).find(c => (c.id === item.id || c.cornerId === item.id));
         const score = (m && typeof m.score === 'number') ? m.score : null;
@@ -103,7 +162,7 @@ export default function CornerAnalyticsPanel() {
     return () => {
       if (updateTimerRef.current) clearTimeout(updateTimerRef.current);
     };
-  }, [lastCorners, session?.driverId, session?.trackName]);
+  }, [cornerSource, session?.driverId, session?.trackName, selectedCornerLap, buffer.length, cornerMap]);
 
   if (!state?.isConnected) {
     return (
@@ -136,12 +195,6 @@ export default function CornerAnalyticsPanel() {
 
   const formatSpeedShort = (value) => (typeof value === 'number' ? `${Math.round(value)}` : '--');
 
-  const formatDelta = (deltaMs) => {
-    if (deltaMs === null || deltaMs === undefined) return '--';
-    const sign = deltaMs >= 0 ? '+' : '';
-    return `${sign}${(deltaMs / 1000).toFixed(3)}s`;
-  };
-
   return (
     <Card className="bg-zinc-950/40 border-zinc-800/50 backdrop-blur shadow-xl">
       <CardHeader className="pb-3 text-emerald-400">
@@ -152,6 +205,20 @@ export default function CornerAnalyticsPanel() {
         <p className="text-[10px] text-zinc-600 font-medium uppercase tracking-wide mt-1 font-ui">
           {session?.trackName} • {buffer.length} lap{buffer.length !== 1 ? 's' : ''} in buffer
         </p>
+        <div className="flex items-center gap-2 mt-2">
+          <Badge className="bg-blue-500/10 text-blue-300 border-blue-500/40 text-[10px] font-black" title="Currently displayed lap">
+            {viewingLabel}
+          </Badge>
+          {selectedCornerLap && onSelectLap && (
+            <button
+              type="button"
+              onClick={() => onSelectLap(null)}
+              className="text-[10px] font-bold uppercase tracking-wide text-zinc-400 hover:text-white transition-colors"
+            >
+              Follow latest
+            </button>
+          )}
+        </div>
       </CardHeader>
       <CardContent>
         {/* 🎯 COMPACT CORNER GRID - Dense Overview */}

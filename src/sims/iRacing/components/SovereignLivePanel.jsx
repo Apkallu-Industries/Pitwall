@@ -1,9 +1,15 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { SimBanner } from '../widgets';
-import { Activity, Target } from 'lucide-react';
+import { Activity, Target, Mic, MicOff, Gamepad2, Radio } from 'lucide-react';
 import { useQuery } from '@tanstack/react-query';
 import { Badge } from '@core/components/ui/badge';
+import { Switch } from '@core/components/ui/switch';
 import { IRacingProfileCard } from './IRacingLicenseStrip';
+
+// LocalStorage keys for quick-access toggles
+const VOICE_COACH_KEY = 'iracing_voice_coach_enabled';
+const AHK_PIT_CONTROL_KEY = 'iracing_ahk_pit_control_enabled';
+const PIT_CHIEF_KEY = 'iracing_pit_chief_enabled';
 
 /**
  * Live telemetry panel. Supports compact mode for the main layout.
@@ -13,6 +19,73 @@ export function SovereignLivePanel({ gameId, frame, session, state, compact = fa
   const heartbeatHealthy = heartbeatAge < 2000;
 
   const prevPBRef = React.useRef(null);
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // 🎙️ QUICK-ACCESS TOGGLE: Voice Coaching
+  // ═══════════════════════════════════════════════════════════════════════════
+  const [voiceCoachEnabled, setVoiceCoachEnabled] = useState(() => {
+    const stored = localStorage.getItem(VOICE_COACH_KEY);
+    return stored !== null ? stored === 'true' : true; // Default ON
+  });
+
+  const toggleVoiceCoach = useCallback((checked) => {
+    setVoiceCoachEnabled(checked);
+    localStorage.setItem(VOICE_COACH_KEY, String(checked));
+    // Notify backend of voice coach state change
+    if (window.electronAPI?.coaching?.setVoiceEnabled) {
+      window.electronAPI.coaching.setVoiceEnabled(checked);
+    }
+    console.log(`[SovereignLivePanel] Voice Coaching ${checked ? 'ENABLED' : 'DISABLED'}`);
+  }, []);
+
+  // ═══════════════════════════════════════════════════════════════════════════
+  // 🎮 QUICK-ACCESS TOGGLE: AutoHotkey Pit Control
+  // ═══════════════════════════════════════════════════════════════════════════
+  const [ahkPitControlEnabled, setAhkPitControlEnabled] = useState(() => {
+    const stored = localStorage.getItem(AHK_PIT_CONTROL_KEY);
+    return stored !== null ? stored === 'true' : true; // Default ON
+  });
+
+  const toggleAhkPitControl = useCallback((checked) => {
+    setAhkPitControlEnabled(checked);
+    localStorage.setItem(AHK_PIT_CONTROL_KEY, String(checked));
+    // Notify backend of AHK pit control state change
+    if (window.electronAPI?.automation?.setAhkEnabled) {
+      window.electronAPI.automation.setAhkEnabled(checked);
+    }
+    console.log(`[SovereignLivePanel] AHK Pit Control ${checked ? 'ENABLED' : 'DISABLED'}`);
+  }, []);
+
+  // ═════════════════════════════════════════════════════════════════════════
+  // 🎙️ QUICK-ACCESS TOGGLE: Pit Chief (The Organ Grinder)
+  // ═════════════════════════════════════════════════════════════════════════
+  const [pitChiefEnabled, setPitChiefEnabled] = useState(() => {
+    const stored = localStorage.getItem(PIT_CHIEF_KEY);
+    return stored !== null ? stored === 'true' : true; // Default ON
+  });
+
+  const togglePitChief = useCallback((checked) => {
+    setPitChiefEnabled(checked);
+    localStorage.setItem(PIT_CHIEF_KEY, String(checked));
+    // Notify backend of Pit Chief state change
+    if (window.electronAPI?.coaching?.setPitChiefEnabled) {
+      window.electronAPI.coaching.setPitChiefEnabled(checked);
+    }
+    console.log(`[SovereignLivePanel] Pit Chief ${checked ? 'ENABLED' : 'DISABLED'}`);
+  }, []);
+
+  // Sync toggle states to backend on mount
+  useEffect(() => {
+    if (window.electronAPI?.coaching?.setVoiceEnabled) {
+      window.electronAPI.coaching.setVoiceEnabled(voiceCoachEnabled);
+    }
+    if (window.electronAPI?.automation?.setAhkEnabled) {
+      window.electronAPI.automation.setAhkEnabled(ahkPitControlEnabled);
+    }
+    if (window.electronAPI?.coaching?.setPitChiefEnabled) {
+      window.electronAPI.coaching.setPitChiefEnabled(pitChiefEnabled);
+    }
+  }, []); // Only on mount
 
   // Fetch iRacing profile for license display
   const { data: iRacingProfile } = useQuery({
@@ -170,6 +243,70 @@ export function SovereignLivePanel({ gameId, frame, session, state, compact = fa
           </div>
 
           <div className="flex items-center gap-6 relative">
+            {/* ═══════════════════════════════════════════════════════════════════
+                🎛️ QUICK-ACCESS TOGGLES: Voice Coach & AHK Pit Control
+                ISO-style switches for instant enable/disable without hunting in settings
+            ═══════════════════════════════════════════════════════════════════ */}
+            <div className="flex items-center gap-4 border-r border-white/10 pr-4">
+              {/* Voice Coaching Toggle */}
+              <div className="flex items-center gap-2 group cursor-pointer" title="Toggle AI Voice Coaching Output">
+                <div className={`p-1.5 rounded-md transition-colors ${voiceCoachEnabled ? 'bg-cyan-500/20' : 'bg-white/5'}`}>
+                  {voiceCoachEnabled ? (
+                    <Mic className="w-3.5 h-3.5 text-cyan-400" />
+                  ) : (
+                    <MicOff className="w-3.5 h-3.5 text-white/30" />
+                  )}
+                </div>
+                <div className="flex flex-col items-start">
+                  <span className="text-[8px] font-black text-white/40 uppercase tracking-widest leading-none">Coaching</span>
+                  <span className={`text-[9px] font-bold leading-none mt-0.5 ${voiceCoachEnabled ? 'text-cyan-400' : 'text-white/30'}`}>
+                    {voiceCoachEnabled ? 'ON' : 'OFF'}
+                  </span>
+                </div>
+                <Switch
+                  checked={voiceCoachEnabled}
+                  onCheckedChange={toggleVoiceCoach}
+                  className="data-[state=checked]:bg-cyan-500 h-4 w-7"
+                />
+              </div>
+
+              {/* AHK Pit Control Toggle */}
+              <div className="flex items-center gap-2 group cursor-pointer" title="Toggle AutoHotkey Pit Control Automation">
+                <div className={`p-1.5 rounded-md transition-colors ${ahkPitControlEnabled ? 'bg-purple-500/20' : 'bg-white/5'}`}>
+                  <Gamepad2 className={`w-3.5 h-3.5 ${ahkPitControlEnabled ? 'text-purple-400' : 'text-white/30'}`} />
+                </div>
+                <div className="flex flex-col items-start">
+                  <span className="text-[8px] font-black text-white/40 uppercase tracking-widest leading-none">Pit AHK</span>
+                  <span className={`text-[9px] font-bold leading-none mt-0.5 ${ahkPitControlEnabled ? 'text-purple-400' : 'text-white/30'}`}>
+                    {ahkPitControlEnabled ? 'ON' : 'OFF'}
+                  </span>
+                </div>
+                <Switch
+                  checked={ahkPitControlEnabled}
+                  onCheckedChange={toggleAhkPitControl}
+                  className="data-[state=checked]:bg-purple-500 h-4 w-7"
+                />
+              </div>
+
+              {/* Pit Chief Toggle (The Organ Grinder) */}
+              <div className="flex items-center gap-2 group cursor-pointer" title="Toggle Pit Chief - The Organ Grinder in your ear">
+                <div className={`p-1.5 rounded-md transition-colors ${pitChiefEnabled ? 'bg-amber-500/20' : 'bg-white/5'}`}>
+                  <Radio className={`w-3.5 h-3.5 ${pitChiefEnabled ? 'text-amber-400' : 'text-white/30'}`} />
+                </div>
+                <div className="flex flex-col items-start">
+                  <span className="text-[8px] font-black text-white/40 uppercase tracking-widest leading-none">Pit Chief</span>
+                  <span className={`text-[9px] font-bold leading-none mt-0.5 ${pitChiefEnabled ? 'text-amber-400' : 'text-white/30'}`}>
+                    {pitChiefEnabled ? 'ON' : 'OFF'}
+                  </span>
+                </div>
+                <Switch
+                  checked={pitChiefEnabled}
+                  onCheckedChange={togglePitChief}
+                  className="data-[state=checked]:bg-amber-500 h-4 w-7"
+                />
+              </div>
+            </div>
+
             <div className="flex flex-col items-end">
               <span className="text-[9px] font-black text-white/40 uppercase tracking-widest">Ingestion Priority</span>
               <div className="flex gap-1.5 mt-2">

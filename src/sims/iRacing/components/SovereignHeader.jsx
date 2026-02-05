@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { Badge } from "./ui/badge";
-import { Shield, Wifi, Zap, Hexagon, Globe, Home } from 'lucide-react';
+import { Radar, Wifi, Zap, Hexagon, Globe, Home } from 'lucide-react';
 import SovereignBackendStatus from './IracingBackendStatus';
 import ddreLogo from '../assets/game-icons/DDRE.ico';
 
@@ -79,7 +79,7 @@ export function SovereignHeader({ gameId, simName, session, state }) {
             <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.2em]">Assigned Circuit</span>
             <div className="flex items-center gap-2 group/car">
               <Globe className="w-3.5 h-3.5 text-game-color/40 group-hover/car:text-game-color transition-colors" />
-              <span className="text-xs font-black text-white tracking-widest truncate max-w-[200px]">
+              <span className="text-xs font-black text-white tracking-widest whitespace-nowrap">
                 {session?.trackName?.toUpperCase() || 'UNKNOWN CITADEL'}
               </span>
             </div>
@@ -117,9 +117,13 @@ export function SovereignHeader({ gameId, simName, session, state }) {
             <Home className="w-4 h-4 text-white/40 group-hover:text-game-color relative transition-colors" />
           </button>
 
-          <button className="relative group p-3 bg-white/5 border border-white/10 rounded-xl hover:border-game-color overflow-hidden transition-all">
-            <div className="absolute inset-0 bg-game-color/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-            <Shield className="w-4 h-4 text-white/40 group-hover:text-game-color relative transition-colors" />
+          <button 
+            onClick={() => navigate('/control-room')} 
+            className="relative group p-3 bg-white/5 border border-white/10 rounded-xl hover:border-cyan-400 overflow-hidden transition-all" 
+            title="Mission Control"
+          >
+            <div className="absolute inset-0 bg-cyan-500/10 translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
+            <Radar className="w-4 h-4 text-white/40 group-hover:text-cyan-400 relative transition-colors" />
           </button>
         </div>
       </div>

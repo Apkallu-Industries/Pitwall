@@ -449,6 +449,8 @@ const TRACK_IMAGE_MAP = {
     "https://static.wikia.nocookie.net/iracing/images/b/b5/Interlagos14.b23fccc965759e1418774e788948ffce.png",
   [toKey('iracing', 'autodromo-nazionale-monza')]:
     "https://static.wikia.nocookie.net/iracing/images/4/4b/MonzaGP10.ae70fedc038ab5723213a44b82abe427.png",
+  [toKey('iracing', 'autodromo-nazionale-monza-combined')]:
+    "https://static.wikia.nocookie.net/iracing/images/6/67/Monza3.PNG",
 
   // Batch 2: iRacing Tracks
   [toKey('iracing', 'bakersfield-speedway-at-kevin-harvick-s-kern-raceway')]:
@@ -575,6 +577,7 @@ export function getTrackImage(source, trackName) {
   let id = 'generic';
   
   if (name.includes('spa')) id = 'spa';
+  else if (name.includes('monza') && name.includes('combined')) id = 'autodromo-nazionale-monza-combined';
   else if (name.includes('monza')) id = 'autodromo-nazionale-monza';
   else if (name.includes('imola')) id = 'autodromo-internazionale-enzo-e-dino-ferrari';
   else if (name.includes('mugello')) id = 'autodromo-internazionale-del-mugello';

@@ -24,6 +24,48 @@ export default function LiveCoachMonitor({ liveTelemetryData, isConnected, sessi
   const [activeZone, setActiveZone] = useState(null);
   const cooldownRef = useRef({ braking: 0, apex: 0, exit: 0, ai_pb: 0 });
 
+  // Speak warning using ElevenLabs TTS with audio device routing
+  const speakWarning = async (text) => {
+    if (!speakWarnings || !text) return;
+    
+    try {
+      if (hasElevenLabsKey()) {
+        const voiceId = localStorage.getItem('tts_voice_id') || 'pNInz6obpgDQGcFmaJgB';
+        const audioBlob = await synthesizeWithElevenLabs(text, voiceId);
+        const audioUrl = URL.createObjectURL(audioBlob);
+        const audio = new Audio(audioUrl);
+        audioRef.current = audio;
+        
+        // Apply selected speaker device (use system default if not set)
+        const deviceId = localStorage.getItem('audio_output_device');
+        if (deviceId && deviceId !== 'default' && deviceId !== '' && audio.setSinkId) {
+          try {
+            await audio.setSinkId(deviceId);
+            console.log('[LiveCoachMonitor] Using audio device:', deviceId);
+          } catch (err) {
+            console.warn('[LiveCoachMonitor] Custom device failed, using system default:', err.message);
+          }
+        }
+        
+        audio.onended = () => URL.revokeObjectURL(audioUrl);
+        await audio.play();
+      } else if ('speechSynthesis' in window) {
+        // Fallback to browser TTS
+        const utterance = new SpeechSynthesisUtterance(text);
+        window.speechSynthesis.speak(utterance);
+      }
+    } catch (error) {
+      console.error('[LiveCoachMonitor] TTS error:', error);
+    }
+  };
+
+  // Check trigger zones for proactive coaching
+  const checkTriggerZones = (telemetry) => {
+    if (!telemetry) return;
+    // This can be expanded with zone-specific coaching logic
+    // For now, we'll rely on the coaching service analysis
+  };
+
   // Initialize coaching service
   useEffect(() => {
     if (sessionId && steamId) {

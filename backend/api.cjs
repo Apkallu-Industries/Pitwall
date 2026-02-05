@@ -296,8 +296,20 @@ app.get('/api/session-cards/:sessionId', async (req, res) => {
 
 app.get('/api/session-cards/driver/:driverId', async (req, res) => {
   try {
-    const cards = await sessionCardService.getDriverHistory(req.params.driverId);
-    return ok(res, { cards });
+    // driverId param is actually steamId - the canonical user key
+    const steamId = req.params.driverId;
+    const sessions = await sessionCardService.getDriverHistory(steamId);
+    return ok(res, { sessions });
+  } catch (err) {
+    return fail(res, err.message, 500);
+  }
+});
+
+// Explicit steamId endpoint
+app.get('/api/session-cards/steam/:steamId', async (req, res) => {
+  try {
+    const sessions = await sessionCardService.getDriverHistory(req.params.steamId);
+    return ok(res, { sessions });
   } catch (err) {
     return fail(res, err.message, 500);
   }
@@ -530,6 +542,15 @@ if (process.parentPort) {
         console.log('[api] Received adapter:stop');
         const result = stopTelemetry();
         process.parentPort.postMessage({ type: 'adapter:stopped', data: result });
+      }
+      // Handle Coaching Toggles
+      else if (msg.type === 'coaching:setVoiceEnabled') {
+        console.log('[api] Coaching Voice:', msg.data.enabled ? 'ENABLED' : 'DISABLED');
+        emitter.emit('coaching:update_state', { enabled: msg.data.enabled });
+      }
+      else if (msg.type === 'coaching:setPitChiefEnabled') {
+        console.log('[api] Pit Chief:', msg.data.enabled ? 'ENABLED' : 'DISABLED');
+        emitter.emit('coaching:update_pitchief', { enabled: msg.data.enabled });
       }
     } catch (err) {
       console.error('[api] IPC Handler error:', err.message);

@@ -165,9 +165,17 @@ class OutlapCoachService {
     
     // LLM Configuration
     this.llmEnabled = true;
-    this.llmApiUrl = 'http://localhost:1234/v1';
+    this.llmBaseUrl = 'http://localhost:1234';
     this.llmModel = null; // Will use default model
     this.llmTimeout = 5000; // 5 second timeout for LLM calls
+    
+    // Master Voice Toggle
+    this.voiceEnabled = true; // Default to true, updated by IPC events
+
+    // 🎙️ PIT CHIEF OVERRIDE
+    // When Pit Chief (The Organ Grinder) is active, OutlapCoach stays silent
+    // Pit Chief handles pit exit with conditional logic (only speaks if relevant)
+    this.pitChiefActive = false;
     
     // Track recent phrases to avoid repetition even in fallback mode
     this.recentPhrases = [];
@@ -176,8 +184,27 @@ class OutlapCoachService {
     this._setupListeners();
     console.log('[OutlapCoach] 🏎️ Track Whisper Out-Lap System initialized (LLM-enhanced)');
   }
+  
+  /**
+   * Enable/disable Pit Chief override
+   * When Pit Chief is active, OutlapCoach yields all pit exit messaging
+   */
+  setPitChiefOverride(active) {
+    this.pitChiefActive = active;
+    console.log(`[OutlapCoach] Pit Chief override: ${active ? 'ACTIVE (OutlapCoach silent)' : 'INACTIVE (OutlapCoach speaking)'}`);
+  }
 
   _setupListeners() {
+    // Listen for coaching toggles
+    backendEmitter.on('coaching:update_state', (data) => {
+      this.voiceEnabled = !!data.enabled;
+      console.log(`[OutlapCoach] State updated: ${this.voiceEnabled ? 'ENABLED' : 'DISABLED'}`);
+    });
+
+    backendEmitter.on('coaching:update_pitchief', (data) => {
+      this.setPitChiefOverride(!!data.enabled);
+    });
+
     // Listen for pit exit from SessionEngine
     backendEmitter.on('observer:link-established', (data) => {
       this._onPitExit(data);
@@ -205,18 +232,26 @@ class OutlapCoachService {
    * Configure LLM settings
    */
   configureLLM(config = {}) {
-    if (config.apiUrl) this.llmApiUrl = config.apiUrl;
+    if (config.apiUrl) {
+      // Strip any trailing path to get clean base URL
+      this.llmBaseUrl = config.apiUrl.replace(/\/(api\/)?v1.*$/, '').replace(/\/$/, '');
+    }
     if (config.model) this.llmModel = config.model;
     if (typeof config.enabled === 'boolean') this.llmEnabled = config.enabled;
     if (config.timeout) this.llmTimeout = config.timeout;
-    console.log(`[OutlapCoach] LLM configured: ${this.llmEnabled ? 'enabled' : 'disabled'} @ ${this.llmApiUrl}`);
+    console.log(`[OutlapCoach] LLM configured: ${this.llmEnabled ? 'enabled' : 'disabled'} @ ${this.llmBaseUrl}`);
   }
 
   /**
    * Called on every telemetry frame during an active outlap
    */
   processFrame(frame, ctx) {
-    if (!this.isActive) return;
+    // 🎙️ PIT CHIEF OVERRIDE: If Pit Chief is active, stay silent
+    // Pit Chief handles all coaching without waiting for tyre temps
+    if (this.pitChiefActive) return;
+    
+    // Check Master Voice Toggle
+    if (!this.isActive || !this.voiceEnabled) return;
 
     // Extract tire temps
     this.lastTireTemps = this._extractTireTemps(frame);
@@ -247,17 +282,6 @@ class OutlapCoachService {
       this.stintLap = ctx.stint.stintLaps;
     }
 
-    // Check lap progress for mid-lap prompt
-    const lapDistPct = frame?.position?.lapDistPct || ctx?.live?.lapDistPct || 0;
-
-    // Mid-lap prompt at ~40-50% of outlap (if temps still cold)
-    if (!this.midLapPromptSent && lapDistPct > 0.4 && lapDistPct < 0.6) {
-      const avgTireTemp = this._getAverageTireTemp();
-      if (avgTireTemp < TEMP_THRESHOLDS.tireOptimal) {
-        this._deliverMidLapPrompt();
-      }
-    }
-
     // Ready prompt when temps reach optimal
     if (!this.readyPromptSent) {
       const avgTireTemp = this._getAverageTireTemp();
@@ -271,6 +295,19 @@ class OutlapCoachService {
    * Handle pit exit - start of outlap coaching
    */
   _onPitExit(data) {
+    // 🎙️ PIT CHIEF OVERRIDE: If Pit Chief is active, stay silent
+    // Pit Chief handles pit exit with conditional logic
+    if (this.pitChiefActive) {
+      console.log(`[OutlapCoach] 🤫 Pit exit - Pit Chief handling (OutlapCoach silent)`);
+      return;
+    }
+
+    // Check Master Voice Toggle
+    if (!this.voiceEnabled) {
+      console.log('[OutlapCoach] 🔇 Pit exit detected but Voice Coaching is DISABLED');
+      return;
+    }
+    
     this.isActive = true;
     this.pitExitHandled = false;
     this.midLapPromptSent = false;
@@ -279,7 +316,7 @@ class OutlapCoachService {
 
     // Small delay to let driver settle after pit release
     setTimeout(() => {
-      if (this.isActive && !this.pitExitHandled) {
+      if (this.isActive && !this.pitExitHandled && !this.pitChiefActive) {
         this._deliverPitExitPrompt();
         this.pitExitHandled = true;
       }
@@ -313,6 +350,9 @@ class OutlapCoachService {
    * Deliver the pit exit coaching message
    */
   async _deliverPitExitPrompt() {
+    // 🎙️ PIT CHIEF OVERRIDE
+    if (this.pitChiefActive) return;
+    
     const context = this._buildContext();
     const message = await this._generateMessage('pitExit', context);
     
@@ -324,6 +364,9 @@ class OutlapCoachService {
    * Deliver mid-lap encouragement
    */
   async _deliverMidLapPrompt() {
+    // 🎙️ PIT CHIEF OVERRIDE
+    if (this.pitChiefActive) return;
+    
     const context = this._buildContext();
     context.tempStatus = this._describeTempStatus();
     context.targetTemp = TEMP_THRESHOLDS.tireOptimal;
@@ -339,6 +382,9 @@ class OutlapCoachService {
    * Deliver the "you're ready" prompt when temps are in window
    */
   async _deliverReadyPrompt() {
+    // 🎙️ PIT CHIEF OVERRIDE
+    if (this.pitChiefActive) return;
+    
     const context = this._buildContext();
     const message = await this._generateMessage('ready', context);
     
@@ -421,41 +467,52 @@ class OutlapCoachService {
     const controller = new AbortController();
     const timeoutId = setTimeout(() => controller.abort(), this.llmTimeout);
 
-    try {
-      const response = await fetch(`${this.llmApiUrl}/chat/completions`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify({
-          model: this.llmModel,
-          messages: [
-            { role: 'user', content: prompt }
-          ],
-          max_tokens: 100,
-          temperature: 0.8, // Some creativity for variety
-          stream: false
-        })
-      });
+    // Try LM Studio native API first, then OpenAI-compatible fallback
+    const endpoints = [
+      `${this.llmBaseUrl}/api/v1/chat`,
+      `${this.llmBaseUrl}/v1/chat/completions`
+    ];
 
-      clearTimeout(timeoutId);
+    let response;
+    let lastError;
 
-      if (!response.ok) {
-        throw new Error(`LLM API error: ${response.status}`);
+    for (const endpoint of endpoints) {
+      try {
+        response = await fetch(endpoint, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          signal: controller.signal,
+          body: JSON.stringify({
+            model: this.llmModel,
+            messages: [
+              { role: 'user', content: prompt }
+            ],
+            max_tokens: 250,
+            temperature: 0.7,
+            stream: false
+          })
+        });
+        if (response.ok) break;
+      } catch (e) {
+        lastError = e;
       }
-
-      const data = await response.json();
-      const message = data.choices?.[0]?.message?.content?.trim();
-
-      if (!message) {
-        throw new Error('Empty response from LLM');
-      }
-
-      // Clean up any quotes or extra formatting
-      return message.replace(/^["']|["']$/g, '').trim();
-    } catch (err) {
-      clearTimeout(timeoutId);
-      throw err;
     }
+
+    clearTimeout(timeoutId);
+
+    if (!response || !response.ok) {
+      throw lastError || new Error(`LLM API error: ${response?.status || 'no response'}`);
+    }
+
+    const data = await response.json();
+    const message = data.choices?.[0]?.message?.content?.trim();
+
+    if (!message) {
+      throw new Error('Empty response from LLM');
+    }
+
+    // Clean up any quotes or extra formatting
+    return message.replace(/^["']|["']$/g, '').trim();
   }
 
   /**
@@ -624,7 +681,7 @@ class OutlapCoachService {
       },
       llm: {
         enabled: this.llmEnabled,
-        apiUrl: this.llmApiUrl,
+        baseUrl: this.llmBaseUrl,
         model: this.llmModel
       },
       recentPhrases: this.recentPhrases.slice(-5)

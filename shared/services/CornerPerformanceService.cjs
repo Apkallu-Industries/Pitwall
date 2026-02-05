@@ -1,5 +1,6 @@
 const EventEmitter = require('events');
 const monzaMap = require('./corner-maps/monza.cjs');
+const monzaCombinedMap = require('./corner-maps/monza_combined.cjs');
 
 /**
  * CornerPerformanceService
@@ -30,10 +31,10 @@ class CornerPerformanceService extends EventEmitter {
         this.sessionBests = new Map(); // cornerId -> { minSpeed, maxLateralG, etc }
         
         // Reference tier for scoring: 'elite' | 'fast' | 'intermediate'
-        // Elite uses raw benchmark (platinum pace)
+        // Elite uses raw benchmark (platinum pace) - THE ACTUAL TRACK TITAN TARGET
         // Fast scales down to ~96% of elite
         // Intermediate scales down to ~90% of elite
-        this.scoringTier = 'intermediate'; // Default to intermediate for realistic scores
+        this.scoringTier = 'elite'; // Score against actual Track Titan benchmark (1:45.298)
         
         // Tier multipliers (applied to benchmark speeds)
         this.tierMultipliers = {
@@ -42,8 +43,8 @@ class CornerPerformanceService extends EventEmitter {
             intermediate: 0.90 // 1:49.5 pace
         };
         
-        // Debug mode for verbose scoring logs
-        this.debugMode = false;
+        // Debug mode for verbose scoring logs (shows benchmark vs actual speeds)
+        this.debugMode = true;
         
         // Opportunity tracking for lap - reset each lap
         // Tracks time loss per corner for ranking
@@ -59,7 +60,9 @@ class CornerPerformanceService extends EventEmitter {
         // Static map cache (fallback)
         this.maps = {
             'monza': monzaMap,
-            'autodromo nazionale monza': monzaMap
+            'monza combined': monzaCombinedMap,
+            'autodromo nazionale monza': monzaMap,
+            'autodromo nazionale monza - combined': monzaCombinedMap
         };
     }
 
@@ -144,7 +147,13 @@ class CornerPerformanceService extends EventEmitter {
         // Generic Map Selection
         const name = trackName.toLowerCase();
         let map = null;
-        if (name.includes('monza')) map = this.maps['monza'];
+        
+        // Check for Monza Combined first (more specific match)
+        if (name.includes('monza') && name.includes('combined')) {
+            map = this.maps['monza combined'];
+        } else if (name.includes('monza')) {
+            map = this.maps['monza'];
+        }
         
         // Disable for unknown tracks to avoid noise
         if (!map) return; 

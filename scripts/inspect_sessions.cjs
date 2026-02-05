@@ -9,8 +9,8 @@ async function inspect() {
         await client.connect();
         const db = client.db(dbName);
 
-        const sessions = await db.collection('cathedral_sessions').find({}).limit(3).toArray();
-        console.log('Sample Sessions (cathedral_sessions):');
+        const sessions = await db.collection('sessions').find({}).limit(3).toArray();
+        console.log('Sample Sessions (sessions):');
         console.log(JSON.stringify(sessions, null, 2));
 
     } catch (e) {

@@ -37,12 +37,19 @@ export default function ObserverAudioService() {
           const audioUrl = URL.createObjectURL(audioBlob);
           const audio = new Audio(audioUrl);
 
-          // Apply selected speaker device
+          // Apply selected speaker device (use system default if not set)
           const deviceId = localStorage.getItem('audio_output_device');
-          if (deviceId && deviceId !== 'default' && audio.setSinkId) {
-            await audio.setSinkId(deviceId).catch(err => {
-              console.error('[ObserverAudio] Failed to set sink ID:', err);
-            });
+          // Only set sinkId if user explicitly selected a non-default device
+          // null, undefined, '', or 'default' = use system default (no sinkId call needed)
+          if (deviceId && deviceId !== 'default' && deviceId !== '' && audio.setSinkId) {
+            try {
+              await audio.setSinkId(deviceId);
+              console.log('[ObserverAudio] Using audio device:', deviceId);
+            } catch (err) {
+              console.warn('[ObserverAudio] Custom device failed, using system default:', err.message);
+            }
+          } else {
+            console.log('[ObserverAudio] Using system default audio device');
           }
 
           audio.play();

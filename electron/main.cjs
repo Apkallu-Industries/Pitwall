@@ -716,6 +716,7 @@ async function registerIpcHandlers() {
   const { registerHardwareHandlers } = require('./ipc/hardwareHandlers.cjs');
   const { registerOnboardingHandlers } = require('./ipc/onboardingHandlers.cjs');
   const { registerAutomationHandlers } = require('./ipc/automationHandlers.cjs');
+  const { registerCoachingHandlers } = require('./ipc/coachingHandlers.cjs');
 
   registerDatabaseHandlers();
   registerTelemetryHandlers();
@@ -792,6 +793,7 @@ async function registerIpcHandlers() {
   registerDiagnosticHandlers();
   registerHardwareHandlers();
   registerAutomationHandlers(getBackendProcess);
+  registerCoachingHandlers(getBackendProcess);
 
   ipcMain.handle(IPC_CHANNELS.DB_STATUS, async () => {
     if (!mongoService) {
@@ -934,7 +936,7 @@ async function registerIpcHandlers() {
 
   const getDefaultConfig = () => ({
     voice: { enabled: true, apiKey: '', voiceId: '' },
-    intelligence: { apiUrl: 'http://localhost:1234/v1', defaultModel: 'liquid/lfm2.5-1.2b', persona: 'Adrian Newey' },
+    intelligence: { apiUrl: 'http://localhost:1234/api/', defaultModel: 'liquid/lfm2.5-1.2b', persona: 'Adrian Newey' },
     auth: { iracingClientId: '' },
     driver: { preferredName: '', gender: 'neutral', coachingMode: 'targeted' },
     lms: { exePath: '', modelsPath: '' },
@@ -1109,48 +1111,51 @@ async function registerIpcHandlers() {
       const db = mongoService.getDb();
       if (!db) return { success: false, error: 'DB not connected' };
 
-      // 1. Sovereign Collection - Query by sessionId prefix (ir_, lmu_, acc_, etc.)
-      const prefixMap = { iracing: 'ir_', lmu: 'lmu_', acc: 'acc_', pmr: 'pmr_' };
-      const prefix = prefixMap[gameId.toLowerCase()] || `${gameId.toLowerCase()}_`;
-      const lastSession = await db.collection('cathedral_sessions')
-        .find({ sessionId: { $regex: `^${prefix}` } })
-        .sort({ startedAt: -1 })
-        .limit(1)
-        .toArray();
-
-      if (lastSession.length > 0) {
-        const s = lastSession[0];
-        // Find best valid lap (lapTimeMs > 0)
-        const bestLap = await db.collection('cathedral_laps').findOne(
-          { sessionId: s.sessionId, lapTimeMs: { $gt: 0 } },
-          { sort: { lapTimeMs: 1 } }
-        );
-        const stats = await db.collection('cathedral_laps').aggregate([
-          { $match: { sessionId: s.sessionId } },
-          {
-            $group: {
-              _id: "$sessionId",
-              totalLaps: { $sum: 1 },
-              avgScore: { $avg: "$scoreOverall" }
-            }
+      // Map game IDs to source names used in laps collection
+      const sourceMap = { 
+        iracing: 'iracing', 
+        lmu: 'lmu', 
+        acc: 'acc', 
+        pmr: 'pmr',
+        r3e: 'r3e',
+        rennsport: 'rennsport'
+      };
+      const source = sourceMap[gameId.toLowerCase()] || gameId.toLowerCase();
+      
+      // Aggregate directly from laps to get the most recent session
+      const lastSessionAgg = await db.collection('laps').aggregate([
+        { $match: { source: source } },
+        { 
+          $group: {
+            _id: '$sessionId',
+            trackName: { $first: '$trackName' },
+            carName: { $first: '$carName' },
+            totalLaps: { $sum: 1 },
+            avgScore: { $avg: '$scoreOverall' },
+            bestLapMs: { $min: { $cond: [{ $gt: ['$lapTimeMs', 0] }, '$lapTimeMs', null] } },
+            latestLap: { $max: '$completedAt' }
           }
-        ]).toArray();
-        const sStats = stats[0] || { totalLaps: 0, avgScore: 0 };
+        },
+        { $sort: { latestLap: -1 } },
+        { $limit: 1 }
+      ]).toArray();
+
+      if (lastSessionAgg.length > 0) {
+        const s = lastSessionAgg[0];
+        const timestamp = s.latestLap || new Date();
         return {
           success: true,
           lastSession: {
-            date: new Date(s.startedAt).toLocaleDateString(),
+            date: new Date(timestamp).toLocaleDateString(),
             track: s.trackName || 'Unknown Track',
             car: s.carName || 'Unknown Car',
-            bestLap: bestLap && bestLap.lapTimeMs > 0 ? formatLapTime(bestLap.lapTimeMs) : '--:--.---',
-            bestLapMs: bestLap?.lapTimeMs || 0, // Raw ms for tier calculation
-            laps: sStats.totalLaps,
-            accuracy: sStats.avgScore ? `${Math.round(sStats.avgScore)}` : '0'
+            bestLap: s.bestLapMs && s.bestLapMs > 0 ? formatLapTime(s.bestLapMs) : '--:--.---',
+            bestLapMs: s.bestLapMs || 0,
+            laps: s.totalLaps || 0,
+            accuracy: s.avgScore ? `${Math.round(s.avgScore)}` : '0'
           }
         };
       }
-
-      // 2. Legacy fallback removed.
 
       return { success: true, lastSession: null };
     } catch (err) {
@@ -1165,47 +1170,54 @@ async function registerIpcHandlers() {
       const db = mongoService.getDb();
       if (!db) return { success: false, error: 'DB not connected' };
 
-      // Sovereign Collection - Query by sessionId prefix (ir_, lmu_, acc_, etc.)
-      const prefixMap = { iracing: 'ir_', lmu: 'lmu_', acc: 'acc_', pmr: 'pmr_' };
-      const prefix = prefixMap[gameId.toLowerCase()] || `${gameId.toLowerCase()}_`;
-      const sessions = await db.collection('cathedral_sessions')
-        .find({ sessionId: { $regex: `^${prefix}` } })
-        .sort({ startedAt: -1 })
-        .limit(limit)
-        .toArray();
+      // Map game IDs to source names used in laps collection
+      const sourceMap = { 
+        iracing: 'iracing', 
+        lmu: 'lmu', 
+        acc: 'acc', 
+        pmr: 'pmr',
+        r3e: 'r3e',
+        rennsport: 'rennsport'
+      };
+      const source = sourceMap[gameId.toLowerCase()] || gameId.toLowerCase();
+      
+      // Aggregate directly from laps collection to avoid sessionId mismatch
+      const sessionAggregation = await db.collection('laps').aggregate([
+        { $match: { source: source } },
+        { 
+          $group: {
+            _id: '$sessionId',
+            trackName: { $first: '$trackName' },
+            carName: { $first: '$carName' },
+            totalLaps: { $sum: 1 },
+            avgScore: { $avg: '$scoreOverall' },
+            bestLapMs: { $min: { $cond: [{ $gt: ['$lapTimeMs', 0] }, '$lapTimeMs', null] } },
+            latestLap: { $max: '$completedAt' },
+            firstLap: { $min: '$completedAt' }
+          }
+        },
+        { $sort: { latestLap: -1 } },
+        { $limit: limit }
+      ]).toArray();
 
-      if (sessions.length > 0) {
-        const detailedSessions = await Promise.all(sessions.map(async s => {
-          const bestLap = await db.collection('cathedral_laps').findOne(
-            { sessionId: s.sessionId, lapTimeMs: { $gt: 0 } },
-            { sort: { lapTimeMs: 1 } }
-          );
-          const stats = await db.collection('cathedral_laps').aggregate([
-            { $match: { sessionId: s.sessionId } },
-            {
-              $group: {
-                _id: "$sessionId",
-                totalLaps: { $sum: 1 },
-                avgScore: { $avg: "$scoreOverall" }
-              }
-            }
-          ]).toArray();
-          const sStats = stats[0] || { totalLaps: 0, avgScore: 0 };
+      if (sessionAggregation.length > 0) {
+        const detailedSessions = sessionAggregation.map(s => {
+          const timestamp = s.latestLap || s.firstLap || new Date();
+          const dateObj = new Date(timestamp);
           return {
-            id: s.sessionId,
-            date: new Date(s.startedAt).toLocaleDateString(),
-            time: new Date(s.startedAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
+            id: s._id,
+            date: dateObj.toLocaleDateString(),
+            time: dateObj.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
             track: s.trackName || 'Unknown Track',
             car: s.carName || 'Unknown Car',
-            bestLap: bestLap && bestLap.lapTimeMs > 0 ? formatLapTime(bestLap.lapTimeMs) : '--:--.---',
-            laps: sStats.totalLaps,
-            score: sStats.avgScore ? Math.round(sStats.avgScore) : 0
+            bestLap: s.bestLapMs && s.bestLapMs > 0 ? formatLapTime(s.bestLapMs) : '--:--.---',
+            laps: s.totalLaps || 0,
+            score: s.avgScore ? Math.round(s.avgScore) : 0
           };
-        }));
+        });
         return { success: true, sessions: detailedSessions };
       }
 
-      // Legacy fallback removed.
       return { success: true, sessions: [] };
 
     } catch (err) {
@@ -1784,31 +1796,54 @@ function startBackend(customEntry = null) {
 
 /**
  * Handle session info from backend to ensure we have a DB session
+ * 
+ * IMPORTANT: iRacing sessions are defined by SessionID/SubSessionID from the sim.
+ * A single session = one continuous run without exiting to UI.
+ * Multiple laps belong to the SAME session until the user exits and rejoins.
  */
 async function handleSessionInfo(info) {
   if (!adapterManager || !info) return;
 
-  // Use a generic session key for non-iRacing sims or if no specific adapter is active
   const trackName = info.trackName || info.TrackName || 'Unknown Track';
   const carName = info.carName || info.CarName || 'Unknown Car';
+  
+  // Use iRacing's actual SessionID/SubSessionID as the stable session identifier
+  // This only changes when you actually start a new session (exit to UI and rejoin)
+  const iRacingSessionId = info.SubSessionID || info.SessionID || info.sessionId;
 
-  // Try to find an active adapter for session mapping, but don't fail if not found
   const activeAdapter = adapterManager.getAdapters().find(a => a.isRunning);
 
   if (activeAdapter) {
     const current = activeAdapter.currentSession;
-    if (!current || current.trackName !== trackName || current.carName !== carName) {
-      console.log(`[Main] 🏎️ Session mapping (${activeAdapter.gameCode}): ${trackName} | ${carName}`);
+    
+    // Only create a new DB session if:
+    // 1. No current session exists, OR
+    // 2. The iRacing SessionID has actually changed (user started a new sim session)
+    const sessionIdChanged = iRacingSessionId && current?.iRacingSessionId && 
+                             current.iRacingSessionId !== iRacingSessionId;
+    
+    if (!current || sessionIdChanged) {
+      console.log(`[Main] 🏎️ NEW SESSION DETECTED: ${trackName} | ${carName} | iRacing ID: ${iRacingSessionId}`);
       await activeAdapter.createSession({
         trackName: trackName,
         carModel: carName,
-        sessionType: `${activeAdapter.gameCode} Session`
+        sessionType: info.sessionType || `${activeAdapter.gameCode} Session`,
+        iRacingSessionId: iRacingSessionId, // Store iRacing's session ID for tracking
       });
+    } else if (current.trackName !== trackName || current.carModel !== carName) {
+      // Track/car changed but same iRacing session - just update the existing session
+      console.log(`[Main] 🔄 Session context updated: ${trackName} | ${carName} (same iRacing session)`);
+      // Optionally update the current session's track/car if they swap mid-session
+      if (activeAdapter.sessionRepository) {
+        await activeAdapter.sessionRepository.update(current.sessionId, {
+          trackName,
+          carModel: carName,
+        });
+        activeAdapter.currentSession.trackName = trackName;
+        activeAdapter.currentSession.carModel = carName;
+      }
     }
-  } else {
-    // Fallback: If no adapter is running (e.g. backend-only), we might still want to track the session
-    // This is currently handled by the SessionEngine context.
-    // console.log(`[Main] Session update received but no active adapter for mapping: ${trackName}`);
+    // If nothing changed, don't create a new session - laps will be added to the current one
   }
 }
 

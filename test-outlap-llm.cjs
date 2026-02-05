@@ -23,9 +23,10 @@ async function testLLM() {
   console.log('\n🏎️ OutlapCoach LLM Test');
   console.log('========================\n');
 
-  // Configure to use the loaded model
+  // Configure to use the loaded model with longer timeout for initial load
   OutlapCoach.configureLLM({
-    model: 'liquid/lfm2.5-1.2b'
+    model: 'liquid/lfm2.5-1.2b',
+    timeout: 30000  // 30 seconds - LM Studio may need to load model
   });
 
   // Check current state
@@ -33,11 +34,16 @@ async function testLLM() {
   console.log('Current LLM Config:', state.llm);
   console.log('');
 
-  // Test direct LLM call
+  // Test direct LLM call - check both endpoints
   console.log('📡 Testing LM Studio connection...\n');
 
   try {
-    const response = await fetch('http://localhost:1234/v1/models');
+    // Try native API first
+    let response = await fetch('http://localhost:1234/api/v1/models');
+    if (!response.ok) {
+      // Fallback to OpenAI-compatible
+      response = await fetch('http://localhost:1234/v1/models');
+    }
     const models = await response.json();
     console.log('✅ LM Studio connected! Available models:');
     models.data?.forEach(m => console.log(`   - ${m.id}`));

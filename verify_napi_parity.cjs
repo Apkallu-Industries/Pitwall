@@ -31,7 +31,7 @@ async function runParityCheck() {
         console.log('═══════════════════════════════════════════════════════════════');
 
         // Fetch latest high-fidelity frame
-        const docs = await client.db('ddre').collection('cathedral_lap_frames')
+        const docs = await client.db('ddre').collection('lap_frames')
             .find({})
             .sort({ _id: -1 })
             .limit(1)

@@ -11,15 +11,27 @@ class SessionRepository {
     const db = mongoService.getDb();
     const sessions = db.collection(COLLECTIONS.SESSIONS);
 
+    // Generate game-appropriate sessionId if not provided
+    const sessionId = sessionData.sessionId || this.generateSessionId(
+      sessionData.source || sessionData.game?.toLowerCase(),
+      {
+        trackName: sessionData.trackName,
+        carName: sessionData.carModel || sessionData.carName,
+        sessionType: sessionData.sessionType
+      }
+    );
+
     const session = {
-      sessionId: sessionData.sessionId || this.generateSessionId(),
+      sessionId: sessionId,
       trackName: sessionData.trackName || 'Unknown Track',
       game: sessionData.game || 'Unknown',
+      source: sessionData.source || sessionData.game?.toLowerCase() || 'unknown',
       steamId: sessionData.steamId || null,
       sessionType: sessionData.sessionType || 'Practice',
       driverName: sessionData.driverName || 'Driver',
       carModel: sessionData.carModel || 'Unknown Car',
       carClass: sessionData.carClass || 'Unknown Class',
+      iRacingSessionId: sessionData.iRacingSessionId || null, // iRacing's actual SessionID/SubSessionID
       startTime: sessionData.startTime || new Date(),
       endTime: null,
       totalLaps: 0,
@@ -111,10 +123,36 @@ class SessionRepository {
     };
   }
 
-  generateSessionId() {
+  /**
+   * Generate a game-appropriate sessionId
+   * @param {string} source - The game source (iracing, lmu, acc, etc.)
+   * @param {Object} context - Optional context with trackName, carName, sessionType
+   */
+  generateSessionId(source = 'unknown', context = {}) {
     const timestamp = Date.now();
     const random = Math.random().toString(36).substring(2, 8);
-    return `session_${timestamp}_${random}`;
+    
+    // Map source to prefix for easy monitoring/filtering
+    const prefixMap = {
+      'iracing': 'ir',
+      'lmu': 'lmu',
+      'acc': 'acc',
+      'pmr': 'pmr',
+      'r3e': 'r3e',
+      'rennsport': 'rs'
+    };
+    
+    const prefix = prefixMap[source?.toLowerCase()] || 'session';
+    
+    // For iRacing, include track/car for rich session IDs (matching SessionEngine)
+    if (source?.toLowerCase() === 'iracing' && context.trackName && context.carName) {
+      const track = context.trackName.toLowerCase().replace(/[^a-z0-9]/g, '_');
+      const car = context.carName.toLowerCase().replace(/[^a-z0-9]/g, '_');
+      const type = (context.sessionType || 'practice').toLowerCase();
+      return `ir_${track}_${car}_${type}_${random}`;
+    }
+    
+    return `${prefix}_${timestamp}_${random}`;
   }
 
   async getDriverDNASnapshots(steamId, limit = 50) {

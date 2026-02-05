@@ -13,6 +13,7 @@ import { LMURakeAngleWidget } from './components/widgets/LMURakeAngleWidget';
 import { LmuAiCoachingPanel } from './components/LmuAiCoachingPanel';
 import { AnimatedBatteryIcon } from './components/icons/AnimatedBatteryIcon';
 import { AnimatedDamperIcon } from './components/icons/AnimatedDamperIcon';
+import SetupEngineerChat from '@core/components/setup/SetupEngineerChat';
 
 /**
  * SovereignShell - LMU Dedicated App Shell (Legend Engine)
@@ -161,6 +162,9 @@ export function SovereignShell() {
       </main>
 
       <SovereignFooter state={state} gameId={gameId} />
+
+      {/* 🔧 Floating Setup Engineer Chat */}
+      <SetupEngineerChat session={session} frame={frame} gameId={gameId} />
     </div>
   );
 }

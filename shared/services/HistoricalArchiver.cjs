@@ -98,6 +98,12 @@ class HistoricalArchiver {
 
             const lapId = await persistenceService.saveLapSummary(driverId, lapSummary);
 
+            // 3.5. Update session totalLaps counter
+            await this.db.collection('sessions').updateOne(
+                { sessionId: event.sessionId },
+                { $inc: { totalLaps: 1 } }
+            );
+
             // 4. Insert corner signals (if present) - still handled here for signal-specific collection
             // Note: This requires SignalsEngine to provide per-corner data
             // For now, we store the full lap frame buffer as a placeholder
@@ -119,7 +125,7 @@ class HistoricalArchiver {
                     }))
                 };
 
-                await this.db.collection('cathedral_signals').insertOne(signalsDoc);
+                await this.db.collection('signals').insertOne(signalsDoc);
             }
 
             console.log('[HistoricalArchiver] ✅ Lap archived', {
@@ -138,7 +144,7 @@ class HistoricalArchiver {
      * Ensure driver exists in the database
      */
     async _ensureDriver(driverId, displayName) {
-        const drivers = this.db.collection('cathedral_drivers');
+        const drivers = this.db.collection('drivers');
         const existing = await drivers.findOne({ driverId });
         if (!existing) {
             await drivers.insertOne({
@@ -154,25 +160,48 @@ class HistoricalArchiver {
      * Ensure session exists in the database
      */
     async _ensureSession(event, driverId) {
-        const sessions = this.db.collection('cathedral_sessions');
+        const sessions = this.db.collection('sessions');
         const sessionId = event.sessionId;
         const existing = await sessions.findOne({ sessionId });
+
+        // Map source to game name (matching main.cjs gameNameMap)
+        const sourceToGame = {
+            'iracing': 'IRacing',
+            'lmu': 'LMU',
+            'acc': 'ACC',
+            'pmr': 'PMR',
+            'r3e': 'R3E',
+            'rennsport': 'Rennsport'
+        };
+        const source = (event.source || 'unknown').toLowerCase();
+        const game = sourceToGame[source] || 'Unknown';
 
         if (!existing) {
             await sessions.insertOne({
                 sessionId,
                 source: event.source || 'unknown',
+                game: game,
                 trackName: event.session?.trackName || 'Unknown Track',
                 carName: event.session?.carName || 'Unknown Car',
+                carModel: event.session?.carName || 'Unknown Car', // UI compatibility
                 driverId: driverId || event.driverId || event.session?.driverId,
+                startTime: new Date(),
                 startedAt: new Date(),
-                endedAt: null
+                endedAt: null,
+                totalLaps: 0
             });
             console.log('[HistoricalArchiver] 🏁 New session started:', {
                 track: event.session?.trackName,
                 car: event.session?.carName,
-                source: event.source
+                source: event.source,
+                game: game
             });
+        } else if (!existing.game || existing.game === 'unknown') {
+            // Fix existing sessions with missing game field
+            await sessions.updateOne(
+                { sessionId },
+                { $set: { game: game } }
+            );
         }
     }
 
@@ -184,7 +213,7 @@ class HistoricalArchiver {
         if (!this.isConnected) return;
 
         try {
-            await this.db.collection('cathedral_sessions').updateOne(
+            await this.db.collection('sessions').updateOne(
                 { sessionId },
                 { $set: { endedAt: new Date() } }
             );

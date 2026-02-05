@@ -554,6 +554,12 @@ if (process.parentPort) {
           case 'automation:dispatch':
             result = await automationManager.dispatch(data.command, data.params);
             break;
+          case 'automation:setAhkEnabled':
+            // Store AHK enabled state in automation manager
+            automationManager.setAhkEnabled(data.enabled);
+            result = { ok: true, enabled: data.enabled };
+            console.log(`[router] AHK automation ${data.enabled ? 'ENABLED' : 'DISABLED'}`);
+            break;
           default:
             result = { ok: false, error: 'Unknown automation IPC type' };
         }
@@ -562,6 +568,11 @@ if (process.parentPort) {
         console.error('[router] Automation IPC error for', type, e);
         process.parentPort.postMessage({ type: `${type}:response`, data: { ok: false, error: e.message } });
       }
+    } else if (type.startsWith('coaching:')) {
+      // Coaching messages are handled by Game_Template/app.cjs where LMStudioBridge lives
+      // This router just acknowledges/logs for legacy compatibility
+      console.log(`[router] Coaching message ${type} - handled by game sidecar`);
+      // No-op here; actual handler is in app.cjs parentPort.on('message')
     } else if (type.startsWith('academy:')) {
       // Forward academy requests to AcademyRouter
       let result;

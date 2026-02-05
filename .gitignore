@@ -57,6 +57,7 @@ Rennsport/rF2SharedMemoryMapPlugin-3.7.14.2/
 *.log
 *.sharc
 *.dds
+*.webm
 
 # 📊 Database & Telemetry
 *.db

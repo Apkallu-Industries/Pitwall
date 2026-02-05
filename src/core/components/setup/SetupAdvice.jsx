@@ -200,6 +200,18 @@ export default function SetupAdvice({ advice, session, voiceId, onShare, unitSys
       
       if (audioRef.current) {
         audioRef.current.src = audioUrl;
+        
+        // Apply selected speaker device (use system default if not set)
+        const deviceId = localStorage.getItem('audio_output_device');
+        if (deviceId && deviceId !== 'default' && deviceId !== '' && audioRef.current.setSinkId) {
+          try {
+            await audioRef.current.setSinkId(deviceId);
+            console.log('[SetupAdvice] Using audio device:', deviceId);
+          } catch (err) {
+            console.warn('[SetupAdvice] Custom device failed, using system default:', err.message);
+          }
+        }
+        
         audioRef.current.play();
         setIsPlaying(true);
         

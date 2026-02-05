@@ -10,11 +10,12 @@ const { normalizeLapForLM } = require('./lap-normalizer.cjs');
 const persistenceService = require('../../shared/services/PersistenceService.cjs');
 
 // LM Studio configuration
-// LM Studio configuration
+// LM Studio Native API: /api/v1/chat
+// OpenAI Compatible: /v1/chat/completions
 let LM_STUDIO_BASE_URL = 'http://127.0.0.1:1234';
 let LM_STUDIO_ENDPOINTS = [
-    `${LM_STUDIO_BASE_URL}/v1/chat/completions`,
-    'http://localhost:1234/v1/chat/completions'
+    `${LM_STUDIO_BASE_URL}/api/v1/chat`,
+    `${LM_STUDIO_BASE_URL}/v1/chat/completions`
 ];
 
 const fs = require('fs');
@@ -28,9 +29,11 @@ const { enrichModelList } = require('./ModelRegistry.cjs');
  */
 function configure(config = {}) {
     if (config.apiUrl) {
-        LM_STUDIO_BASE_URL = config.apiUrl.replace(/\/$/, ''); // Remove trailing slash
-        // Update endpoints
+        // Strip any trailing path like /v1 or /api/v1 to get clean base URL
+        LM_STUDIO_BASE_URL = config.apiUrl.replace(/\/(api\/)?v1\/?$/, '').replace(/\/$/, '');
+        // Update endpoints - try native first, then OpenAI-compatible
         LM_STUDIO_ENDPOINTS = [
+            `${LM_STUDIO_BASE_URL}/api/v1/chat`,
             `${LM_STUDIO_BASE_URL}/v1/chat/completions`
         ];
         console.log(`[AIAdvisor] Configured API URL: ${LM_STUDIO_BASE_URL}`);

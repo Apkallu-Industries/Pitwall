@@ -31,7 +31,7 @@ export default function SessionHistory() {
       if (!response.ok) throw new Error('Failed to fetch session history');
       
       const data = await response.json();
-      setSessions(data.sessions || []);
+      setSessions(data.sessions || data.cards || []);
     } catch (err) {
       console.error('[SessionHistory] Error:', err);
       setError(err.message);
@@ -48,7 +48,7 @@ export default function SessionHistory() {
     return (
       <div className="flex flex-col items-center justify-center py-20 gap-4">
         <Loader2 className="w-10 h-10 text-game-color animate-spin" />
-        <p className="text-white/70 font-medium">Retrieving Cathedral Archives...</p>
+        <p className="text-white/70 font-medium">Loading session history...</p>
       </div>
     );
   }

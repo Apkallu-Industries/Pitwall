@@ -476,12 +476,16 @@ ${trackSessions.map((s, i) =>
       const audio = new Audio(audioUrl);
       audioRef.current = audio;
 
-      // Apply selected speaker device
+      // Apply selected speaker device (use system default if not set)
       const deviceId = localStorage.getItem('audio_output_device');
-      if (deviceId && deviceId !== 'default' && audio.setSinkId) {
-        await audio.setSinkId(deviceId).catch(err => {
-          console.error('[CoachingChatbot] Failed to set sink ID:', err);
-        });
+      // Only set sinkId if user explicitly selected a non-default device
+      if (deviceId && deviceId !== 'default' && deviceId !== '' && audio.setSinkId) {
+        try {
+          await audio.setSinkId(deviceId);
+          console.log('[CoachingChatbot] Using audio device:', deviceId);
+        } catch (err) {
+          console.warn('[CoachingChatbot] Custom device failed, using system default:', err.message);
+        }
       }
 
       audio.onended = () => {

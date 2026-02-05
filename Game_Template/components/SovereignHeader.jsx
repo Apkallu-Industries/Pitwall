@@ -69,7 +69,7 @@ export function SovereignHeader({ gameId, simName, session, state }) {
             <span className="text-[9px] font-black text-white/20 uppercase tracking-[0.2em]">Active Territory</span>
             <div className="flex items-center gap-2 group/track">
               <Globe className="w-3.5 h-3.5 text-game-color/40 group-hover/track:text-game-color transition-colors" />
-              <span className="text-xs font-black text-white tracking-widest truncate max-w-[150px]">
+              <span className="text-xs font-black text-white tracking-widest whitespace-nowrap">
                 {session?.trackName?.toUpperCase() || 'UNALIGNED'}
               </span>
             </div>

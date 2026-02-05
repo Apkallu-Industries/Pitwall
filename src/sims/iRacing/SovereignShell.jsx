@@ -12,6 +12,9 @@ import { IracingRelative } from './widgets/IracingRelative';
 import IRacingLiveDashboard from './widgets/IRacingLiveDashboard';
 import { LapStrip } from './widgets/LapStrip';
 import CornerAnalyticsPanel from './widgets/CornerAnalyticsPanel';
+import SetupEngineerChat from '@core/components/setup/SetupEngineerChat';
+import { PitCanopyView } from '@core/components/PitCanopy/PitCanopyView';
+import { usePitCanopy } from '@core/hooks/usePitCanopy';
 
 /**
  * SovereignShell - iRacing Dedicated App Shell
@@ -21,7 +24,25 @@ export function SovereignShell() {
   const gameId = 'iracing';
 
   // 🏎️ Sovereign Native Data Ingestion
-  const { frame, session, state } = useIracingTelemetry();
+  const {
+    frame,
+    session,
+    state,
+    lastCorners,
+    lastCompleteCorners,
+    cornerHistory,
+    selectedCornerLap,
+    selectCornerLap
+  } = useIracingTelemetry();
+
+  const handleLapSelect = (lap) => {
+    if (!lap?.lapNumber) return;
+    if (selectedCornerLap === lap.lapNumber) {
+      selectCornerLap(null);
+    } else {
+      selectCornerLap(lap.lapNumber);
+    }
+  };
 
   // Defensive session wrapping to prevent crashes on data updates
   const safeSession = useMemo(() => ({
@@ -32,6 +53,10 @@ export function SovereignShell() {
   }), [session]);
   
   const safeFrame = frame || {};
+
+  // 🏗️ Pit Canopy — F1 Halo Screen System
+  // Triggered by shared memory state: NotOnTrack && InPit && Speed < 1
+  const { isCanopyVisible, isCanopyPending, dismissCanopy } = usePitCanopy(frame, state);
 
   // Apply Theme Variables
   useEffect(() => {
@@ -66,6 +91,31 @@ export function SovereignShell() {
 
       {/* 🛰️ Main Application Workspace */}
       <main className="flex-1 w-full px-6 py-6">
+
+        {/* 🏗️ PIT CANOPY — The Four-Screen Halo */}
+        {isCanopyVisible && (
+          <PitCanopyView
+            session={safeSession}
+            frame={safeFrame}
+            lastCompleteCorners={lastCompleteCorners}
+            onDismiss={dismissCanopy}
+          />
+        )}
+
+        {/* Canopy Pending Indicator */}
+        {isCanopyPending && (
+          <div className="flex items-center justify-center py-3 mb-4 animate-in fade-in duration-500">
+            <div className="flex items-center gap-3 px-5 py-2 bg-cyan-500/5 border border-cyan-500/20 rounded-full">
+              <div className="w-2 h-2 rounded-full bg-cyan-500 animate-pulse" />
+              <span className="text-[10px] font-black uppercase tracking-[0.3em] text-cyan-500/70">
+                Pitwall Canopy Deploying...
+              </span>
+            </div>
+          </div>
+        )}
+
+        {/* Normal view (hidden when canopy is dropped) */}
+        {!isCanopyVisible && (
         <Tabs value={activeTab} onValueChange={setActiveTab} className="w-full">
           <TabsList className="bg-white/5 border border-white/10 p-1.5 mb-8 h-12 gap-1 rounded-2xl">
             <TabsTrigger value="legend" className="gap-2 px-6 h-full data-[state=active]:bg-game-color/20 data-[state=active]:border-game-color/40 data-[state=active]:text-emerald-400 border border-transparent rounded-xl transition-all">
@@ -100,10 +150,24 @@ export function SovereignShell() {
                     <h3 className="text-sm font-black uppercase tracking-[0.4em] text-white/90">Session Intelligence</h3>
                   </div>
                 </div>
-                <LapHistoryList laps={safeSession.laps} bestLap={safeSession.bestLap} />
+                <LapHistoryList
+                  laps={safeSession.laps}
+                  bestLap={safeSession.bestLap}
+                  onLapSelect={handleLapSelect}
+                  selectedLapNumber={selectedCornerLap || null}
+                />
               </div>
               <div className="col-span-12 lg:col-span-5 space-y-6">
-                <CornerAnalyticsPanel />
+                <CornerAnalyticsPanel
+                  session={session}
+                  state={state}
+                  frame={frame}
+                  lastCorners={lastCorners}
+                  lastCompleteCorners={lastCompleteCorners}
+                  cornerHistory={cornerHistory}
+                  selectedCornerLap={selectedCornerLap}
+                  onSelectLap={selectCornerLap}
+                />
                 <AiInsightFeed session={safeSession} frame={safeFrame} />
                 <IracingRelative telemetry={safeFrame} className="mt-4" />
               </div>
@@ -122,16 +186,25 @@ export function SovereignShell() {
           </TabsContent>
 
           <TabsContent value="battle-log" className="mt-0 focus-visible:outline-none">
-            <LapHistoryList laps={safeSession.laps} bestLap={safeSession.bestLap} />
+            <LapHistoryList
+              laps={safeSession.laps}
+              bestLap={safeSession.bestLap}
+              onLapSelect={handleLapSelect}
+              selectedLapNumber={selectedCornerLap || null}
+            />
           </TabsContent>
 
           <TabsContent value="core" className="mt-0 focus-visible:outline-none">
             <CathedralCore state={state} session={safeSession} />
           </TabsContent>
         </Tabs>
+        )}
       </main>
 
       <SovereignFooter state={state} gameId={gameId} />
+
+      {/* 🔧 Floating Setup Engineer Chat */}
+      <SetupEngineerChat session={safeSession} frame={safeFrame} gameId={gameId} />
     </div>
   );
 }

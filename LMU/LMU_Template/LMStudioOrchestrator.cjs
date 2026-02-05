@@ -55,27 +55,34 @@ class LMStudioOrchestrator {
 
   /**
    * Logic to pick model based on Rig Tier
+   * 
+   * SOVEREIGN STANDARD: lfm-2.5-1.2b (Liquid Foundation Model)
+   * - Native tool-use / function-calling support
+   * - 1.2B params = runs on ALL rigs
+   * - Single model for entire Sovereign ecosystem
    */
   _selectBestModel(tier, models) {
-    // Priority Lists by Tier
-    const preferences = {
-      [TIERS.SOVEREIGN]: ['tinyllama-1.1b', 'deepseek-r1-distill-qwen-14b', 'qwen2.5-coder-32b'],
-      [TIERS.PLATINUM]: ['tinyllama-1.1b', 'deepseek-r1-distill-qwen-7b', 'mistral-7b-v0.3'],
-      [TIERS.GOLD]: ['tinyllama-1.1b', 'deepseek-r1-distill-qwen-1.5b', 'phi-3.5-mini'],
-      [TIERS.SILVER]: ['tinyllama-1.1b', 'granite-3.0-2b', 'phi-3-mini'],
-      [TIERS.BRONZE]: ['tinyllama-1.1b', 'qwen2.5-0.5b']
-    };
-
-    const targetList = preferences[tier] || preferences[TIERS.BRONZE];
+    // LOCKED: Single model for all tiers - tool-use is non-negotiable
+    const SOVEREIGN_MODEL = 'lfm2.5-1.2b';
     
-    // Find the best match from the available list
-    for (const pref of targetList) {
-      const found = models.find(m => m.id.toLowerCase().includes(pref.toLowerCase()));
-      if (found) return found.id;
+    // Check if our locked model is available (match: lfm2.5, lfm-2.5, liquid)
+    const locked = models.find(m => 
+      m.id.toLowerCase().includes('lfm2.5') || 
+      m.id.toLowerCase().includes('lfm-2.5') ||
+      m.id.toLowerCase().includes('liquid')
+    );
+    if (locked) {
+      console.log(`[AI:Orchestrator] ✅ Sovereign Standard Model: ${locked.id}`);
+      return locked.id;
     }
 
-    // Secondary fallback: Just give me the first available "deepseek" or "mistral"
-    const fallback = models.find(m => m.id.includes('deepseek') || m.id.includes('mistral'));
+    // Fallback chain if lfm not installed yet
+    console.warn(`[AI:Orchestrator] ⚠️ ${SOVEREIGN_MODEL} not found. Install from LM Studio for full tool-use support.`);
+    const fallback = models.find(m => 
+      m.id.toLowerCase().includes('qwen') || 
+      m.id.includes('deepseek') || 
+      m.id.includes('tinyllama')
+    );
     return fallback ? fallback.id : (models[0]?.id || null);
   }
 

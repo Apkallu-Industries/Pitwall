@@ -177,6 +177,18 @@ export function ReplayCoachingProvider({ children }: { children: React.ReactNode
       const blob = await response.blob();
       const url = URL.createObjectURL(blob);
       const audio = new Audio(url);
+      
+      // Apply selected speaker device (use system default if not set)
+      const deviceId = localStorage.getItem('audio_output_device');
+      if (deviceId && deviceId !== 'default' && deviceId !== '' && (audio as any).setSinkId) {
+        try {
+          await (audio as any).setSinkId(deviceId);
+          console.log('[ReplayCoaching] Using audio device:', deviceId);
+        } catch (err) {
+          console.warn('[ReplayCoaching] Custom device failed, using system default:', err);
+        }
+      }
+      
       await audio.play();
       console.log('[ReplayCoaching] ✅ Speech delivered');
     } catch (error) {

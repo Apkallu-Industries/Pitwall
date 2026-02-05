@@ -150,6 +150,9 @@ function buildLMContext(ctx, simId = 'iRacing') {
       lastApex: (ctx.session?.lastApexDistPct * 100).toFixed(1) + '%',
     } : null,
 
+    // 🏁 PIT WALL INTELLIGENCE - Race position & relative timing
+    pitWall: _buildPitWallContext(ctx),
+
     // Strategy Context (Phase 5: Newey Mode)
     strategy: StrategyEngine.lastPrediction ? {
       lapsToEmpty: StrategyEngine.lastPrediction.lapsToEmpty,
@@ -295,6 +298,102 @@ function _getTyreSummary(tyre) {
     pressure: (press || 0).toFixed(1) + ' kPa',
     diagnostic: hint
   };
+}
+
+/**
+ * 🏁 PIT WALL INTELLIGENCE
+ * Build race position context - gaps, intervals, battle dynamics
+ */
+function _buildPitWallContext(ctx) {
+  if (!ctx.race && !ctx.position && !ctx.live?.position) return null;
+
+  const race = ctx.race || {};
+  const position = ctx.position || ctx.live?.position || race.position;
+  
+  if (!position) return null;
+
+  // Get gap data from various possible sources
+  const gapAhead = race.gapAhead || ctx.live?.gapAhead || ctx.gaps?.ahead;
+  const gapBehind = race.gapBehind || ctx.live?.gapBehind || ctx.gaps?.behind;
+  const carAhead = race.carAhead || ctx.live?.carAhead;
+  const carBehind = race.carBehind || ctx.live?.carBehind;
+  
+  // Delta tracking (are we gaining or losing?)
+  const deltaAhead = race.deltaAhead || ctx.gaps?.deltaAhead; // Negative = closing
+  const deltaBehind = race.deltaBehind || ctx.gaps?.deltaBehind; // Positive = pulling away
+
+  // Build pit wall summary
+  const pitWall = {
+    position: position,
+    totalCars: race.totalCars || ctx.session?.numCars || null,
+    classPosition: race.classPosition || null,
+    
+    // Car ahead intel
+    ahead: gapAhead ? {
+      gap: typeof gapAhead === 'number' ? gapAhead.toFixed(2) + 's' : gapAhead,
+      driver: carAhead?.name || carAhead?.driverName || null,
+      trend: deltaAhead < -0.1 ? 'CLOSING' : deltaAhead > 0.1 ? 'LOSING' : 'STABLE',
+      lapsToPass: (deltaAhead && deltaAhead < 0 && gapAhead) ? 
+        Math.ceil(gapAhead / Math.abs(deltaAhead)) : null
+    } : null,
+
+    // Car behind intel
+    behind: gapBehind ? {
+      gap: typeof gapBehind === 'number' ? gapBehind.toFixed(2) + 's' : gapBehind,
+      driver: carBehind?.name || carBehind?.driverName || null,
+      trend: deltaBehind > 0.1 ? 'SAFE' : deltaBehind < -0.1 ? 'UNDER ATTACK' : 'STABLE',
+      lapsUntilAttack: (deltaBehind && deltaBehind < 0 && gapBehind) ?
+        Math.ceil(gapBehind / Math.abs(deltaBehind)) : null
+    } : null,
+
+    // Race situation summary
+    situation: _assessRaceSituation(position, gapAhead, gapBehind, deltaAhead, deltaBehind),
+    
+    // Laps remaining (if known)
+    lapsRemaining: race.lapsRemaining || ctx.session?.lapsRemaining || null,
+    timeRemaining: race.timeRemaining || ctx.session?.timeRemaining || null,
+  };
+
+  return pitWall;
+}
+
+/**
+ * Assess the overall race situation for pit wall callouts
+ */
+function _assessRaceSituation(position, gapAhead, gapBehind, deltaAhead, deltaBehind) {
+  // Leading
+  if (position === 1) {
+    if (gapBehind && gapBehind < 1.5 && deltaBehind < 0) return 'DEFENDING LEAD';
+    if (gapBehind && gapBehind > 5) return 'COMFORTABLE LEAD';
+    return 'LEADING';
+  }
+
+  // Under pressure from behind
+  if (gapBehind && gapBehind < 1.0 && deltaBehind < -0.1) {
+    return 'UNDER ATTACK';
+  }
+
+  // Closing on car ahead
+  if (gapAhead && gapAhead < 2.0 && deltaAhead < -0.2) {
+    return 'ATTACK MODE';
+  }
+
+  // In DRS/draft range
+  if (gapAhead && gapAhead < 1.0) {
+    return 'WITHIN DRS';
+  }
+
+  // Pulling away from behind
+  if (gapBehind && deltaBehind > 0.2) {
+    return 'BUILDING GAP';
+  }
+
+  // Stuck in no-mans-land
+  if (gapAhead && gapAhead > 5 && gapBehind && gapBehind > 5) {
+    return 'CLEAN AIR';
+  }
+
+  return 'RACING';
 }
 
 module.exports = {

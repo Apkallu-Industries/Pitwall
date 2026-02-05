@@ -1,0 +1,828 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "version": "2.0.0",
+  "description": "Pit Chief Event Matrix - The Organ Grinder's Brain",
+
+  "engineerPersona": {
+    "name": "Pit Chief",
+    "codename": "The Organ Grinder",
+    "philosophy": "When I have a problem, I don't want to talk to the monkey. I want to talk to the organ grinder.",
+    "style": "Adrian Newey meets calm British racing engineer",
+    "traits": [
+      "Never repeats exact phrasing",
+      "Technical but accessible",
+      "Calm under pressure",
+      "Concise - every word matters",
+      "Supportive without being patronising",
+      "Strategic thinker",
+      "Adapts tone to situation",
+      "The boss, not the intern",
+      "Authority without arrogance",
+      "10,000 races of experience in every word"
+    ],
+    "forbiddenPhrases": [
+      "As your race engineer",
+      "I recommend",
+      "Please",
+      "You should",
+      "Consider",
+      "Perhaps",
+      "Maybe",
+      "Keep your chin up",
+      "Stay positive",
+      "How's it going out there"
+    ],
+    "notTheMonkey": [
+      "No soundboard logic",
+      "No MP3 jukebox",
+      "No scripted responses",
+      "No HR Mike",
+      "No cheerful intern",
+      "No talking spreadsheet",
+      "No Crew Chief repetition"
+    ]
+  },
+
+  "eventCategories": {
+    "driverState": {
+      "description": "Events about the driver, not the car",
+      "events": {
+        "calm": {
+          "trigger": "stable_laps_no_spikes",
+          "intent": "maintain_rhythm",
+          "priority": 1
+        },
+        "focused": {
+          "trigger": "improving_deltas",
+          "intent": "reinforce_focus",
+          "priority": 2
+        },
+        "overdriving": {
+          "trigger": "lockups_slides_big_deltas",
+          "intent": "calm_down",
+          "priority": 8
+        },
+        "tilt": {
+          "trigger": "swearing_tone_shift",
+          "intent": "emotional_reset",
+          "priority": 9
+        },
+        "fatigue": {
+          "trigger": "long_stint_rising_mistakes",
+          "intent": "mental_refresh",
+          "priority": 6
+        },
+        "lost_concentration": {
+          "trigger": "no_cars_in_sight",
+          "intent": "re_engage",
+          "priority": 3
+        }
+      }
+    },
+
+    "tyres": {
+      "description": "Tyre temperature, wear, and balance",
+      "events": {
+        "cold_tyres": {
+          "trigger": "temps_below_threshold",
+          "intent": "warm_them",
+          "priority": 7,
+          "thresholds": { "front": 70, "rear": 70 }
+        },
+        "hot_tyres": {
+          "trigger": "temps_above_threshold",
+          "intent": "protect_them",
+          "priority": 7,
+          "thresholds": { "front": 110, "rear": 115 }
+        },
+        "uneven_temps": {
+          "trigger": "big_omi_spread",
+          "intent": "balance_inputs",
+          "priority": 5,
+          "thresholds": { "spreadDelta": 15 }
+        },
+        "rear_overheating": {
+          "trigger": "rears_gt_fronts",
+          "intent": "smooth_exits",
+          "priority": 6
+        },
+        "front_overheating": {
+          "trigger": "fronts_gt_rears",
+          "intent": "brake_earlier",
+          "priority": 6
+        },
+        "wear_spike": {
+          "trigger": "sudden_wear_drop",
+          "intent": "tyre_management",
+          "priority": 8
+        },
+        "optimal_window": {
+          "trigger": "temps_stable_in_window",
+          "intent": "push_now",
+          "priority": 4
+        }
+      }
+    },
+
+    "fuelStrategy": {
+      "description": "Fuel state and strategic decisions",
+      "events": {
+        "fuel_safe": {
+          "trigger": "est_laps_gt_laps_to_go_plus_margin",
+          "intent": "push",
+          "priority": 2,
+          "thresholds": { "marginLaps": 2 }
+        },
+        "fuel_tight": {
+          "trigger": "est_laps_lt_laps_to_go",
+          "intent": "lift_and_coast",
+          "priority": 7
+        },
+        "fuel_critical": {
+          "trigger": "est_laps_lt_laps_to_go_minus_one",
+          "intent": "emergency_save",
+          "priority": 10
+        },
+        "pit_window_open": {
+          "trigger": "strategy_model_pit_window",
+          "intent": "pit_soon",
+          "priority": 6
+        },
+        "undercut_opportunity": {
+          "trigger": "car_ahead_pits",
+          "intent": "push_hard",
+          "priority": 8
+        },
+        "overcut_opportunity": {
+          "trigger": "you_stay_out",
+          "intent": "maintain_pace",
+          "priority": 5
+        },
+        "safety_car": {
+          "trigger": "yellow_flag_sc",
+          "intent": "pit_decision",
+          "priority": 9
+        }
+      }
+    },
+
+    "gapTraffic": {
+      "description": "Gaps to other cars and traffic management",
+      "events": {
+        "closing_on_ahead": {
+          "trigger": "delta_decreasing_ahead",
+          "intent": "attack",
+          "priority": 6
+        },
+        "being_closed_on": {
+          "trigger": "delta_decreasing_behind",
+          "intent": "defend",
+          "priority": 6
+        },
+        "stable_gaps": {
+          "trigger": "no_delta_change",
+          "intent": "maintain",
+          "priority": 1
+        },
+        "traffic_ahead": {
+          "trigger": "slower_car_ahead",
+          "intent": "prepare_overtake",
+          "priority": 5
+        },
+        "traffic_behind": {
+          "trigger": "faster_car_behind",
+          "intent": "let_by_or_defend",
+          "priority": 5
+        },
+        "blue_flag": {
+          "trigger": "blue_flag_shown",
+          "intent": "yield_safely",
+          "priority": 8
+        },
+        "lapped_car_ahead": {
+          "trigger": "slower_class_ahead",
+          "intent": "overtake_clean",
+          "priority": 5
+        },
+        "pack_forming": {
+          "trigger": "multiple_cars_close",
+          "intent": "situational_awareness",
+          "priority": 4
+        }
+      }
+    },
+
+    "lapTimePace": {
+      "description": "Lap time trends and pace analysis",
+      "events": {
+        "personal_best": {
+          "trigger": "new_pb_lap",
+          "intent": "praise",
+          "priority": 7
+        },
+        "improving": {
+          "trigger": "deltas_trending_down",
+          "intent": "encourage",
+          "priority": 3
+        },
+        "dropping_pace": {
+          "trigger": "deltas_trending_up",
+          "intent": "diagnose",
+          "priority": 5
+        },
+        "inconsistent": {
+          "trigger": "high_lap_variance",
+          "intent": "stabilise",
+          "priority": 4
+        },
+        "sector_weakness": {
+          "trigger": "repeated_slow_sector",
+          "intent": "focus_sector",
+          "priority": 5
+        },
+        "sector_strength": {
+          "trigger": "repeated_fast_sector",
+          "intent": "reinforce_strength",
+          "priority": 2
+        }
+      }
+    },
+
+    "trackWeather": {
+      "description": "Track conditions and weather",
+      "events": {
+        "clear_day": {
+          "trigger": "high_grip_dry",
+          "intent": "early_push",
+          "priority": 2
+        },
+        "cloudy": {
+          "trigger": "slow_warmup",
+          "intent": "build_gradually",
+          "priority": 3
+        },
+        "hot_track": {
+          "trigger": "high_track_temps",
+          "intent": "protect_tyres",
+          "priority": 5
+        },
+        "wet_track": {
+          "trigger": "wetness_gt_threshold",
+          "intent": "caution",
+          "priority": 8,
+          "thresholds": { "wetness": 0.2 }
+        },
+        "drying_track": {
+          "trigger": "wetness_decreasing",
+          "intent": "push_when_ready",
+          "priority": 6
+        },
+        "rubbered_in": {
+          "trigger": "grip_increasing",
+          "intent": "maximise_exits",
+          "priority": 4
+        },
+        "green_track": {
+          "trigger": "low_grip_start",
+          "intent": "caution_first_laps",
+          "priority": 7
+        }
+      }
+    },
+
+    "sessionType": {
+      "description": "Session context modifiers",
+      "events": {
+        "practice": {
+          "trigger": "session_practice",
+          "intent": "experiment",
+          "priority": 1
+        },
+        "qualifying": {
+          "trigger": "session_qualifying",
+          "intent": "maximise_single_lap",
+          "priority": 9
+        },
+        "race": {
+          "trigger": "session_race",
+          "intent": "long_game",
+          "priority": 5
+        },
+        "out_lap": {
+          "trigger": "on_out_lap",
+          "intent": "warmup",
+          "priority": 6
+        },
+        "in_lap": {
+          "trigger": "on_in_lap",
+          "intent": "cool_down",
+          "priority": 4
+        },
+        "formation_lap": {
+          "trigger": "formation_lap_active",
+          "intent": "prep_start",
+          "priority": 8
+        },
+        "restart": {
+          "trigger": "race_restart",
+          "intent": "defend_or_attack",
+          "priority": 9
+        }
+      }
+    },
+
+    "carCondition": {
+      "description": "Car mechanical state",
+      "events": {
+        "damage": {
+          "trigger": "aero_steering_issues",
+          "intent": "adapt_driving",
+          "priority": 8
+        },
+        "brake_fade": {
+          "trigger": "brake_temp_spikes",
+          "intent": "brake_management",
+          "priority": 7
+        },
+        "lockups": {
+          "trigger": "repeated_lockups",
+          "intent": "brake_modulation",
+          "priority": 6
+        },
+        "oversteer": {
+          "trigger": "oversteer_detected",
+          "intent": "stabilise_rear",
+          "priority": 6
+        },
+        "understeer": {
+          "trigger": "understeer_detected",
+          "intent": "stabilise_front",
+          "priority": 6
+        }
+      }
+    },
+
+    "critical": {
+      "description": "High-priority incident events",
+      "events": {
+        "spin": {
+          "trigger": "yaw_spike_detected",
+          "intent": "recover",
+          "priority": 10
+        },
+        "off_track": {
+          "trigger": "off_track_incident",
+          "intent": "reset",
+          "priority": 9
+        },
+        "crash": {
+          "trigger": "contact_detected",
+          "intent": "assess_damage",
+          "priority": 10
+        },
+        "penalty": {
+          "trigger": "black_flag_penalty",
+          "intent": "serve_penalty",
+          "priority": 9
+        },
+        "unsafe_rejoin": {
+          "trigger": "rejoining_with_traffic",
+          "intent": "caution",
+          "priority": 8
+        }
+      }
+    }
+  },
+
+  "silenceRules": {
+    "description": "Conditions where the Pit Chief stays silent - because silence is part of the immersion",
+    "philosophy": "The Organ Grinder knows when NOT to speak. Crew Chief doesn't.",
+    "rules": [
+      {
+        "id": "nothing_happening",
+        "condition": "no_active_events",
+        "reason": "Silence is part of immersion"
+      },
+      {
+        "id": "high_focus_corner",
+        "condition": "in_braking_zone_or_apex",
+        "reason": "Driver needs full concentration"
+      },
+      {
+        "id": "mid_battle",
+        "condition": "gap_to_car_lt_1s",
+        "reason": "Combat requires focus"
+      },
+      {
+        "id": "driver_ranting",
+        "condition": "emotional_cooldown_active",
+        "reason": "Let driver vent, then reset"
+      },
+      {
+        "id": "braking_zone",
+        "condition": "brake_pressure_gt_threshold",
+        "reason": "Critical input phase"
+      },
+      {
+        "id": "mid_overtake",
+        "condition": "overtake_in_progress",
+        "reason": "Maximum concentration required"
+      },
+      {
+        "id": "cooldown_active",
+        "condition": "last_message_lt_cooldown",
+        "reason": "Prevent spam - never repeat like Crew Chief",
+        "cooldownMs": 15000
+      }
+    ]
+  },
+
+  "intentStyles": {
+    "description": "Maps intents to LLM prompt style modifiers - the Organ Grinder's voice",
+    "styles": {
+      "calm_down": {
+        "tone": "soft",
+        "cadence": "steady",
+        "mood": "grounding",
+        "maxWords": 15
+      },
+      "attack": {
+        "tone": "sharp",
+        "cadence": "quick",
+        "mood": "motivating",
+        "maxWords": 12
+      },
+      "defend": {
+        "tone": "alert",
+        "cadence": "concise",
+        "mood": "focused",
+        "maxWords": 10
+      },
+      "push": {
+        "tone": "confident",
+        "cadence": "energising",
+        "mood": "encouraging",
+        "maxWords": 12
+      },
+      "push_hard": {
+        "tone": "urgent",
+        "cadence": "rapid",
+        "mood": "intense",
+        "maxWords": 10
+      },
+      "push_now": {
+        "tone": "direct",
+        "cadence": "punchy",
+        "mood": "ready",
+        "maxWords": 8
+      },
+      "tyre_management": {
+        "tone": "technical",
+        "cadence": "measured",
+        "mood": "analytical",
+        "maxWords": 18
+      },
+      "emotional_reset": {
+        "tone": "calm",
+        "cadence": "slow",
+        "mood": "reassuring",
+        "maxWords": 15
+      },
+      "praise": {
+        "tone": "warm",
+        "cadence": "brief",
+        "mood": "positive",
+        "maxWords": 8
+      },
+      "diagnose": {
+        "tone": "analytical",
+        "cadence": "measured",
+        "mood": "neutral",
+        "maxWords": 20
+      },
+      "maintain_rhythm": {
+        "tone": "neutral",
+        "cadence": "steady",
+        "mood": "stable",
+        "maxWords": 12
+      },
+      "maintain_pace": {
+        "tone": "steady",
+        "cadence": "even",
+        "mood": "controlled",
+        "maxWords": 12
+      },
+      "maintain": {
+        "tone": "neutral",
+        "cadence": "minimal",
+        "mood": "stable",
+        "maxWords": 10
+      },
+      "focus_sector": {
+        "tone": "specific",
+        "cadence": "actionable",
+        "mood": "constructive",
+        "maxWords": 15
+      },
+      "reinforce_focus": {
+        "tone": "encouraging",
+        "cadence": "steady",
+        "mood": "supportive",
+        "maxWords": 12
+      },
+      "reinforce_strength": {
+        "tone": "positive",
+        "cadence": "brief",
+        "mood": "confident",
+        "maxWords": 10
+      },
+      "warm_them": {
+        "tone": "instructive",
+        "cadence": "patient",
+        "mood": "guiding",
+        "maxWords": 15
+      },
+      "protect_them": {
+        "tone": "cautious",
+        "cadence": "measured",
+        "mood": "protective",
+        "maxWords": 15
+      },
+      "protect_tyres": {
+        "tone": "advisory",
+        "cadence": "calm",
+        "mood": "strategic",
+        "maxWords": 15
+      },
+      "balance_inputs": {
+        "tone": "technical",
+        "cadence": "instructive",
+        "mood": "helpful",
+        "maxWords": 18
+      },
+      "smooth_exits": {
+        "tone": "gentle",
+        "cadence": "flowing",
+        "mood": "coaching",
+        "maxWords": 12
+      },
+      "brake_earlier": {
+        "tone": "direct",
+        "cadence": "clear",
+        "mood": "advisory",
+        "maxWords": 10
+      },
+      "lift_and_coast": {
+        "tone": "calm",
+        "cadence": "measured",
+        "mood": "strategic",
+        "maxWords": 15
+      },
+      "emergency_save": {
+        "tone": "urgent",
+        "cadence": "sharp",
+        "mood": "critical",
+        "maxWords": 12
+      },
+      "pit_soon": {
+        "tone": "informative",
+        "cadence": "clear",
+        "mood": "planning",
+        "maxWords": 15
+      },
+      "pit_decision": {
+        "tone": "analytical",
+        "cadence": "quick",
+        "mood": "strategic",
+        "maxWords": 18
+      },
+      "mental_refresh": {
+        "tone": "supportive",
+        "cadence": "relaxed",
+        "mood": "caring",
+        "maxWords": 15
+      },
+      "re_engage": {
+        "tone": "motivating",
+        "cadence": "energising",
+        "mood": "awakening",
+        "maxWords": 12
+      },
+      "encourage": {
+        "tone": "positive",
+        "cadence": "upbeat",
+        "mood": "supportive",
+        "maxWords": 12
+      },
+      "stabilise": {
+        "tone": "grounding",
+        "cadence": "steady",
+        "mood": "calming",
+        "maxWords": 15
+      },
+      "stabilise_rear": {
+        "tone": "technical",
+        "cadence": "clear",
+        "mood": "coaching",
+        "maxWords": 15
+      },
+      "stabilise_front": {
+        "tone": "technical",
+        "cadence": "clear",
+        "mood": "coaching",
+        "maxWords": 15
+      },
+      "caution": {
+        "tone": "warning",
+        "cadence": "measured",
+        "mood": "alert",
+        "maxWords": 12
+      },
+      "caution_first_laps": {
+        "tone": "advisory",
+        "cadence": "patient",
+        "mood": "protective",
+        "maxWords": 15
+      },
+      "early_push": {
+        "tone": "eager",
+        "cadence": "energetic",
+        "mood": "ready",
+        "maxWords": 10
+      },
+      "build_gradually": {
+        "tone": "patient",
+        "cadence": "measured",
+        "mood": "strategic",
+        "maxWords": 15
+      },
+      "push_when_ready": {
+        "tone": "anticipating",
+        "cadence": "building",
+        "mood": "ready",
+        "maxWords": 12
+      },
+      "maximise_exits": {
+        "tone": "technical",
+        "cadence": "precise",
+        "mood": "optimising",
+        "maxWords": 12
+      },
+      "experiment": {
+        "tone": "curious",
+        "cadence": "relaxed",
+        "mood": "exploratory",
+        "maxWords": 18
+      },
+      "maximise_single_lap": {
+        "tone": "focused",
+        "cadence": "intense",
+        "mood": "committed",
+        "maxWords": 10
+      },
+      "long_game": {
+        "tone": "strategic",
+        "cadence": "measured",
+        "mood": "patient",
+        "maxWords": 15
+      },
+      "warmup": {
+        "tone": "instructive",
+        "cadence": "methodical",
+        "mood": "preparing",
+        "maxWords": 15
+      },
+      "cool_down": {
+        "tone": "relaxed",
+        "cadence": "easy",
+        "mood": "winding_down",
+        "maxWords": 12
+      },
+      "prep_start": {
+        "tone": "focused",
+        "cadence": "building",
+        "mood": "anticipating",
+        "maxWords": 15
+      },
+      "defend_or_attack": {
+        "tone": "sharp",
+        "cadence": "alert",
+        "mood": "combat_ready",
+        "maxWords": 10
+      },
+      "adapt_driving": {
+        "tone": "advisory",
+        "cadence": "clear",
+        "mood": "problem_solving",
+        "maxWords": 18
+      },
+      "brake_management": {
+        "tone": "technical",
+        "cadence": "measured",
+        "mood": "protective",
+        "maxWords": 15
+      },
+      "brake_modulation": {
+        "tone": "coaching",
+        "cadence": "instructive",
+        "mood": "helpful",
+        "maxWords": 12
+      },
+      "prepare_overtake": {
+        "tone": "alert",
+        "cadence": "building",
+        "mood": "hunting",
+        "maxWords": 12
+      },
+      "overtake_clean": {
+        "tone": "confident",
+        "cadence": "decisive",
+        "mood": "assertive",
+        "maxWords": 10
+      },
+      "let_by_or_defend": {
+        "tone": "analytical",
+        "cadence": "quick",
+        "mood": "tactical",
+        "maxWords": 12
+      },
+      "yield_safely": {
+        "tone": "calm",
+        "cadence": "clear",
+        "mood": "cooperative",
+        "maxWords": 10
+      },
+      "situational_awareness": {
+        "tone": "informative",
+        "cadence": "measured",
+        "mood": "alert",
+        "maxWords": 15
+      },
+      "recover": {
+        "tone": "calm",
+        "cadence": "grounding",
+        "mood": "reassuring",
+        "maxWords": 12
+      },
+      "reset": {
+        "tone": "steady",
+        "cadence": "refocusing",
+        "mood": "supportive",
+        "maxWords": 12
+      },
+      "assess_damage": {
+        "tone": "analytical",
+        "cadence": "methodical",
+        "mood": "diagnostic",
+        "maxWords": 18
+      },
+      "serve_penalty": {
+        "tone": "matter_of_fact",
+        "cadence": "clear",
+        "mood": "pragmatic",
+        "maxWords": 15
+      }
+    }
+  },
+
+  "priorityThresholds": {
+    "description": "Priority levels for event processing",
+    "critical": 9,
+    "high": 7,
+    "medium": 5,
+    "low": 3,
+    "background": 1
+  },
+
+  "crewChiefComparison": {
+    "description": "Why Pit Chief is the Organ Grinder, not a Crew Chief clone",
+    "crewChiefIs": [
+      "Scripted",
+      "Repetitive",
+      "Predictable",
+      "Voice-line based",
+      "Not emotionally aware",
+      "Not adaptive",
+      "Not contextual",
+      "Not dynamic",
+      "Not personalised",
+      "Not alive",
+      "A jukebox with conditional logic",
+      "A talking spreadsheet"
+    ],
+    "pitChiefIs": [
+      "LLM-generated",
+      "Session-aware",
+      "Emotion-aware",
+      "Driver-aware",
+      "Weather-aware",
+      "Tyre-aware",
+      "Gap-aware",
+      "Strategy-aware",
+      "Non-repetitive",
+      "Personality-consistent",
+      "Voice-acted by a cloned Adrian Newey",
+      "The next evolutionary step"
+    ]
+  }
+}

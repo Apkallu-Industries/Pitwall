@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
 import { Brain, Zap, Target, TrendingUp, ShieldCheck, AlertTriangle } from 'lucide-react';
+import { findBenchmark } from '@/data/iracingBenchmarks';
+import { getLapTimeTier } from '@/utils/scoreCalculation';
 
 /**
  * AiInsightFeed - "ORACLE INSIGHT"
@@ -19,6 +21,52 @@ export function AiInsightFeed({ session = {}, frame = {} }) {
         const sign = ms > 0 ? '+' : '';
         return `${sign}${(ms / 1000).toFixed(3)}s`;
     };
+
+    const getTierBadgeStyle = (tierName) => {
+        if (!tierName) return 'bg-white/10 text-white/70 border-white/10';
+        const t = tierName.toLowerCase();
+        if (t === 'platinum') return 'bg-cyan-500/15 text-cyan-200 border-cyan-400/40 shadow-[0_0_12px_-4px_rgba(34,211,238,0.6)]';
+        if (t === 'gold') return 'bg-amber-500/15 text-amber-200 border-amber-400/40 shadow-[0_0_12px_-4px_rgba(251,191,36,0.6)]';
+        if (t === 'silver') return 'bg-slate-400/15 text-slate-100 border-slate-300/40 shadow-[0_0_12px_-4px_rgba(148,163,184,0.6)]';
+        if (t === 'bronze') return 'bg-orange-600/15 text-orange-200 border-orange-500/40 shadow-[0_0_12px_-4px_rgba(234,88,12,0.5)]';
+        return 'bg-white/10 text-white/70 border-white/10';
+    };
+
+    const benchmark = useMemo(() => {
+        const trackName = session?.trackName || '';
+        const carName = session?.carName || '';
+        if (!trackName || !carName) return null;
+        return findBenchmark(trackName, carName);
+    }, [session?.trackName, session?.carName]);
+
+    const predictedLapMs = useMemo(() => {
+        const bestSectors = Array.isArray(session.bestSectors) ? session.bestSectors : [];
+        const currentSectors = Array.isArray(session.currentSectors) ? session.currentSectors : [];
+        const hasBestSectors = bestSectors.filter(t => t > 0).length >= 2;
+        if (!hasBestSectors) return null;
+
+        let predicted = 0;
+        for (let i = 0; i < 3; i += 1) {
+            const current = currentSectors[i];
+            const best = bestSectors[i];
+            if (current && current > 0) predicted += current;
+            else if (best && best > 0) predicted += best;
+            else return null;
+        }
+        return predicted || null;
+    }, [session.bestSectors, session.currentSectors]);
+
+    const predictedPotential = useMemo(() => {
+        if (!predictedLapMs) return null;
+        const bestLapMs = session?.bestLap?.lapTime || 0;
+        if (!bestLapMs) return null;
+        return predictedLapMs - bestLapMs;
+    }, [predictedLapMs, session?.bestLap?.lapTime]);
+
+    const predictedTier = useMemo(() => {
+        if (!benchmark || !predictedLapMs) return null;
+        return getLapTimeTier(predictedLapMs, benchmark.platinumTimeMs, benchmark.bronzeTimeMs);
+    }, [benchmark, predictedLapMs]);
 
     // 🧠 Oracle Logic: Generate insights based on live session state
     const insights = useMemo(() => {
@@ -142,44 +190,34 @@ export function AiInsightFeed({ session = {}, frame = {} }) {
             </div>
 
             {/* Prediction Footer - Based on best/current sector splits */}
-            {(() => {
-                const bestSectors = Array.isArray(session.bestSectors) ? session.bestSectors : [];
-                const currentSectors = Array.isArray(session.currentSectors) ? session.currentSectors : [];
-                const hasBestSectors = bestSectors.filter(t => t > 0).length >= 2;
+            {predictedLapMs && (
+                <div className="bg-game-color/5 border border-game-color/20 rounded-3xl p-6 text-center relative overflow-hidden group">
+                    <div className="absolute inset-0 bg-game-color/5 animate-pulse opacity-20"></div>
+                    <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-game-color/50 to-transparent"></div>
 
-                if (!hasBestSectors) return null;
+                    <span className="text-[9px] font-black uppercase tracking-[0.4em] text-game-color mb-2 block relative">
+                        Predicted Lap
+                    </span>
+                    <span className="text-4xl font-mono font-black text-white relative tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
+                        {formatLapTime(predictedLapMs)}
+                    </span>
 
-                let predictedLapMs = 0;
-                for (let i = 0; i < 3; i += 1) {
-                    const current = currentSectors[i];
-                    const best = bestSectors[i];
-                    if (current && current > 0) predictedLapMs += current;
-                    else if (best && best > 0) predictedLapMs += best;
-                    else return null;
-                }
-
-                const bestLapMs = session.bestLap?.lapTime || 0;
-                const potential = bestLapMs > 0 ? (predictedLapMs - bestLapMs) : null;
-
-                return (
-                    <div className="bg-game-color/5 border border-game-color/20 rounded-3xl p-6 text-center relative overflow-hidden group">
-                        <div className="absolute inset-0 bg-game-color/5 animate-pulse opacity-20"></div>
-                        <div className="absolute top-0 left-0 w-full h-[1px] bg-gradient-to-r from-transparent via-game-color/50 to-transparent"></div>
-
-                        <span className="text-[9px] font-black uppercase tracking-[0.4em] text-game-color mb-2 block relative">
-                            Predicted Lap
+                    <div className="mt-3 flex items-center justify-center gap-2 text-[10px] font-black uppercase tracking-widest">
+                        <span className={`px-2 py-1 rounded-full border ${getTierBadgeStyle(predictedTier?.name)}`}>
+                            {predictedTier?.name || 'Unranked'}
                         </span>
-                        <span className="text-4xl font-mono font-black text-white relative tracking-tighter drop-shadow-[0_0_15px_rgba(255,255,255,0.1)]">
-                            {formatLapTime(predictedLapMs)}
-                        </span>
-                        {potential !== null && (
-                            <div className="mt-2 text-[9px] font-bold uppercase tracking-widest text-emerald-400">
-                                Potential: {formatDelta(potential)}
-                            </div>
+                        {predictedTier?.deltaFormatted && (
+                            <span className="text-white/60 text-[9px] font-mono">{predictedTier.deltaFormatted}</span>
                         )}
                     </div>
-                );
-            })()}
+
+                    {predictedPotential !== null && (
+                        <div className="mt-2 text-[9px] font-bold uppercase tracking-widest text-emerald-400">
+                            Potential: {formatDelta(predictedPotential)}
+                        </div>
+                    )}
+                </div>
+            )}
         </div>
     );
 }

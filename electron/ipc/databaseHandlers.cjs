@@ -239,23 +239,24 @@ function registerDatabaseHandlers() {
   // Global Switchboard Stats - Aggregated Cross-Sim Metrics
   // ============================================================================
 
-  ipcMain.handle('stats:getSwitchboardStats', async (_event, driverId) => {
+  ipcMain.handle('stats:getSwitchboardStats', async (_event, steamId) => {
     try {
       const db = mongoService.getDb();
-      const cathedralLaps = db.collection('cathedral_laps');
+      const lapsCollection = db.collection('laps');
+      const sessionsCollection = db.collection('sessions');
       
-      // Build match query - optional driver filter
-      const matchQuery = driverId ? { driverId: driverId.toString() } : {};
+      // Build match query - optional steam filter
+      const matchQuery = steamId ? { steamId: steamId.toString() } : {};
       
       // 1. TOTAL LAPS - All valid laps across all sims
-      const totalLapsResult = await cathedralLaps.aggregate([
+      const totalLapsResult = await lapsCollection.aggregate([
         { $match: { ...matchQuery, isValid: true } },
         { $group: { _id: null, totalLaps: { $sum: 1 } } }
       ]).toArray();
       const totalLaps = totalLapsResult[0]?.totalLaps || 0;
       
       // 2. DRIVE TIME - Sum of lap times (only valid laps count as clean driving)
-      const driveTimeResult = await cathedralLaps.aggregate([
+      const driveTimeResult = await lapsCollection.aggregate([
         { $match: { ...matchQuery, isValid: true, lapTimeMs: { $gt: 5000 } } },
         { $group: { _id: null, totalDriveTimeMs: { $sum: '$lapTimeMs' } } }
       ]).toArray();
@@ -266,14 +267,14 @@ function registerDatabaseHandlers() {
       const minutes = Math.floor((totalDriveTimeMs % (1000 * 60 * 60)) / (1000 * 60));
       const driveTime = `${hours}H ${minutes}M`;
       
-      // 3. STREAK - Consecutive days with valid laps
-      // Get distinct dates with valid laps, sorted descending
-      const distinctDatesResult = await cathedralLaps.aggregate([
-        { $match: { ...matchQuery, isValid: true } },
+      // 3. STREAK - Consecutive days with sessions
+      // Get distinct dates from sessions, sorted descending
+      const distinctDatesResult = await sessionsCollection.aggregate([
+        { $match: matchQuery },
         { 
           $group: { 
             _id: { 
-              $dateToString: { format: '%Y-%m-%d', date: '$completedAt' } 
+              $dateToString: { format: '%Y-%m-%d', date: '$startTime' } 
             } 
           } 
         },
@@ -285,13 +286,13 @@ function registerDatabaseHandlers() {
         const today = new Date();
         today.setHours(0, 0, 0, 0);
         
-        // Check if the most recent lap was today or yesterday (allow 1 day grace)
-        const lastLapDate = new Date(distinctDatesResult[0]._id);
-        const daysSinceLastLap = Math.floor((today - lastLapDate) / (1000 * 60 * 60 * 24));
+        // Check if the most recent session was today or yesterday (allow 1 day grace)
+        const lastSessionDate = new Date(distinctDatesResult[0]._id);
+        const daysSinceLastSession = Math.floor((today - lastSessionDate) / (1000 * 60 * 60 * 24));
         
-        if (daysSinceLastLap <= 1) {
+        if (daysSinceLastSession <= 1) {
           streak = 1;
-          let expectedDate = new Date(lastLapDate);
+          let expectedDate = new Date(lastSessionDate);
           
           // Walk backwards through dates counting consecutive days
           for (let i = 1; i < distinctDatesResult.length; i++) {
@@ -307,19 +308,28 @@ function registerDatabaseHandlers() {
         }
       }
       
-      // 4. ACTIVE SIMS - Count of distinct sources with valid laps
-      const activeSimsResult = await cathedralLaps.aggregate([
-        { $match: { ...matchQuery, isValid: true } },
-        { $group: { _id: '$source' } }
+      // 4. ACTIVE SIMS - Count of distinct games with sessions
+      const activeSimsResult = await sessionsCollection.aggregate([
+        { $match: matchQuery },
+        { $group: { _id: '$game' } }
       ]).toArray();
       const activeSims = activeSimsResult.length;
       
-      // 5. PER-SIM BREAKDOWN - Laps per sim
-      const perSimResult = await cathedralLaps.aggregate([
+      // 5. PER-GAME BREAKDOWN - Laps and time per game (join laps with their session's game)
+      const perGameResult = await lapsCollection.aggregate([
         { $match: { ...matchQuery, isValid: true } },
+        {
+          $lookup: {
+            from: 'sessions',
+            localField: 'sessionId',
+            foreignField: 'sessionId',
+            as: 'session'
+          }
+        },
+        { $unwind: { path: '$session', preserveNullAndEmptyArrays: true } },
         { 
           $group: { 
-            _id: '$source', 
+            _id: '$session.game', 
             laps: { $sum: 1 },
             driveTimeMs: { $sum: '$lapTimeMs' }
           } 
@@ -327,7 +337,7 @@ function registerDatabaseHandlers() {
       ]).toArray();
       
       const perSimStats = {};
-      perSimResult.forEach(r => {
+      perGameResult.forEach(r => {
         if (r._id) {
           perSimStats[r._id] = {
             laps: r.laps,
@@ -336,7 +346,7 @@ function registerDatabaseHandlers() {
         }
       });
       
-      console.log(`[IPC] Switchboard stats: ${totalLaps} laps, ${driveTime} drive time, ${streak} day streak, ${activeSims} sims`);
+      console.log(`[IPC] Switchboard stats for steamId ${steamId}: ${totalLaps} laps, ${driveTime} drive time, ${streak} day streak, ${activeSims} sims`);
       
       return { 
         success: true, 
@@ -363,38 +373,65 @@ function registerDatabaseHandlers() {
   // Score Handlers (Session-to-Score Pipeline)
   // ============================================================================
 
-  ipcMain.handle('scores:getPerGame', async (_event, driverId) => {
+  ipcMain.handle('scores:getPerGame', async (_event, steamId) => {
     try {
       const db = mongoService.getDb();
+      
+      // Aggregate from laps collection by source (game)
+      // This gives us actual DNA scores from completed laps
       const pipeline = [
-        {
-          $match: {
-            $or: [
-              { driverId: driverId },
-              { driverId: { $regex: /^ir_/ } },
-              { driverId: { $regex: /^lmu_/ } }
-            ]
-          }
-        },
-        { $sort: { score: -1 } },
+        // Group by source to get stats per game
         {
           $group: {
-            _id: '$game',
-            score: { $first: '$score' },
-            laps: { $sum: '$laps' },
-            sessionCount: { $sum: 1 }
+            _id: '$source',
+            avgScore: { $avg: '$scoreOverall' },
+            bestScore: { $max: '$scoreOverall' },
+            totalLaps: { $sum: 1 },
+            totalDriveTime: { $sum: '$lapTimeMs' },
+            sessionCount: { $addToSet: '$sessionId' }
+          }
+        },
+        {
+          $project: {
+            _id: 1,
+            avgScore: 1,
+            bestScore: 1,
+            totalLaps: 1,
+            totalDriveTime: 1,
+            sessionCount: { $size: '$sessionCount' }
           }
         }
       ];
-      const results = await db.collection('sessions').aggregate(pipeline).toArray();
+      const results = await db.collection('laps').aggregate(pipeline).toArray();
 
-      // Convert to object keyed by game
+      // Map source to game ID for UI compatibility
+      const sourceToGameId = {
+        'iracing': 'iracing',
+        'lmu': 'lmu',
+        'acc': 'acc',
+        'acevo': 'acevo',
+        'pmr': 'pmr',
+        'rennsport': 'rennsport',
+        'beamng': 'beamng',
+        'rfactor2': 'rfactor2'
+      };
+
+      // Convert to object keyed by gameId with all stats
       const scores = {};
       results.forEach(r => {
-        if (r._id) scores[r._id] = r.score;
+        if (r._id) {
+          const gameId = sourceToGameId[r._id?.toLowerCase()] || r._id?.toLowerCase();
+          scores[gameId] = {
+            score: Math.round(r.avgScore || 0), // Average DNA score
+            bestScore: Math.round(r.bestScore || 0),
+            totalLaps: r.totalLaps || 0,
+            sessionCount: r.sessionCount || 0,
+            totalDriveTime: r.totalDriveTime || 0
+          };
+        }
       });
 
-      console.log(`[IPC] Driver scores loaded for ${driverId}:`, scores);
+      console.log(`[IPC] Per-game scores from laps:`, scores);
       return { success: true, data: scores };
     } catch (error) {
       console.error('[IPC] Get driver scores error:', error);

@@ -10,7 +10,7 @@ async function checkNapiData() {
         const db = client.db(dbName);
 
         // 1. Find the most recent 'iracing-napi' session
-        const sessions = await db.collection('cathedral_sessions')
+        const sessions = await db.collection('sessions')
             .find({ source: 'iracing-napi' })
             .sort({ startedAt: -1 })
             .limit(1)
@@ -26,7 +26,7 @@ async function checkNapiData() {
         console.log(JSON.stringify(session, null, 2));
 
         // 2. Find laps for this session
-        const laps = await db.collection('cathedral_laps')
+        const laps = await db.collection('laps')
             .find({ sessionId: session.sessionId })
             .sort({ lapNumber: 1 })
             .toArray();
@@ -49,7 +49,7 @@ async function checkNapiData() {
             console.log(`Laps with Corner Data: ${cornersPresent.length}`);
         } else {
              // Fallback: Check if there are ANY laps with source 'iracing-napi' just in case sessionId linkage is weird
-             const randomNapiLaps = await db.collection('cathedral_laps')
+             const randomNapiLaps = await db.collection('laps')
                 .find({ source: 'iracing-napi' })
                 .limit(1)
                 .toArray();
@@ -63,15 +63,15 @@ async function checkNapiData() {
         }
 
         // 3. Reverse check: The 'ir_' sessionId lap I found earlier
-        const irLap = await db.collection('cathedral_laps').findOne({ sessionId: { $regex: /^ir_/ } });
+        const irLap = await db.collection('laps').findOne({ sessionId: { $regex: /^ir_/ } });
         if (irLap) {
             console.log(`\n--- Comparison: Found a lap with 'ir_' style SessionID: ${irLap.sessionId} ---`);
-            const matchingSession = await db.collection('cathedral_sessions').findOne({ sessionId: irLap.sessionId });
+            const matchingSession = await db.collection('sessions').findOne({ sessionId: irLap.sessionId });
             if (matchingSession) {
                 console.log("Found matching session for it!");
                 console.log(matchingSession);
             } else {
-                console.log("No matching session found in 'cathedral_sessions' for this lap.");
+                console.log("No matching session found in 'sessions' for this lap.");
             }
         }
 

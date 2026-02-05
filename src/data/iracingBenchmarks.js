@@ -169,6 +169,13 @@ export const IRACING_BENCHMARKS = {
   },
 
   // ═══════════════════════════════════════════════════════════════
+  // AUTODROMO NAZIONALE MONZA - Combined
+  // ═══════════════════════════════════════════════════════════════
+  "autodromo_nazionale_monza_combined": {
+    "porsche_911_gt3_r_992": { platinumTimeMs: 159054, bronzeTimeMs: calcBronze(159054), source: 'community_leaderboard' }, // 2:39.054 (community fastest)
+  },
+
+  // ═══════════════════════════════════════════════════════════════
   // WILD WEST MOTORSPORTS PARK
   // ═══════════════════════════════════════════════════════════════
   "wild_west_motorsports_park": {

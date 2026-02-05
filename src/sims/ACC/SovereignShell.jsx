@@ -9,6 +9,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@core/components/ui/ta
 import { LayoutDashboard, Activity, BrainCircuit, ScrollText, Fingerprint } from 'lucide-react';
 import { useAccTelemetry } from './hooks/useAccTelemetry';
 import { useAccTransformer } from './components/AccDataTransformer';
+import SetupEngineerChat from '@core/components/setup/SetupEngineerChat';
 
 /**
  * SovereignShell - ACC Dedicated App Shell (Legend Engine)
@@ -115,6 +116,9 @@ export function SovereignShell() {
       </main>
 
       <SovereignFooter state={state} gameId={gameId} />
+
+      {/* 🔧 Floating Setup Engineer Chat */}
+      <SetupEngineerChat session={session} frame={widgetFrame} gameId={gameId} />
     </div>
   );
 }

@@ -1,4 +1,5 @@
 const monzaMap = require('./corner-maps/monza.cjs');
+const monzaCombinedMap = require('./corner-maps/monza_combined.cjs');
 
 function getLapDistPct(frame) {
   if (!frame) return null;
@@ -30,6 +31,13 @@ function frameInWindow(pct, startPct, endPct, wrap = false) {
 
 function selectCornerMap(trackName = '') {
   const name = (trackName || '').toLowerCase();
+  
+  // Specific check for Monza Combined
+  if (name.includes('monza') && name.includes('combined')) {
+    return monzaCombinedMap;
+  }
+
+  // Default Monza GP
   if (name.includes('monza')) return monzaMap;
   return null;
 }

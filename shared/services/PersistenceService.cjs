@@ -64,7 +64,7 @@ class PersistenceService {
    */
   async saveSessionScore(sessionData) {
     try {
-      const col = await this.getCollection('cathedral_sessions');
+      const col = await this.getCollection('sessions');
       
       // Normalize to Cathedral Schema
       const updateData = {
@@ -158,7 +158,7 @@ class PersistenceService {
 
   async saveLapSummary(driverId, lapSummary) {
     try {
-      const cathedralCol = await this.getCollection('cathedral_laps');
+      const cathedralCol = await this.getCollection('laps');
 
       // Basic validity check: must have a positive time
       const lapTimeMs = lapSummary.lapTime || lapSummary.lapTimeMs || 0;

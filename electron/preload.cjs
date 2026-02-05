@@ -131,6 +131,23 @@ contextBridge.exposeInMainWorld('electronAPI', {
 
   // 🤖 AUTOMATION BRIDGE (Universal Automation Framework)
   invoke: (channel, ...args) => ipcRenderer.invoke(channel, ...args), // Direct bridge for 'automation:command'
+  
+  automation: {
+    setAhkEnabled: (enabled) => ipcRenderer.invoke('automation:setAhkEnabled', enabled),
+    getAhkEnabled: () => ipcRenderer.invoke('automation:getAhkEnabled'),
+    dispatch: (command, params) => ipcRenderer.invoke('automation:dispatch', { command, params }),
+    getStatus: () => ipcRenderer.invoke('automation:get-status'),
+  },
+
+  coaching: {
+    setVoiceEnabled: (enabled) => ipcRenderer.invoke('coaching:setVoiceEnabled', enabled),
+    getVoiceEnabled: () => ipcRenderer.invoke('coaching:getVoiceEnabled'),
+    // Pit Chief (The Organ Grinder) controls
+    setPitChiefEnabled: (enabled) => ipcRenderer.invoke('coaching:setPitChiefEnabled', enabled),
+    getPitChiefEnabled: () => ipcRenderer.invoke('coaching:getPitChiefEnabled'),
+    getPitChiefStatus: () => ipcRenderer.invoke('coaching:getPitChiefStatus'),
+    onDriverVoice: (transcription) => ipcRenderer.invoke('coaching:onDriverVoice', transcription),
+  },
 
   // Direct access for RigProfile and other components
   getHardwareProfile: () => ipcRenderer.invoke('system:getHardwareProfile'),

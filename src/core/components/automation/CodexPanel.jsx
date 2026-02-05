@@ -14,12 +14,12 @@ import {
     Cpu
 } from 'lucide-react';
 
-const CATHEDRAL_LAWS = [
+const AUTOMATION_PRINCIPLES = [
     {
         id: 1,
         title: "The First Law: Sim-Agnostic Intent",
         icon: <Scale className="w-5 h-5 text-amber-500" />,
-        description: "The Cathedral speaks in Universal Verbs. No command shall ever contain simulator-specific syntax or nomenclature.",
+        description: "The system speaks in Universal Verbs. No command shall ever contain simulator-specific syntax or nomenclature.",
         example: { correct: "SET_PIT_FUEL", incorrect: "ACC_NAVIGATE_TO_FUEL_MENU" }
     },
     {
@@ -86,7 +86,7 @@ export default function CodexPanel() {
                         {/* DOCTRINE TAB */}
                         <TabsContent value="doctrine" className="mt-0 space-y-6">
                             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                                {CATHEDRAL_LAWS.map(law => (
+                                {AUTOMATION_PRINCIPLES.map(law => (
                                     <div key={law.id} className="p-4 bg-white/5 rounded-lg border border-white/10 hover:border-game-color/40 transition-colors group">
                                         <div className="flex items-center gap-3 mb-3">
                                             <div className="p-2 bg-black/50 rounded border border-white/5 group-hover:border-game-color/30 transition-colors">

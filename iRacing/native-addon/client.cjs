@@ -229,9 +229,21 @@ class IRacingClient extends EventEmitter {
             }
           },
           signals: {
-            throttle: { pedal: (rawTelemetry.Throttle || 0) * 100 },
-            brake: { pedal: (rawTelemetry.Brake || 0) * 100 },
-            clutch: { pedal: (rawTelemetry.Clutch || 0) * 100 }
+            throttle: { pedal: rawTelemetry.Throttle || 0 },
+            braking: { 
+              pedal: rawTelemetry.Brake || 0,
+              lockup: (rawTelemetry.LFwearL > 0.9 || rawTelemetry.RFwearL > 0.9) // Simplified lockup detection
+            },
+            clutch: { pedal: rawTelemetry.Clutch || 0 },
+            dynamics: {
+              speed: rawTelemetry.Speed || 0, // m/s
+              yawRate: rawTelemetry.YawRate || 0, // rad/s
+              latAccel: rawTelemetry.LatAccel || 0,
+              longAccel: rawTelemetry.LongAccel || 0
+            },
+            steering: {
+              angle: rawTelemetry.SteeringWheelAngle || 0 // radians
+            }
           },
           // Timing object for SessionEngine lap detection
           timing: {

@@ -84,21 +84,148 @@ ProcessCommand(json) {
 
     ; --- UI / SDK ACTUATORS ---
     if (sim = "iracing") {
+        ; ═══════════════════════════════════════════════════════════════════
+        ; FUEL COMMANDS
+        ; ═══════════════════════════════════════════════════════════════════
         if (command = "SET_PIT_FUEL") {
             amount := GetJsonField(json, "amount")
             Sim_iRacing_SetFuel(amount)
-        } else if (command = "OPEN_MFD") {
-            Sim_iRacing_OpenBlackBox(4)
-        } else if (command = "SET_PIT_TIRES") {
-            location := GetJsonField(json, "location") ; "all", "left", "right"
-            Sim_iRacing_SetTires("soft", location)     ; Compound ignored for iRacing chat macros currently
-        } else if (command = "SET_PIT_EXTRAS") {
+        } 
+        else if (command = "SET_AUTO_FUEL") {
+            Sim_iRacing_SetAutoFuel(true)
+        }
+        else if (command = "CLEAR_PIT_COMMANDS") {
+            Sim_iRacing_ClearPitCommands()
+        }
+        
+        ; ═══════════════════════════════════════════════════════════════════
+        ; TIRE COMMANDS
+        ; ═══════════════════════════════════════════════════════════════════
+        else if (command = "SET_PIT_TIRES") {
+            location := GetJsonField(json, "location")
+            Sim_iRacing_SetTires("soft", location)
+        }
+        else if (command = "CLEAR_TIRES") {
+            Sim_iRacing_ClearTires()
+        }
+        else if (command = "SET_TIRE_PRESSURE") {
+            corner := GetJsonField(json, "corner")
+            pressure := GetJsonField(json, "pressure")
+            Sim_iRacing_SetTirePressure(corner, pressure)
+        }
+        else if (command = "SET_COMPOUND") {
+            compound := GetJsonField(json, "compound")
+            Sim_iRacing_SetCompound(compound)
+        }
+        
+        ; ═══════════════════════════════════════════════════════════════════
+        ; PIT-STOP ADJUSTMENTS (ARB, Wing)
+        ; ═══════════════════════════════════════════════════════════════════
+        else if (command = "SET_FRONT_ARB") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_SetFrontARB(direction, steps)
+        }
+        else if (command = "SET_REAR_ARB") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_SetRearARB(direction, steps)
+        }
+        else if (command = "SET_REAR_WING") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_SetRearWing(direction, steps)
+        }
+        
+        ; ═══════════════════════════════════════════════════════════════════
+        ; IN-CAR ADJUSTMENTS (Brake Bias, TC, ABS, Throttle Map)
+        ; ═══════════════════════════════════════════════════════════════════
+        else if (command = "SET_BRAKE_BIAS") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_SetBrakeBias(direction, steps)
+        }
+        else if (command = "SET_TC") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_SetTC(direction, steps)
+        }
+        else if (command = "SET_THROTTLE_MAP") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_SetThrottleMap(direction, steps)
+        }
+        else if (command = "SET_ABS") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_SetABS(direction, steps)
+        }
+        else if (command = "SET_DISPLAY_PAGE") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_SetDisplayPage(direction, steps)
+        }
+        
+        ; ═══════════════════════════════════════════════════════════════════
+        ; EXTRAS
+        ; ═══════════════════════════════════════════════════════════════════
+        else if (command = "SET_PIT_EXTRAS") {
             if InStr(json, '"windshield":true')
                 Sim_iRacing_SetWindshield(true)
             if InStr(json, '"fastRepair":true')
                 Sim_iRacing_SetFastRepair(true)
-        } else if (command = "CLEAR_PIT_COMMANDS") {
-            Sim_iRacing_ClearPitCommands()
+        }
+        else if (command = "SET_WINDSHIELD") {
+            Sim_iRacing_SetWindshield(true)
+        }
+        else if (command = "SET_FAST_REPAIR") {
+            Sim_iRacing_SetFastRepair(true)
+        }
+        
+        ; ═══════════════════════════════════════════════════════════════════
+        ; BLACK BOX NAVIGATION
+        ; ═══════════════════════════════════════════════════════════════════
+        else if (command = "OPEN_MFD" || command = "OPEN_BLACK_BOX") {
+            page := GetJsonField(json, "page")
+            page := page != "" ? page : 4
+            Sim_iRacing_OpenBlackBox(page)
+        }
+        else if (command = "CLOSE_BLACK_BOX") {
+            Sim_iRacing_CloseBlackBox()
+        }
+        else if (command = "BB_NAVIGATE") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_Navigate(direction, steps)
+        }
+        else if (command = "BB_ADJUST") {
+            direction := GetJsonField(json, "direction")
+            steps := GetJsonField(json, "steps")
+            steps := steps != "" ? steps : 1
+            Sim_iRacing_AdjustValue(direction, steps)
+        }
+        else if (command = "BB_SELECT") {
+            Sim_iRacing_Select()
+        }
+        else if (command = "BB_TOGGLE") {
+            Sim_iRacing_ToggleCheckbox()
+        }
+        
+        ; ═══════════════════════════════════════════════════════════════════
+        ; RADIO
+        ; ═══════════════════════════════════════════════════════════════════
+        else if (command = "SET_RADIO_CHANNEL") {
+            channel := GetJsonField(json, "channel")
+            Sim_iRacing_SetRadioChannel(channel)
         }
     }
 

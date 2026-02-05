@@ -8,7 +8,7 @@ const LAPS_PER_PAGE = 10;
  * LapHistoryList - The "Battle Log" of sectors and laps.
  * COMPACT MODE: Dense layout, pagination, fits 10+ laps per page
  */
-export function LapHistoryList({ laps = [], bestLap }) {
+export function LapHistoryList({ laps = [], bestLap, onLapSelect, selectedLapNumber }) {
     const safeLaps = Array.isArray(laps) ? laps.filter(Boolean) : [];
     const [currentPage, setCurrentPage] = useState(0);
 
@@ -93,16 +93,33 @@ export function LapHistoryList({ laps = [], bestLap }) {
                     const isFastest = bestLap && lap.lapNumber === bestLap.lapNumber;
                     const delta = bestLapTimeMs > 0 ? (lapTimeMs - bestLapTimeMs) / 1000 : 0;
                     const uniqueKey = `${lap.lapNumber}-${lap.lapTime || 0}-${index}`;
+                    const isSelected = selectedLapNumber === lap.lapNumber;
+
+                    const handleLapSelect = () => {
+                        if (onLapSelect) onLapSelect(lap);
+                    };
 
                     return (
                         <div
                             key={uniqueKey}
                             className={`flex items-center gap-2 px-3 py-1.5 rounded-lg border transition-all
-                                ${isFastest
-                                    ? 'bg-purple-500/10 border-purple-500/40'
-                                    : 'bg-white/[0.02] border-white/5 hover:border-white/10 hover:bg-white/[0.04]'
+                                ${isSelected
+                                    ? 'bg-blue-500/10 border-blue-500/60 shadow-[0_0_10px_-4px_rgba(59,130,246,0.8)]'
+                                    : isFastest
+                                        ? 'bg-purple-500/10 border-purple-500/40'
+                                        : 'bg-white/[0.02] border-white/5 hover:border-white/10 hover:bg-white/[0.04]'
                                 }
                             `}
+                            role={onLapSelect ? 'button' : undefined}
+                            tabIndex={onLapSelect ? 0 : undefined}
+                            onClick={handleLapSelect}
+                            onKeyDown={(evt) => {
+                                if (!onLapSelect) return;
+                                if (evt.key === 'Enter' || evt.key === ' ') {
+                                    evt.preventDefault();
+                                    handleLapSelect();
+                                }
+                            }}
                         >
                             {/* Lap Number */}
                             <div className="flex items-center gap-1 w-12 flex-shrink-0">

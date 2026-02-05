@@ -14,7 +14,7 @@ export default function VoiceCoachManager() {
   useEffect(() => {
     if (!electronAPI.isElectron) return;
 
-    const unsubscribe = electronAPI.on('voice:speak', (data) => {
+    const unsubscribe = electronAPI.on('voice:speak', async (data) => {
       console.log('[VoiceCoachManager] 🗣️ Received voice payload:', data.text);
 
       if (!data) return;
@@ -35,12 +35,20 @@ export default function VoiceCoachManager() {
           audioRef.current.pause();
           audioRef.current.currentTime = 0;
 
-          // Apply selected speaker device
+          // Apply selected speaker device (use system default if not set)
           const deviceId = localStorage.getItem('audio_output_device');
-          if (deviceId && deviceId !== 'default' && audioRef.current.setSinkId) {
-            audioRef.current.setSinkId(deviceId).catch(err => {
-              console.error('[VoiceCoachManager] Failed to set sink ID:', err);
-            });
+          // Only set sinkId if user explicitly selected a non-default device
+          // null, undefined, '', or 'default' = use system default (no sinkId call needed)
+          if (deviceId && deviceId !== 'default' && deviceId !== '' && audioRef.current.setSinkId) {
+            try {
+              await audioRef.current.setSinkId(deviceId);
+              console.log('[VoiceCoachManager] Using audio device:', deviceId);
+            } catch (err) {
+              console.warn('[VoiceCoachManager] Custom device failed, using system default:', err.message);
+              // Reset to default - no action needed, browser uses system default
+            }
+          } else {
+            console.log('[VoiceCoachManager] Using system default audio device');
           }
 
           // Convert base64 to Blob for playback

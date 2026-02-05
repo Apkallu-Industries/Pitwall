@@ -8,6 +8,7 @@ import { SovereignFooter } from './components/SovereignFooter';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@core/components/ui/tabs";
 import { LayoutDashboard, Activity, Brain, History, Fingerprint } from 'lucide-react';
 import { usePmrTelemetry } from './hooks/usePmrTelemetry';
+import SetupEngineerChat from '@core/components/setup/SetupEngineerChat';
 
 /**
  * SovereignShell - PMR Dedicated App Shell (Legend Engine)
@@ -108,6 +109,9 @@ export function SovereignShell() {
       </main>
 
       <SovereignFooter state={state} gameId={gameId} />
+
+      {/* 🔧 Floating Setup Engineer Chat */}
+      <SetupEngineerChat session={session} frame={frame} gameId={gameId} />
     </div>
   );
 }

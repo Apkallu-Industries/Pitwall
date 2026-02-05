@@ -9,8 +9,8 @@ async function inspect() {
         await client.connect();
         const db = client.db(dbName);
 
-        const session = await db.collection('cathedral_sessions').findOne({ source: 'iracing' });
-        console.log('Sample iRacing Session (cathedral_sessions):');
+        const session = await db.collection('sessions').findOne({ source: 'iracing' });
+        console.log('Sample iRacing Session (sessions):');
         console.log(JSON.stringify(session, null, 2));
 
     } catch (e) {

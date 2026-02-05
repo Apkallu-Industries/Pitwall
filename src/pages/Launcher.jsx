@@ -18,6 +18,7 @@ import {
   Cpu,
   Save,
   Volume2,
+  RefreshCw,
   Brain,
   Network,
   UserCircle,
@@ -45,8 +46,11 @@ import { Switch } from "@core/components/ui/switch";
 import { Button } from "@core/components/ui/button";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@core/components/ui/tabs";
 import DriverSettings from '@core/components/setup/DriverSettings';
+import AudioDeviceSettings from '@core/components/setup/AudioDeviceSettings';
 import OnboardingWizard from '@core/components/setup/OnboardingWizard';
 import RankCup from '@core/components/dashboard/RankCup';
+import { synthesizeWithElevenLabs } from '@/lib/ttsClient';
+import { toast } from 'sonner';
 import CollectiveScorePanel from '@core/components/dashboard/CollectiveScorePanel';
 import { apiClient } from '@/api/apiClient';
 import { useQuery } from '@tanstack/react-query';
@@ -117,6 +121,7 @@ export default function Launcher() {
 
   // State for Onboarding Wizard
   const [isOnboardingOpen, setIsOnboardingOpen] = useState(false);
+  const [isTestingVoice, setIsTestingVoice] = useState(false);
 
   // Fetch current user for score lookup - MUST be declared before queries that use it
   const { data: user } = useQuery({
@@ -192,20 +197,35 @@ export default function Launcher() {
   // Calculate collective score from per-game scores
   const collectiveData = React.useMemo(() => {
     const gameScores = {};
+    let totalLapsAcrossGames = 0;
+    let totalDriveTimeAcrossGames = 0;
 
     // Dynamically map scores for all games found in registry
     games.forEach(game => {
-      gameScores[game.id] = (gameScoresRaw || {})[game.id] || 0;
+      const gameData = (gameScoresRaw || {})[game.id];
+      if (gameData && typeof gameData === 'object') {
+        // New format: { score, totalLaps, sessionCount, totalDriveTime }
+        gameScores[game.id] = gameData.score || 0;
+        totalLapsAcrossGames += gameData.totalLaps || 0;
+        totalDriveTimeAcrossGames += gameData.totalDriveTime || 0;
+      } else {
+        // Legacy format: just a number
+        gameScores[game.id] = gameData || 0;
+      }
     });
 
     const scores = Object.values(gameScores).filter(s => typeof s === 'number' && s > 0);
     const totalScore = scores.reduce((a, b) => a + b, 0);
 
-    return { totalScore, gameScores };
+    return { totalScore, gameScores, totalLapsAcrossGames, totalDriveTimeAcrossGames };
   }, [gameScoresRaw, games]);
 
   // Helper to get score for a specific game
   const getGameScore = (gameId) => {
+    const gameData = (gameScoresRaw || {})[gameId];
+    if (gameData && typeof gameData === 'object') {
+      return gameData.score || 0;
+    }
     return collectiveData.gameScores[gameId?.toLowerCase()] || 0;
   };
 
@@ -469,6 +489,37 @@ export default function Launcher() {
       localStorage.setItem('ddre_global_config', JSON.stringify(globalConfig));
       setIsGlobalSettingsOpen(false);
       setIsGlobalSaving(false);
+    }
+  };
+
+  const testElevenLabs = async () => {
+    try {
+      if (!globalConfig?.voice?.apiKey) {
+        toast.error('API Key is required');
+        return;
+      }
+      setIsTestingVoice(true);
+      const audioBlob = await synthesizeWithElevenLabs("Radio check. Engineer on comms.", globalConfig.voice.voiceId, { apiKey: globalConfig.voice.apiKey });
+      const audioUrl = URL.createObjectURL(audioBlob);
+      const audio = new Audio(audioUrl);
+      
+      // Try to play on selected output device if possible
+      const outputDevice = localStorage.getItem('audio_output_device');
+      if (outputDevice && outputDevice !== 'default' && typeof audio.setSinkId === 'function') {
+        try {
+          await audio.setSinkId(outputDevice);
+        } catch (e) {
+          console.warn('Failed to set audio sink ID:', e);
+        }
+      }
+
+      await audio.play();
+      toast.success('Voice test successful');
+    } catch (err) {
+      console.error('Voice test failed:', err);
+      toast.error(`Test failed: ${err.message}`);
+    } finally {
+      setIsTestingVoice(false);
     }
   };
 
@@ -933,7 +984,23 @@ export default function Launcher() {
                         className="bg-white/5 border-white/10 font-mono"
                       />
                       <p className="text-[10px] text-white/40">Default: Adam (deep American male)</p>
+                      <div className="pt-2">
+                        <Button
+                          variant="outline"
+                          className="w-full border-cyan-500/30 text-cyan-400 hover:bg-cyan-500/10"
+                          onClick={testElevenLabs}
+                          disabled={isTestingVoice}
+                        >
+                          {isTestingVoice ? <RefreshCw className="w-4 h-4 mr-2 animate-spin" /> : <Play className="w-4 h-4 mr-2" />}
+                          Test Voice Configuration
+                        </Button>
+                      </div>
                     </div>
+                  </div>
+
+                  {/* Audio Output Device Selection */}
+                  <div className="pt-4 border-t border-white/10">
+                    <AudioDeviceSettings />
                   </div>
                 </TabsContent>
 

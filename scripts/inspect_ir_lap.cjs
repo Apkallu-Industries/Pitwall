@@ -9,8 +9,8 @@ async function inspect() {
         await client.connect();
         const db = client.db(dbName);
 
-        const lap = await db.collection('cathedral_laps').findOne({ source: 'iracing' });
-        console.log('Sample iRacing Lap (cathedral_laps):');
+        const lap = await db.collection('laps').findOne({ source: 'iracing' });
+        console.log('Sample iRacing Lap (laps):');
         console.log(JSON.stringify(lap, null, 2));
 
     } catch (e) {

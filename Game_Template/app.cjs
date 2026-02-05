@@ -143,6 +143,37 @@ async function startSovereignApp(gameId = 'iracing') {
         } else if (msg.type === 'voice:test') {
           voiceCoach.queueCoaching(msg.data || "Test message. All systems go.", 'normal');
         }
+        // ═══════════════════════════════════════════════════════════════════
+        // PIT CHIEF CONTROLS (The Organ Grinder)
+        // ═══════════════════════════════════════════════════════════════════
+        else if (msg.type === 'coaching:setPitChiefEnabled') {
+          aiBridge.setPitChiefEnabled(msg.data.enabled);
+          parentPort.postMessage({ 
+            type: 'coaching:setPitChiefEnabled:response', 
+            data: { ok: true, enabled: msg.data.enabled } 
+          });
+        } else if (msg.type === 'coaching:setPitChiefVoiceEnabled') {
+          aiBridge.setPitChiefVoiceEnabled(msg.data.enabled);
+          parentPort.postMessage({ 
+            type: 'coaching:setPitChiefVoiceEnabled:response', 
+            data: { ok: true, enabled: msg.data.enabled } 
+          });
+        } else if (msg.type === 'coaching:getPitChiefStatus') {
+          const status = aiBridge.getPitChiefStatus();
+          parentPort.postMessage({ 
+            type: 'coaching:getPitChiefStatus:response', 
+            data: status 
+          });
+        } else if (msg.type === 'coaching:onDriverVoice') {
+          // Feed driver voice transcription to Pit Chief for emotional detection
+          if (msg.data.transcription) {
+            aiBridge.onDriverVoice(msg.data.transcription);
+          }
+          parentPort.postMessage({ 
+            type: 'coaching:onDriverVoice:response', 
+            data: { ok: true } 
+          });
+        }
       });
 
       // Signal readiness to Electron Main

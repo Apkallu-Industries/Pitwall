@@ -17,7 +17,7 @@ const getApiKey = () => {
 };
 
 export async function synthesizeWithElevenLabs(text, voiceId, options = {}) {
-  const apiKey = getApiKey();
+  const apiKey = options.apiKey || getApiKey();
   if (!apiKey) {
     throw new Error('ElevenLabs API key not set. Add it in TTS Settings or VITE_ELEVENLABS_API_KEY.');
   }
