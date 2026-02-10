@@ -1,0 +1,23 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="C20E" vendorId="046D" />
+    <productName vendorId="046D">
+		<keyword text="Logitech"/>
+        <keyword text="Wingman"/>
+        <keyword text="Formula"/>
+        <keyword text="GP"/>
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="4" logical="1" label="A"/>
+        <buttonMapping physical="2" logical="0" label="X" />
+        <buttonMapping physical="5" logical="2" label="B" />
+        <buttonMapping physical="3" logical="3" label="Y" />
+        <buttonMapping physical="0" logical="4" label="LB" />
+        <buttonMapping physical="1" logical="5" label="RB" />
+    </buttonMappings>
+    <axisMappings>
+        <separateAxisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" />
+        <separateAxisMapping physical="Z" logical="10" scale="1" offset="0" label="ACC" />
+        <separateAxisMapping physical="RZ" logical="11" scale="-1" offset="0" label="BRK" />
+    </axisMappings>
+</deviceMapping>

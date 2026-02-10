@@ -1,0 +1,15 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="0301" vendorId="3514" />
+    <productName vendorId="3514">
+        <keyword text="Conspit" />
+        <keyword text="Ares" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+	
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="12" /> <!-- Steer -->
+    </axisMappings>
+</deviceMapping>

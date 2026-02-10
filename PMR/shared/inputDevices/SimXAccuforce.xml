@@ -1,0 +1,14 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="804C" vendorId="1FC9" />
+    <productName vendorId="1FC9">
+        <keyword text="SimXperience" />
+        <keyword text="Accuforce" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="13" />				
+    </axisMappings>
+</deviceMapping>

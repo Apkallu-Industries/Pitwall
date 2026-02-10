@@ -1,0 +1,20 @@
+<deviceMapping backends="rawInput;macosXSdl" >
+    <productKey productId="F300" vendorId="2433" />
+    <productName vendorId="2433">
+        <keyword text="Asetek" />
+        <keyword text="Invicta" />
+		<keyword text="WheelBase" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+		<buttonMapping physical="29" logical="6" label="DownShift" /> <!-- Left Shift Paddle/L1/LB -->
+        <buttonMapping physical="31" logical="7" label="UpShift" /> <!-- Right Shift Paddle/R1/RB -->
+	</buttonMappings>
+	
+    <axisMappings>
+		<axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="27" /> 
+		<axisMapping physical="Rx" logical="10" scale="-1" offset="0" label="ACC" />
+		<axisMapping physical="Ry" logical="11" scale="-1" offset="0" label="BRK" />
+		<axisMapping physical="Rz" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

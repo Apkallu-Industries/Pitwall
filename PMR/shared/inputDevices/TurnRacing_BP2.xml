@@ -1,0 +1,12 @@
+<deviceMapping backends="directInput">
+    <productKey productId="1129" vendorId="33DB" />
+    <productName vendorId="33DB">
+        <keyword text="Turn" />
+		<keyword text="Racing" />
+        <keyword text="BP2" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+</deviceMapping>

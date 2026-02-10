@@ -1,0 +1,9 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<audioGroups>
+    <audioGroup id="1" name="DEFAULT"/>
+    <audioGroup id="2" name="VEHICLE"/>
+    <audioGroup id="3" name="ENVIRONMENT"/>
+    <audioGroup id="4" name="RADIO"/>
+    <audioGroup id="5" name="MENU_MUSIC"/>
+    <audioGroup id="6" name="GUI"/>
+</audioGroups>

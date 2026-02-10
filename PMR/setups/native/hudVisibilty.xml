@@ -1,0 +1,17 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<table name="HudSettings" type="table">
+    <parameters>
+        <param name="Leaderboard" type="boolean" value="true"/>
+        <param name="InputsPositionDisplay" type="boolean" value="true"/>
+        <param name="DigidashEssentials" type="boolean" value="true"/>
+        <param name="GeneralNotifications" type="boolean" value="true"/>
+        <param name="Delta" type="boolean" value="true"/>
+        <param name="DigidashPages" type="boolean" value="true"/>
+        <param name="Penalties" type="boolean" value="true"/>
+        <param name="VirtualMirror" type="boolean" value="true"/>
+        <param name="Clock" type="boolean" value="true"/>
+        <param name="SessionInfo" type="boolean" value="true"/>
+        <param name="DigidashVitals" type="boolean" value="true"/>
+        <param name="Map" type="boolean" value="true"/>
+    </parameters>
+</table name="HudSettings" type="table">

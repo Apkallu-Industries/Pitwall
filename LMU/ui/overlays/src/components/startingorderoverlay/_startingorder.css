@@ -1,0 +1,360 @@
+:root {
+    --height: 25em;
+    --base: #A5E2F3;
+    --row-value: 18.5;
+}
+
+.starting-order-overlay {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    width: 100%;
+    height: 100%;
+    text-transform: uppercase;
+    opacity: 1;
+    transition: opacity 500ms;
+    background-color: rgba(0, 0, 0, 0.3);
+}
+
+.starting-order {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    width: 90em;
+    height:40em;
+}
+
+.starting-order-overlay ul {
+    margin-top: 1.5em;
+    display: flex;
+    flex-direction: column;
+}
+
+.starting-order-overlay li.list-item {
+    width: 45em;
+    height: var(--height);
+    display: flex;
+    align-items: flex-end;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.starting-order-overlay li.list-item.even-position {
+    top: -20.5em;
+    margin-left: auto;
+    margin-right: 0;
+}
+
+
+.starting-order-overlay entry-info {
+    white-space: nowrap;
+    overflow: hidden;
+}
+
+.starting-order-overlay .car-image-wrapper {
+    position: absolute;
+    top: 0;
+    margin:auto;
+    align-items: flex-start;
+    justify-content: center;
+    height: 17em;
+    width: 100%;
+}
+
+.starting-order-overlay .driver-box entry-data-field {
+    width:4em;
+    margin-left: 0.8em;
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+}
+
+.starting-order-overlay .driver-box entry-data-field .car-manufacturer-indicator {
+    margin-right: 0.8em;
+    min-width: 3em;
+    max-width: 3em;
+    min-height: 6em;
+    max-height: 6em;
+}
+
+.starting-order-overlay .driver-box entry-data-field .car-number-indicator {
+    font-size: 1.4em;
+}
+
+.starting-order-overlay .driver-box {
+    height: 6em;
+    opacity: 1;
+    min-width: 36em;
+    padding-bottom: 1em;
+    border-bottom: 2px solid white;
+}
+
+.starting-order-overlay .driver-box position-field {
+    width:4em;
+    margin-left: 0.7em;
+    text-align: center;
+}
+
+.starting-order-overlay .driver-box entry-info {
+    font-size: 1.3em;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    height: 1.8em;
+    overflow: visible;
+    margin-left: 2.2em;
+}
+
+.starting-order-overlay .driver-box entry-info .entry-info-big {
+    font-size: 1.3em;
+    font-style: normal;
+    font-weight: bold;
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+}
+
+.starting-order-overlay .driver-box entry-info .entry-info-small {
+    font-style: normal;
+    font-weight: bold;
+}
+
+.starting-order-overlay .driver-box .border {
+    width: 0.2em;
+    height: 25%;
+    left: 4.2em;
+    position: relative;
+}
+
+.circle-cont {
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    overflow: visible;
+    margin-left: -1.3em;
+    animation: rotation 10s linear infinite;
+}
+
+circle {
+    fill:none;
+    stroke: white;
+    stroke-width: 3px;
+    stroke-dasharray: 312;
+    stroke-dashoffset: 115;
+    stroke-linecap: butt;
+}
+
+circle:nth-child(2) {
+    fill:none;
+    stroke: white;
+    stroke-width: 8px;
+    stroke-dasharray: 100 230;
+    stroke-dashoffset: 125;
+    stroke-linecap: butt;
+    transform: translate(10);
+    box-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+}
+
+svg {
+    position: absolute;
+    top:0;
+    left:0;
+}
+
+.starting-order-overlay .driver-box .position-indicator, .position-indicator-small {
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+    font-weight: bold;
+    font-size: 1.8em;
+}
+
+.starting-order-overlay .driver-box .position-indicator-small {
+	vertical-align:top;
+    margin-left:-0.2em;
+    margin-top: 0.4em;
+    font-size: 0.7em;
+}
+
+.starting-order-overlay .row-container {
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    top: -3.1em;
+}
+
+.starting-order-overlay .row  {
+    opacity: 0;
+    font-size: 1.8em;
+    font-weight: bold;
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+    animation: scale 6500ms ease-in-out var(--row-value) 500ms forwards; /* Value 18.5 will need to change to reflect the rows of the grid. Always have the .5 so the Value stops half way into the animation. Le mans = 20.5 (41 teams / 2)*/
+    height:45px;
+    font-family: 'Antonio';
+}
+
+/* Animations */
+@keyframes scale {
+    0% {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+    
+    5% {
+        opacity: 0;
+        transform: translateY(80px);
+    }
+
+    10% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+
+    90% {
+        opacity: 1;
+        transform: translateY(0px);
+    }
+
+    94% {
+        opacity: 1;
+        transform: translateY(-55px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(-55px);
+    }
+}
+
+@keyframes row-fade {
+    0% {
+        opacity: 0;
+        scale:0;
+    }
+    
+    5% {
+        opacity: 0;
+        scale:0;
+    }
+
+    10% {
+        opacity: 1;
+        scale:1;
+    }
+
+    90% {
+        opacity: 1;
+        scale:1;
+    }
+
+    95% {
+        opacity: 0;
+        scale:0;
+    }
+
+    100% {
+        opacity: 0;
+        scale:0;
+    }
+}
+
+@keyframes rotation {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+}
+
+.starting-order-overlay .overlay-swipe {
+    height: 80%;
+    top: 1em;
+}
+
+.starting-order-overlay .list-item.ng-enter, .starting-order-overlay .list-item.ng-enter.even-position {
+    height: 0;
+    animation: enter-list-item 2s ease;
+}
+
+@keyframes enter-list-item {
+    from {
+        height: 0;
+        scale: 0.8;
+    }
+
+    25% {
+        height: 0;
+        scale: 0.8;
+    }
+
+    26% {
+        height: 25em;
+        scale: 0.8;
+    }
+    
+    45% {
+        height: 25em;
+        scale: 0.8;
+    }
+
+    90% {
+        height: 25em;
+        scale: 1;
+    }
+
+    100% {
+        height: 25em;
+        scale: 1;
+    }
+}
+
+.starting-order-overlay .list-item.ng-enter .driver-box, .starting-order-overlay .list-item.ng-enter .car-image-wrapper {
+    opacity: 0;
+    animation: enter-driver-box 2s ease;
+}
+
+@keyframes enter-driver-box {
+    from {
+        opacity: 0;
+    }
+
+    60% {
+        opacity: 0;
+    }
+
+    100% {
+        opacity: 1;
+    }
+}
+
+.starting-order-overlay .list-item.ng-leave {
+    opacity: 1;
+    animation: leave-list-item 500ms ease;
+}
+
+@keyframes leave-list-item {
+    from {
+        opacity: 1;
+        scale: 1;
+    }
+
+    45% {
+        opacity: 0;
+        scale: 0.8;
+    }
+
+    100% {
+        opacity: 0;
+        scale: 0.8;
+    }
+}
+
+.starting-order-overlay.ng-hide {
+    opacity: 0;
+}

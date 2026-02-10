@@ -1,0 +1,298 @@
+qualifying-box-overlay {
+    font-size: 1rem;
+    position: relative;
+    margin:auto;
+    display: flex;
+    justify-content: center;
+    padding-left: 4em;
+    top:1em;
+    overflow: visible;
+    align-items:center ;
+}
+
+.qualifying-box {
+    display: flex;
+    align-items: center;
+    position: relative;
+    min-width: 35em;
+    height: 15em;
+}
+
+.qualifying-box::before {
+    content: "";
+    position: absolute;	
+    inset: 0px;
+    background: conic-gradient(from 90deg at 40% -25%, rgb(0, 0, 0, 0.2), rgb(0, 0, 0, 0.2));
+    filter: blur(60px);
+    transform: translate3d(20px,95px,-1px);
+    min-width: 50em;
+    height: 24em;
+    overflow: visible;
+}
+
+.qualifying-box .qualifying-box-container {
+    display: flex;
+    flex-direction: column;
+}
+
+.qualifying-box .qualifying-box-top {
+    position: relative;
+    height: 100%;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+}
+
+.qualifying-box .qualifying-box-bottom {
+    position: relative;
+    height: 4em;
+    display: flex;
+    flex-direction: row;
+}
+
+.qualifying-box entry-info {
+    flex: 1;
+    margin-left: 0.5em;
+}
+
+.qualifying-box entry-info .entry-info-big {
+    font-size: 1.3em;
+    font-style: normal;
+    font-weight: bold;
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+    height: 1.9em;
+    margin-top: 1.5em;
+    margin-right: 0.5em;
+}
+
+.qualifying-box entry-info .entry-info-small {
+    font-style: normal;
+    font-weight: bold;
+    left: 8.1em;
+    top: 4.7em;
+    position: absolute;
+}
+
+.qualifying-box .car-image-wrapper {
+    margin-right: 1em;
+    left: -1em;
+    position: absolute;
+    bottom: 4em;
+    min-width: 3em;
+    min-height: 3em;
+    max-width: 9em;
+    max-height: 9em;
+    height: 6em;
+}
+
+.qualifying-box .border {
+    width: 0.2em;
+    height: 30%;
+    left: 9.3em;
+    bottom: 1.05em;
+    position: absolute;
+}
+
+.qualifying-box entry-data-field {
+    display: flex;
+    flex-direction: row;
+    justify-content: flex-start;
+    position: relative;
+    left: 0;
+    top: 0.7em;
+}
+
+.qualifying-box entry-data-field .car-manufacturer-indicator {
+    margin-right: 0.8em;
+    min-width: 2em;
+    max-width: 2em;
+    min-height: 5em;
+    max-height: 5em;
+}
+
+.qualifying-box  entry-data-field .car-number-indicator {
+    font-size: 1.4em;
+}
+
+.qualifying-box .best-lap-time {
+    align-self: stretch;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 0.4em 1em 0;
+    min-width: 7.5em;
+}
+
+.qualifying-box .best-lap-time-value {
+    font-size: 1.2em;
+    font-weight: bold;
+    text-shadow: 0px 0px 3px rgb(119, 0, 158),0px 0px 5px rgba(191, 0, 255, 1),0px 0px 10px rgba(191, 0, 255, 1),0px 0px 10px rgba(191, 0, 255, 0.5);
+}
+
+.qualifying-box .best-lap-time-text {
+    font-size: 0.6em;
+    font-weight: 400;
+}
+
+.qualifying-box .lap-time-info {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    height: 4em;
+}
+
+.qualifying-box .lap-time-info .bottom {
+    font-size: 1.2em;
+    font-weight: bold;
+    padding-right: 1em;
+}
+
+.qualifying-box .lap-time-info .top {
+    font-size: 0.8em;
+    font-weight: bold;
+    display: flex;
+    align-items: flex-end;
+    height: 4em;
+}
+
+.qualifying-box .sector-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.qualifying-box .sector-gap.hide {
+    visibility: hidden;
+}
+
+.qualifying-box .sector-bar {
+    width: 6em;
+    height: 2em;
+    margin-top: 0.167em;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.qualifying-box .lap-time-counter-value {
+    font-weight: bold;
+    text-transform: uppercase;
+}
+
+.qualifying-box .lap-time-counter-value.purple {
+    color: #bf00ff;
+    font-weight: bold;
+}
+
+.qualifying-box .sector-bar.purple {
+    border: solid 3px #bf00ff;
+    box-shadow: inset 0 0 0.5em 0 #bf00ff, 0 0 0.5em 0 #bf00ff;
+}
+
+.qualifying-box .lap-time-counter-value.green {
+    color: #16f403;
+    font-weight: bold;
+}
+
+.qualifying-box .sector-bar.green {
+    border: solid 3px #16f403;
+    box-shadow: inset 0 0 0.5em 0 #16f403, 0 0 0.5em 0 #16f403;
+}
+
+.qualifying-box .sector-bar.yellow {
+    border: solid 3px #ffbf00;
+    box-shadow: inset 0 0 0.5em 0 #ffbf00, 0 0 0.5em 0 #ffbf00;
+}
+
+.qualifying-box .sector-bar.empty {
+    background: rgba(255, 255, 255, 0.3);
+    height: 0.167em;
+}
+
+.qualifying-box .sector-2-info .sector-bar {
+    margin-right: 0.334em;
+    margin-left: 0.334em;
+}
+
+.qualifying-box .circle-cont-border {
+    width: 110px;
+    height: 160px;
+    margin-left: 0.8em;
+    position: absolute;
+}
+
+.qualifying-box .circle-cont {
+    width: 160px;
+    height: 160px;
+    position: absolute;
+    overflow: visible;
+    animation: rotation 10s linear infinite;
+}
+
+.qualifying-box circle {
+    fill:none;
+    stroke: white;
+    stroke-width: 3px;
+    stroke-dasharray: 312;
+    stroke-dashoffset: 115;
+    stroke-linecap: butt;
+}
+
+.qualifying-box circle:nth-child(2) {
+    fill:none;
+    stroke: white;
+    stroke-width: 8px;
+    stroke-dasharray: 100 230;
+    stroke-dashoffset: 125;
+    stroke-linecap: butt;
+    transform: translate(10);
+    box-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+}
+
+.qualifying-box svg {
+    position: absolute;
+    top:0;
+    left:0;
+}
+
+.qualifying-box position-field {
+    width:4.2em;
+    margin-left: 1.5em;
+    text-align: center;
+    
+}
+
+.qualifying-box .position-indicator, .position-indicator-small {
+    text-shadow: 0px 0px 3px rgba(3, 150, 255, 1),0px 0px 5px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 1),0px 0px 10px rgba(51, 109, 231, 0.5);
+    font-weight: bold;
+    font-size: 1.8em;
+}
+
+.qualifying-box .position-indicator-small {
+	vertical-align:top;
+    margin-left:-0.2em;
+    margin-top: 0.4em;
+    font-size: 0.7em;
+}
+
+/* Overlay show/hide transition */
+
+.qualifying-box-overlay-container.ng-enter {
+    transition: opacity 250ms;
+    opacity: 0;
+}
+
+.qualifying-box-overlay-container.ng-enter-active {
+    opacity: 1;
+}
+
+.qualifying-box-overlay-container.ng-leave {
+    transition: opacity 250ms;
+    opacity: 1;
+}
+
+.qualifying-box-overlay-container.ng-leave-active {
+    opacity: 0;
+}

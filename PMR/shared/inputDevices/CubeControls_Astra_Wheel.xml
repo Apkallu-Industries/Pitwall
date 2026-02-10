@@ -1,0 +1,15 @@
+<deviceMapping backends="directInput;macosXSdl" >
+    <productKey productId="2010" vendorId="C872" />
+    <productName vendorId="C872">
+        <keyword text="CubeControls" />
+        <keyword text="Astra" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+	
+    <axisMappings>
+        
+    </axisMappings>
+</deviceMapping>

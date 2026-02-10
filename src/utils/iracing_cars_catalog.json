@@ -1,0 +1,750 @@
+[
+  {
+    "name": "(Legacy) Dallara DW12",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Dallara_DW12"
+  },
+  {
+    "name": "(Legacy) Mazda MX-5 Cup - 2010",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Mazda_MX-5_Cup_-_2010"
+  },
+  {
+    "name": "(Legacy) Mazda MX-5 Cup Roadster - 2010",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Mazda_MX-5_Cup_Roadster_-_2010"
+  },
+  {
+    "name": "(Legacy) NASCAR Truck Series Chevrolet Silverado - 2008",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_Truck_Series_Chevrolet_Silverado_-_2008"
+  },
+  {
+    "name": "BMW M2 CSR",
+    "url": "https://iracing.fandom.com/wiki/BMW_M2_CSR"
+  },
+  {
+    "name": "Cadillac CTS-V Racecar",
+    "url": "https://iracing.fandom.com/wiki/Cadillac_CTS-V_Racecar"
+  },
+  {
+    "name": "Dirt Legends Ford '34 Coupe",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Legends_Ford_%2734_Coupe"
+  },
+  {
+    "name": "Dirt Micro Sprint Car - Non-Winged",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Micro_Sprint_Car_-_Non-Winged"
+  },
+  {
+    "name": "Dirt Micro Sprint Car - Winged",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Micro_Sprint_Car_-_Winged"
+  },
+  {
+    "name": "Dirt Mini Stock",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Mini_Stock"
+  },
+  {
+    "name": "Dirt Outlaw Micro Sprint Car - Non-Winged",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Outlaw_Micro_Sprint_Car_-_Non-Winged"
+  },
+  {
+    "name": "Dirt Outlaw Micro Sprint Car - Winged",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Outlaw_Micro_Sprint_Car_-_Winged"
+  },
+  {
+    "name": "Dirt Street Stock",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Street_Stock"
+  },
+  {
+    "name": "Dirt UMP Modified",
+    "url": "https://iracing.fandom.com/wiki/Dirt_UMP_Modified"
+  },
+  {
+    "name": "Global Mazda MX-5 Cup",
+    "url": "https://iracing.fandom.com/wiki/Global_Mazda_MX-5_Cup"
+  },
+  {
+    "name": "Kia Optima GX",
+    "url": "https://iracing.fandom.com/wiki/Kia_Optima_GX"
+  },
+  {
+    "name": "Legends Ford '34 Coupe",
+    "url": "https://iracing.fandom.com/wiki/Legends_Ford_%2734_Coupe"
+  },
+  {
+    "name": "Legends Ford '34 Coupe Rookie",
+    "url": "https://iracing.fandom.com/wiki/Legends_Ford_%2734_Coupe_Rookie"
+  },
+  {
+    "name": "Ligier FIA Cross Car",
+    "url": "https://iracing.fandom.com/wiki/Ligier_FIA_Cross_Car"
+  },
+  {
+    "name": "Mini Stock",
+    "url": "https://iracing.fandom.com/wiki/Mini_Stock"
+  },
+  {
+    "name": "Pontiac Solstice",
+    "url": "https://iracing.fandom.com/wiki/Pontiac_Solstice"
+  },
+  {
+    "name": "Pontiac Solstice - Rookie",
+    "url": "https://iracing.fandom.com/wiki/Pontiac_Solstice_-_Rookie"
+  },
+  {
+    "name": "PRO 2 Lite",
+    "url": "https://iracing.fandom.com/wiki/PRO_2_Lite"
+  },
+  {
+    "name": "Radical SR8 V8",
+    "url": "https://iracing.fandom.com/wiki/Radical_SR8_V8"
+  },
+  {
+    "name": "Ray Race Cars Formula Ford 1600",
+    "url": "https://iracing.fandom.com/wiki/Ray_Race_Cars_Formula_Ford_1600"
+  },
+  {
+    "name": "SCCA Spec Racer Ford",
+    "url": "https://iracing.fandom.com/wiki/SCCA_Spec_Racer_Ford"
+  },
+  {
+    "name": "SCCA Spec Racer Ford MKII",
+    "url": "https://iracing.fandom.com/wiki/SCCA_Spec_Racer_Ford_MKII"
+  },
+  {
+    "name": "Sheane Formula Sheane Vee",
+    "url": "https://iracing.fandom.com/wiki/Sheane_Formula_Sheane_Vee"
+  },
+  {
+    "name": "Street Stock - Panther C1",
+    "url": "https://iracing.fandom.com/wiki/Street_Stock_-_Panther_C1"
+  },
+  {
+    "name": "Toyota GR86 Cup",
+    "url": "https://iracing.fandom.com/wiki/Toyota_GR86_Cup"
+  },
+  {
+    "name": "Volkswagen Beetle GRC",
+    "url": "https://iracing.fandom.com/wiki/Volkswagen_Beetle_GRC"
+  },
+  {
+    "name": "Volkswagen Beetle - Lite",
+    "url": "https://iracing.fandom.com/wiki/Volkswagen_Beetle_-_Lite"
+  },
+  {
+    "name": "Volkswagen Jetta TDi Cup",
+    "url": "https://iracing.fandom.com/wiki/Volkswagen_Jetta_TDi_Cup"
+  },
+  {
+    "name": "(Legacy) Audi R8 LMS GT3",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Audi_R8_LMS_GT3"
+  },
+  {
+    "name": "(Legacy) BMW M4 F82 GT4 - 2018",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_BMW_M4_F82_GT4_-_2018"
+  },
+  {
+    "name": "(Legacy) BMW Z4 GT3",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_BMW_Z4_GT3"
+  },
+  {
+    "name": "(Legacy) Chevrolet Corvette C7 Daytona Prototype",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Chevrolet_Corvette_C7_Daytona_Prototype"
+  },
+  {
+    "name": "(Legacy) Dallara IR-05",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Dallara_IR-05"
+  },
+  {
+    "name": "(Legacy) Ferrari 488 GT3",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Ferrari_488_GT3"
+  },
+  {
+    "name": "(Legacy) Ferrari 488 GT3 EVO",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Ferrari_488_GT3_EVO"
+  },
+  {
+    "name": "(Legacy) Ford Falcon FG V8 - 2014",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Ford_Falcon_FG_V8_-_2014"
+  },
+  {
+    "name": "(Legacy) Ford Falcon V8 Supercar - 2009",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Ford_Falcon_V8_Supercar_-_2009"
+  },
+  {
+    "name": "(Legacy) Ford Mustang GT V8",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Ford_Mustang_GT_V8"
+  },
+  {
+    "name": "(Legacy) Holden Commodore VF V8 - 2014",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Holden_Commodore_VF_V8_-_2014"
+  },
+  {
+    "name": "(Legacy) Holden Commodore ZB V8",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Holden_Commodore_ZB_V8"
+  },
+  {
+    "name": "(Legacy) Honda HPD ARX-01c",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Honda_HPD_ARX-01c"
+  },
+  {
+    "name": "(Legacy) McLaren MP4-12C GT3",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_McLaren_MP4-12C_GT3"
+  },
+  {
+    "name": "(Legacy) Mercedes-Benz AMG GT3 - 2016",
+    "url": "https://iracing.fandom.com/wiki/Mercedes-Benz_AMG_GT3"
+  },
+  {
+    "name": "(Legacy) NASCAR ARCA Menards Chevrolet Impala",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_ARCA_Menards_Chevrolet_Impala"
+  },
+  {
+    "name": "(Legacy) NASCAR Chevrolet Impala Gen 4 Cup",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_Chevrolet_Impala_Gen_4_Cup"
+  },
+  {
+    "name": "(Legacy) NASCAR Monster Energy Cup Chevrolet SS - 2013",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_Monster_Energy_Cup_Chevrolet_SS_-_2013"
+  },
+  {
+    "name": "(Legacy) NASCAR Monster Energy Cup Ford Fusion - 2016",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_Monster_Energy_Cup_Ford_Fusion_-_2016"
+  },
+  {
+    "name": "(Legacy) NASCAR Nationwide Chevrolet Impala - 2012",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_Nationwide_Chevrolet_Impala_-_2012"
+  },
+  {
+    "name": "(Legacy) NASCAR Sprint Cup Chevrolet Impala COT - 2009",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_Sprint_Cup_Chevrolet_Impala_COT_-_2009"
+  },
+  {
+    "name": "(Legacy) NASCAR XFINITY Chevrolet Camaro - 2014",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_XFINITY_Chevrolet_Camaro_-_2014"
+  },
+  {
+    "name": "(Legacy) NASCAR XFINITY Toyota Camry - 2015",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_XFINITY_Toyota_Camry_-_2015"
+  },
+  {
+    "name": "(Legacy) NASCAR XFINITY Ford Mustang - 2016",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_NASCAR_XFINITY_Ford_Mustang_-_2016"
+  },
+  {
+    "name": "(Legacy) Porsche 911 GT3 Cup (991)",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Porsche_911_GT3_Cup_(991)"
+  },
+  {
+    "name": "(Legacy) Porsche 911 GT3 Cup (992.1)",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Porsche_911_GT3_Cup_(992.1)"
+  },
+  {
+    "name": "(Legacy) Porsche 911 GT3 R",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Porsche_911_GT3_R"
+  },
+  {
+    "name": "(Legacy) Pro Mazda",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Pro_Mazda"
+  },
+  {
+    "name": "(Legacy) Riley MkXX Daytona Prototype - 2008",
+    "url": "https://iracing.fandom.com/wiki/(Legacy)_Riley_MkXX_Daytona_Prototype_-_2008"
+  },
+  {
+    "name": "Acura ARX-06 LMDh / GTP",
+    "url": "https://iracing.fandom.com/wiki/Acura_ARX-06_LMDh_/_GTP"
+  },
+  {
+    "name": "Acura NSX GT3 Evo 22",
+    "url": "https://iracing.fandom.com/wiki/Acura_NSX_GT3_Evo_22"
+  },
+  {
+    "name": "ARCA Chevrolet SS",
+    "url": "https://iracing.fandom.com/wiki/ARCA_Chevrolet_SS"
+  },
+  {
+    "name": "ARCA Ford Mustang",
+    "url": "https://iracing.fandom.com/wiki/ARCA_Ford_Mustang"
+  },
+  {
+    "name": "ARCA Toyota Camry",
+    "url": "https://iracing.fandom.com/wiki/ARCA_Toyota_Camry"
+  },
+  {
+    "name": "Aston Martin DBR9 GT1",
+    "url": "https://iracing.fandom.com/wiki/Aston_Martin_DBR9_GT1"
+  },
+  {
+    "name": "Aston Martin Vantage GT3 EVO",
+    "url": "https://iracing.fandom.com/wiki/Aston_Martin_Vantage_GT3_EVO"
+  },
+  {
+    "name": "Aston Martin Vantage GT4",
+    "url": "https://iracing.fandom.com/wiki/Aston_Martin_Vantage_GT4"
+  },
+  {
+    "name": "Audi 90 GTO",
+    "url": "https://iracing.fandom.com/wiki/Audi_90_GTO"
+  },
+  {
+    "name": "Audi R8 LMS EVO II GT3",
+    "url": "https://iracing.fandom.com/wiki/Audi_R8_LMS_EVO_II_GT3"
+  },
+  {
+    "name": "Audi R18 e-Tron Quattro",
+    "url": "https://iracing.fandom.com/wiki/Audi_R18_e-Tron_Quattro"
+  },
+  {
+    "name": "Audi RS3 LMS TCR",
+    "url": "https://iracing.fandom.com/wiki/Audi_RS3_LMS_TCR"
+  },
+  {
+    "name": "BMW M Hybrid V8 LMDh / GTP",
+    "url": "https://iracing.fandom.com/wiki/BMW_M_Hybrid_V8_LMDh_/_GTP"
+  },
+  {
+    "name": "BMW M4 EVO GT3",
+    "url": "https://iracing.fandom.com/wiki/BMW_M4_EVO_GT3"
+  },
+  {
+    "name": "BMW M4 G82 GT4 Evo",
+    "url": "https://iracing.fandom.com/wiki/BMW_M4_G82_GT4_Evo"
+  },
+  {
+    "name": "BMW M8 GTE",
+    "url": "https://iracing.fandom.com/wiki/BMW_M8_GTE"
+  },
+  {
+    "name": "Cadillac V-Series.R LMDh / GTP",
+    "url": "https://iracing.fandom.com/wiki/Cadillac_V-Series.R_LMDh_/_GTP"
+  },
+  {
+    "name": "CARS Late Model Stock",
+    "url": "https://iracing.fandom.com/wiki/CARS_Late_Model_Stock"
+  },
+  {
+    "name": "Chevrolet Camaro ZL1 V8 Gen 3",
+    "url": "https://iracing.fandom.com/wiki/Chevrolet_Camaro_ZL1_V8_Gen_3"
+  },
+  {
+    "name": "Chevrolet Corvette C6.R GT1",
+    "url": "https://iracing.fandom.com/wiki/Chevrolet_Corvette_C6.R_GT1"
+  },
+  {
+    "name": "Chevrolet Corvette C8.R GTE",
+    "url": "https://iracing.fandom.com/wiki/Chevrolet_Corvette_C8.R_GTE"
+  },
+  {
+    "name": "Chevrolet Corvette Z06 GT3.R",
+    "url": "https://iracing.fandom.com/wiki/Chevrolet_Corvette_Z06_GT3.R?venotify=created"
+  },
+  {
+    "name": "Chevrolet Cruze SCB",
+    "url": "https://iracing.fandom.com/wiki/Chevrolet_Cruze_SCB"
+  },
+  {
+    "name": "Chevrolet Monte Carlo SS",
+    "url": "https://iracing.fandom.com/wiki/Chevrolet_Monte_Carlo_SS"
+  },
+  {
+    "name": "Dallara 324 Super Formula Lights",
+    "url": "https://iracing.fandom.com/wiki/Dallara_324_Super_Formula_Lights"
+  },
+  {
+    "name": "Dallara F312 F3",
+    "url": "https://iracing.fandom.com/wiki/Dallara_F312_F3"
+  },
+  {
+    "name": "Dallara IL-15",
+    "url": "https://iracing.fandom.com/wiki/Dallara_IL-15"
+  },
+  {
+    "name": "Dallara IR-01",
+    "url": "https://iracing.fandom.com/wiki/Dallara_IR-01"
+  },
+  {
+    "name": "Dallara IR18",
+    "url": "https://iracing.fandom.com/wiki/Dallara_IR18"
+  },
+  {
+    "name": "Dallara P217 LMP2",
+    "url": "https://iracing.fandom.com/wiki/Dallara_P217_LMP2"
+  },
+  {
+    "name": "Dirt 305 Sprint Car",
+    "url": "https://iracing.fandom.com/wiki/Dirt_305_Sprint_Car"
+  },
+  {
+    "name": "Dirt 360 Sprint Car",
+    "url": "https://iracing.fandom.com/wiki/Dirt_360_Sprint_Car"
+  },
+  {
+    "name": "Dirt Big Block Modified",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Big_Block_Modified"
+  },
+  {
+    "name": "Dirt Limited Late Model",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Limited_Late_Model"
+  },
+  {
+    "name": "Dirt Midget",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Midget"
+  },
+  {
+    "name": "Dirt Pro Late Model",
+    "url": "https://iracing.fandom.com/wiki/Dirt_Pro_Late_Model"
+  },
+  {
+    "name": "Dirt 358 Modified",
+    "url": "https://iracing.fandom.com/wiki/Dirt_358_Modified"
+  },
+  {
+    "name": "Ferrari 296 Challenge",
+    "url": "https://iracing.fandom.com/wiki/Ferrari_296_Challenge"
+  },
+  {
+    "name": "Ferrari 296 GT3",
+    "url": "https://iracing.fandom.com/wiki/Ferrari_296_GT3"
+  },
+  {
+    "name": "Ferrari 488 GTE",
+    "url": "https://iracing.fandom.com/wiki/Ferrari_488_GTE"
+  },
+  {
+    "name": "Ferrari 499P LMDh / GTP",
+    "url": "https://iracing.fandom.com/wiki/Ferrari_499P_LMDh_/_GTP"
+  },
+  {
+    "name": "Ford Fiesta ST GRC",
+    "url": "https://iracing.fandom.com/wiki/Ford_Fiesta_ST_GRC"
+  },
+  {
+    "name": "Ford GT GT2/GT3",
+    "url": "https://iracing.fandom.com/wiki/Ford_GT_GT2/GT3"
+  },
+  {
+    "name": "Ford GT GT3",
+    "url": "https://iracing.fandom.com/wiki/Ford_GT_GT3"
+  },
+  {
+    "name": "Ford GT GTE",
+    "url": "https://iracing.fandom.com/wiki/Ford_GT_GTE"
+  },
+  {
+    "name": "Ford Mustang FR500S",
+    "url": "https://iracing.fandom.com/wiki/Ford_Mustang_FR500S"
+  },
+  {
+    "name": "Ford Mustang GT V8 Gen 3",
+    "url": "https://iracing.fandom.com/wiki/Ford_Mustang_GT_V8_Gen_3"
+  },
+  {
+    "name": "Ford Mustang GT3",
+    "url": "https://iracing.fandom.com/wiki/Ford_Mustang_GT3?venotify=created"
+  },
+  {
+    "name": "Ford Mustang GT4",
+    "url": "https://iracing.fandom.com/wiki/Ford_Mustang_GT4"
+  },
+  {
+    "name": "Formula Renault 2.0",
+    "url": "https://iracing.fandom.com/wiki/Formula_Renault_2.0"
+  },
+  {
+    "name": "Formula Renault 3.5",
+    "url": "https://iracing.fandom.com/wiki/Formula_Renault_3.5"
+  },
+  {
+    "name": "Fury Race Cars SRX",
+    "url": "https://iracing.fandom.com/wiki/Fury_Race_Cars_SRX"
+  },
+  {
+    "name": "Honda Civic Type R TCR",
+    "url": "https://iracing.fandom.com/wiki/Honda_Civic_Type_R_TCR"
+  },
+  {
+    "name": "Honda SF23 Super Formula",
+    "url": "https://iracing.fandom.com/wiki/Honda_SF23_Super_Formula"
+  },
+  {
+    "name": "Hyundai Elantra CN7 TCR",
+    "url": "https://iracing.fandom.com/wiki/Hyundai_Elantra_CN7_TCR"
+  },
+  {
+    "name": "Hyundai Veloster N TCR",
+    "url": "https://iracing.fandom.com/wiki/Hyundai_Veloster_N_TCR"
+  },
+  {
+    "name": "Lamborghini Huracan GT3 EVO",
+    "url": "https://iracing.fandom.com/wiki/Lamborghini_Hurac%C3%A1n_GT3_EVO"
+  },
+  {
+    "name": "Ligier JS P320 LMP3",
+    "url": "https://iracing.fandom.com/wiki/Ligier_JS_P320_LMP3"
+  },
+  {
+    "name": "Lotus 49",
+    "url": "https://iracing.fandom.com/wiki/Lotus_49"
+  },
+  {
+    "name": "Lotus 79",
+    "url": "https://iracing.fandom.com/wiki/Lotus_79"
+  },
+  {
+    "name": "McLaren 570S GT4",
+    "url": "https://iracing.fandom.com/wiki/McLaren_570S_GT4"
+  },
+  {
+    "name": "McLaren 720S GT3 Evo",
+    "url": "https://iracing.fandom.com/wiki/McLaren_720S_GT3_Evo"
+  },
+  {
+    "name": "McLaren MP4-30",
+    "url": "https://iracing.fandom.com/wiki/McLaren_MP4-30"
+  },
+  {
+    "name": "Mercedes-Benz AMG F1 W12 E Performance",
+    "url": "https://iracing.fandom.com/wiki/Mercedes-Benz_AMG_F1_W12_E_Performance"
+  },
+  {
+    "name": "Mercedes-Benz AMG F1 W13 E Performance",
+    "url": "https://iracing.fandom.com/wiki/Mercedes-Benz_AMG_F1_W13_E_Performance"
+  },
+  {
+    "name": "Mercedes-Benz AMG GT3 - 2020",
+    "url": "https://iracing.fandom.com/wiki/Mercedes-Benz_AMG_GT3_-_2020"
+  },
+  {
+    "name": "Mercedes-Benz AMG GT4",
+    "url": "https://iracing.fandom.com/wiki/Mercedes-Benz_AMG_GT4"
+  },
+  {
+    "name": "Modified - NASCAR Whelen Tour",
+    "url": "https://iracing.fandom.com/wiki/Modified_-_NASCAR_Whelen_Tour"
+  },
+  {
+    "name": "Modified - SK",
+    "url": "https://iracing.fandom.com/wiki/Modified_-_SK"
+  },
+  {
+    "name": "Nissan GTP ZX-T",
+    "url": "https://iracing.fandom.com/wiki/Nissan_GTP_ZX-T"
+  },
+  {
+    "name": "NASCAR Buick LeSabre Gen 3 - 1987",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Buick_LeSabre_Gen_3_-_1987"
+  },
+  {
+    "name": "NASCAR Camping World Chevrolet Silverado - 2015",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Camping_World_Chevrolet_Silverado"
+  },
+  {
+    "name": "NASCAR Camping World Dirt Chevrolet Silverado - 2017",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Camping_World_Dirt_Chevrolet_Silverado_-_2017"
+  },
+  {
+    "name": "NASCAR Camping World Dirt Ford F150 - 2020",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Gander_Outdoors_Dirt_Ford_F150"
+  },
+  {
+    "name": "NASCAR Camping World Dirt Toyota Tundra - 2017",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Camping_World_Dirt_Toyota_Tundra_-_2017"
+  },
+  {
+    "name": "[1]",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Chevrolet_Monte_Carlo_-_1987?venotify=created"
+  },
+  {
+    "name": "NASCAR Chevrolet Monte Carlo Gen 3 - 1987",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Chevrolet_Monte_Carlo_Gen_3_-_1987"
+  },
+  {
+    "name": "NASCAR Chevrolet Monte Carlo Gen 4 - 2003",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Chevrolet_Monte_Carlo_Gen_4_-_2003"
+  },
+  {
+    "name": "NASCAR Craftsman Chevrolet Silverado - 2022",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Craftsman_Chevrolet_Silverado_-_2022"
+  },
+  {
+    "name": "NASCAR Craftsman Ford F150",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Craftsman_Ford_F150"
+  },
+  {
+    "name": "NASCAR Craftsman Toyota Tundra TRD Pro",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Craftsman_Toyota_Tundra_TRD_Pro"
+  },
+  {
+    "name": "NASCAR Cup Series Chevrolet Camaro ZL1",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Cup_Series_Chevrolet_Camaro_ZL1"
+  },
+  {
+    "name": "NASCAR Cup Series Ford Mustang",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Cup_Series_Ford_Mustang"
+  },
+  {
+    "name": "NASCAR Cup Series Toyota Camry",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Cup_Series_Toyota_Camry"
+  },
+  {
+    "name": "NASCAR Cup Series Next Gen Chevrolet Camaro ZL1",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Cup_Series_Next_Gen_Chevrolet_Camaro_ZL1"
+  },
+  {
+    "name": "NASCAR Cup Series Next Gen Ford Mustang",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Cup_Series_Next_Gen_Ford_Mustang"
+  },
+  {
+    "name": "NASCAR Cup Series Next Gen Toyota Camry",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Cup_Series_Next_Gen_Toyota_Camry"
+  },
+  {
+    "name": "NASCAR Ford Thunderbird Gen 3 - 1987",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Ford_Thunderbird_Gen_3_-_1987"
+  },
+  {
+    "name": "NASCAR Ford Taurus Gen 4 - 2003",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Ford_Taurus_Gen_4_-_2003"
+  },
+  {
+    "name": "NASCAR Pontiac Grand Prix Gen 3 - 1987",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Pontiac_Grand_Prix_Gen_3_-_1987"
+  },
+  {
+    "name": "NASCAR SK Modified",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_SK_Modified"
+  },
+  {
+    "name": "NASCAR Whelen Modified",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_Whelen_Modified"
+  },
+  {
+    "name": "NASCAR XFINITY Chevrolet Camaro",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_XFINITY_Chevrolet_Camaro"
+  },
+  {
+    "name": "NASCAR XFINITY Ford Mustang",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_XFINITY_Ford_Mustang"
+  },
+  {
+    "name": "NASCAR XFINITY Toyota Supra",
+    "url": "https://iracing.fandom.com/wiki/NASCAR_XFINITY_Toyota_Supra"
+  },
+  {
+    "name": "Porsche 718 Cayman GT4 Clubsport MR",
+    "url": "https://iracing.fandom.com/wiki/Porsche_718_Cayman_GT4_Clubsport_MR"
+  },
+  {
+    "name": "Porsche 911 GT3 Cup (992.2)",
+    "url": "https://iracing.fandom.com/wiki/Porsche_911_GT3_Cup_(992.2)"
+  },
+  {
+    "name": "Porsche 911 GT3 R (992)",
+    "url": "https://iracing.fandom.com/wiki/Porsche_911_GT3_R_(992)"
+  },
+  {
+    "name": "Porsche 911 RSR GTE",
+    "url": "https://iracing.fandom.com/wiki/Porsche_911_RSR_GTE"
+  },
+  {
+    "name": "Porsche 919 Hybrid",
+    "url": "https://iracing.fandom.com/wiki/Porsche_919_Hybrid"
+  },
+  {
+    "name": "Porsche 963 LMDh / GTP",
+    "url": "https://iracing.fandom.com/wiki/Porsche_963_LMDh_/_GTP"
+  },
+  {
+    "name": "Porsche Mission R",
+    "url": "https://iracing.fandom.com/wiki/Porsche_Mission_R"
+  },
+  {
+    "name": "PRO 2 Truck",
+    "url": "https://iracing.fandom.com/wiki/PRO_2_Truck"
+  },
+  {
+    "name": "PRO 4 Truck",
+    "url": "https://iracing.fandom.com/wiki/PRO_4_Truck"
+  },
+  {
+    "name": "Radical SR10",
+    "url": "https://iracing.fandom.com/wiki/Radical_SR10"
+  },
+  {
+    "name": "Renault Clio R.S. V Cup",
+    "url": "https://iracing.fandom.com/wiki/Renault_Clio_R.S._V_Cup"
+  },
+  {
+    "name": "RUF RT 12R AWD",
+    "url": "https://iracing.fandom.com/wiki/RUF_RT_12R_AWD"
+  },
+  {
+    "name": "RUF RT 12R C-Spec",
+    "url": "https://iracing.fandom.com/wiki/RUF_RT_12R_C-Spec"
+  },
+  {
+    "name": "RUF RT 12R RWD",
+    "url": "https://iracing.fandom.com/wiki/RUF_RT_12R_RWD"
+  },
+  {
+    "name": "RUF RT 12R Track",
+    "url": "https://iracing.fandom.com/wiki/RUF_RT_12R_Track"
+  },
+  {
+    "name": "Silver Crown",
+    "url": "https://iracing.fandom.com/wiki/Silver_Crown"
+  },
+  {
+    "name": "Skip Barber Formula 2000",
+    "url": "https://iracing.fandom.com/wiki/Skip_Barber_Formula_2000"
+  },
+  {
+    "name": "Sprint Car",
+    "url": "https://iracing.fandom.com/wiki/Sprint_Car"
+  },
+  {
+    "name": "Street Stock - Casino M2",
+    "url": "https://iracing.fandom.com/wiki/Street_Stock_-_Casino_M2"
+  },
+  {
+    "name": "Street Stock - Eagle T3",
+    "url": "https://iracing.fandom.com/wiki/Street_Stock_-_Eagle_T3"
+  },
+  {
+    "name": "Subaru WRX STI VT17x GRC",
+    "url": "https://iracing.fandom.com/wiki/Subaru_WRX_STI_VT17x_GRC"
+  },
+  {
+    "name": "Super Late Model",
+    "url": "https://iracing.fandom.com/wiki/Super_Late_Model"
+  },
+  {
+    "name": "Tatuus F4-T021",
+    "url": "https://iracing.fandom.com/wiki/Tatuus_F4-T021"
+  },
+  {
+    "name": "Tatuus USF17 2000",
+    "url": "https://iracing.fandom.com/wiki/Tatuus_USF17_2000?venotify=created"
+  },
+  {
+    "name": "Tatuus USF Pro 2000 PM18",
+    "url": "https://iracing.fandom.com/wiki/Tatuus_USF_Pro_2000_PM18"
+  },
+  {
+    "name": "Toyota Corolla SCB",
+    "url": "https://iracing.fandom.com/wiki/Toyota_Corolla_SCB"
+  },
+  {
+    "name": "Toyota Monster Energy Cup Car",
+    "url": "https://iracing.fandom.com/wiki/Toyota_Monster_Energy_Cup_Car"
+  },
+  {
+    "name": "Toyota SF23 Super Formula",
+    "url": "https://iracing.fandom.com/wiki/Toyota_SF23_Super_Formula"
+  },
+  {
+    "name": "Updated Super Late Model",
+    "url": "https://iracing.fandom.com/wiki/Updated_Super_Late_Model"
+  },
+  {
+    "name": "USAC 360 Sprint Car",
+    "url": "https://iracing.fandom.com/wiki/USAC_360_Sprint_Car"
+  }
+]

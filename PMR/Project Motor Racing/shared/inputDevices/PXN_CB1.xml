@@ -1,0 +1,36 @@
+<deviceMapping backends="rawInput">
+    <productKey productId="8001" vendorId="36E6" />
+    <productName vendorId="36E6">
+        <keyword text="PXN" />
+        <keyword text="CB1" />
+    </productName>
+    <category>unknown</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="0" logical="0" label="Handle" /> <!-- Handle button -->
+        <buttonMapping physical="1" logical="1" label="Cruise" /> <!-- Cruise button -->
+        <buttonMapping physical="2" logical="2" label="Flash" /> <!-- Flash button -->
+        <buttonMapping physical="3" logical="3" label="Audio" /> <!-- Audio button -->
+        <buttonMapping physical="4" logical="4" label="Wipers" /> <!-- Wipers button -->
+        <buttonMapping physical="5" logical="5" label="Map" /> <!-- Wipers button -->
+        <buttonMapping physical="6" logical="8" label="Lights" /> <!-- Toggle Lights -->
+        <buttonMapping physical="7" logical="10" label="Talk" /> <!-- Toggle Talk -->
+        <buttonMapping physical="8" logical="9" label="Escape" /> <!-- Escape button -->
+        <buttonMapping physical="9" logical="11" label="Enter" /> <!-- Enter button -->
+        <buttonMapping physical="10" logical="12" label="Engine Start" /> <!-- Engine Start -->
+		<buttonMapping physical="11" logical="13" label="Rocker Switch" /> <!-- Ignition Switch -->
+		<buttonMapping physical="12" logical="14" label="13" /> <!-- Hold Switch Up -->
+		<buttonMapping physical="13" logical="15" label="14" /> <!-- Hold Switch Down -->
+        <buttonMapping physical="14" logical="20" label="15" /> <!-- Toggle Switch 1 - Up -->
+        <buttonMapping physical="15" logical="21" label="16" /> <!-- Toggle Switch 1 - Down -->
+        <buttonMapping physical="16" logical="22" label="17" /> <!-- Toggle Switch 2 - Up -->
+		<buttonMapping physical="17" logical="23" label="18" /> <!-- Toggle Switch 2 - Down -->
+        <buttonMapping physical="18" logical="24" label="19" /> <!-- Toggle Switch 3 - Up -->
+        <buttonMapping physical="19" logical="33" label="20" /> <!-- Toggle Switch 3 - Down -->
+        <buttonMapping physical="20" logical="34" label="ABS-" /> <!-- ABS Left-->
+        <buttonMapping physical="21" logical="35" label="ABS+" /> <!-- ABS Right -->
+        <buttonMapping physical="22" logical="36" label="TCS-" /> <!-- TCS Left -->
+		<buttonMapping physical="23" logical="37" label="TCS+" /> <!-- TCS Right -->
+        <buttonMapping physical="24" logical="38" label="ABS Press" /> <!-- ABS Press -->
+		<buttonMapping physical="25" logical="39" label="TCS Press" /> <!-- TCS Press -->      
+    </buttonMappings>
+</deviceMapping>

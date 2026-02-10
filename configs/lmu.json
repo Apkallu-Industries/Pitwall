@@ -1,0 +1,24 @@
+{
+  "adapter": {
+    "type": "shared-memory",
+    "pollingRateHz": 100,
+    "rawPassthrough": false,
+    "replayDetection": true,
+    "setupParsing": true
+  },
+  "intelligence": {
+    "enableSessionEngine": true,
+    "enableDriverDna": true,
+    "lapScoringThresholds": {
+      "braking": 70,
+      "rotation": 65,
+      "exit": 75
+    },
+    "incidentTracking": true
+  },
+  "ipc": {
+    "channelPrefix": "lmu",
+    "broadcastIntervalMs": 10,
+    "debugLogging": false
+  }
+}

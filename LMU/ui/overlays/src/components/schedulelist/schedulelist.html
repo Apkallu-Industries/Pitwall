@@ -1,0 +1,16 @@
+<ul class="schedule-list"
+    ng-class="$ctrl.config.side === 'right' ? 'schedule-right' : 'schedule-left'"
+    --series-color="blue"
+>
+    <li ng-repeat="entry in $ctrl.schedule | limitTo:$ctrl.config.limitTo:$ctrl.config.startIndex track by $index"
+        class="schedule-entry bg-element"
+        ng-class="{ 'greyed-out': $ctrl.getEntryIsGreyedOut(entry), 'highlighted': $ctrl.entryIsHighlighted(entry) }"
+        style="{{
+        '--series-color: ' + $ctrl.getSeriesColor()
+        + '; --series-text-color: ' + $ctrl.getSeriesColor(true)
+        }}"
+    >
+        <div class="schedule-entry-name" ng-bind="$ctrl.getEntryName(entry, $index)"></div>
+        <div class="schedule-entry-date" ng-bind="$ctrl.getDateText(entry)"></div>
+    </li>
+</ul>

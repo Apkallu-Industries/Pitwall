@@ -1,0 +1,60 @@
+{
+  "2024SeasonPack4": {
+    "header": {
+      "short": "Nouvelles voitures LMGT3",
+      "title": "Porsche V Aston",
+      "long": "2024 Pack 4"
+    },
+    "content": {
+      "description": "<b>Le Season Pack 4 2024</b>&nbsp;est arrivé avec deux nouveaux <b>concurrents LMGT3</b> des marques légendaires du Mans, <b>Porsche</b> et <b>Aston Martin</b>. Disponible maintenant!"
+    }
+  },
+  "freeLMGT3": {
+    "header": {
+      "title": "LMGT3 GRATUIT",
+      "long": "McLaren 720S LMGT3 Evo <br>& Ford Mustang LMGT3"
+    },
+    "content": {
+      "description": "Rejoignez les <b>rangs LMGT3</b> et téléchargez <b>deux LMGT3 GRATUITEMENT</b> dès maintenant!"
+    }
+  },
+  "2024Pack5": {
+    "header": {
+      "short": "2 x NOUVELLES VOITURES LMGT3 + LUSAIL",
+      "title": "Aspiration naturelle",
+      "long": "2024 Pack 5"
+    },
+    "content": {
+      "description": "Le pack 5 de la saison 2024 est arrivé, avec les deux dernières LMGT3 et un circuit pour la saison 2024 ! Disponible dès maintenant !"
+    }
+  },
+  "ELMSPack1": {
+    "header": {
+      "short": "LMP3 Class + Silverstone",
+      "title": "ELMS est là !",
+      "long": "Pack ELMS 1"
+    },
+    "content": {
+      "description": "<b>L'European Le Mans Series</b> est là avec la toute nouvelle <b>catégorie LMP3</b> et l'emblématique <b>circuit international de Silverstone !</b>"
+    }
+  },
+  "ELMSSeasonPass": {
+    "header": {
+      "title": "Achetez maintenant et économisez !",
+      "long": "Pass Saison ELMS"
+    },
+    "content": {
+      "description": "Vos clés pour déverrouiller le <b>contenu ELMS</b> dès sa sortie ! <b>3 nouvelles voitures</b> et <b>3 circuits époustouflants !</b>"
+    }
+  },
+  "ELMSPack2": {
+    "header": {
+      "short": "Ginetta LMP3 + Paul Ricard!",
+      "title": "Pack ELMS 2 disponible dès maintenant !",
+      "long": "Pack ELMS 2"
+    },
+    "content": {
+      "description": "Un <b>classique français</b> et un <b>outsider britannique</b> ! L'aventure européenne se poursuit avec un nouveau châssis LMP3 et un nouveau circuit exigeant à maîtriser !"
+    }
+  }
+}

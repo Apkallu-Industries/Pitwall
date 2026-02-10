@@ -1,0 +1,20 @@
+{
+  "name": "data-driven-race-engineer-iracing-plugin",
+  "version": "1.4.0",
+  "description": "Local server to stream live iRacing telemetry to the web application.",
+  "main": "server.js",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "rebuild-native": "npm rebuild"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "better-sqlite3": "^12.4.1",
+    "express": "^4.19.2",
+    "iracing-sdk-js": "^1.5.0",
+    "microsoft-cognitiveservices-speech-sdk": "^1.46.0",
+    "ws": "^8.18.3"
+  }
+}

@@ -1,0 +1,141 @@
+{
+  "totalRounds": 6,
+  "standings": [
+    {
+      "position": 1,
+      "classPosition": 1,
+      "previousPosition": 2,
+      "previousClassPosition": 2,
+      "carNumber": "05",
+      "driverName": "Driver A",
+      "fullTeamName": "A-Team",
+      "vehicleName": "Aston Martin Vantage GTE #05 1.11",
+      "vehicleFilename": "05_AMV_GTE5E31D6D6",
+      "carId": "602bdfdc0740fed75cb4d7163778292de04cc7d4",
+      "carClass": "GTE",
+      "totalPoints": 761,
+      "rounds": [
+        {
+          "points": 187
+        },
+        {
+          "points": 190
+        },
+        {
+          "points": 190
+        },
+        {
+          "points": 194
+        },
+        {
+          "points": null
+        },
+        {
+          "points": null
+        }
+      ]
+    },
+    {
+      "position": 2,
+      "classPosition": 2,
+      "previousPosition": 1,
+      "previousClassPosition": 2,
+      "carNumber": "07",
+      "driverName": "Driver B",
+      "fullTeamName": "B-Team",
+      "vehicleName": "Aston Martin Vantage GTE #07 1.11",
+      "vehicleFilename": "07_AMV_GTE8AE118AC",
+      "carId": "50a32684cff7b9dd8e9ca859a09baec6e775c73c",
+      "carClass": "GTE",
+      "totalPoints": 753,
+      "rounds": [
+        {
+          "points": 193
+        },
+        {
+          "points": 170
+        },
+        {
+          "points": 197
+        },
+        {
+          "points": 193
+        },
+        {
+          "points": null
+        },
+        {
+          "points": null
+        }
+      ]
+    },
+    {
+      "position": 3,
+      "previousPosition": 4,
+      "classPosition": 1,
+      "previousClassPosition": 2,
+      "carNumber": "27",
+      "driverName": "Driver A",
+      "fullTeamName": "A-Team",
+      "vehicleName": "BMW M6 GT3 #27",
+      "vehicleFilename": "BMWM6_274D65C51A",
+      "carId": "848e189b6bef5f2b2ea0d30809da29fb1cab7bc3",
+      "carClass": "GT3",
+      "totalPoints": 761,
+      "rounds": [
+        {
+          "points": 187
+        },
+        {
+          "points": 190
+        },
+        {
+          "points": 190
+        },
+        {
+          "points": 194
+        },
+        {
+          "points": null
+        },
+        {
+          "points": null
+        }
+      ]
+    },
+    {
+      "position": 4,
+      "previousPosition": 3,
+      "classPosition": 2,
+      "previousClassPosition": 1,
+      "carNumber": "01",
+      "driverName": "Driver B",
+      "fullTeamName": "B-Team",
+      "vehicleName": "BMW M6 GT3 #01",
+      "vehicleFilename": "M6ALT4DD0BDBD",
+      "carId": "10a8e90a63a3c19271f727693e380b35c134de5c",
+      "carClass": "GT3",
+      "totalPoints": 753,
+      "rounds": [
+        {
+          "points": 193
+        },
+        {
+          "points": 170
+        },
+        {
+          "points": 197
+        },
+        {
+          "points": 193
+        },
+        {
+          "points": null
+        },
+        {
+          "points": null
+        }
+      ]
+    }
+  ]
+}

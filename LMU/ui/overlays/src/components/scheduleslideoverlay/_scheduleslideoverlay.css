@@ -1,0 +1,53 @@
+.schedule-slide-overlay-container {
+    position: absolute;
+}
+
+.schedule-slide-overlay .result-header .session-track-wrapper {
+    max-width: initial;
+}
+
+.schedule-slide-overlay .result-header .topic {
+    font-size: 1.1em;
+    font-weight: 500;
+    font-style: normal;
+    white-space: nowrap;
+}
+
+.schedule-slide-overlay section.schedule {
+    margin-top: 0.2em;
+    display: flex;
+}
+
+.schedule-slide-overlay schedule-list {
+    min-width: 50%;
+    max-width: 50%;
+}
+
+/* Animations */
+@keyframes fade-out-schedule-slide {
+    from {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+@keyframes fade-in-schedule-slide {
+    from {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+.schedule-slide-overlay {
+    animation: fade-in-schedule-slide 1s;
+}
+
+.schedule-slide-overlay-container.ng-leave {
+    animation: fade-out-schedule-slide 1s;
+}

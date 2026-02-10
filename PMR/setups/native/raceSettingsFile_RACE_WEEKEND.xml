@@ -1,0 +1,58 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<table name="raceSettings" type="table">
+    <settings>
+        <setting name="configName" type="string" value="RACE_WEEKEND"/>
+        <setting name="SelectedLivery" type="string" value="porsche_917k_1970_livery4"/>
+        <setting name="Opponents" type="number" value="15"/>
+        <setting name="AssistRestrictionTCS" type="boolean" value="false"/>
+        <setting name="Season" type="number" value="1"/>
+        <setting name="SelectedVehicle" type="string" value="ID_Porsche_917K_1970"/>
+        <table name="MultiClassOpponents" type="array">
+            <settings>
+                <table name="1" type="table">
+                    <settings>
+                        <setting name="count" type="number" value="9"/>
+                        <setting name="vehicleClass" type="string" value="Sports Car 70"/>
+                    </settings>
+                </table name="1" type="table">
+            </settings>
+        </table name="MultiClassOpponents" type="array">
+        <setting name="DisablePenalties" type="boolean" value="false"/>
+        <setting name="AutoPitLaneLimiterEnabled" type="boolean" value="true"/>
+        <setting name="Damage" type="boolean" value="true"/>
+        <setting name="MPAssists" type="number" value="1"/>
+        <setting name="OpponentVehiclesIdentical" type="boolean" value="false"/>
+        <setting name="PlayerGridPosition" type="number" value="1"/>
+        <setting name="IsQualifying" type="boolean" value="true"/>
+        <setting name="DebugGameModePath" type="string" value=""/>
+        <setting name="WeatherSlotDuration" type="number" value="5"/>
+        <setting name="IsRace" type="boolean" value="true"/>
+        <setting name="SelectedTrack" type="string" value="ID_SpaFrancorchamps"/>
+        <setting name="MPDefaultLobbyName" type="string" value=""/>
+        <setting name="TimeProgression" type="number" value="2"/>
+        <setting name="IsPractice" type="boolean" value="true"/>
+        <setting name="SelectedClass" type="string" value="Sports Car 70"/>
+        <setting name="IsMultiClass" type="boolean" value="false"/>
+        <setting name="SelectedRegion" type="string" value="None"/>
+        <setting name="StartTimeHours" type="number" value="14"/>
+        <setting name="TrackCondition" type="number" value="3"/>
+        <setting name="Forecast" type="number" value="0"/>
+        <setting name="AssistRestrictionABS" type="boolean" value="false"/>
+        <setting name="QualifyingDuration" type="number" value="10"/>
+        <setting name="Laps" type="number" value="12"/>
+        <setting name="RaceIsLaps" type="boolean" value="true"/>
+        <setting name="PracticeDuration" type="number" value="10"/>
+        <setting name="SessionType" type="string" value="practice"/>
+        <setting name="TyreWarmer" type="boolean" value="true"/>
+        <setting name="SelectedCircuit" type="string" value="layout_a"/>
+        <setting name="RestrictDrivingCamera" type="string" value=""/>
+        <setting name="RaceDuration" type="number" value="10"/>
+        <setting name="WeatherType" type="number" value="3"/>
+        <setting name="Version" type="number" value="13"/>
+        <setting name="SelectedTireSet" type="number" value="0"/>
+        <setting name="WeatherDeviation" type="number" value="1"/>
+        <setting name="AIDifficulty" type="number" value="80"/>
+        <setting name="SelectedGameMode" type="string" value="raceWeekend"/>
+        <setting name="IsDriverVisible" type="boolean" value="true"/>
+    </settings>
+</table name="raceSettings" type="table">

@@ -1,0 +1,107 @@
+name: Corner Detection — Nightly Regression
+
+on:
+  schedule:
+    # Run at 03:00 UTC daily
+    - cron: '0 3 * * *'
+  workflow_dispatch:
+    inputs:
+      limit:
+        description: 'Max OLAP files to process (0 = all)'
+        required: false
+        default: '0'
+
+env:
+  DETECTOR_VERSION: '1.0.0-sprint1'
+
+jobs:
+  regression:
+    name: Corpus Regression
+    runs-on: windows-latest
+    timeout-minutes: 30
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Cache OLAP corpus
+        uses: actions/cache@v4
+        with:
+          path: tests/fixtures/olap-corpus
+          key: olap-corpus-${{ hashFiles('tests/fixtures/olap-corpus/**') }}
+
+      - name: Run corpus regression
+        run: |
+          node tests/corner-detection/regression-corpus.cjs --json > regression-output.json 2>&1
+          echo "REGRESSION_EXIT=$LASTEXITCODE" >> $env:GITHUB_ENV
+        continue-on-error: true
+
+      - name: Run F1 baseline test
+        run: |
+          node tests/corner-detection/f1-baseline-test.cjs > f1-output.txt 2>&1
+          echo "F1_EXIT=$LASTEXITCODE" >> $env:GITHUB_ENV
+        continue-on-error: true
+
+      - name: Parse results
+        id: results
+        shell: pwsh
+        run: |
+          $report = Get-Content tests/reports/regression-report.json | ConvertFrom-Json
+          $f1Report = Get-Content tests/reports/f1-report.json -ErrorAction SilentlyContinue | ConvertFrom-Json
+
+          # Extract key metrics
+          $medianLatency = $report.aggregate.medianLatencyMs
+          $p95Latency = $report.aggregate.p95LatencyMs
+          $validationRate = $report.aggregate.validationPassRate
+          $deterministicRate = $report.aggregate.deterministicRate
+          $totalCorners = $report.aggregate.totalCorners
+          $f1Score = if ($f1Report) { $f1Report.aggregate.f1 } else { 0 }
+
+          echo "median_latency=$medianLatency" >> $env:GITHUB_OUTPUT
+          echo "p95_latency=$p95Latency" >> $env:GITHUB_OUTPUT
+          echo "validation_rate=$validationRate" >> $env:GITHUB_OUTPUT
+          echo "deterministic_rate=$deterministicRate" >> $env:GITHUB_OUTPUT
+          echo "total_corners=$totalCorners" >> $env:GITHUB_OUTPUT
+          echo "f1_score=$f1Score" >> $env:GITHUB_OUTPUT
+          echo "regression_pass=$($report.pass)" >> $env:GITHUB_OUTPUT
+
+      - name: Upload reports
+        uses: actions/upload-artifact@v4
+        with:
+          name: corner-detection-reports-${{ github.run_number }}
+          path: |
+            tests/reports/regression-report.json
+            tests/reports/f1-report.json
+          retention-days: 90
+
+      - name: Check gates
+        shell: pwsh
+        run: |
+          $report = Get-Content tests/reports/regression-report.json | ConvertFrom-Json
+
+          Write-Host "=== Regression Gate Results ==="
+          Write-Host "Median latency:  $($report.aggregate.medianLatencyMs)ms (gate: ≤50ms)"
+          Write-Host "P95 latency:     $($report.aggregate.p95LatencyMs)ms (gate: ≤150ms)"
+          Write-Host "Validation rate: $($report.aggregate.validationPassRate) (gate: 1.0)"
+          Write-Host "Determinism:     $($report.aggregate.deterministicRate) (gate: 1.0)"
+
+          if (-not $report.pass) {
+            Write-Host "::error::Regression gates FAILED"
+            exit 1
+          }
+
+          Write-Host "All gates passed"
+
+  notify-failure:
+    name: Notify on Failure
+    needs: regression
+    if: failure()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Post failure notice
+        run: |
+          echo "::warning::Corner detection regression failed. Check artifacts for details."
+          # Future: post to Discord webhook or create GitHub issue

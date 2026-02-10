@@ -1,0 +1,85 @@
+﻿{
+  "2973280": {
+    "name": "BMW M Hybrid V8",
+    "longName": "BMW M Hybrid V8",
+    "subtitle": "2024 無料アーリーアクセスDLC",
+    "content": "ハイパーカーのニューウェーブ第1弾 –<br>BMW M Hybrid V8が無料DLCとして登場！<br>BMW M Hybrid V8をダウンロードして<br>コースを駆け抜けよう！",
+    "state": "好評配信中"
+  },
+  "3307210": {
+    "name": "McLAREN 720S LMGT3",
+    "longName": "McLAREN 720S LMGT3",
+    "subtitle": "無料ダウンロード",
+    "content": "無料のMcLaren 720S LMGT3 Evoで<br>LMGT3ランクに加わろう。<br>好評配信中！",
+    "state": "好評配信中"
+  },
+  "2973290": {
+    "name": "2024パック1",
+    "longName": "2024シーズン - パック1",
+    "content": "イタリアのファンの燃えるような熱狂が、今解き放たれる。<br>伝説のImola circuitに、美しいLamborghini SC63と<br>新世代の先進技術を搭載した<br>2024年型Peugeot 9X8が登場。<br>猛牛が、恐れを知らぬ獅子と対峙する。",
+    "state": "好評配信中",
+    "subtitle": "イタリアの熱狂"
+  },
+  "3151390": {
+    "name": "2024パック2",
+    "longName": "2024シーズン - パック2",
+    "content": "ル・マンの魂がアメリカ大陸へ！<br>Circuit of Americasでの<br>テキサス・シュートアウトを舞台に、<br>Alpineのフランスらしい気品と<br>Isotta Fraschiniの独立精神が激突。",
+    "state": "好評配信中",
+    "subtitle": "赤、白、青の戦い"
+  },
+  "3260810": {
+    "name": "2024パック3",
+    "longName": "2024シーズン - パック3",
+    "content": "LMGT3がついに登場！そして<br>その舞台となるのは、畏怖と感動を与える象徴的なInterlagos circuit。<br>新型マシン、新クラス、<br>そして新たなレースの挑戦が待ち受ける。<br><br>好評配信中！",
+    "state": "好評配信中",
+    "subtitle": "LMGT3カーニバル"
+  },
+  "3260820": {
+    "name": "2024パック4",
+    "longName": "2024シーズン - パック4",
+    "content": "<b>2024シーズンパック4</b>が登場。ル・マンの伝説的なブランドである<br><b>Porsche</b>と<b>Aston Martin</b>から<br>新たに2車種のLMGT3がやってくる。好評配信中！",
+    "state": "好評配信中",
+    "subtitle": "Porsche V Aston"
+  },
+  "3511300": {
+    "name": "2024パック5",
+    "longName": "2024シーズン - パック5",
+    "content": "<b>2024シーズンパック5</b>が、2024シーズンの締めくくりに<br>ふさわしい<b>2車種のLMGT3</b>と<b>1コース</b>を引っさげて<br>登場！<b>好評配信中！</b>",
+    "state": "好評配信中",
+    "subtitle": "自然吸気"
+  },
+  "2997280": {
+    "name": "オール2024シーズンDLC",
+    "nameShort": "2024シーズンパック",
+    "intro": "パドックに入ろう",
+    "describer": "新しい車、サーキット、チャレンジが待っている。2024年FIA WECシーズンに備えよう。",
+    "content": [
+      "DLCパック5件",
+      "新たなハイパーカー4車種",
+      "サーキット4種",
+      "GT3 7車種"
+    ],
+    "dlcPacks": [
+      2973290,
+      3151390,
+      3260810,
+      3260820,
+      3511300
+    ],
+    "widgetContent": "新たなハイパーカー<b>4</b>車種、LMGT3マシン<b>7</b>車種、そしてWECを象徴するサーキット<b>4</b>種。</br>パック2が配信開始。赤・白・青のカラーリングを解放し、AlpineとIsotta FraschiniのハイパーカーでCOTAを駆け抜けよう"
+  },
+  "3954000": {
+    "name": "ELMSパック1",
+    "longName": "2024 ELMSパック1",
+    "content": "<b>ヨーロピアン・ル・マン・シリーズ</b>が<br>新たな<b>LMP3クラス</b>と<br>象徴的な<b>Silverstone International Circuit</b>と共に登場！",
+    "state": "好評配信中",
+    "subtitle": "ELMS開催！"
+  },
+  "3954010": {
+    "name": "ELMS パック 2",
+    "longName": "ELMS パック 2",
+    "content": "ヨーロッパでの経験は、新たな LMP3 シャーシと、<br>マスターすべきテストと挑戦の新しい<br>サーキットで続きます。",
+    "state": "好評配信中",
+    "subtitle": "ELMS パック 2 がリリースされました!"
+  }
+}

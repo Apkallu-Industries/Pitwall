@@ -1,0 +1,50 @@
+{
+  "rules": [
+    {
+      "id": "track_mastery_bronze",
+      "type": "trackMastery",
+      "threshold": 60,
+      "tier": "Bronze",
+      "description": "Achieve at least 60% average sector mastery on a track."
+    },
+    {
+      "id": "track_mastery_silver",
+      "type": "trackMastery",
+      "threshold": 75,
+      "tier": "Silver",
+      "description": "Achieve at least 75% average sector mastery on a track."
+    },
+    {
+      "id": "track_mastery_gold",
+      "type": "trackMastery",
+      "threshold": 85,
+      "tier": "Gold",
+      "description": "Achieve at least 85% average sector mastery on a track."
+    },
+    {
+      "id": "track_mastery_cathedral",
+      "type": "trackMastery",
+      "threshold": 92,
+      "tier": "Cathedral",
+      "description": "Achieve at least 92% average sector mastery on a track."
+    },
+    {
+      "id": "corner_mastery",
+      "type": "cornerMastery",
+      "threshold": 92,
+      "description": "Master an individual corner (score >= 92%)."
+    },
+    {
+      "id": "sim_master",
+      "type": "simMaster",
+      "sessions": 20,
+      "description": "Complete 20 sessions in a simulator."
+    },
+    {
+      "id": "car_master",
+      "type": "carMaster",
+      "bestLapThreshold": 90000,
+      "description": "Achieve a best lap under 90 seconds for a specific car."
+    }
+  ]
+}

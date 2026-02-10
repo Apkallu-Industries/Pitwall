@@ -1,0 +1,13 @@
+<deviceMapping backends="directInput;macosXSdl">
+    <productKey productId="2020" vendorId="C872" />
+    <productName vendorId="C872">
+        <keyword text="Cube Controls" />
+        <keyword text="Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        <axisMapping physical="RZ" logical="10" scale="-1" offset="0" label="RZ-Axis" />	<!-- Accelerator -->
+		<axisMapping physical="RY" logical="11" scale="-1" offset="0" label="RY-Axis" />	<!-- Brake -->
+		<axisMapping physical="RX" logical="12" scale="-1" offset="0" label="RX-Axis" />	<!-- Clutch -->
+    </axisMappings>
+</deviceMapping>

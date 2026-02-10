@@ -1,0 +1,18 @@
+{
+    "islandId": "ACC",
+    "version": "1.0.0",
+    "capabilities": {
+        "supportsTelemetry": true,
+        "supportsInputs": true,
+        "supportsSessionState": true,
+        "supportsReplay": false,
+        "supportsCoaching": false
+    },
+    "adapters": {
+        "telemetry": "ready",
+        "inputs": "ready",
+        "session": "ready"
+    },
+    "heartbeatInterval": 100,
+    "timestamp": 1737220000
+}

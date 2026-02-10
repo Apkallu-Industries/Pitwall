@@ -1,0 +1,14 @@
+[
+  {
+    "name": "Race 1",
+    "trackName": "Silverstone",
+    "trackLocation": "Northamptonshire, United Kingdom",
+	"date": "2020-01-01"
+  },
+  {
+    "name": "Race 2",
+    "trackName": "Nürburgring",
+    "trackLocation": "Nürburg, Germany",
+	"date": "2020-02-02"
+  }
+]

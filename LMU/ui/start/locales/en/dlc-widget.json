@@ -1,0 +1,80 @@
+{
+  "2024Pack1": {
+    "header": {
+      "short": "2 Hypercars + 1 New Circuit (Imola)",
+      "title": "Tifosi Italia",
+      "long": "2024 Season Pack 1"
+    },
+    "content": {
+      "description": "<b>2024 Season Pack 1</b> out now including the picturesque <b>Imola Circuit</b>, the striking <b>Lamborghini SC63</b> & 2024 evolution <b>Peugeot 9X8 Hypercar</b>."
+    }
+  },
+  "2024Pack2": {
+    "header": {
+      "short": "2 Hypercars + 1 New Circuit (COTA)",
+      "title": "Red White & Blue",
+      "long": "2024 Season Pack 2"
+    },
+    "content": {
+      "description": "The Spirit of Le Mans goes stateside with the <b>Circuit of Americas (COTA)</b>, the French flair of <b>Alpine</b> and the independent spirit of <b>Isotta Fraschini.</b>"
+    }
+  },
+  "2024SeasonPack4": {
+    "header": {
+      "short": "New LMGT3 Cars!",
+      "title": "Porsche V Aston",
+      "long": "2024 Season Pack 4"
+    },
+    "content": {
+      "description": "<b>2024 Season Pack 4</b>&nbsp;is here with two new <b>LMGT3 contenders</b> from legendary Le Mans brands, <b>Porsche</b> and <b>Aston Martin</b>. Available now!"
+    }
+  },
+  "freeLMGT3": {
+    "header": {
+      "title": "Free LMGT3",
+      "long": "McLaren 720S LMGT3 Evo <br>& Ford Mustang LMGT3"
+    },
+    "content": {
+      "description": "Join the <b>LMGT3 ranks</b> and download <b>two FREE LMGT3</b> now!"
+    }
+  },
+  "2024Pack5": {
+    "header": {
+      "short": "2 x New LMGT3 Cars + Lusail!",
+      "title": "Naturally aspirated",
+      "long": "2024 Season Pack 5"
+    },
+    "content": {
+      "description": "<b>2024 Season Pack 5</b> is here and with it the final <b>2 LMGT3’s</b> and <b>1 track</b> to complete the 2024 Season! <b>Available now!</b>"
+    }
+  },
+  "ELMSPack1": {
+    "header": {
+      "short": "LMP3 Class + Silverstone",
+      "title": "ELMS is here!",
+      "long": "ELMS Pack 1"
+    },
+    "content": {
+      "description": "<b>European Le Mans Series</b> is here with the brand new <b>LMP3 class</b> and iconic <b>Silverstone International Circuit!</b>"
+    }
+  },
+  "ELMSSeasonPass": {
+    "header": {
+      "title": "Buy now and save!",
+      "long": "ELMS Season Pass"
+    },
+    "content": {
+      "description": "Your keys to unlock <b>ELMS content</b> as soon as it's released! <b>3 brand new cars</b> and <b>3 stunning tracks!</b>"
+    }
+  },
+  "ELMSPack2": {
+    "header": {
+      "short": "Ginetta LMP3 + Paul Ricard!",
+      "title": "ELMS Pack 2 out now!",
+      "long": "ELMS Pack 2"
+    },
+    "content": {
+      "description": "A <b>French classic</b> and a <b>British underdog</b>! The European experience continues with another new <b>LMP3 chassis</b> and a testing & challenging new circuit to master!"
+    }
+  }
+}

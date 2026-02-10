@@ -1,0 +1,14 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="0D5A" vendorId="16D0" versionId="0200" />
+    <productName vendorId="16D0">
+        <keyword text="OSW" />
+        <keyword text="SimuCUBE" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="30" />						
+    </axisMappings>
+</deviceMapping>

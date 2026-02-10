@@ -1,0 +1,13 @@
+focus-indicator {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -0.4em;
+    width: 0.2em;
+    height: 100%;
+}
+
+focus-indicator .focus-indicator-stripe {
+    width: 100%;
+    height: 100%;
+}

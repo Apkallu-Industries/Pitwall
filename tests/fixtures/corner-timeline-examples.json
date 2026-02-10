@@ -1,0 +1,479 @@
+{
+  "description": "Example Corner Timeline Contract outputs for validation and reference",
+  "version": "1.0.0",
+  "generated": "2026-02-09T12:00:00.000Z",
+  "examples": [
+    {
+      "name": "Monza Turn 1 (Chicane Entry)",
+      "timeline": {
+        "cornerID": "monza_c1_session_20260209_001",
+        "trackID": "monza_international", 
+        "cornerNumber": 1,
+        "lapNumber": 1,
+        "sessionID": "practice_20260209_001",
+        "driverID": "customer_899551",
+        "timestamp": 1707480000.123,
+        
+        "context": {
+          "sessionType": "practice",
+          "sessionTime": 1800,
+          "trackTemp": 32,
+          "airTemp": 25,
+          "weatherCondition": "clear",
+          "carModel": "porsche992rgt3",
+          "fuelLevel": 0.85,
+          "tireCompound": "medium",
+          "tireWear": 0.02,
+          "drivingAids": {
+            "autoClutch": false,
+            "autoBlip": false,
+            "tractionControl": false,
+            "abs": false,
+            "steeringAssist": false
+          },
+          "lapProgress": 0.08,
+          "previousLapTime": 123.456
+        },
+        
+        "phases": {
+          "approach": {
+            "startTrackPos": 5.650,
+            "endTrackPos": 5.725,
+            "startTime": 45.123,
+            "endTime": 45.987,
+            "duration": 0.864,
+            "distance": 75
+          },
+          "braking": {
+            "startTrackPos": 5.725,
+            "endTrackPos": 5.780,
+            "startTime": 45.987,
+            "endTime": 46.445,
+            "duration": 0.458,
+            "distance": 55
+          },
+          "turnIn": {
+            "startTrackPos": 5.780,
+            "endTrackPos": 5.820,
+            "startTime": 46.445,
+            "endTime": 46.889,
+            "duration": 0.444,
+            "distance": 40
+          },
+          "apex": {
+            "startTrackPos": 5.815,
+            "endTrackPos": 5.825,
+            "startTime": 46.834,
+            "endTime": 46.944,
+            "duration": 0.110,
+            "distance": 10
+          },
+          "exit": {
+            "startTrackPos": 5.820,
+            "endTrackPos": 5.890,
+            "startTime": 46.889,
+            "endTime": 47.612,
+            "duration": 0.723,
+            "distance": 70
+          },
+          "departure": {
+            "startTrackPos": 5.890,
+            "endTrackPos": 5.965,
+            "startTime": 47.612,
+            "endTime": 48.234,
+            "duration": 0.622,
+            "distance": 75
+          }
+        },
+        
+        "telemetry": {
+          "timeOffsets": [45.123, 45.139, 45.155, 45.171, "..."],
+          "trackPosition": [5.650, 5.652, 5.654, 5.656, "..."],
+          "lateralOffset": [-0.12, -0.15, -0.18, -0.22, "..."],
+          "speed": [185.4, 183.2, 180.8, 178.1, "..."],
+          "heading": [0.125, 0.128, 0.132, 0.137, "..."],
+          "throttle": [1.0, 0.95, 0.78, 0.00, "..."],
+          "brake": [0.0, 0.15, 0.65, 0.95, "..."],
+          "steering": [0.02, 0.05, 0.12, 0.28, "..."],
+          "gear": [6, 6, 5, 5, "..."],
+          "gLongitudinal": [0.1, -0.3, -1.2, -1.8, "..."],
+          "gLateral": [0.05, 0.12, 0.28, 0.45, "..."],
+          "pitch": [0.001, 0.002, 0.005, 0.008, "..."],
+          "roll": [-0.002, -0.005, -0.012, -0.018, "..."],
+          "curvature": [0.0001, 0.0003, 0.0008, 0.0015, "..."],
+          "speedDelta": [2.1, 1.8, 1.2, 0.5, "..."],
+          "riskFactor": [0.1, 0.15, 0.25, 0.35, "..."]
+        },
+        
+        "events": [
+          {
+            "type": "brake_initial",
+            "timestamp": 45.987,
+            "trackPosition": 5.725,
+            "phase": "braking",
+            "intensity": 0.15,
+            "metadata": {
+              "pedalPosition": 0.15,
+              "gForce": -0.3
+            }
+          },
+          {
+            "type": "brake_peak",
+            "timestamp": 46.234,
+            "trackPosition": 5.752,
+            "phase": "braking", 
+            "intensity": 0.95,
+            "metadata": {
+              "pedalPosition": 0.95,
+              "gForce": -1.8,
+              "abs": false
+            }
+          },
+          {
+            "type": "turn_in",
+            "timestamp": 46.445,
+            "trackPosition": 5.780,
+            "phase": "turnIn",
+            "intensity": 0.28,
+            "duration": 0.15,
+            "metadata": {
+              "steeringAngle": 0.28,
+              "headingRate": 0.125
+            }
+          },
+          {
+            "type": "min_speed",
+            "timestamp": 46.889,
+            "trackPosition": 5.820,
+            "phase": "apex",
+            "intensity": 1.0,
+            "metadata": {
+              "speed": 145.2,
+              "gearUsed": 4
+            }
+          },
+          {
+            "type": "throttle_application",
+            "timestamp": 46.950,
+            "trackPosition": 5.825,
+            "phase": "exit",
+            "intensity": 0.25,
+            "metadata": {
+              "throttlePosition": 0.25,
+              "gearChange": 5
+            }
+          }
+        ],
+        
+        "metrics": {
+          "entrySpeed": 185.4,
+          "apexSpeed": 145.2,
+          "exitSpeed": 172.8,
+          "minSpeed": 145.2,
+          "speedLoss": 40.2,
+          "brakingDistance": 55,
+          "brakingForce": 0.95,
+          "brakingEfficiency": 0.87,
+          "trailBrakingDepth": 0.15,
+          "turnInSharpness": 0.83,
+          "steeringSmootness": 0.92,
+          "steeringSaturation": 0.45,
+          "lineDeviation": 0.18,
+          "lineOptimality": 0.89,
+          "cornerRadius": 125.6,
+          "riskLevel": 0.25,
+          "safetyMargin": 0.75,
+          "aggressiveness": 0.35,
+          "timeInCorner": 3.111,
+          "timeOptimality": 0.94,
+          "energyLoss": 12500,
+          "deviationFromReference": -0.125,
+          "lineConsistency": 0.91,
+          "speedConsistency": 0.88
+        },
+        
+        "archetype": {
+          "primary": "late_braker",
+          "secondary": "controlled",
+          "confidence": 0.84,
+          "adaptationFactor": 0.12
+        },
+        
+        "fingerprint": {
+          "brakingTiming": 0.75,
+          "brakingForce": 0.87,
+          "brakingSmootness": 0.91,
+          "trailBraking": 0.15,
+          "turnInTiming": 0.68,
+          "turnInSharpness": 0.83,
+          "steeringSmootness": 0.92,
+          "steeringPrecision": 0.89,
+          "lineChoice": 0.45,
+          "lineConsistency": 0.91,
+          "lineOptimality": 0.89,
+          "lineRisk": 0.25,
+          "carrySpeed": 0.78,
+          "exitPriority": 0.85,
+          "speedConsistency": 0.88,
+          "speedOptimality": 0.94,
+          "riskTolerance": 0.25,
+          "adaptability": 0.12,
+          "confidence": 0.84,
+          "efficiency": 0.94
+        }
+      }
+    },
+    
+    {
+      "name": "Spa Eau Rouge Complex",
+      "timeline": {
+        "cornerID": "spa_c3_session_20260209_002",
+        "trackID": "spa_francorchamps",
+        "cornerNumber": 3,
+        "lapNumber": 1,
+        "sessionID": "practice_20260209_002",
+        "driverID": "customer_899551", 
+        "timestamp": 1707480120.456,
+        
+        "context": {
+          "sessionType": "practice",
+          "sessionTime": 1680,
+          "trackTemp": 28,
+          "airTemp": 22,
+          "weatherCondition": "partly_cloudy",
+          "carModel": "ferrari296gt3",
+          "fuelLevel": 0.78,
+          "tireCompound": "soft",
+          "tireWear": 0.05,
+          "drivingAids": {
+            "autoClutch": false,
+            "autoBlip": false,
+            "tractionControl": true,
+            "abs": false,
+            "steeringAssist": false
+          },
+          "lapProgress": 0.42,
+          "previousLapTime": 142.789
+        },
+        
+        "phases": {
+          "approach": {
+            "startTrackPos": 2.450,
+            "endTrackPos": 2.520,
+            "startTime": 52.100,
+            "endTime": 52.345,
+            "duration": 0.245,
+            "distance": 70
+          },
+          "braking": {
+            "startTrackPos": 2.520,
+            "endTrackPos": 2.535,
+            "startTime": 52.345,
+            "endTime": 52.498,
+            "duration": 0.153,
+            "distance": 15
+          },
+          "turnIn": {
+            "startTrackPos": 2.535,
+            "endTrackPos": 2.580,
+            "startTime": 52.498,
+            "endTime": 52.890,
+            "duration": 0.392,
+            "distance": 45
+          },
+          "apex": {
+            "startTrackPos": 2.575,
+            "endTrackPos": 2.585,
+            "startTime": 52.845,
+            "endTime": 52.935,
+            "duration": 0.090,
+            "distance": 10
+          },
+          "exit": {
+            "startTrackPos": 2.580,
+            "endTrackPos": 2.650,
+            "startTime": 52.890,
+            "endTime": 53.234,
+            "duration": 0.344,
+            "distance": 70
+          },
+          "departure": {
+            "startTrackPos": 2.650,
+            "endTrackPos": 2.720,
+            "startTime": 53.234,
+            "endTime": 53.512,
+            "duration": 0.278,
+            "distance": 70
+          }
+        },
+        
+        "metrics": {
+          "entrySpeed": 298.7,
+          "apexSpeed": 287.4,
+          "exitSpeed": 310.2,
+          "minSpeed": 287.4,
+          "speedLoss": 11.3,
+          "brakingDistance": 15,
+          "brakingForce": 0.45,
+          "brakingEfficiency": 0.78,
+          "trailBrakingDepth": 0.05,
+          "turnInSharpness": 0.35,
+          "steeringSmootness": 0.96,
+          "steeringSaturation": 0.22,
+          "lineDeviation": 0.05,
+          "lineOptimality": 0.97,
+          "cornerRadius": 850.0,
+          "riskLevel": 0.85,
+          "safetyMargin": 0.15,
+          "aggressiveness": 0.88,
+          "timeInCorner": 1.412,
+          "timeOptimality": 0.98,
+          "energyLoss": 2100,
+          "deviationFromReference": 0.034,
+          "lineConsistency": 0.97,
+          "speedConsistency": 0.94
+        },
+        
+        "archetype": {
+          "primary": "minimum_time",
+          "secondary": "aggressive",
+          "confidence": 0.91,
+          "adaptationFactor": 0.05
+        },
+        
+        "fingerprint": {
+          "brakingTiming": 0.35,
+          "brakingForce": 0.45,
+          "brakingSmootness": 0.78,
+          "trailBraking": 0.05,
+          "turnInTiming": 0.42,
+          "turnInSharpness": 0.35,
+          "steeringSmootness": 0.96,
+          "steeringPrecision": 0.97,
+          "lineChoice": 0.55,
+          "lineConsistency": 0.97,
+          "lineOptimality": 0.97,
+          "lineRisk": 0.85,
+          "carrySpeed": 0.96,
+          "exitPriority": 0.92,
+          "speedConsistency": 0.94,
+          "speedOptimality": 0.98,
+          "riskTolerance": 0.85,
+          "adaptability": 0.05,
+          "confidence": 0.91,
+          "efficiency": 0.98
+        }
+      }
+    },
+    
+    {
+      "name": "Nurburgring Karussel (Medium Speed)",
+      "timeline": {
+        "cornerID": "nordschleife_c73_session_20260209_003",
+        "trackID": "nurburgring_nordschleife",
+        "cornerNumber": 73,
+        "lapNumber": 1,
+        "sessionID": "hotlap_20260209_003",
+        "driverID": "customer_899551",
+        "timestamp": 1707480300.789,
+        
+        "context": {
+          "sessionType": "time_trial",
+          "sessionTime": 900,
+          "trackTemp": 18,
+          "airTemp": 15,
+          "weatherCondition": "overcast",
+          "carModel": "bmwm4gt3", 
+          "fuelLevel": 0.92,
+          "tireCompound": "medium",
+          "tireWear": 0.15,
+          "drivingAids": {
+            "autoClutch": false,
+            "autoBlip": false,
+            "tractionControl": false,
+            "abs": false,
+            "steeringAssist": false
+          },
+          "lapProgress": 0.71,
+          "previousLapTime": 398.234
+        },
+        
+        "metrics": {
+          "entrySpeed": 165.8,
+          "apexSpeed": 118.4,
+          "exitSpeed": 142.7,
+          "minSpeed": 118.4,
+          "speedLoss": 47.4,
+          "brakingDistance": 85,
+          "brakingForce": 0.82,
+          "brakingEfficiency": 0.91,
+          "trailBrakingDepth": 0.35,
+          "turnInSharpness": 0.65,
+          "steeringSmootness": 0.89,
+          "steeringSaturation": 0.78,
+          "lineDeviation": 0.31, 
+          "lineOptimality": 0.85,
+          "cornerRadius": 45.2,
+          "riskLevel": 0.45,
+          "safetyMargin": 0.55,
+          "aggressiveness": 0.52,
+          "timeInCorner": 4.567,
+          "timeOptimality": 0.91,
+          "energyLoss": 23400,
+          "deviationFromReference": 0.187,
+          "lineConsistency": 0.85,
+          "speedConsistency": 0.82
+        },
+        
+        "archetype": {
+          "primary": "trail_braker",
+          "secondary": "late_apex",
+          "confidence": 0.77,
+          "adaptationFactor": 0.28
+        },
+        
+        "fingerprint": {
+          "brakingTiming": 0.65,
+          "brakingForce": 0.82,
+          "brakingSmootness": 0.91,
+          "trailBraking": 0.35,
+          "turnInTiming": 0.72,
+          "turnInSharpness": 0.65,
+          "steeringSmootness": 0.89,
+          "steeringPrecision": 0.85,
+          "lineChoice": 0.38,
+          "lineConsistency": 0.85,
+          "lineOptimality": 0.85,
+          "lineRisk": 0.45,
+          "carrySpeed": 0.71,
+          "exitPriority": 0.78,
+          "speedConsistency": 0.82,
+          "speedOptimality": 0.91,
+          "riskTolerance": 0.45,
+          "adaptability": 0.28,
+          "confidence": 0.77,
+          "efficiency": 0.91
+        }
+      }
+    }
+  ],
+  
+  "validation_schema": {
+    "description": "Schema validation rules for Corner Timeline Contract",
+    "required_fields": [
+      "cornerID", "trackID", "cornerNumber", "lapNumber", "sessionID", 
+      "driverID", "timestamp", "context", "phases", "telemetry", 
+      "events", "metrics", "archetype", "fingerprint"
+    ],
+    "fingerprint_dimensions": 20,
+    "fingerprint_range": [0, 1],
+    "phase_sequence": ["approach", "braking", "turnIn", "apex", "exit", "departure"],
+    "event_types": [
+      "brake_initial", "brake_peak", "brake_release", "brake_trail",
+      "turn_in", "steering_peak", "steering_unwind", 
+      "min_speed", "apex_speed", "throttle_application",
+      "oversteer_moment", "understeer_moment", "traction_loss",
+      "racing_line_deviation", "optimal_path_hit"
+    ]
+  }
+}

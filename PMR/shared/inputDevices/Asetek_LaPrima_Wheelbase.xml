@@ -1,0 +1,17 @@
+<deviceMapping backends="rawInput;macosXSdl" >
+    <productKey productId="F303" vendorId="2433" />
+    <productName vendorId="2433">
+        <keyword text="Asetek" />
+        <keyword text="LaPrima" />
+        <keyword text="Wheelbase" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+		<buttonMapping physical="29" logical="6" label="DownShift" /> <!-- Left Shift Paddle/L1/LB -->
+        <buttonMapping physical="31" logical="7" label="UpShift" /> <!-- Right Shift Paddle/R1/RB -->
+	</buttonMappings>
+	
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="12" /> 		
+    </axisMappings>
+</deviceMapping>

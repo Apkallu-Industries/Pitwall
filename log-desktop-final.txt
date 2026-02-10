@@ -1,0 +1,236 @@
+
+> ddre-desktop@1.0.0 dev:desktop
+> concurrently -k -n VITE,ELECTRON -c cyan,magenta "vite --host 0.0.0.0 --port 5173 --strictPort" "wait-on http://127.0.0.1:5173 && cross-env NODE_ENV=development VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron ."
+
+[VITE] 
+[VITE]   [32m[1mVITE[22m v6.4.1[39m  [2mready in [0m[1m555[22m[2m[0m ms[22m
+[VITE] 
+[VITE]   [32mÔ×£[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[VITE]   [32mÔ×£[39m  [1mNetwork[22m: [36mhttp://100.64.239.96:[1m5173[22m/[39m
+[VITE]   [32mÔ×£[39m  [1mNetwork[22m: [36mhttp://192.168.0.220:[1m5173[22m/[39m
+[ELECTRON] 
+[ELECTRON] 21:28:05.240 > [Main] Startup: Logging initialized at C:\Users\danym\OneDrive\Documents\GitHub\DDRE\electron\main-debug.log
+[ELECTRON] 21:28:05.249 > [dotenv@17.2.3] injecting env (21) from .env -- tip: ­ƒöæ add access controls to secrets: https://dotenvx.com/ops
+[ELECTRON] 21:28:05.249 > [Main] Ô£à Environment loaded from: C:\Users\danym\OneDrive\Documents\GitHub\DDRE\.env
+[ELECTRON] 21:28:05.249 > [Main] Environment check: {
+[ELECTRON]   STEAM_API_KEY: 'Ô£à Set',
+[ELECTRON]   MONGODB_URI: 'Ô£à Set',
+[ELECTRON]   TELEMETRY_PORT: '3001 (default)'
+[ELECTRON] }
+[ELECTRON] 21:28:05.362 > [IRacingManager] Config loaded from disk
+[ELECTRON] 21:28:05.423 > [Main] Target backend path: C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\api.cjs
+[ELECTRON] 21:28:05.424 > [Main] Backend file sanity check: Size: 17901b, Start: "// Backend API Server
+ // Ported to pure CommonJS for Electron ASAR packaging
+ 
+ const path = requir..."
+[ELECTRON] 21:28:05.426 > [Main] ­ƒÜÇ Backend server spawned (PID: null )
+[ELECTRON] 21:28:05.426 > [Main] App ready, initializing UI...
+[ELECTRON] 21:28:06.448 > [Main] Backend process actually spawned. PID: 40056
+[ELECTRON] 21:28:06.459 > [Backend-STDOUT] [dotenv@17.2.3] injecting env (1) from .env -- tip: ÔÜÖ´©Å  suppress all logs with { quiet: true }
+[ELECTRON] [SteamAuth] Loaded environment from C:\Users\danym\OneDrive\Documents\GitHub\DDRE\.env
+[ELECTRON] [SteamAuth] Configuration check: {
+[ELECTRON]   hasApiKey: true,
+[ELECTRON]   cwd: 'C:\\Users\\danym\\OneDrive\\Documents\\GitHub\\DDRE'
+[ELECTRON] }
+[ELECTRON] [SessionEngine] Initialized
+[ELECTRON] [SetupAnalyzer] Loaded 9 diagnostic rules.
+[ELECTRON] [SetupAnalyzer] Initialized and listening for lap events
+[ELECTRON] [PlaybookEngine] Loaded 6 playbooks (Standard + Racecraft).
+[ELECTRON] [PlaybookEngine] Initialized and listening for tactical signatures.
+[ELECTRON] [AIAdvisor] Initialized - listening for lap completion
+[ELECTRON] [VoiceCoach] Configured: enabled=true, hasKey=true
+[ELECTRON] [AIAdvisor] Configured API URL: http://127.0.0.1:1234
+[ELECTRON] [router] ­ƒÄÖ´©Å VoiceCoach configured (enabled=true)
+[ELECTRON] [router] ­ƒºá AIAdvisor configured (url=http://127.0.0.1:1234)
+[ELECTRON] [telemetry] Starting server (FORCE_BACKEND: true )
+[ELECTRON] [Auth] Auto-login detected for SteamID: 76561197996692041
+[ELECTRON] [SteamAPI] Fetching ISteamUser/GetPlayerSummaries...
+[ELECTRON] [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:28:06.460 > [Backend-STDERR] [router] Cathedral Loop init failed: isInitialized is not defined
+[ELECTRON] 21:28:06.465 > [Main] Ô£à Backend server is ready!
+[ELECTRON] 21:28:07.716 > [Backend-STDOUT] [SessionCardService] ­ƒÅø´©Å Query Brain initialized
+[ELECTRON] 21:28:07.718 > [Backend-STDOUT] [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:28:07.719 > [Backend-STDOUT] [HistoricalArchiver] ­ƒÅø´©Å Cathedral Memory initialized
+[ELECTRON] 21:28:07.746 > [Backend-STDOUT] [SessionCardService] Ô£à Database indexes verified
+[ELECTRON] 21:28:08.055 > [Backend-STDOUT] [Auth] Ô£à Auto-login successful for DDRE-420
+[ELECTRON] 21:28:08.056 > [Backend-STDERR] [telemetry] Port 3001 is already in use.
+[ELECTRON] 21:28:08.056 > [Backend-STDOUT] [api] Backend initialized
+[ELECTRON] 21:28:09.284 > [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:28:09.302 > ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+[ELECTRON] 21:28:09.302 > [Main] ­ƒûÑ´©Å  RIG DETECTED: ­ƒÆÄ PLATINUM RANK
+[ELECTRON] 21:28:09.303 > [Main]    Confidence: 40%
+[ELECTRON] 21:28:09.303 > [Main]    GPU: NVIDIA GeForce RTX 5080 (15.9GB VRAM)
+[ELECTRON] 21:28:09.303 > [Main]    RAM: 63GB DDR5
+[ELECTRON] 21:28:09.303 > [Main]    CPU: Ryzen 9 7900 12-Core Processor (24T)
+[ELECTRON] 21:28:09.304 > [Main]    ­ƒÄ« Controller: Standard HID
+[ELECTRON] 21:28:09.304 > ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+[ELECTRON] 21:28:09.305 > [PitCrewOrchestrator] Failed to load roster: PersistenceService.get is not a function
+[ELECTRON] 21:28:09.305 > [Main] ­ƒºá Pit Crew Orchestrator initialized.
+[ELECTRON] 21:28:09.418 > [Main] ­ƒùØ´©Å Pre-loaded Steam user ID: 76561197996692041
+[ELECTRON] 21:28:09.470 > [IPC] Database handlers registered
+[ELECTRON] 21:28:09.470 > [IPC] Telemetry adapter handlers registered
+[ELECTRON] 21:28:09.471 > [IPC] LLM handlers registered
+[ELECTRON] 21:28:09.471 > [IPC] Saved work handlers registered
+[ELECTRON] 21:28:09.471 > [IPC] Replay sync handlers registered
+[ELECTRON] 21:28:09.472 > [IPC] Legacy adapter handlers registered
+[ELECTRON] 21:28:09.472 > [IPC] Steam handlers registered
+[ELECTRON] 21:28:09.472 > [IPC] iRacing handlers registered
+[ELECTRON] 21:28:09.473 > [IPC] Setup Timeline handlers registered
+[ELECTRON] 21:28:09.473 > [IPC] DNA handlers registered
+[ELECTRON] 21:28:09.473 > [IPC] License handlers registered
+[ELECTRON] 21:28:09.473 > [IPC] Ô£à Diagnostic handlers registered
+[ELECTRON] 21:28:09.474 > [IPC] Hardware & Pit Crew handlers registered
+[ELECTRON] 21:28:09.475 > [Main] IPC handlers registered
+[ELECTRON] 21:28:09.478 > [Main] License status: {
+[ELECTRON]   valid: true,
+[ELECTRON]   status: 'ACTIVATED',
+[ELECTRON]   data: {
+[ELECTRON]     type: 'STEAM',
+[ELECTRON]     steamId: '76561197996692041',
+[ELECTRON]     hwid: '0c701bdd29086f0d8de08de26f8bb28aa279eb376f52cd36483646813f01711c',
+[ELECTRON]     activatedAt: '2025-12-31T22:37:22.230Z',
+[ELECTRON]     signature: '2e99034ae2fe7c793ca87c10e0463a73a2ad30502fb4ee3435e0172d3c1c204e'
+[ELECTRON]   }
+[ELECTRON] }
+[ELECTRON] 21:28:09.537 > [Main] Debug mode active: opening DevTools
+[ELECTRON] 21:28:09.563 > [MongoDB] Connecting to mongodb://localhost:27017...
+[ELECTRON] 21:28:09.576 > [Backend-STDOUT] [SessionEngine] ­ƒö▒ Rig Profile Loaded: PLATINUM (Gear Tier 1)
+[ELECTRON] 21:28:09.616 > [MongoDB] Ô£à Connected to database: ddre
+[ELECTRON] 21:28:09.617 > [MongoDB] Initializing schema...
+[ELECTRON] 21:28:09.656 > [MongoDB] Ô£à Schema initialized (indexes created)
+[ELECTRON] 21:28:09.656 > [Main] Database connected successfully
+[ELECTRON] 21:28:09.664 > [AdapterManager] Ô£à Registered adapter: ACC
+[ELECTRON] 21:28:09.665 > [AdapterManager] Ô£à Registered adapter: ACEVO
+[ELECTRON] 21:28:09.665 > [AdapterManager] Ô£à Registered adapter: PMR
+[ELECTRON] 21:28:09.667 > [AdapterManager] Ô£à Registered adapter: SimHubRelay
+[ELECTRON] 21:28:09.669 > [AdapterManager] Ô£à Registered adapter: IRacing
+[ELECTRON] 21:28:09.670 > [Main] Ô£à Telemetry adapters initialized
+[ELECTRON] 21:28:09.673 > [IRacingManager] Initialized
+[ELECTRON] 21:28:09.678 > [dotenv@17.2.3] injecting env (0) from .env -- tip: ÔÜÖ´©Å  write to custom object with { processEnv: myObject }
+[ELECTRON] 21:28:09.679 > [SteamManager] Initialized. Auth handled by backend on port 9999.
+[ELECTRON] 21:28:09.679 > [Main] ­ƒÄ« Steam Manager initialized
+[ELECTRON] 21:28:09.681 > [IRacingManager] Callback server on port 9998
+[ELECTRON] 21:28:09.682 > [API] Listening on http://0.0.0.0:4000
+[ELECTRON] 21:28:09.682 > [API] Allowed origins: http://127.0.0.1:5173, http://localhost:5173
+[ELECTRON] 21:28:09.692 > [Main] Ô£à Backend server is ready!
+[ELECTRON] 21:28:09.692 > [SmartConnector] Starting automated sim detection...
+[ELECTRON] 21:28:09.731 > [Main] ­ƒºá Smart Connector engaged
+[ELECTRON] 21:28:09.779 > [Main] Ô£à Profile background-refreshed: DDRE-420
+[ELECTRON] 21:28:10.480 > [SessionEngine] Initialized
+[ELECTRON] 21:28:10.502 > [IPC] SessionEngine event forwarding initialized
+[ELECTRON] 21:28:11.014 > [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:28:11.015 > [HistoricalArchiver] ­ƒÅø´©Å Cathedral Memory initialized
+[ELECTRON] 21:28:11.020 > [SmartConnector] ========================================
+[ELECTRON] 21:28:11.021 > [SmartConnector] Sim transition: NONE -> IRacing
+[ELECTRON] 21:28:11.021 > [SmartConnector] State updated: activeSim=IRacing
+[ELECTRON] 21:28:11.022 > [SmartConnector] Starting IRacing adapter (type: modern)...
+[ELECTRON] 21:28:11.022 > [SmartConnector] Calling getAdapterManager().startAdapter('IRacing')...
+[ELECTRON] 21:28:11.023 > [iRacing] Requesting backend to start native ingest...
+[ELECTRON] 21:28:11.038 > [iRacing] Ô£à Native ingest started via backend
+[ELECTRON] 21:28:11.039 > [AdapterManager] Ô£à Started adapter: IRacing
+[ELECTRON] 21:28:11.039 > [SmartConnector] startAdapter('IRacing') completed!
+[ELECTRON] 21:28:11.039 > [SmartConnector] ­ƒÜÇ Automatically engaged IRacing connector
+[ELECTRON] 21:28:11.040 > [SmartConnector] ========================================
+[ELECTRON] 21:28:12.731 > [SessionEngine] ­ƒö▒ Rig Profile Loaded: PLATINUM (Gear Tier 1)
+[ELECTRON] 21:28:17.314 > [Main] ­ƒôé Registry file changed, broadcasting update...
+[ELECTRON] 21:28:19.917 > [Main] Window ready to show
+[ELECTRON] 21:28:29.325 > [Main] ­ƒÜÇ Launching game backend: iracing (apps/iracingApp.cjs)
+[ELECTRON] 21:28:29.326 > [Main] Terminating existing backend for null...
+[ELECTRON] 21:28:29.326 > [Main] Target backend path: C:\Users\danym\OneDrive\Documents\GitHub\DDRE\apps\iracingApp.cjs
+[ELECTRON] 21:28:29.327 > [Main] Backend file sanity check: Size: 214b, Start: "/**
+  * iRacingApp.cjs - Thin Wrapper for Sovereign Template
+  * Part of the Cathedral Multi-Sim Lau..."
+[ELECTRON] 21:28:29.329 > [Main] ­ƒÜÇ Backend server spawned (PID: null )
+[ELECTRON] 21:28:29.330 > [Main] Sent configuration for iracing to backend.
+[ELECTRON] 21:28:29.331 > [Main] Backend process exited cleanly
+[ELECTRON] 21:28:29.362 > [Main] Backend process actually spawned. PID: 42836
+[ELECTRON] 21:28:29.367 > [Main] Ô£à Backend server is ready!
+[ELECTRON] 21:28:29.629 > [Backend-STDOUT] [dotenv@17.2.3] injecting env (1) from .env -- tip: ­ƒôí add observability to secrets: https://dotenvx.com/ops
+[ELECTRON] [SteamAuth] Loaded environment from C:\Users\danym\OneDrive\Documents\GitHub\DDRE\.env
+[ELECTRON] 21:28:29.631 > [Backend-STDOUT] [SteamAuth] Configuration check: {
+[ELECTRON]   hasApiKey: true,
+[ELECTRON]   cwd: 'C:\\Users\\danym\\OneDrive\\Documents\\GitHub\\DDRE'
+[ELECTRON] }
+[ELECTRON] 21:28:30.061 > [Backend-STDOUT] [SessionEngine] Initialized
+[ELECTRON] [SetupAnalyzer] Loaded 9 diagnostic rules.
+[ELECTRON] [SetupAnalyzer] Initialized and listening for lap events
+[ELECTRON] [PlaybookEngine] Loaded 6 playbooks (Standard + Racecraft).
+[ELECTRON] [PlaybookEngine] Initialized and listening for tactical signatures.
+[ELECTRON] [AIAdvisor] Initialized - listening for lap completion
+[ELECTRON] [VoiceCoach] Configured: enabled=true, hasKey=true
+[ELECTRON] [AIAdvisor] Configured API URL: http://127.0.0.1:1234
+[ELECTRON] [router] ­ƒÄÖ´©Å VoiceCoach configured (enabled=true)
+[ELECTRON] [router] ­ƒºá AIAdvisor configured (url=http://127.0.0.1:1234)
+[ELECTRON] [telemetry] Starting server (FORCE_BACKEND: true )
+[ELECTRON] [Auth] Auto-login detected for SteamID: 76561197996692041
+[ELECTRON] [SteamAPI] Fetching ISteamUser/GetPlayerSummaries...
+[ELECTRON] ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+[ELECTRON] [Sovereign: IRACING] Initializing Autonomous Sidecar
+[ELECTRON] ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+[ELECTRON] [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:28:30.062 > [Backend-STDERR] [router] Cathedral Loop init failed: isInitialized is not defined
+[ELECTRON] 21:28:30.315 > [Backend-STDERR] [telemetry] Port 3001 is already in use.
+[ELECTRON] 21:28:30.854 > [Backend-STDOUT] [Sovereign: iracing] API Server bridge online at port 3001
+[ELECTRON] ­ƒÅø´©Å IRacingDeepAdapter: Starting ingestion service...
+[ELECTRON] [Sovereign: iracing] Telemetry Ingestor: Active.
+[ELECTRON] 21:28:30.857 > [Backend-STDOUT] [AI:Orchestrator] Starting Autonomous Intelligence Calibration...
+[ELECTRON] 21:28:30.894 > [Backend-STDOUT] [Sovereign: iracing] ­ƒÅø´©Å Cathedral Loop Fully Synchronized.
+[ELECTRON] 21:28:31.810 > [Backend-STDOUT] [iracing] Ô£à Memory map handle acquired
+[ELECTRON] ­ƒÅø´©Å IRacingDeepAdapter: Connection established. Memory map locked.
+[ELECTRON] [iracing] Connected! Vars: 324, BufLen: 7795
+[ELECTRON] [iracing] Parsed 324 variables.
+[ELECTRON] 21:28:31.813 > [Backend-STDOUT] [iracing] Session: Track=nurburgring nordschleife, Car=superformulalights324
+[ELECTRON] [SessionEngine] Session: nurburgring nordschleife | superformulalights324
+[ELECTRON] 21:28:31.814 > [Main] ­ƒÅÄ´©Å Session mapping (undefined): nurburgring nordschleife | superformulalights324
+[ELECTRON] 21:28:31.817 > [Backend-STDERR] [router] Moza adapter not available: Cannot find module '../../MOZA_SDK/adapter/moza-adapter.cjs'
+[ELECTRON] Require stack:
+[ELECTRON] - C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\router.cjs
+[ELECTRON] - C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\api.cjs
+[ELECTRON] - C:\Users\danym\OneDrive\Documents\GitHub\DDRE\Game_Template\app.cjs
+[ELECTRON] - C:\Users\danym\OneDrive\Documents\GitHub\DDRE\apps\iracingApp.cjs
+[ELECTRON] 21:28:31.818 > [Backend-STDOUT] [router] ÔÜÖ´©Å Sim Config Received: iracing
+[ELECTRON] 21:28:31.821 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:28:31.822 > [IRacing] ­ƒôØ Session created: session_1768166911815_s7i5ad
+[ELECTRON] 21:28:32.033 > [Backend-STDOUT] [SessionCardService] ­ƒÅø´©Å Query Brain initialized
+[ELECTRON] 21:28:32.036 > [Backend-STDOUT] [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:28:32.037 > [Backend-STDOUT] [HistoricalArchiver] ­ƒÅø´©Å Cathedral Memory initialized
+[ELECTRON] 21:28:32.086 > [Backend-STDOUT] [SessionCardService] Ô£à Database indexes verified
+[ELECTRON] 21:28:32.221 > [Backend-STDOUT] [Auth] Ô£à Auto-login successful for DDRE-420
+[ELECTRON] 21:28:32.223 > [Backend-STDOUT] [api] Backend initialized
+[ELECTRON] 21:28:32.223 > [Backend-STDERR] [telemetry] Port 3001 is already in use.
+[ELECTRON] 21:28:33.622 > [Backend-STDOUT] [SessionEngine] ­ƒö▒ Rig Profile Loaded: PLATINUM (Gear Tier 1)
+[ELECTRON] 21:28:34.154 > [Backend-STDOUT] [AI:Orchestrator] Rig Rank: ­ƒÆÄ PLATINUM (PC:T5 | Gear:T1)
+[ELECTRON] [AI:Orchestrator] Found 13 models in local ecosystem.
+[ELECTRON] [AI:Orchestrator] Ô£à Target Model Selected: deepseek/deepseek-r1-0528-qwen3-8b
+[ELECTRON] [AI:Orchestrator] Warmup signal sent for deepseek/deepseek-r1-0528-qwen3-8b
+[ELECTRON] [LMStudioBridge:iracing] Intelligence Activated: Model=deepseek/deepseek-r1-0528-qwen3-8b
+[ELECTRON] [Sovereign: iracing] Loaded global config from Cathedral Settings.
+[ELECTRON] [VoiceCoach] Configured: enabled=true, hasKey=true
+[ELECTRON] [LMStudioBridge:iracing] Voice Coach linked - Adrian Newey online.
+[ELECTRON] 21:28:34.154 > [Backend-STDERR] C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\services\voice-coach.cjs:151
+[ELECTRON]     if (isInitialized) return;
+[ELECTRON]     ^
+[ELECTRON] 
+[ELECTRON] ReferenceError: isInitialized is not defined
+[ELECTRON]     at Object.init (C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\services\voice-coach.cjs:151:5)
+[ELECTRON]     at C:\Users\danym\OneDrive\Documents\GitHub\DDRE\Game_Template\app.cjs:94:20
+[ELECTRON]     at process.processTicksAndRejections (node:internal/process/task_queues:105:5)
+[ELECTRON] 
+[ELECTRON] Node.js v22.16.0
+[ELECTRON] 21:28:34.164 > [Main] Backend process exited with code 1
+[ELECTRON] 21:29:38.174 > [Main] App quitting, cleaning up...
+[ELECTRON] 21:29:38.175 > [AdapterManager] ÔÅ╣´©Å  Stopped: ACC
+[ELECTRON] 21:29:38.175 > [AdapterManager] ÔÅ╣´©Å  Stopped: ACEVO
+[ELECTRON] 21:29:38.175 > [AdapterManager] ÔÅ╣´©Å  Stopped: PMR
+[ELECTRON] 21:29:38.176 > [AdapterManager] ÔÅ╣´©Å  Stopped: SimHubRelay
+[ELECTRON] 21:29:38.176 > [iRacing] Requesting backend to stop native ingest...
+[ELECTRON] 21:29:38.191 > [iRacing] ÔÅ╣´©Å  Native ingest stopped
+[ELECTRON] 21:29:38.192 > [AdapterManager] ÔÅ╣´©Å  Stopped: IRacing
+[ELECTRON] 21:29:38.192 > [Main] Telemetry adapters stopped
+[ELECTRON] 21:29:38.193 > [Main] API server stopped
+[ELECTRON] 21:29:38.194 > [Main] Legacy adapters stopped
+[ELECTRON] 21:29:38.196 > [MongoDB] Disconnected
+[ELECTRON] 21:29:38.196 > [Main] Database disconnected
+[ELECTRON] wait-on http://127.0.0.1:5173 && cross-env NODE_ENV=development VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron . exited with code 0
+--> Sending SIGTERM to other processes..
+[VITE] vite --host 0.0.0.0 --port 5173 --strictPort exited with code 1

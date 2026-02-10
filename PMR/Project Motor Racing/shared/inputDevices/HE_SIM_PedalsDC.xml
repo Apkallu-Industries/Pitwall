@@ -1,0 +1,16 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="8B02" vendorId="10C4" /> <!-- older discontinued/3rd party product revision -->
+    <productName vendorId="10C4"><!-- older discontinued/3rd party product revision -->
+        <keyword text="Heusinkveld" />
+		<keyword text="Engineering" />
+		<keyword text="Sim" />
+		<keyword text="Pedals" />
+		<keyword text="Ultimate" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+ 		<axisMapping physical="Rx" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="Ry" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="Rz" logical="12" scale="-1" offset="0" label="CLT" />       
+    </axisMappings>
+</deviceMapping>

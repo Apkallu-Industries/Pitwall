@@ -1,0 +1,10 @@
+<button ng-click="$ctrl.toggleOverlay({ overlay: $ctrl.overlay.key })"
+        class="btn-overlay-toggle"
+        ng-class="{visible: $ctrl.overlay.visible}"
+        ng-disabled="$ctrl.isDisabled"
+        
+>
+<span class="circle-toggle" ng-show="$ctrl.overlay.name !== 'Refresh overlays page' && $ctrl.overlay.name !== 'In-game panels'" ng-class="{visible: $ctrl.overlay.visible}"></span>
+<span ng-show="$ctrl.overlay.name === 'In-game panels'" ng-bind="$ctrl.overlay.visible ? 'Hide' : 'Show'"></span>
+<span ng-bind="$ctrl.overlay.name === 'Timing' ? 'Session Info' : $ctrl.overlay.name === 'Driver box' ? 'Driver Information' : $ctrl.overlay.name === 'Qualifying' ? 'Qualifying Information' : $ctrl.overlay.name"></span>
+</button>

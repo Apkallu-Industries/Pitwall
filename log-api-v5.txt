@@ -1,0 +1,27 @@
+[dotenv@17.2.3] injecting env (22) from .env -- tip: ÔÜÖ´©Å  write to custom object with { processEnv: myObject }
+[SteamAuth] Loaded environment from C:\Users\danym\OneDrive\Documents\GitHub\DDRE\.env
+[SteamAuth] Configuration check: {
+  hasApiKey: true,
+  cwd: 'C:\\Users\\danym\\OneDrive\\Documents\\GitHub\\DDRE'
+}
+[SessionEngine] Initialized
+[SetupAnalyzer] Loaded 9 diagnostic rules.
+[SetupAnalyzer] Initialized and listening for lap events
+[PlaybookEngine] Loaded 6 playbooks (Standard + Racecraft).
+[PlaybookEngine] Initialized and listening for tactical signatures.
+[AIAdvisor] Initialized - listening for lap completion
+[VoiceCoach] Configured: enabled=true, hasKey=true
+[AIAdvisor] Configured API URL: http://127.0.0.1:1234
+[router] ­ƒÄÖ´©Å VoiceCoach configured (enabled=true)
+[router] ­ƒºá AIAdvisor configured (url=http://127.0.0.1:1234)
+[VoiceCoach] Initialized - Radio open (AI-driven mode).
+[router] ­ƒÅø´©Å Cathedral Loop services initialized
+[telemetry] Starting server (FORCE_BACKEND: undefined )
+[mongo] Connected to mongodb://localhost:27017
+[telemetry] Port 3001 is already in use.
+[api] Backend initialized
+[SessionCardService] ­ƒÅø´©Å Query Brain initialized
+[mongo] Connected to mongodb://localhost:27017
+[HistoricalArchiver] ­ƒÅø´©Å Cathedral Memory initialized
+[SessionCardService] Ô£à Database indexes verified
+[SessionEngine] ­ƒö▒ Rig Profile Loaded: PLATINUM (Gear Tier 1)

@@ -1,0 +1,64 @@
+<result-header config="$ctrl.config"
+               custom-config="$ctrl.customConfig"
+               overlay-info="$ctrl.overlayInfo"
+               topic="$ctrl.displayHeaderTopic()"
+               track-name="''"
+>
+</result-header>
+<table class="standings-table">
+    <tr ng-repeat="(rowIndex, entry) in $ctrl.displayStandings | limitTo:$ctrl.getLimitTo():$ctrl.getStartIndex() track by entry.position"
+        class="overlay-element entry-info-large"
+        ng-class="[{ 'first-row': rowIndex === 0 }, $ctrl.getCssCarClassName()]"
+        style="{{
+            '--index: ' + $index + '; ' +
+            '--dynamic-row-count: ' + $ctrl.getDynamicRowCount()
+        }}"
+    >
+        <td class="position-change border" ng-style="$ctrl.getBorderStyle(entry)">
+            <div class="cell-wrapper">
+                <span ng-if="$ctrl.getPositionChange(entry) > 0" class="position-up" ng-bind="'&#9650;'"></span>
+                <span ng-if="$ctrl.getPositionChange(entry) < 0" class="position-down" ng-bind="'&#9660;'"></span>
+                <span ng-if="!$ctrl.getPositionChange(entry)" ng-bind="'-'"></span>
+            </div>
+        </td>
+        <td class="position-indicator-wrapper">
+            <position-field entry="entry"
+                            selected-car-class="$ctrl.getSelectedCarClass()"
+                            class="cell-wrapper"
+            >
+            </position-field>
+        </td>
+        <td class="entry-data-field-wrapper">
+            <div class="cell-wrapper">
+                <entry-data-field config="$ctrl.entryDataField"
+                                  driver="entry"
+                                  cars="$ctrl.cars"
+                                  custom-config="$ctrl.customConfig"
+                >
+                </entry-data-field>
+            </div>
+        </td>
+        <td>
+            <entry-info entry="entry" selected-info="$ctrl.selectedEntryInfo" class="cell-wrapper"></entry-info>
+        </td>
+        <td>
+            <div class="cell-wrapper">
+                <div class="car-image-wrapper">
+                    <img ng-src="{{ $ctrl.getCarImageSrc(entry) }}" alt="">
+                </div>
+            </div>
+        </td>
+        <td ng-repeat="round in entry.rounds track by $index" class="points-column">
+            <div class="cell-wrapper points-wrapper">
+                <span ng-if="rowIndex === 0" class="column-header" ng-bind="'R' + ($index + 1)"></span>
+                <span ng-bind="round.points"></span>
+            </div>
+        </td>
+        <td class="points-column overall-points">
+            <div class="cell-wrapper points-wrapper">
+                <span ng-if="rowIndex === 0" class="column-header">Standings</span>
+                <span ng-bind="entry.totalPoints"></span>
+            </div>
+        </td>
+    </tr>
+</table>

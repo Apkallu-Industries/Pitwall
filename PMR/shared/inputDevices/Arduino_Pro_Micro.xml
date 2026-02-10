@@ -1,0 +1,12 @@
+<deviceMapping backends="directInput">
+    <productKey productId="8037" vendorId="2341" />
+    <productName vendorId="2341">
+        <keyword text="Arduino" />
+        <keyword text="Pro" />
+        <keyword text="Micro" />
+    </productName>
+    <category>unknown</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+       
+    </buttonMappings>
+</deviceMapping>

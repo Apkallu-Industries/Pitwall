@@ -1,0 +1,47 @@
+<div class="driver-box overlay-element entry-info-large"
+     ng-class="[{ 'overlay-show': $ctrl.overlayInfo.visible }, $ctrl.getCssCarClassName($ctrl.selectedDriver.carClass)]"
+>
+    <div class="circle-cont-border">
+        <div class="circle-cont">
+            <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="160px" height="160px">
+                <defs>
+                    <filter id="glow" x="-5000%" y="-5000%" width="10000%" height="10000%">
+                        <feFlood result="flood" flood-color="#417eff" flood-opacity="1"></feFlood>
+                        <feComposite in="flood" result="mask" in2="SourceGraphic" operator="in"></feComposite>
+                        <feMorphology in="mask" result="dilated" operator="dilate" radius="2"></feMorphology>
+                        <feGaussianBlur in="dilated" result="blurred" stdDeviation="5"></feGaussianBlur>
+                        <feMerge>
+                            <feMergeNode in="blurred"></feMergeNode>
+                            <feMergeNode in="SourceGraphic"></feMergeNode>
+                        </feMerge>
+                    </filter>
+                </defs>
+                <circle cx="80" cy="80" r="50"  style="filter:url(#glow)"/>
+                <circle cx="80" cy="80" r="50" />
+            </svg>
+        </div>
+    </div>
+    <position-field entry="$ctrl.selectedDriver" selected-car-class="$ctrl.selectedCarClass"></position-field>
+    <div class="driver-box-container">
+    <entry-data-field config="$ctrl.entryDataField"
+                      driver="$ctrl.selectedDriver"
+                      cars="$ctrl.cars"
+                      custom-config="$ctrl.customConfig"
+    >
+    </entry-data-field>
+    <entry-info entry="$ctrl.selectedDriver"
+                selected-info="$ctrl.overlayInfo.settings.entryInfo"
+    >
+    </entry-info>
+    <span class="border" ng-style="$ctrl.getBorderLeftStyle(driver)"></span>
+    <div ng-if="$ctrl.carImageSrc" class="car-image-wrapper">
+        <img ng-src="{{ $ctrl.carImageSrc }}" alt="">
+    </div>
+    </div>
+</div>
+
+<div class="overlay-swipe"
+     ng-class="{ show: $ctrl.overlayInfo.visible }"
+     ng-style="$ctrl.getSwipeStyle()"
+>
+</div>

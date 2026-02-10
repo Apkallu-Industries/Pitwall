@@ -1,0 +1,65 @@
+{
+  "playbooks": [
+    {
+      "id": "sustained_pressure_attack",
+      "criteria": {
+        "racecraftState": "Attacking",
+        "pressure": "high",
+        "confidence": 0.8
+      },
+      "recipe": {
+        "setup": [
+          "Verify front brake temps; high attacking pressure often leads to front-end heat soak."
+        ],
+        "coaching": [
+          "Focus on exit traction. Force them to defend, then take the line for the next corner.",
+          "Keep the pressure sustained. Mistakes happen under 0.3s gaps.",
+          "Wait for the T4/T5 exit — they are slow there."
+        ],
+        "strategy": "Forced Error Protocol"
+      }
+    },
+    {
+      "id": "defensive_exit_focus",
+      "criteria": {
+        "racecraftState": "Defensive",
+        "pressure": "high",
+        "confidence": 0.8
+      },
+      "recipe": {
+        "setup": [
+          "Stiffen front ARB slightly if the nose is diving too much under defensive braking."
+        ],
+        "coaching": [
+          "Prioritize the exit. A late apex defense is useless if you lose 0.5s on the straight.",
+          "Block the inside line early, then open the corner as much as possible for the run out.",
+          "Don't over-defend into the chicane; it's a trap."
+        ],
+        "strategy": "Wall of Exit Speed"
+      }
+    },
+    {
+      "id": "cool_the_send_risk_reduction",
+      "criteria": {
+        "racecraftState": "Attacking",
+        "pressure": "moderate",
+        "confidence": 0.5
+      },
+      "recipe": {
+        "setup": [
+          "Baseline holds. No changes needed."
+        ],
+        "coaching": [
+          "This corner is high-risk for overlap. Back out and setup the run for the back straight.",
+          "Be patient. You have better pace, don't throw it away on a 50/50 send.",
+          "Cool the tires here; you've been pushing the fronts hard in traffic."
+        ],
+        "strategy": "Patience Over Risk"
+      }
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "description": "Tactical combat recipes for the Cathedral Racecraft Intelligence layer."
+  }
+}

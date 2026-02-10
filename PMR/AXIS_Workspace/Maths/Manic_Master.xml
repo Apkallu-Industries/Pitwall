@@ -1,0 +1,562 @@
+<?xml version="1.0"?>
+<!--
+  MANIC_MASTER.XML - Consolidated Math Channel Definitions
+  =========================================================
+  
+  Created: December 10, 2025
+  Purpose: Single source of truth for all DDRE/AXIS math channels
+  Origin:  Consolidated from Manic.xml, Manic G Forces.xml, Manic Suspension.xml,
+           Manic Tires.xml, Manic Oversteer And Understeer.xml, Manic Rake.xml,
+           G Force And Grip.xml, Variance.xml, condition.xml
+  
+  IMPORTANT: This file supersedes all other math XML files.
+  The original files are preserved for reference but should not be loaded.
+  
+  Vehicle constants are configurable via QuickEdit - adjust for your car!
+-->
+<Maths Locale="English_United_States.1252" DefaultLocale="C" Id="Manic_Master" Flags="0">
+
+  <!-- ═══════════════════════════════════════════════════════════════════════
+       SECTION 1: VEHICLE CONSTANTS (QuickEdit enabled)
+       Adjust these for your specific car. Common values in comments.
+       ═══════════════════════════════════════════════════════════════════════ -->
+  <MathConstants>
+    <!-- Physical Constants -->
+    <MathConstant Name="PI" Value="3.14159265359" Unit=""/>
+    <MathConstant Name="Radian To Deg" Value="57.2957795131" Unit="deg"/>
+    <MathConstant Name="Deg To Radian" Value="0.01745329252" Unit="rad"/>
+    <MathConstant Name="Gravity" Value="9.80665" Unit="m/s/s"/>
+    
+    <!-- Vehicle Geometry - ADJUST FOR YOUR CAR -->
+    <MathConstant Name="Vehicle Wheelbase" Value="2.645" Unit="m" QuickEdit="1"
+      Comment="GT3: 2.5-2.7m | LMP: 2.8-3.0m | F1: 3.5m"/>
+    <MathConstant Name="Front Track" Value="1.679" Unit="m" QuickEdit="1"
+      Comment="GT3: 1.6-1.7m | LMP: 1.5-1.6m"/>
+    <MathConstant Name="Rear Track" Value="1.651" Unit="m" QuickEdit="1"
+      Comment="GT3: 1.6-1.7m | LMP: 1.5-1.6m"/>
+    
+    <!-- Steering - CRITICAL FOR OVERSTEER CALCULATION -->
+    <MathConstant Name="Steering Ratio" Value="14" Unit="" QuickEdit="1"
+      Value.Min="10" Value.Max="20"
+      Comment="Lambo:11 | Ferrari:14 | AMG:14 | McLaren:13 | Porsche GT4:18"/>
+    
+    <!-- Tire Optimal Pressures -->
+    <MathConstant Name="Dry Tire Optimal 2019" Value="27.75" Unit="psi" Comment="27.5-28.0"/>
+    <MathConstant Name="Dry Tire Optimal 2020" Value="27.55" Unit="psi" Comment="27.3-27.8"/>
+    <MathConstant Name="Dry Tire Optimal GT4" Value="27.1" Unit="psi" Comment="26.8-27.4"/>
+    <MathConstant Name="Wet Tire Optimal" Value="30.25" Unit="psi" Comment="29.5-31.0"/>
+    
+    <!-- Static Ride Heights (set from setup sheet) -->
+    <MathConstant Name="Static Front Ride" Value="0" Unit="mm" QuickEdit="1"/>
+    <MathConstant Name="Static Rear Ride" Value="0" Unit="mm" QuickEdit="1"/>
+  </MathConstants>
+
+  <MathItems>
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 2: G-FORCE FOUNDATION
+         These are the base channels everything else builds on.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <!-- G Lateral: Lateral acceleration in G units -->
+    <MathExpression Id="G Lateral" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="3" 
+      Interpolate="1" Unit="G"
+      Script="'G Force Lat' [m/s2]"
+      Comment="Primary lateral G channel. Positive = right turn."/>
+    
+    <!-- G Long: Longitudinal acceleration in G units -->
+    <MathExpression Id="G Long" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="1" 
+      Interpolate="1" Unit="G"
+      Script="'G Force Long' [m/s2]"
+      Comment="Primary longitudinal G channel. Positive = acceleration, negative = braking."/>
+    
+    <!-- G Combined: Total G force magnitude (friction circle) -->
+    <MathExpression Id="G Combined" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="7" 
+      Interpolate="1" Unit="G"
+      Script="sqrt(sqr('G Long' [G]) + sqr('G Lateral' [G]))"
+      Comment="Vector sum of lateral and longitudinal G. Maximum grip utilization."/>
+    
+    <!-- G Lateral stat: Absolute lateral G (always positive) -->
+    <MathExpression Id="G Lateral stat" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="3" 
+      Interpolate="1" Unit="G"
+      Script="sqrt(sqr('G Combined' [G]) - sqr('G Long' [G]))"
+      Comment="Lateral G magnitude, derived from G Combined to ensure consistency."/>
+    
+    <!-- G Long stat: Absolute longitudinal G (always positive) -->
+    <MathExpression Id="G Long stat" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="1" 
+      Interpolate="1" Unit="G"
+      Script="sqrt(sqr('G Combined' [G]) - sqr('G Lateral' [G]))"
+      Comment="Longitudinal G magnitude."/>
+    
+    <!-- G Lateral Reverse: Inverted for certain plots (positive = left turn) -->
+    <MathExpression Id="G Lateral Reverse" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="3" 
+      Interpolate="1" Unit="G"
+      Script="-'G Force Lat' [m/s2]"
+      Comment="Inverted lateral G for roll gradient calculations."/>
+    
+    <!-- G Lateral ABS: Absolute value of lateral G -->
+    <MathExpression Id="G Lateral ABS" DisplayUnit="G" DisplayDPS="2" DisplayColorIndex="3" 
+      Interpolate="1" Unit="G"
+      Script="abs('G Lateral' [G])"/>
+    
+    <!-- G Lateral Smooth: Filtered lateral G for stability analysis -->
+    <MathExpression Id="G Lateral Smooth" DisplayUnit="G" DisplayDPS="2" DisplayColorIndex="4" 
+      Interpolate="1" Unit="G"
+      Script="smooth('G Lateral' [G], 3)"/>
+    
+    <MathExpression Id="G Lateral Smooth ABS" DisplayUnit="G" DisplayDPS="3" DisplayColorIndex="4" 
+      Interpolate="1" Unit="G"
+      Script="abs(smooth('G Lateral' [G], 3))"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 3: GRIP ANALYSIS
+         Grip utilization in different phases of corner.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <!-- Grip Overall: Total grip when in valid range -->
+    <MathExpression Id="Grip Overall" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="7" 
+      Interpolate="1" Unit="G"
+      Script="choose('G Combined' [G] >= 1.0 AND 'G Combined' [G] &lt;= 4.0, 'G Combined' [G], invalid())"
+      Comment="G Combined filtered to valid grip range (1-4G)."/>
+    
+    <!-- Grip Cornering: Pure lateral grip utilization -->
+    <MathExpression Id="Grip Cornering" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="2" 
+      Interpolate="1" Unit="G"
+      Script="choose('G Lateral stat' [G] >= 0.5 AND 'G Lateral Stat' [G] &lt;= 5, 'G Lateral stat' [G], invalid())"
+      Comment="Lateral grip when cornering (>0.5G lateral)."/>
+    
+    <!-- Grip Braking: Pure longitudinal grip under braking -->
+    <MathExpression Id="Grip Braking" DisplayUnit="G" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="G"
+      Script="-choose('G Long' [G] &lt;= -1.0 AND 'G Long' [G] >= -3, 'G Long' [G], invalid())"
+      Comment="Braking grip (1-3G deceleration)."/>
+    
+    <!-- Grip Traction: Combined grip under acceleration + cornering -->
+    <MathExpression Id="Grip Traction" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="6" 
+      Interpolate="1" Unit="G"
+      Script="choose('G Long' [G] > 0 AND 'G Lateral stat' [G] >= 0.5, choose('G Combined' [G] &lt;= 5, 'G Combined' [G], invalid()), invalid())"
+      Comment="Combined grip when accelerating through corners."/>
+    
+    <!-- Grip Trail Braking: Combined grip under braking + cornering (KEY DNA METRIC) -->
+    <MathExpression Id="Grip Trail Braking" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="6" 
+      Interpolate="1" Unit="G"
+      Script="choose('G Long' [G] &lt;= -0.5 AND 'G Lateral stat' [G] >= 0.5, choose('G Combined' [G] &lt;= 5, 'G Combined' [G], invalid()), invalid())"
+      Comment="CRITICAL: Trail braking grip utilization. Key indicator of advanced technique."/>
+    
+    <!-- Grip Corner Aero: High-speed cornering grip (aero-dependent) -->
+    <MathExpression Id="Grip Corner Aero" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="3" 
+      Interpolate="1" Unit="G"
+      Script="choose('G Lateral stat' [G] >= 1.0 AND 'G Lateral stat' [G] &lt;= 5 AND 'Corr Speed' [km/h] >= 120, 'G Lateral stat' [G], invalid())"
+      Comment="Cornering grip at high speed where aero matters (>120 km/h)."/>
+    
+    <!-- Grip Corner Mechanical: Low-speed cornering grip (mechanical-dependent) -->
+    <MathExpression Id="Grip Corner Mechanical" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="0" 
+      Interpolate="1" Unit="G"
+      Script="choose('G Lateral stat' [G] >= 0.5 AND 'G Lateral stat' [G] &lt;= 5 AND 'Corr Speed' [km/h] &lt;= 120, 'G Lateral stat' [G], invalid())"
+      Comment="Cornering grip at low speed where mechanical grip dominates."/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 4: OVERSTEER / UNDERSTEER ANALYSIS
+         The heart of balance detection. Critical for DNA.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <!-- Steered Angle: Actual wheel angle (after steering ratio) -->
+    <MathExpression Id="Steered Angle" DisplayUnit="deg" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="deg"
+      Script="(1 / 'Steering Ratio') * 'STEERANGLE' [deg]"
+      Comment="Road wheel angle = steering wheel angle / steering ratio."/>
+    
+    <!-- Ackermann Angle: Theoretical steering angle for current speed/G -->
+    <MathExpression Id="Ackermann Angle" DisplayUnit="deg" DisplayDPS="2" DisplayColorIndex="3" 
+      Interpolate="1" SampleRate="20" Unit="deg"
+      Script="choose('Corr Speed' [km/h] > 30, 'G Lateral' [m/s/s] / sqr('Corr Speed' [m/s]) * 'Vehicle Wheelbase' [m] * 'Radian To Deg' [deg], invalid())"
+      Comment="Neutral steering angle based on physics. Compare to actual for over/understeer."/>
+    
+    <!-- Understeer Angle: Difference between actual and theoretical steering -->
+    <MathExpression Id="Understeer Angle" DisplayUnit="deg" DisplayDPS="4" DisplayColorIndex="7" 
+      Interpolate="1" Unit="deg"
+      Script="choose('Corr Speed' [km/h] &lt; 30, invalid(), abs('Steered Angle' [deg]) - abs('Ackermann Angle' [deg]))"
+      Comment="Positive = understeer (more steering than physics requires). Negative = oversteer."/>
+    
+    <!-- Angular Velocity: Theoretical yaw rate from lateral G -->
+    <MathExpression Id="Angular Velocity" DisplayUnit="deg/s" DisplayDPS="2" DisplayColorIndex="3" 
+      Interpolate="1" SampleRate="20" Unit="deg/s"
+      Script="('G Lateral' [m/s/s] / 'Corr Speed' [m/s]) * 57.296"
+      Comment="Expected yaw rate based on lateral G and speed."/>
+    
+    <!-- ROTY ABS: Absolute yaw rate from IMU -->
+    <MathExpression Id="ROTY ABS" DisplayUnit="deg/s" DisplayDPS="4" DisplayColorIndex="14" 
+      Interpolate="1" SampleRate="20" Unit="deg/s"
+      Script="sqrt(sqr('ROTY' [deg/s]))"
+      Comment="Absolute yaw rate from IMU sensor."/>
+    
+    <!-- Attitude Velocity: THE KEY OVERSTEER/UNDERSTEER INDICATOR -->
+    <MathExpression Id="Attitude Velocity" DisplayUnit="deg/s" DisplayDPS="4" DisplayColorIndex="12" 
+      Interpolate="1" Unit="deg/s"
+      Script="choose('Corr Speed' [km/h] > 30, 'ROTY ABS' [deg/s] - abs('Angular Velocity' [deg/s]), invalid())"
+      Comment="CRITICAL DNA METRIC: Positive = oversteer (car rotating faster than expected). Negative = understeer."/>
+    
+    <!-- Attitude Velocity Integrated (per lap) -->
+    <MathExpression Id="Att Vel Int" DisplayUnit="deg/s" DisplayDPS="4" DisplayColorIndex="0" 
+      Interpolate="1" Unit="deg/s"
+      Script="integrate('Attitude Velocity' [deg/s])"/>
+    
+    <MathExpression Id="Att Vel Int Oversteer Lap" DisplayUnit="deg/s" DisplayDPS="4" DisplayColorIndex="0" 
+      Interpolate="1" Unit="deg/s"
+      Script="integrate('Attitude Velocity' [deg/s], 'Attitude Velocity' [deg/s] > 0, range_change(&quot;Outings:Laps&quot;))"
+      Comment="Cumulative oversteer per lap."/>
+    
+    <MathExpression Id="Att Vel Int Understeer Lap" DisplayUnit="deg/s" DisplayDPS="4" DisplayColorIndex="7" 
+      Interpolate="1" Unit="deg/s"
+      Script="integrate('Attitude Velocity' [deg/s], 'Attitude Velocity' [deg/s] &lt; 0, range_change(&quot;Outings:Laps&quot;))"
+      Comment="Cumulative understeer per lap."/>
+    
+    <!-- Smoothed versions for stability analysis -->
+    <MathExpression Id="Att Vel Int Smooth" DisplayUnit="deg/s" DisplayDPS="4" DisplayColorIndex="6" 
+      Interpolate="1" Unit="deg/s"
+      Script="smooth('Att Vel Int' [deg/s], 0.5)"/>
+    
+    <MathExpression Id="Attitude Velocity Smoothness" DisplayUnit="deg/s" DisplayDPS="3" DisplayColorIndex="4" 
+      Interpolate="1" Unit="deg/s"
+      Script="abs('Att Vel Int' [deg/s] - 'Att Vel Int Smooth' [deg/s]) * 100"
+      Comment="How erratic is the balance? Lower = more consistent car control."/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 5: VARIANCE / CONSISTENCY ANALYSIS
+         Tracking where time is gained or lost. Critical for DNA.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <!-- Instantaneous Variance: Real-time time delta vs reference -->
+    <MathExpression Id="Instantaneous Variance" DisplayUnit="s" DisplayDPS="3" DisplayColorIndex="8" 
+      Interpolate="0" Unit="s"
+      Script="derivative(variance_dist('Calc Outing Time' [s]), 101)"
+      Comment="CRITICAL DNA METRIC: Real-time time gain/loss. Positive = gaining, negative = losing."/>
+    
+    <!-- Cumulative Variance: Running total variance over lap -->
+    <MathExpression Id="Cumulative Variance" DisplayUnit="s" DisplayDPS="3" DisplayColorIndex="8" 
+      Interpolate="1" Unit="s"
+      Script="variance_dist('Calc Lap Time' [s])"
+      Comment="Cumulative time delta over the lap."/>
+    
+    <!-- Delta Section Variance: Time gain/loss per track section -->
+    <MathExpression Id="Delta Section Variance" DisplayUnit="s" DisplayDPS="3" DisplayColorIndex="8" 
+      Interpolate="0" Unit="s"
+      Script="integrate('Instantaneous Variance' [s], 1, range_change(&quot;Outings:Laps:Track Sections:Default&quot;))"
+      Comment="Net time delta per track section. Key for identifying weak corners."/>
+    
+    <!-- Variance Gain: Only positive variance (where time is gained) -->
+    <MathExpression Id="Variance Gain" DisplayUnit="s" DisplayDPS="2" DisplayColorIndex="2" 
+      Interpolate="1" Unit="s"
+      Script="integrate('Instantaneous Variance' [s], 'Instantaneous Variance' [s] > 0, range_change(&quot;Outings:Laps:Track Sections:Default&quot;))"
+      Comment="Time gained in this section."/>
+    
+    <!-- Variance Loss: Only negative variance (where time is lost) -->
+    <MathExpression Id="Variance Loss" DisplayUnit="s" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="s"
+      Script="integrate('Instantaneous Variance' [s], 'Instantaneous Variance' [s] &lt; 0, range_change(&quot;Outings:Laps:Track Sections:Default&quot;))"
+      Comment="Time lost in this section."/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 6: DRIVER INPUT ANALYSIS
+         Throttle, brake, steering smoothness and behavior.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <!-- Throttle Analysis -->
+    <MathExpression Id="Throttle Speed" DisplayUnit="%/s" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="%/s"
+      Script="derivative('Throttle Pos' [%])"
+      Comment="Rate of throttle application."/>
+    
+    <MathExpression Id="Throttle Smoothness" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="2" 
+      Interpolate="1" Unit="%"
+      Script="abs('Throttle Pos' [%] - smooth('Throttle Pos' [%], 0.5)) * 100"
+      Comment="DNA METRIC: Lower = smoother throttle application."/>
+    
+    <MathExpression Id="Full Throttle Trigger" DisplayUnit="" DisplayDPS="0" DisplayColorIndex="0" 
+      Interpolate="0" Unit=""
+      Script="choose('Throttle Pos' [%] > 99, 1, 0)"/>
+    
+    <MathExpression Id="Throttle Per" DisplayUnit="%" DisplayDPS="0" DisplayColorIndex="1" 
+      Interpolate="0" Unit="%"
+      Script="'Full Throttle Trigger' * 100"
+      Comment="100 when at full throttle, 0 otherwise."/>
+    
+    <MathExpression Id="Full Throttle Time" DisplayDPS="2" DisplayColorIndex="2" 
+      Interpolate="1" Unit=""
+      Script="integrate('Corr Speed' [km/h] / 'Corr Speed' [km/h], 'Throttle Pos' [%] > 95, range_change(&quot;Outings:Laps&quot;))"
+      Comment="Seconds at full throttle per lap."/>
+    
+    <!-- Brake Analysis -->
+    <MathExpression Id="Brake Speed" DisplayUnit="%/s" DisplayDPS="2" DisplayColorIndex="7" 
+      Interpolate="1" Unit="%/s"
+      Script="derivative('Brake Pos' [%])"
+      Comment="Rate of brake application."/>
+    
+    <MathExpression Id="Brake Aggressive" DisplayUnit="%/s" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="%/s"
+      Script="choose('Brake Speed' [%/s] > 0, 'Brake Speed' [%/s], invalid())"
+      Comment="Brake application rate (positive only)."/>
+    
+    <MathExpression Id="Brake Release" DisplayUnit="%/s" DisplayDPS="2" DisplayColorIndex="3" 
+      Interpolate="1" Unit="%/s"
+      Script="abs(choose('Brake Speed' [%/s] &lt; 0, 'Brake Speed' [%/s], invalid()))"
+      Comment="Brake release rate (absolute value)."/>
+    
+    <MathExpression Id="Brake Smoothness" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="2" 
+      Interpolate="1" Unit="%"
+      Script="abs('Brake Pos' [%] - smooth('Brake Pos' [%], 0.5)) * 100"
+      Comment="DNA METRIC: Lower = smoother brake modulation."/>
+    
+    <MathExpression Id="Brake Factor" DisplayUnit="" DisplayDPS="4" DisplayColorIndex="0" 
+      Interpolate="0" Unit=""
+      Script="choose('Brake Pos' [%] > 1, 1, 0)"/>
+    
+    <MathExpression Id="Brake Dist Per" DisplayUnit="%" DisplayDPS="4" DisplayColorIndex="3" 
+      Interpolate="0" Unit="%"
+      Script="choose(derivative('Brake Distance' [m]) > 0, 100, 0)"/>
+    
+    <MathExpression Id="Brake Distance" DisplayUnit="m" DisplayDPS="4" DisplayColorIndex="0" 
+      Interpolate="1" Unit="m"
+      Script="integrate('Corr Speed' [m/s], 'Brake Pos' [%] > 0)"
+      Comment="Cumulative distance traveled while braking."/>
+    
+    <!-- Steering Analysis -->
+    <MathExpression Id="Steer Speed" DisplayUnit="deg/s" DisplayDPS="2" DisplayColorIndex="2" 
+      Interpolate="1" Unit="deg/s"
+      Script="abs(derivative('STEERANGLE' [deg]))"
+      Comment="Rate of steering input."/>
+    
+    <MathExpression Id="Steering Smoothness" DisplayUnit="deg" DisplayDPS="2" DisplayColorIndex="2" 
+      Interpolate="1" Unit="deg"
+      Script="abs('STEERANGLE' [deg] - smooth('STEERANGLE' [deg], 1.0)) * 100"
+      Comment="DNA METRIC: Lower = smoother steering inputs."/>
+    
+    <MathExpression Id="Steering Angle ABS" DisplayUnit="deg" DisplayDPS="0" DisplayColorIndex="6" 
+      Interpolate="1" Unit="deg"
+      Script="abs('STEERANGLE' [deg])"/>
+    
+    <MathExpression Id="Steer Smooth" DisplayUnit="deg" DisplayDPS="2" DisplayColorIndex="13" 
+      Interpolate="1" Unit="deg"
+      Script="smooth('STEERANGLE' [deg], 1.0)"/>
+    
+    <!-- Coast Factor: Time spent coasting (no throttle, no brake) -->
+    <MathExpression Id="Coast Factor Trigger" DisplayUnit="" DisplayDPS="0" DisplayColorIndex="0" 
+      Interpolate="0" Unit=""
+      Script="choose('Throttle Pos' [%] &lt; 5 AND 'Brake Pos' [%] &lt; 5, 1, 0)"/>
+    
+    <MathExpression Id="Coast Factor" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="1" 
+      Interpolate="1" Unit="%"
+      Script="integrate('Coast Factor Trigger', 'Corr Speed' [km/h] > 0)"
+      Comment="Cumulative coasting time. High values may indicate hesitation."/>
+    
+    <MathExpression Id="Coast Factor Per" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="1" 
+      Interpolate="1" Unit="%"
+      Script="choose('Corr Speed' [km/h] > 10, 'Coast Factor Trigger' * 100, invalid())"
+      Comment="100 when coasting, 0 otherwise."/>
+    
+    <!-- Gear Changes -->
+    <MathExpression Id="Gear Changes" DisplayDPS="0" DisplayColorIndex="0" 
+      Interpolate="0" Unit=""
+      Script="integrate(sgn(abs('GEAR' [no])), abs(derivative('GEAR' [no])) > 0) * 20"/>
+    
+    <MathExpression Id="Gear Changes Lap" DisplayDPS="0" DisplayColorIndex="0" 
+      Interpolate="0" Unit=""
+      Script="integrate(sgn(abs('GEAR' [no])), abs(derivative('GEAR' [no])) > 0, range_change(&quot;Outings:Laps&quot;)) * 20"
+      Comment="Gear changes per lap."/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 7: STABILITY KPI
+         Car stability under different conditions.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <MathExpression Id="Yaw Rate Smooth" DisplayUnit="deg/s" DisplayDPS="2" DisplayColorIndex="2" 
+      Interpolate="1" Unit="deg/s"
+      Script="smooth('ROTY' [deg/s], 0.5)"/>
+    
+    <MathExpression Id="Yaw Rate Smoothness" DisplayUnit="deg/s" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="deg/s"
+      Script="abs('ROTY' [deg/s] - 'Yaw Rate Smooth' [deg/s]) * 100"
+      Comment="How erratic is yaw rate? Lower = more stable car."/>
+    
+    <MathExpression Id="Stability KPI" DisplayUnit="ratio" DisplayDPS="4" DisplayColorIndex="3" 
+      Interpolate="1" Unit="ratio"
+      Script="'Steering Smoothness' [deg] / 'Yaw Rate Smoothness' [deg/s]"
+      Comment="DNA METRIC: Steering smoothness relative to yaw instability. Higher = driver compensating for unstable car."/>
+    
+    <MathExpression Id="Stability KPI Section" DisplayUnit="ratio" DisplayDPS="2" DisplayColorIndex="3" 
+      Interpolate="1" Unit="ratio"
+      Script="integrate('Steering Smoothness' [deg], 'Brake Pos' [%] > 95, range_change(&quot;Outings:Laps:Track Sections:Default&quot;)) / integrate('Yaw Rate Smoothness' [deg/s], 'Brake Pos' [%] > 95, range_change(&quot;Outings:Laps:Track Sections:Default&quot;))"
+      Comment="Stability under heavy braking per section."/>
+    
+    <MathExpression Id="Speed Smoothness" DisplayUnit="km/h" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="km/h"
+      Script="abs('Corr Speed' [km/h] - smooth('Corr Speed' [km/h], 0.5)) * 100"
+      Comment="Speed variation. Lower = more consistent speed management."/>
+    
+    <MathExpression Id="Combined Grip Smoothness" DisplayUnit="G" DisplayDPS="4" DisplayColorIndex="1" 
+      Interpolate="1" Unit="G"
+      Script="abs('G Combined' [G] - smooth('G Combined' [G], 0.5)) * 100"
+      Comment="Grip utilization consistency. Lower = smoother limit management."/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 8: CORNER ANALYSIS
+         Entry/exit speeds, curvature, section metrics.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <MathExpression Id="Corner Radius" DisplayUnit="m" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="m"
+      Script="sqrt(sqr(sqr('Corr Speed' [m/s]) / 'G Lateral' [m/s/s]))"/>
+    
+    <MathExpression Id="Curvature" DisplayUnit="1/m" DisplayDPS="4" DisplayColorIndex="0" 
+      Interpolate="1" Unit="1/m"
+      Script="choose('Corr Speed' [km/h] > 20, (1 / 'Corner Radius' [m]) * 100, invalid())"
+      Comment="Track curvature. Higher = tighter corner."/>
+    
+    <MathExpression Id="Curvature Filtered" DisplayUnit="1/m" DisplayDPS="4" DisplayColorIndex="0" 
+      Interpolate="1" Unit="1/m"
+      Script="filter_lp('Curvature' [1/m], 1)"/>
+    
+    <MathExpression Id="Curvature Rate" DisplayUnit="gain" DisplayDPS="2" DisplayColorIndex="2" 
+      Interpolate="1" Unit="gain"
+      Script="filter_lp(derivative('Curvature' [m]), 1)"
+      Comment="Rate of curvature change. Indicates corner entry/exit."/>
+    
+    <MathExpression Id="Corner Entry Speed" DisplayUnit="km/h" DisplayDPS="2" DisplayColorIndex="7" 
+      Interpolate="1" Unit="km/h"
+      Script="choose('ROTY ABS' [deg/s] &lt; 5 AND 'Throttle Pos' [%] &lt; 5, 'Corr Speed' [km/h], invalid())"
+      Comment="Speed at turn-in point."/>
+    
+    <MathExpression Id="Corner Exit Speed" DisplayUnit="km/h" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="km/h"
+      Script="choose('ROTY ABS' [deg/s] &lt; 5 AND 'Throttle Pos' [%] > 99 AND 'Brake Pos' [%] == 0 AND 'Calc Section Time' [s] > 1, 'Corr Speed' [km/h], invalid())"
+      Comment="Speed at corner exit (full throttle, no yaw)."/>
+    
+    <MathExpression Id="Max Lat G Section" DisplayUnit="G" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="0" Unit="G"
+      Script="stat_max('G Lateral Stat' [G], 'G Lateral Stat' [G] > 1 AND 'Calc Section Time' [s] > 1, range_change(&quot;Outings:Laps:Track Sections:Default&quot;))"
+      Comment="Maximum lateral G per section."/>
+    
+    <MathExpression Id="Lat G stat point" DisplayUnit="G" DisplayDPS="2" DisplayColorIndex="13" 
+      Interpolate="1" Unit="G" EngineFlags="9"
+      Script="stat_max(abs('G Lateral' [G]), 1, range_change(&quot;Outings:Laps:Track Sections:Default&quot;))"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 9: LAP TIME UTILITIES
+         Time calculation helpers.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <MathExpression Id="Calc Lap Time Constant" DisplayUnit="s" DisplayDPS="3" DisplayColorIndex="6" 
+      Interpolate="1" Unit="s"
+      Script="stat_max('Calc Lap Time' [s], 1, range_change(&quot;Outings:Laps&quot;)) + 0.001"/>
+    
+    <MathExpression Id="Calc Lap Dist Constant" DisplayUnit="m" DisplayDPS="3" DisplayColorIndex="6" 
+      Interpolate="1" Unit="m"
+      Script="stat_max('Corr Lap Dist' [m], 1, range_change(&quot;Outings:Laps&quot;))"/>
+    
+    <MathExpression Id="Calc Section Time" DisplayUnit="s" DisplayDPS="3" DisplayColorIndex="7" 
+      Interpolate="1" Unit="s"
+      Script="integrate('Calc Outing Time' [s] / 'Calc Outing Time' [s], 'Calc Outing Time' [s] > 0.001, range_change(&quot;Outings:Laps:Track Sections:Default&quot;))"/>
+    
+    <MathExpression Id="SectionRunningTime" DisplayDPS="3" DisplayColorIndex="0" 
+      Interpolate="1" Unit=""
+      Script="'Calc Outing Time' [s] - stat_start('Calc Outing Time' [s], 1, range_change(&quot;Outings:Laps:Track Sections:Default&quot;))"/>
+    
+    <MathExpression Id="Average Lap Time" DisplayUnit="s" DisplayDPS="3" DisplayColorIndex="0" 
+      Interpolate="1" Unit="s"
+      Script="stat_mean(stat_max('Calc Lap Time' [s], 1, range_change(&quot;Outings:Laps&quot;)))"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 10: TRACTION CONTROL & ABS ANALYSIS
+         Electronic intervention detection.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <MathExpression Id="TC Per" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="0" Unit="%"
+      Script="'TC' [..] * 100"
+      Comment="Traction control intervention percentage."/>
+    
+    <MathExpression Id="ABS Per" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="1" 
+      Interpolate="0" Unit="%"
+      Script="'ABS' [..] * 100"
+      Comment="ABS intervention percentage."/>
+    
+    <MathExpression Id="Throttle TC" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="1" 
+      Interpolate="1" Unit="%"
+      Script="choose('TC' [..] > 0, 'Throttle Pos' [%], invalid())"
+      Comment="Throttle position when TC active."/>
+    
+    <MathExpression Id="RPMs TC" DisplayUnit="rpm" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="rpm"
+      Script="choose('TC' [..] > 0, 'Engine RPM' [1/min], invalid())"
+      Comment="RPM when TC active."/>
+    
+    <MathExpression Id="Understeer Angle TC" DisplayUnit="deg" DisplayDPS="2" DisplayColorIndex="4" 
+      Interpolate="1" Unit="deg"
+      Script="choose('TC' [..] > 0, 'Understeer Angle' [deg], invalid())"
+      Comment="Understeer angle when TC active."/>
+    
+    <MathExpression Id="Brake ABS" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="1" 
+      Interpolate="1" Unit="%"
+      Script="choose('ABS' [..] > 0, 'Brake Pos' [%], invalid())"
+      Comment="Brake pressure when ABS active."/>
+    
+    <MathExpression Id="G Combined TC" DisplayUnit="G" DisplayDPS="2" DisplayColorIndex="3" 
+      Interpolate="1" Unit="G"
+      Script="choose('TC' [..] > 0, 'G Combined' [G], invalid())"/>
+    
+    <MathExpression Id="G Combined ABS" DisplayUnit="G" DisplayDPS="2" DisplayColorIndex="6" 
+      Interpolate="1" Unit="G"
+      Script="choose('ABS' [..] > 0, 'G Combined' [G], invalid())"/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 11: GEAR CONDITIONS
+         Boolean flags for gear-specific analysis.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <MathExpression Id="is1st" DisplayDPS="0" DisplayColorIndex="3" Interpolate="1" Unit=""
+      Script="'GEAR' [no] == 1"/>
+    <MathExpression Id="is2nd" DisplayDPS="0" DisplayColorIndex="3" Interpolate="1" Unit=""
+      Script="'GEAR' [no] == 2"/>
+    <MathExpression Id="is3rd" DisplayDPS="0" DisplayColorIndex="3" Interpolate="1" Unit=""
+      Script="'GEAR' [no] == 3"/>
+    <MathExpression Id="is4th" DisplayDPS="0" DisplayColorIndex="3" Interpolate="1" Unit=""
+      Script="'GEAR' [no] == 4"/>
+    <MathExpression Id="is5th" DisplayDPS="0" DisplayColorIndex="3" Interpolate="1" Unit=""
+      Script="'GEAR' [no] == 5"/>
+    <MathExpression Id="is6th" DisplayDPS="0" DisplayColorIndex="3" Interpolate="1" Unit=""
+      Script="'GEAR' [no] == 6"/>
+    <MathExpression Id="is2ndWOT" DisplayUnit="" DisplayDPS="0" DisplayColorIndex="3" 
+      Interpolate="1" Unit=""
+      Script="'GEAR' [no] == 2 AND 'Throttle Pos' [%] == 100"/>
+    <MathExpression Id="is3rdWOT" DisplayUnit="" DisplayDPS="0" DisplayColorIndex="3" 
+      Interpolate="1" Unit=""
+      Script="'GEAR' [no] == 3 AND 'Throttle Pos' [%] == 100"/>
+    <MathExpression Id="isWOT" DisplayUnit="" DisplayDPS="2" DisplayColorIndex="4" 
+      Interpolate="1" Unit=""
+      Script="'Throttle Pos' [%] == 100"
+      Comment="Wide Open Throttle flag."/>
+
+    <!-- ═══════════════════════════════════════════════════════════════════════
+         SECTION 12: BRAKE TEMPERATURE
+         Brake thermal analysis.
+         ═══════════════════════════════════════════════════════════════════════ -->
+    
+    <MathExpression Id="Brake Temp FL" DisplayUnit="C" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="C"
+      Script="'BRAKE_TEMP_LF' [C]"/>
+    <MathExpression Id="Brake Temp FR" DisplayUnit="C" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="C"
+      Script="'BRAKE_TEMP_RF' [C]"/>
+    <MathExpression Id="Brake Temp RL" DisplayUnit="C" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="C"
+      Script="'BRAKE_TEMP_LR' [C]"/>
+    <MathExpression Id="Brake Temp RR" DisplayUnit="C" DisplayDPS="2" DisplayColorIndex="0" 
+      Interpolate="1" Unit="C"
+      Script="'BRAKE_TEMP_RR' [C]"/>
+    
+    <MathExpression Id="Brake Temp Balance" DisplayUnit="%" DisplayDPS="2" DisplayColorIndex="6" 
+      Interpolate="1" Unit="%"
+      Script="(('Brake Temp FL' [C] + 'Brake Temp FR' [C]) / ('Brake Temp FL' [C] + 'Brake Temp FR' [C] + 'Brake Temp RL' [C] + 'Brake Temp RR' [C])) * 100"
+      Comment="Front brake temperature as percentage of total. Should be ~60-70% for typical setup."/>
+
+  </MathItems>
+</Maths>

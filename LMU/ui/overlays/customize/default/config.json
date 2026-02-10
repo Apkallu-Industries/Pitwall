@@ -1,0 +1,185 @@
+{
+  "startInMulticlassMode": false,
+  "seriesName": "Le Mans Ultimate",
+  "seriesRoundNumber": 2,
+  "trackName": "",
+  "trackLocation": "",
+  "eventDate": "",
+  "seasonName": "1",
+  "colors": {
+    "series": {
+      "backgroundColor": "#db0618",
+      "color": ""
+    },
+    "carClasses": {
+      "Hyper": {
+        "backgroundColor": "#E21E19",
+        "color": ""
+      },
+      "LMP2_ELMS": {
+        "backgroundColor": "#005096",
+        "color": ""
+      },
+      "LMP2": {
+        "backgroundColor": "#005096",
+        "color": ""
+      },
+      "LMP3": {
+        "backgroundColor": "#411c52",
+        "color": ""
+      },
+      "GTE": {
+        "backgroundColor": "#F08C00",
+        "color": ""
+      },
+      "GT3": {
+        "backgroundColor": "#138f4b",
+        "color": ""
+      }
+    }
+  },
+  "overlays": {
+    "banner": {
+      "scrollingInterval": 10000
+    },
+    "broll": {
+      "fileName": "b-roll.mp4",
+      "autoEnableWith": [],
+      "autoDisableWith": [],
+      "autoToggleWith": []
+    },
+    "countdown": {
+      "countdownSeconds": 300,
+      "backgroundVideo": "b-roll.mp4",
+      "backgroundImage": "",
+      "logos": [""]
+    },
+    "eventSlide": {
+      "customData": [
+        {
+          "title": "Round",
+          "value": ""
+        },
+        {
+          "title": "Race length",
+          "value": ""
+        },
+        {
+          "title": "Track length",
+          "value": ""
+        }
+      ]
+    },
+    "extendedBattleBox": {
+      "maxDriverCount": 5,
+      "maxGap": 2
+    },
+    "inraceSeasonStandings": {
+      "driverCount": 10
+    },
+    "introSlide": {
+      "broadcastDirector": "Broadcast director name",
+      "commentators": ["Commentator 1 name", "Commentator 2 name"]
+    },
+    "raceUpdateBox": {
+      "durationSeconds": 10,
+      "classLeadersIntervalSeconds": 600,
+      "toggleWithSessionInfoBox": true
+    },
+    "scheduleSlide": {
+      "name": "2024 Schedule",
+      "prependRoundNumber": false
+    },
+    "tower": {
+      "multiClassRowCount": 5,
+      "scrollingListConfig": {
+        "topRowCount": 15,
+        "scrollingRowCount": 5,
+        "scrollingInterval": 10000
+      }
+    },
+    "videoSlide": {
+      "videos": ["video_slide_1.mp4", "video_slide_2.mp4", "video_slide_3.mp4"]
+    }
+  },
+  "pitStopTimers": {
+    "pitLaneTimer": {
+      "enabled": true
+    },
+    "pitBoxTimer": {
+      "enabled": true
+    }
+  },
+  "ads": {
+    "leftAd": "leftAd1.png",
+    "rightAd": "rightAd1.png",
+    "rightCyclingAds": [],
+    "rightCyclingAdsInterval": 20000
+  },
+  "images": {
+    "seriesBigImage": ""
+  },
+  "liveTiming": {
+    "tableMaxRows": 20,
+    "stickyRows": 3,
+    "cycleRowsDelaySeconds": 10,
+    "multiClassMode": false,
+    "multiClassRowCount": 5
+  },
+  "tires": {
+    "Hyper": {
+      "Soft": {
+        "name": "S",
+        "color": "#f3f4f8"
+      },
+      "Medium": {
+        "name": "M",
+        "color": "#fd0"
+      },
+      "Hard": {
+        "name": "H",
+        "color": "#60ff40"
+      },
+      "Wet": {
+        "name": "W",
+        "color": "#00a3ff"
+      }
+    },
+    "LMP2": {
+      "Soft": {
+        "name": "S",
+        "color": "#f3f4f8"
+      },
+      "Medium": {
+        "name": "M",
+        "color": "#fd0"
+      },
+      "Hard": {
+        "name": "H",
+        "color": "#60ff40"
+      },
+      "Wet": {
+        "name": "W",
+        "color": "#00a3ff"
+      }
+    },
+    "GTE": {
+      "Soft": {
+        "name": "S",
+        "color": "#f3f4f8"
+      },
+      "Medium": {
+        "name": "M",
+        "color": "#fd0"
+      },
+      "Hard": {
+        "name": "H",
+        "color": "#60ff40"
+      },
+      "Wet": {
+        "name": "W",
+        "color": "#00a3ff"
+      }
+    }
+  }
+}

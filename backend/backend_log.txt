@@ -1,0 +1,6 @@
+[dotenv@17.2.3] injecting env (21) from src\.env -- tip: ­ƒùé´©Å backup and recover secrets: https://dotenvx.com/ops
+[SteamAuth] Loaded environment from src/.env
+[telemetry] Internal check - Invoked directly: true
+[telemetry] HTTP server listening on 8787
+[telemetry] Server started successfully on port 8787
+[telemetry][2025-12-29T15:22:31.816Z] GET /auth/steam

@@ -1,0 +1,18 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="0902" vendorId="3670" />
+    <productName vendorId="3670">
+        <keyword text="Simagic" />
+        <keyword text="P2000" />
+        <keyword text="Pedals" />
+        <keyword text="Haptic" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+	        
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="Rz" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="Ry" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="Rx" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

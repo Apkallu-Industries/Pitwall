@@ -1,0 +1,388 @@
+
+> ddre-desktop@1.0.0 dev:desktop
+> concurrently -k -n VITE,ELECTRON -c cyan,magenta "vite --host 0.0.0.0 --port 5173 --strictPort" "wait-on http://127.0.0.1:5173 && cross-env NODE_ENV=development VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron ."
+
+[VITE] 
+[VITE]   [32m[1mVITE[22m v6.4.1[39m  [2mready in [0m[1m536[22m[2m[0m ms[22m
+[VITE] 
+[VITE]   [32mÔ×£[39m  [1mLocal[22m:   [36mhttp://localhost:[1m5173[22m/[39m
+[VITE]   [32mÔ×£[39m  [1mNetwork[22m: [36mhttp://100.64.239.96:[1m5173[22m/[39m
+[VITE]   [32mÔ×£[39m  [1mNetwork[22m: [36mhttp://192.168.0.220:[1m5173[22m/[39m
+[ELECTRON] 
+[ELECTRON] 21:29:58.920 > [Main] Startup: Logging initialized at C:\Users\danym\OneDrive\Documents\GitHub\DDRE\electron\main-debug.log
+[ELECTRON] 21:29:58.928 > [dotenv@17.2.3] injecting env (21) from .env -- tip: Ô£à audit secrets and track compliance: https://dotenvx.com/ops
+[ELECTRON] 21:29:58.929 > [Main] Ô£à Environment loaded from: C:\Users\danym\OneDrive\Documents\GitHub\DDRE\.env
+[ELECTRON] 21:29:58.929 > [Main] Environment check: {
+[ELECTRON]   STEAM_API_KEY: 'Ô£à Set',
+[ELECTRON]   MONGODB_URI: 'Ô£à Set',
+[ELECTRON]   TELEMETRY_PORT: '3001 (default)'
+[ELECTRON] }
+[ELECTRON] 21:29:59.044 > [IRacingManager] Config loaded from disk
+[ELECTRON] 21:29:59.086 > [Main] Target backend path: C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\api.cjs
+[ELECTRON] 21:29:59.086 > [Main] Backend file sanity check: Size: 17901b, Start: "// Backend API Server
+ // Ported to pure CommonJS for Electron ASAR packaging
+ 
+ const path = requir..."
+[ELECTRON] 21:29:59.088 > [Main] ­ƒÜÇ Backend server spawned (PID: null )
+[ELECTRON] 21:29:59.089 > [Main] App ready, initializing UI...
+[ELECTRON] 21:30:00.148 > [Main] Backend process actually spawned. PID: 11088
+[ELECTRON] 21:30:00.162 > [Backend-STDOUT] [dotenv@17.2.3] injecting env (1) from .env -- tip: ­ƒöÉ prevent building .env in docker: https://dotenvx.com/prebuild
+[ELECTRON] [SteamAuth] Loaded environment from C:\Users\danym\OneDrive\Documents\GitHub\DDRE\.env
+[ELECTRON] [SteamAuth] Configuration check: {
+[ELECTRON]   hasApiKey: true,
+[ELECTRON]   cwd: 'C:\\Users\\danym\\OneDrive\\Documents\\GitHub\\DDRE'
+[ELECTRON] }
+[ELECTRON] [SessionEngine] Initialized
+[ELECTRON] [SetupAnalyzer] Loaded 9 diagnostic rules.
+[ELECTRON] [SetupAnalyzer] Initialized and listening for lap events
+[ELECTRON] [PlaybookEngine] Loaded 6 playbooks (Standard + Racecraft).
+[ELECTRON] [PlaybookEngine] Initialized and listening for tactical signatures.
+[ELECTRON] [AIAdvisor] Initialized - listening for lap completion
+[ELECTRON] [VoiceCoach] Configured: enabled=true, hasKey=true
+[ELECTRON] [AIAdvisor] Configured API URL: http://127.0.0.1:1234
+[ELECTRON] [router] ­ƒÄÖ´©Å VoiceCoach configured (enabled=true)
+[ELECTRON] [router] ­ƒºá AIAdvisor configured (url=http://127.0.0.1:1234)
+[ELECTRON] [VoiceCoach] Initialized - Radio open (AI-driven mode).
+[ELECTRON] [router] ­ƒÅø´©Å Cathedral Loop services initialized
+[ELECTRON] [telemetry] Starting server (FORCE_BACKEND: true )
+[ELECTRON] [Auth] Auto-login detected for SteamID: 76561197996692041
+[ELECTRON] [SteamAPI] Fetching ISteamUser/GetPlayerSummaries...
+[ELECTRON] [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:30:00.167 > [Main] Ô£à Backend server is ready!
+[ELECTRON] 21:30:01.401 > [Backend-STDOUT] [SessionCardService] ­ƒÅø´©Å Query Brain initialized
+[ELECTRON] 21:30:01.404 > [Backend-STDOUT] [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] [HistoricalArchiver] ­ƒÅø´©Å Cathedral Memory initialized
+[ELECTRON] 21:30:01.437 > [Backend-STDOUT] [SessionCardService] Ô£à Database indexes verified
+[ELECTRON] 21:30:01.630 > [Backend-STDOUT] [Auth] Ô£à Auto-login successful for DDRE-420
+[ELECTRON] 21:30:01.632 > [Backend-STDERR] [telemetry] Port 3001 is already in use.
+[ELECTRON] 21:30:01.633 > [Backend-STDOUT] [api] Backend initialized
+[ELECTRON] 21:30:02.813 > [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:30:02.832 > ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+[ELECTRON] 21:30:02.832 > [Main] ­ƒûÑ´©Å  RIG DETECTED: ­ƒÆÄ PLATINUM RANK
+[ELECTRON] 21:30:02.832 > [Main]    Confidence: 40%
+[ELECTRON] 21:30:02.833 > [Main]    GPU: NVIDIA GeForce RTX 5080 (15.9GB VRAM)
+[ELECTRON] 21:30:02.833 > [Main]    RAM: 63GB DDR5
+[ELECTRON] 21:30:02.833 > [Main]    CPU: Ryzen 9 7900 12-Core Processor (24T)
+[ELECTRON] 21:30:02.833 > [Main]    ­ƒÄ« Controller: Standard HID
+[ELECTRON] 21:30:02.834 > ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+[ELECTRON] 21:30:02.835 > [PitCrewOrchestrator] Failed to load roster: PersistenceService.get is not a function
+[ELECTRON] 21:30:02.835 > [Main] ­ƒºá Pit Crew Orchestrator initialized.
+[ELECTRON] 21:30:02.936 > [Main] ­ƒùØ´©Å Pre-loaded Steam user ID: 76561197996692041
+[ELECTRON] 21:30:02.982 > [IPC] Database handlers registered
+[ELECTRON] 21:30:02.982 > [IPC] Telemetry adapter handlers registered
+[ELECTRON] 21:30:02.982 > [IPC] LLM handlers registered
+[ELECTRON] 21:30:02.983 > [IPC] Saved work handlers registered
+[ELECTRON] 21:30:02.983 > [IPC] Replay sync handlers registered
+[ELECTRON] 21:30:02.983 > [IPC] Legacy adapter handlers registered
+[ELECTRON] 21:30:02.984 > [IPC] Steam handlers registered
+[ELECTRON] 21:30:02.984 > [IPC] iRacing handlers registered
+[ELECTRON] 21:30:02.984 > [IPC] Setup Timeline handlers registered
+[ELECTRON] 21:30:02.984 > [IPC] DNA handlers registered
+[ELECTRON] 21:30:02.985 > [IPC] License handlers registered
+[ELECTRON] 21:30:02.985 > [IPC] Ô£à Diagnostic handlers registered
+[ELECTRON] 21:30:02.985 > [IPC] Hardware & Pit Crew handlers registered
+[ELECTRON] 21:30:02.986 > [Main] IPC handlers registered
+[ELECTRON] 21:30:02.988 > [Main] License status: {
+[ELECTRON]   valid: true,
+[ELECTRON]   status: 'ACTIVATED',
+[ELECTRON]   data: {
+[ELECTRON]     type: 'STEAM',
+[ELECTRON]     steamId: '76561197996692041',
+[ELECTRON]     hwid: '0c701bdd29086f0d8de08de26f8bb28aa279eb376f52cd36483646813f01711c',
+[ELECTRON]     activatedAt: '2025-12-31T22:37:22.230Z',
+[ELECTRON]     signature: '2e99034ae2fe7c793ca87c10e0463a73a2ad30502fb4ee3435e0172d3c1c204e'
+[ELECTRON]   }
+[ELECTRON] }
+[ELECTRON] 21:30:03.045 > [Main] Debug mode active: opening DevTools
+[ELECTRON] 21:30:03.074 > [MongoDB] Connecting to mongodb://localhost:27017...
+[ELECTRON] 21:30:03.084 > [Backend-STDOUT] [SessionEngine] ­ƒö▒ Rig Profile Loaded: PLATINUM (Gear Tier 1)
+[ELECTRON] 21:30:03.101 > [MongoDB] Ô£à Connected to database: ddre
+[ELECTRON] 21:30:03.102 > [MongoDB] Initializing schema...
+[ELECTRON] 21:30:03.159 > [MongoDB] Ô£à Schema initialized (indexes created)
+[ELECTRON] 21:30:03.159 > [Main] Database connected successfully
+[ELECTRON] 21:30:03.167 > [AdapterManager] Ô£à Registered adapter: ACC
+[ELECTRON] 21:30:03.168 > [AdapterManager] Ô£à Registered adapter: ACEVO
+[ELECTRON] 21:30:03.169 > [AdapterManager] Ô£à Registered adapter: PMR
+[ELECTRON] 21:30:03.170 > [AdapterManager] Ô£à Registered adapter: SimHubRelay
+[ELECTRON] 21:30:03.172 > [AdapterManager] Ô£à Registered adapter: IRacing
+[ELECTRON] 21:30:03.172 > [Main] Ô£à Telemetry adapters initialized
+[ELECTRON] 21:30:03.175 > [IRacingManager] Initialized
+[ELECTRON] 21:30:03.179 > [dotenv@17.2.3] injecting env (0) from .env -- tip: ­ƒæÑ sync secrets across teammates & machines: https://dotenvx.com/ops
+[ELECTRON] 21:30:03.180 > [SteamManager] Initialized. Auth handled by backend on port 9999.
+[ELECTRON] 21:30:03.180 > [Main] ­ƒÄ« Steam Manager initialized
+[ELECTRON] 21:30:03.182 > [IRacingManager] Callback server on port 9998
+[ELECTRON] 21:30:03.183 > [API] Listening on http://0.0.0.0:4000
+[ELECTRON] 21:30:03.183 > [API] Allowed origins: http://127.0.0.1:5173, http://localhost:5173
+[ELECTRON] 21:30:03.191 > [Main] Ô£à Backend server is ready!
+[ELECTRON] 21:30:03.191 > [SmartConnector] Starting automated sim detection...
+[ELECTRON] 21:30:03.231 > [Main] ­ƒºá Smart Connector engaged
+[ELECTRON] 21:30:03.308 > [Main] Ô£à Profile background-refreshed: DDRE-420
+[ELECTRON] 21:30:03.991 > [SessionEngine] Initialized
+[ELECTRON] 21:30:04.038 > [IPC] SessionEngine event forwarding initialized
+[ELECTRON] 21:30:04.617 > [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:30:04.618 > [HistoricalArchiver] ­ƒÅø´©Å Cathedral Memory initialized
+[ELECTRON] 21:30:04.623 > [SmartConnector] ========================================
+[ELECTRON] 21:30:04.624 > [SmartConnector] Sim transition: NONE -> IRacing
+[ELECTRON] 21:30:04.624 > [SmartConnector] State updated: activeSim=IRacing
+[ELECTRON] 21:30:04.625 > [SmartConnector] Starting IRacing adapter (type: modern)...
+[ELECTRON] 21:30:04.625 > [SmartConnector] Calling getAdapterManager().startAdapter('IRacing')...
+[ELECTRON] 21:30:04.625 > [iRacing] Requesting backend to start native ingest...
+[ELECTRON] 21:30:04.642 > [iRacing] Ô£à Native ingest started via backend
+[ELECTRON] 21:30:04.643 > [AdapterManager] Ô£à Started adapter: IRacing
+[ELECTRON] 21:30:04.643 > [SmartConnector] startAdapter('IRacing') completed!
+[ELECTRON] 21:30:04.643 > [SmartConnector] ­ƒÜÇ Automatically engaged IRacing connector
+[ELECTRON] 21:30:04.644 > [SmartConnector] ========================================
+[ELECTRON] 21:30:06.354 > [SessionEngine] ­ƒö▒ Rig Profile Loaded: PLATINUM (Gear Tier 1)
+[ELECTRON] 21:30:10.957 > [Main] Window ready to show
+[ELECTRON] 21:30:16.932 > [Main] ­ƒÜÇ Launching game backend: iracing (apps/iracingApp.cjs)
+[ELECTRON] 21:30:16.932 > [Main] Terminating existing backend for null...
+[ELECTRON] 21:30:16.933 > [Main] Target backend path: C:\Users\danym\OneDrive\Documents\GitHub\DDRE\apps\iracingApp.cjs
+[ELECTRON] 21:30:16.933 > [Main] Backend file sanity check: Size: 214b, Start: "/**
+  * iRacingApp.cjs - Thin Wrapper for Sovereign Template
+  * Part of the Cathedral Multi-Sim Lau..."
+[ELECTRON] 21:30:16.935 > [Main] ­ƒÜÇ Backend server spawned (PID: null )
+[ELECTRON] 21:30:16.935 > [Main] Sent configuration for iracing to backend.
+[ELECTRON] 21:30:16.937 > [Main] Backend process exited cleanly
+[ELECTRON] 21:30:16.964 > [Main] Backend process actually spawned. PID: 22536
+[ELECTRON] 21:30:16.969 > [Main] Ô£à Backend server is ready!
+[ELECTRON] 21:30:17.214 > [Backend-STDOUT] [dotenv@17.2.3] injecting env (1) from .env -- tip: ­ƒöÉ encrypt with Dotenvx: https://dotenvx.com
+[ELECTRON] [SteamAuth] Loaded environment from C:\Users\danym\OneDrive\Documents\GitHub\DDRE\.env
+[ELECTRON] 21:30:17.215 > [Backend-STDOUT] [SteamAuth] Configuration check: {
+[ELECTRON]   hasApiKey: true,
+[ELECTRON]   cwd: 'C:\\Users\\danym\\OneDrive\\Documents\\GitHub\\DDRE'
+[ELECTRON] }
+[ELECTRON] 21:30:17.551 > [Backend-STDOUT] [SessionEngine] Initialized
+[ELECTRON] 21:30:17.577 > [Backend-STDOUT] [SetupAnalyzer] Loaded 9 diagnostic rules.
+[ELECTRON] [SetupAnalyzer] Initialized and listening for lap events
+[ELECTRON] 21:30:17.578 > [Backend-STDOUT] [PlaybookEngine] Loaded 6 playbooks (Standard + Racecraft).
+[ELECTRON] [PlaybookEngine] Initialized and listening for tactical signatures.
+[ELECTRON] 21:30:17.580 > [Backend-STDOUT] [AIAdvisor] Initialized - listening for lap completion
+[ELECTRON] [VoiceCoach] Configured: enabled=true, hasKey=true
+[ELECTRON] 21:30:17.581 > [Backend-STDOUT] [AIAdvisor] Configured API URL: http://127.0.0.1:1234
+[ELECTRON] [router] ­ƒÄÖ´©Å VoiceCoach configured (enabled=true)
+[ELECTRON] [router] ­ƒºá AIAdvisor configured (url=http://127.0.0.1:1234)
+[ELECTRON] [VoiceCoach] Initialized - Radio open (AI-driven mode).
+[ELECTRON] [router] ­ƒÅø´©Å Cathedral Loop services initialized
+[ELECTRON] 21:30:17.588 > [Backend-STDOUT] [telemetry] Starting server (FORCE_BACKEND: true )
+[ELECTRON] [Auth] Auto-login detected for SteamID: 76561197996692041
+[ELECTRON] 21:30:17.589 > [Backend-STDOUT] [SteamAPI] Fetching ISteamUser/GetPlayerSummaries...
+[ELECTRON] 21:30:17.603 > [Backend-STDOUT] ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+[ELECTRON] [Sovereign: IRACING] Initializing Autonomous Sidecar
+[ELECTRON] ÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉÔòÉ
+[ELECTRON] 21:30:17.605 > [Backend-STDOUT] [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:30:17.835 > [Backend-STDERR] [telemetry] Port 3001 is already in use.
+[ELECTRON] 21:30:18.330 > [Backend-STDOUT] [Sovereign: iracing] API Server bridge online at port 3001
+[ELECTRON] ­ƒÅø´©Å IRacingDeepAdapter: Starting ingestion service...
+[ELECTRON] [Sovereign: iracing] Telemetry Ingestor: Active.
+[ELECTRON] 21:30:18.334 > [Backend-STDOUT] [AI:Orchestrator] Starting Autonomous Intelligence Calibration...
+[ELECTRON] 21:30:18.367 > [Backend-STDOUT] [Sovereign: iracing] ­ƒÅø´©Å Cathedral Loop Fully Synchronized.
+[ELECTRON] 21:30:19.317 > [Backend-STDOUT] [iracing] Ô£à Memory map handle acquired
+[ELECTRON] ­ƒÅø´©Å IRacingDeepAdapter: Connection established. Memory map locked.
+[ELECTRON] 21:30:19.319 > [Backend-STDOUT] [iracing] Connected! Vars: 324, BufLen: 7795
+[ELECTRON] 21:30:19.322 > [Backend-STDOUT] [iracing] Parsed 324 variables.
+[ELECTRON] 21:30:19.331 > [Backend-STDOUT] [iracing] Session: Track=nurburgring nordschleife, Car=superformulalights324
+[ELECTRON] [SessionEngine] Session: nurburgring nordschleife | superformulalights324
+[ELECTRON] 21:30:19.332 > [Main] ­ƒÅÄ´©Å Session mapping (undefined): nurburgring nordschleife | superformulalights324
+[ELECTRON] 21:30:19.334 > [Backend-STDERR] [router] Moza adapter not available: Cannot find module '../../MOZA_SDK/adapter/moza-adapter.cjs'
+[ELECTRON] Require stack:
+[ELECTRON] - C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\router.cjs
+[ELECTRON] - C:\Users\danym\OneDrive\Documents\GitHub\DDRE\backend\api.cjs
+[ELECTRON] - C:\Users\danym\OneDrive\Documents\GitHub\DDRE\Game_Template\app.cjs
+[ELECTRON] - C:\Users\danym\OneDrive\Documents\GitHub\DDRE\apps\iracingApp.cjs
+[ELECTRON] 21:30:19.335 > [Backend-STDOUT] [router] ÔÜÖ´©Å Sim Config Received: iracing
+[ELECTRON] 21:30:19.337 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:30:19.338 > [IRacing] ­ƒôØ Session created: session_1768167019333_8ck88u
+[ELECTRON] 21:30:19.526 > [Backend-STDOUT] [SessionCardService] ­ƒÅø´©Å Query Brain initialized
+[ELECTRON] 21:30:19.529 > [Backend-STDOUT] [mongo] Connected to mongodb://localhost:27017
+[ELECTRON] 21:30:19.531 > [Backend-STDOUT] [HistoricalArchiver] ­ƒÅø´©Å Cathedral Memory initialized
+[ELECTRON] 21:30:19.590 > [Backend-STDOUT] [SessionCardService] Ô£à Database indexes verified
+[ELECTRON] 21:30:19.856 > [Backend-STDOUT] [Auth] Ô£à Auto-login successful for DDRE-420
+[ELECTRON] [api] Backend initialized
+[ELECTRON] 21:30:19.857 > [Backend-STDERR] [telemetry] Port 3001 is already in use.
+[ELECTRON] 21:30:20.940 > [Backend-STDOUT] [SessionEngine] ­ƒö▒ Rig Profile Loaded: PLATINUM (Gear Tier 1)
+[ELECTRON] 21:30:21.266 > [Backend-STDOUT] [AI:Orchestrator] Rig Rank: ­ƒÆÄ PLATINUM (PC:T5 | Gear:T1)
+[ELECTRON] 21:30:21.278 > [Backend-STDOUT] [AI:Orchestrator] Found 13 models in local ecosystem.
+[ELECTRON] [AI:Orchestrator] Ô£à Target Model Selected: deepseek/deepseek-r1-0528-qwen3-8b
+[ELECTRON] 21:30:21.279 > [Backend-STDOUT] [AI:Orchestrator] Warmup signal sent for deepseek/deepseek-r1-0528-qwen3-8b
+[ELECTRON] [LMStudioBridge:iracing] Intelligence Activated: Model=deepseek/deepseek-r1-0528-qwen3-8b
+[ELECTRON] 21:30:21.280 > [Backend-STDOUT] [Sovereign: iracing] Loaded global config from Cathedral Settings.
+[ELECTRON] [VoiceCoach] Configured: enabled=true, hasKey=true
+[ELECTRON] [LMStudioBridge:iracing] Voice Coach linked - Adrian Newey online.
+[ELECTRON] 21:30:24.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:24.388 > [Main] ­ƒôé Registry file changed, broadcasting update...
+[ELECTRON] 21:30:26.005 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:28.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:32.015 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:34.012 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:38.007 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:40.001 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:44.082 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:48.084 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:54.012 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:56.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:30:58.267 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:00.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:02.017 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:04.000 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:06.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:10.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:13.309 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:31:14.009 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:16.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:20.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:22.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:24.000 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:26.008 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:28.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:30.000 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:32.015 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:34.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:36.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:38.015 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:40.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:44.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:46.009 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:48.012 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:50.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:52.001 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:54.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:31:58.005 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:00.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:02.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:03.768 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:32:04.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:06.013 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:08.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:14.001 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:20.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:28.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:34.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:38.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:40.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:42.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:46.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:52.002 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:32:53.839 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:32:54.008 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:00.002 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:02.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:06.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:10.015 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:12.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:14.007 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:18.012 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:20.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:24.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:26.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:32.009 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:34.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:40.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:44.464 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:33:46.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:48.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:52.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:56.005 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:33:58.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:00.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:02.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:08.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:12.002 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=12% B=100% C=0%
+[ELECTRON] 21:34:17.625 > [Backend-STDOUT] [SessionEngine] ­ƒæü´©Å Observer Link Established (Pit Exit)
+[ELECTRON] [VoiceCoach] Observer link established - requesting AI greeting...
+[ELECTRON] 21:34:24.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=1.2% Speed=89km/h Gear=2 T=30% B=0% C=100%
+[ELECTRON] 21:34:38.007 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=3.1% Speed=0km/h Gear=2 T=0% B=100% C=0%
+[ELECTRON] 21:34:42.017 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:42.204 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:34:44.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:48.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:50.002 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:52.013 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:54.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:56.016 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:34:58.012 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:02.007 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:04.009 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:10.005 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:14.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:16.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:26.012 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:28.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:32.017 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:32.790 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:35:36.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:38.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:42.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:52.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:35:54.005 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:00.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:02.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:10.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:14.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:16.012 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:23.268 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:36:24.013 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:26.009 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:28.007 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:32.019 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:36.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:37.644 > [Backend-STDERR] [AIAdvisor] All endpoints failed. Base URL: http://127.0.0.1:1234
+[ELECTRON] 21:36:40.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:42.012 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:46.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:48.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:50.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:52.016 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:54.012 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:36:58.005 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:02.016 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:06.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:10.008 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:14.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:14.277 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:37:16.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:20.001 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:26.013 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:28.001 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:30.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:36.000 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:40.001 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:48.007 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:50.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:50.088 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:52.001 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:37:58.016 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:00.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:02.001 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:04.010 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:04.606 > [IRacing] ­ƒôí Broadcasting telemetry to 1 window(s). Sample speed: undefined, RPM: undefined
+[ELECTRON] 21:38:08.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:12.011 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:16.015 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:18.006 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:20.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:28.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:34.003 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:36.014 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:38.002 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:38.008 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:40.016 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:42.016 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:44.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:46.004 > [Backend-STDOUT] [iracing] ­ƒÅÄ´©Å Lap=0 Dist=0.5% Speed=0km/h Gear=0 T=0% B=100% C=0%
+[ELECTRON] 21:38:51.431 > [Main] App quitting, cleaning up...
+[ELECTRON] 21:38:51.431 > [AdapterManager] ÔÅ╣´©Å  Stopped: ACC
+[ELECTRON] 21:38:51.432 > [AdapterManager] ÔÅ╣´©Å  Stopped: ACEVO
+[ELECTRON] 21:38:51.432 > [AdapterManager] ÔÅ╣´©Å  Stopped: PMR
+[ELECTRON] 21:38:51.432 > [AdapterManager] ÔÅ╣´©Å  Stopped: SimHubRelay
+[ELECTRON] 21:38:51.433 > [iRacing] Requesting backend to stop native ingest...
+[ELECTRON] 21:38:51.458 > [iRacing] ÔÅ╣´©Å  Native ingest stopped
+[ELECTRON] 21:38:51.459 > [AdapterManager] ÔÅ╣´©Å  Stopped: IRacing
+[ELECTRON] 21:38:51.459 > [Main] Telemetry adapters stopped
+[ELECTRON] 21:38:51.460 > [Main] API server stopped
+[ELECTRON] 21:38:51.460 > [Main] Legacy adapters stopped
+[ELECTRON] 21:38:51.462 > [MongoDB] Disconnected
+[ELECTRON] 21:38:51.463 > [Main] Database disconnected
+[ELECTRON] 21:38:51.466 > [Main] Backend process exited cleanly
+[ELECTRON] wait-on http://127.0.0.1:5173 && cross-env NODE_ENV=development VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron . exited with code 0
+--> Sending SIGTERM to other processes..
+[VITE] vite --host 0.0.0.0 --port 5173 --strictPort exited with code 1

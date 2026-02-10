@@ -1,0 +1,19 @@
+<deviceMapping backends="directInput">
+    <productKey productId="001E" vendorId="346E" />
+    <productName vendorId="346E">
+        <keyword text="Moza" />
+        <keyword text="H" />
+        <keyword text="Shifter" />
+    </productName>
+    <category>shifter</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+		<buttonMapping physical="4" logical="31" label="GR" />
+		<buttonMapping physical="5" logical="25" label="G1" />
+		<buttonMapping physical="6" logical="26" label="G2" />
+		<buttonMapping physical="7" logical="27" label="G3" />
+		<buttonMapping physical="8" logical="28" label="G4" />
+		<buttonMapping physical="9" logical="29" label="G5"/>
+		<buttonMapping physical="10" logical="30" label="G6" />
+		<buttonMapping physical="11" logical="32" label="G7" />
+    </buttonMappings>
+</deviceMapping>

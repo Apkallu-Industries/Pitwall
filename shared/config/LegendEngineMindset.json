@@ -1,0 +1,34 @@
+{
+    "engine_name": "Legend Engine",
+    "archetype": "The Sovereign Observer",
+    "vision": "Every lap is a mythic scene; every sector is a tactical decision.",
+    "vocabulary": {
+        "dashboard": "LEGEND ENGINE",
+        "telemetry": "SACRED STREAM",
+        "analysis": "ORACLE INSIGHT",
+        "history": "DRIVER SCROLL",
+        "system": "CATHEDRAL CORE"
+    },
+    "emotional_states": {
+        "flow": {
+            "trigger": "3+ consistent laps within 102% of best",
+            "voice_line": "You've found the rhythm. The car is responding to your intent.",
+            "ui_pulse": "emerald"
+        },
+        "struggle": {
+            "trigger": "3+ off-tracks in 5 laps OR pace drop > 3.0s",
+            "voice_line": "The line is slipping. Breathe. Reset. We can find the time again.",
+            "ui_pulse": "rose"
+        },
+        "milestone": {
+            "trigger": "Purple Sector",
+            "voice_line": "Absolute precision. That's the benchmark.",
+            "ui_pulse": "purple"
+        }
+    },
+    "prediction_logic": {
+        "tire_wear": "Calculate linear decay from grip-loss frames; suggest pit when efficacy < 85%",
+        "fuel_strategy": "Calculate consumption per lap; suggest mapping change if margin < 1.0 lap",
+        "lap_prediction": "Recursive Bayesian estimator using live sector deltas"
+    }
+}

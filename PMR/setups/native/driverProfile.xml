@@ -1,0 +1,35 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<table name="driverProfile" type="table">
+    <parameters>
+        <param name="DriverSuitHighlight" type="number" value="18"/>
+        <param name="Nationality" type="string" value="united_kingdom"/>
+        <param name="DriverSuitSecondary" type="number" value="6"/>
+        <param name="OnlineTCsVersion_Accepted" type="number" value="1"/>
+        <table name="FavouriteVehicles" type="array">
+            <parameters>
+                <param name="1" type="string" value="ID_Mazda_787B_1991"/>
+                <param name="2" type="string" value="ID_BMW_M8_GTE"/>
+                <param name="3" type="string" value="ID_Mercedes_AMG_GT3_Evo"/>
+            </parameters>
+        </table name="FavouriteVehicles" type="array">
+        <param name="FirstName" type="string" value=""/>
+        <param name="Version" type="number" value="5"/>
+        <param name="DriverSuitPrimary" type="number" value="13"/>
+        <param name="FTUE_Passed" type="boolean" value="true"/>
+        <table name="FavouriteTracks" type="array">
+            <parameters>
+                <param name="1" type="string" value="ID_SpaFrancorchamps"/>
+                <param name="2" type="string" value="ID_orlando"/>
+                <param name="3" type="string" value="ID_brianza"/>
+                <param name="4" type="string" value="ID_CanadianTireMotorsportPark"/>
+                <param name="5" type="string" value="ID_lexington"/>
+                <param name="6" type="string" value="ID_LimeRockPark"/>
+                <param name="7" type="string" value="ID_northampton"/>
+                <param name="8" type="string" value="ID_Nordschleife"/>
+                <param name="9" type="string" value="ID_Nordschleife_full"/>
+                <param name="10" type="string" value="ID_san_marino"/>
+                <param name="11" type="string" value="ID_sao_paulo"/>
+            </parameters>
+        </table name="FavouriteTracks" type="array">
+    </parameters>
+</table name="driverProfile" type="table">

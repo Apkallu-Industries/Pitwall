@@ -1,0 +1,73 @@
+<div class="battle-box overlay-element entry-info-large"
+     ng-class="[
+     { 'overlay-show': $ctrl.overlayInfo.visible },
+     $ctrl.getCssCarClassName(leadingDriver.carClass)
+     ]"
+>
+    <div class="left">
+        <div class="left-top driver-box-container">
+            <div ng-if="$ctrl.leadingCarImageSrc" class="car-image-wrapper">
+                <img ng-src="{{ $ctrl.leadingCarImageSrc }}" alt="">
+            </div>
+            
+        </div>
+
+        <div class="left-bottom driver-box-container">
+            <position-field entry="leadingDriver"
+                            selected-car-class="$ctrl.selectedCarClass"
+                            class="position-indicator-wrapper"
+            >
+            </position-field>
+            <entry-data-field config="$ctrl.entryDataField"
+                              driver="leadingDriver"
+                              cars="$ctrl.cars"
+                              custom-config="$ctrl.customConfig"
+                              ng-style="$ctrl.getStandingsGroupBorderStyle(leadingDriver.carClass)"
+                              class="border-left"
+            >
+            </entry-data-field>
+            <entry-info entry="leadingDriver"
+                        selected-info="$ctrl.selectedEntryInfo"
+            >
+            </entry-info>
+            <div class="compare-box">
+                <span class="compare-box-text" ng-bind="$ctrl.getLeftCompareText(leadingDriver, trailingDriver)"></span>
+            </div>
+        </div>
+    </div>
+
+    <div ng-if="trailingDriver" class="right">
+        <div class="right-top driver-box-container">
+            <div ng-if="$ctrl.trailingCarImageSrc" class="car-image-wrapper-right">
+                <img ng-src="{{ $ctrl.trailingCarImageSrc }}" alt="">
+            </div>
+        </div>
+
+        <div class="right-bottom driver-box-container">
+            <div class="compare-box">
+                <span class="compare-box-value"
+                      ng-bind="$ctrl.getCompareRightValue(leadingDriver, trailingDriver)"
+                >
+                </span>
+            </div>
+            <entry-info entry="trailingDriver" 
+                        selected-info="$ctrl.selectedEntryInfo" 
+            >
+            </entry-info>
+            <entry-data-field config="$ctrl.entryDataField"
+                              driver="trailingDriver"
+                              cars="$ctrl.cars"
+                              custom-config="$ctrl.customConfig"
+                              ng-style="$ctrl.getStandingsGroupRightBorderStyle(trailingDriver.carClass)"
+                              class="border-right"
+            >
+            </entry-data-field>
+            <position-field entry="trailingDriver"
+                            selected-car-class="$ctrl.selectedCarClass"
+                            class="position-indicator-wrapper"
+            >
+            </position-field>
+            
+        </div>
+    </div>
+</div>

@@ -1,0 +1,15 @@
+<deviceMapping backends="directInput;macosXSdl" >
+    <productKey productId="0004" vendorId="35F9" />
+    <productName vendorId="35F9">
+        <keyword text="GomezSimIndustries" />
+        <keyword text="GT-MAX32" />
+    </productName>
+    <category>unknown</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+	
+    <axisMappings>
+ 
+    </axisMappings>
+</deviceMapping>

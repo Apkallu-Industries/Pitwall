@@ -1,0 +1,89 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<table name="widgetPlacements" type="table">
+    <results>
+        <table name="leaderboardHolder" type="array">
+            <results>
+                <result name="1" type="number" value="0"/>
+                <result name="2" type="number" value="0.41666666666666663"/>
+            </results>
+        </table name="leaderboardHolder" type="array">
+        <table name="hudRadarBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.4218750005820766"/>
+                <result name="2" type="number" value="0.4722222222222222"/>
+            </results>
+        </table name="hudRadarBox" type="array">
+        <table name="digidashEssentials" type="array">
+            <results>
+                <result name="1" type="number" value="0.8125000013969838"/>
+                <result name="2" type="number" value="0.2037037037037037"/>
+            </results>
+        </table name="digidashEssentials" type="array">
+        <table name="hudMapBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.010416666589056451"/>
+                <result name="2" type="number" value="0.12037037037037036"/>
+            </results>
+        </table name="hudMapBox" type="array">
+        <table name="virtualMirrorBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.7145833354598532"/>
+                <result name="2" type="number" value="0.8296296296296296"/>
+            </results>
+        </table name="virtualMirrorBox" type="array">
+        <table name="deltaWidgetBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.41927083393481246"/>
+                <result name="2" type="number" value="0.8814814814814815"/>
+            </results>
+        </table name="deltaWidgetBox" type="array">
+        <table name="sessionInfo" type="array">
+            <results>
+                <result name="1" type="number" value="0"/>
+                <result name="2" type="number" value="0.8314814814814815"/>
+            </results>
+        </table name="sessionInfo" type="array">
+        <table name="indicatorsBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.010416666589056451"/>
+                <result name="2" type="number" value="0.9305555555555556"/>
+            </results>
+        </table name="indicatorsBox" type="array">
+        <table name="digidashVitalsPanel" type="array">
+            <results>
+                <result name="1" type="number" value="0.7041666688707968"/>
+                <result name="2" type="number" value="0.011111111111111112"/>
+            </results>
+        </table name="digidashVitalsPanel" type="array">
+        <table name="digidashPagesBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.8125000013969838"/>
+                <result name="2" type="number" value="0.011111111111111112"/>
+            </results>
+        </table name="digidashPagesBox" type="array">
+        <table name="generalNotificationsBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.41927083393481246"/>
+                <result name="2" type="number" value="0.712962962962963"/>
+            </results>
+        </table name="generalNotificationsBox" type="array">
+        <table name="inputsWidgetBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.013020833236320566"/>
+                <result name="2" type="number" value="0.019444444444444445"/>
+            </results>
+        </table name="inputsWidgetBox" type="array">
+        <table name="clockWidgetBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.47343750019790604"/>
+                <result name="2" type="number" value="0.9351851851851852"/>
+            </results>
+        </table name="clockWidgetBox" type="array">
+        <table name="penaltiesBox" type="array">
+            <results>
+                <result name="1" type="number" value="0.36510416767171894"/>
+                <result name="2" type="number" value="0.7759259259259259"/>
+            </results>
+        </table name="penaltiesBox" type="array">
+    </results>
+</table name="widgetPlacements" type="table">

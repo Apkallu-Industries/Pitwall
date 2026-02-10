@@ -1,0 +1,61 @@
+{
+  "playbooks": [
+    {
+      "id": "pivot_oversteer_correction",
+      "criteria": {
+        "style": "Pivot",
+        "handling": "oversteer",
+        "confidence": 0.7
+      },
+      "recipe": {
+        "setup": [
+          "Soften rear anti-roll bar to manage aggressive rotation on exit.",
+          "Increase rear wing slightly if high-speed stability is the bottleneck."
+        ],
+        "coaching": [
+          "Focus on smoother throttle pick-up at the apex.",
+          "Manage the yaw spike — you're asking too much of the rear tyres too early."
+        ],
+        "strategy": "Stability Over Rotation"
+      }
+    },
+    {
+      "id": "rotation_understeer_enhancement",
+      "criteria": {
+        "style": "Rotation",
+        "handling": "understeer",
+        "confidence": 0.7
+      },
+      "recipe": {
+        "setup": [
+          "Lower front ride height or soften front springs to aid turn-in.",
+          "Increase negative camber on fronts to flatten the contact patch in long corners."
+        ],
+        "coaching": [
+          "Trail the brakes deeper into the corner to keep the nose pinned.",
+          "Use the car's momentum — don't be afraid to lean on the front tyres earlier."
+        ],
+        "strategy": "Front-End Bite"
+      }
+    },
+    {
+      "id": "low_confidence_baseline",
+      "criteria": {
+        "confidence": 0.3
+      },
+      "recipe": {
+        "setup": [
+          "Stick to safe mechanical baseline until handling trends stabilize."
+        ],
+        "coaching": [
+          "Focus on consistency and hitting marks before chasing lap time."
+        ],
+        "strategy": "Data Gathering"
+      }
+    }
+  ],
+  "metadata": {
+    "version": "1.0",
+    "description": "Prescriptive recipes for the Cathedral intelligence system."
+  }
+}

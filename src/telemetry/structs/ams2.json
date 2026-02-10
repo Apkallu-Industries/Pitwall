@@ -1,0 +1,181 @@
+{
+    "name": "AMS2",
+    "types": {
+        "ParticipantInfo": {
+            "fields": [
+                {
+                    "name": "mIsActive",
+                    "type": "bool",
+                    "offset": 0
+                },
+                {
+                    "name": "mName",
+                    "type": "char[64]",
+                    "offset": 1
+                },
+                {
+                    "name": "mWorldPosition",
+                    "type": "float[3]",
+                    "offset": 68
+                },
+                {
+                    "name": "mCurrentLapDistance",
+                    "type": "float",
+                    "offset": 80
+                },
+                {
+                    "name": "mRacePosition",
+                    "type": "uint32",
+                    "offset": 84
+                },
+                {
+                    "name": "mLapsCompleted",
+                    "type": "uint32",
+                    "offset": 88
+                },
+                {
+                    "name": "mCurrentLap",
+                    "type": "uint32",
+                    "offset": 92
+                },
+                {
+                    "name": "mSector",
+                    "type": "int",
+                    "offset": 96
+                },
+                {
+                    "name": "mLastSectorTime",
+                    "type": "float",
+                    "offset": 100
+                }
+            ]
+        }
+    },
+    "structs": {
+        "shared_memory": {
+            "pack": 4,
+            "fields": [
+                {
+                    "name": "mVersion",
+                    "type": "uint32",
+                    "offset": 0
+                },
+                {
+                    "name": "mBuildVersionNumber",
+                    "type": "uint32",
+                    "offset": 4
+                },
+                {
+                    "name": "mGameState",
+                    "type": "uint32",
+                    "offset": 8
+                },
+                {
+                    "name": "mSessionState",
+                    "type": "uint32",
+                    "offset": 12
+                },
+                {
+                    "name": "mRaceState",
+                    "type": "uint32",
+                    "offset": 16
+                },
+                {
+                    "name": "mViewedParticipantIndex",
+                    "type": "int",
+                    "offset": 20
+                },
+                {
+                    "name": "mNumParticipants",
+                    "type": "int",
+                    "offset": 24
+                },
+                {
+                    "name": "mParticipantInfo",
+                    "type": "ParticipantInfo[64]",
+                    "offset": 28
+                },
+                {
+                    "name": "mUnfilteredThrottle",
+                    "type": "float",
+                    "offset": 6684
+                },
+                {
+                    "name": "mUnfilteredBrake",
+                    "type": "float",
+                    "offset": 6688
+                },
+                {
+                    "name": "mUnfilteredSteering",
+                    "type": "float",
+                    "offset": 6692
+                },
+                {
+                    "name": "mUnfilteredClutch",
+                    "type": "float",
+                    "offset": 6696
+                },
+                {
+                    "name": "mFilteredThrottle",
+                    "type": "float",
+                    "offset": 6700
+                },
+                {
+                    "name": "mFilteredBrake",
+                    "type": "float",
+                    "offset": 6704
+                },
+                {
+                    "name": "mFilteredSteering",
+                    "type": "float",
+                    "offset": 6708
+                },
+                {
+                    "name": "mFilteredClutch",
+                    "type": "float",
+                    "offset": 6712
+                },
+                {
+                    "name": "mGear",
+                    "type": "int",
+                    "offset": 6716
+                },
+                {
+                    "name": "mNumGears",
+                    "type": "int",
+                    "offset": 6720
+                },
+                {
+                    "name": "mEngineSpeed",
+                    "type": "float",
+                    "offset": 6724
+                },
+                {
+                    "name": "mEngineRpm",
+                    "type": "float",
+                    "offset": 6728
+                },
+                {
+                    "name": "mFuelLevel",
+                    "type": "float",
+                    "offset": 6732
+                },
+                {
+                    "name": "mFuelCapacity",
+                    "type": "float",
+                    "offset": 6736
+                },
+                {
+                    "name": "mSpeed",
+                    "type": "float",
+                    "offset": 6740
+                },
+                {
+                    "name": "mMaxRpm",
+                    "type": "float",
+                    "offset": 6744
+                }
+            ]
+        }
+    }
+}

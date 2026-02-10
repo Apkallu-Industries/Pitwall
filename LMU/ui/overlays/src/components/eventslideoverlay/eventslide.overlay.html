@@ -1,0 +1,46 @@
+<div class="event-slide-overlay">
+    <div class="bg-element swipe-wrapper">
+        <section class="left border-right-light" ng-style="$ctrl.getBorderStyle()">
+            <div class="series-image">
+                <img ng-src="{{ $ctrl.getSeriesImageSrc() }}"
+                     on-src-error="{{ $ctrl.getDefaultSeriesImageSrc() }}"
+                     alt=""
+                >
+            </div>
+            <div ng-if="$ctrl.canShowWeatherInfo() && !$ctrl.canShowCustomData()" class="event-info border-top-light">
+                <div class="event-info-entry">
+                    <span class="info-value" ng-bind="$ctrl.getAirTemp()"></span>
+                    <span class="info-title" ng-bind="'Air temp'"></span>
+                </div>
+                <div class="event-info-entry">
+                    <span class="info-value" ng-bind="$ctrl.getTrackTemp()"></span>
+                    <span class="info-title" ng-bind="'Track temp'"></span>
+                </div>
+                <div class="event-info-entry">
+                    <span class="info-value" ng-bind="$ctrl.getWeather()"></span>
+                    <span class="info-title" ng-bind="'Weather'"></span>
+                </div>
+            </div>
+            <div ng-if="$ctrl.canShowCustomData()" class="event-info border-top-light">
+                <div ng-repeat="entry in $ctrl.customConfig.overlays.eventSlide.customData track by $index"
+                     class="event-info-entry"
+                >
+                    <span class="info-value" ng-bind="entry.value"></span>
+                    <span class="info-title" ng-bind="entry.title"></span>
+                </div>
+            </div>
+        </section>
+        <section class="right">
+            <div ng-if="$ctrl.trackMapWaypoints.length > 0" class="track-map-container">
+                <track-map overlay-info="$ctrl.overlayInfo" waypoints="$ctrl.trackMapWaypoints"></track-map>
+            </div>
+            <div class="track-info">
+                <span class="info-value" ng-bind="$ctrl.getTrackName()"></span>
+                <span class="info-title" ng-bind="$ctrl.getTrackLocation()">
+            </span>
+            </div>
+        </section>
+    </div>
+
+    <div class="overlay-swipe show" ng-style="$ctrl.getSwipeStyle()"></div>
+</div>

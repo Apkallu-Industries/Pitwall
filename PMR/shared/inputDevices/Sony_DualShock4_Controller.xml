@@ -1,0 +1,40 @@
+<deviceMapping backends="rawInput;">
+    <productKey productId="05C4" vendorId="054C" />
+    <productKey productId="09CC" vendorId="054C" />
+	<productKey productId="0BA0" vendorId="054C" /> <!-- Sony Dualshock 4 Wireless Adaptor - Required to work via Bluetooth -->
+    <productName vendorId="054C">
+        <keyword text="Wireless" />
+        <keyword text="Controller" />
+	</productName>
+	<productName vendorId="054C">
+        <keyword text="DualShock" />
+		<keyword text="USB" />
+        <keyword text="Wireless" />
+		<keyword text="Adaptor" />
+    </productName>
+    <category>gamepad</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="0" logical="0" label="Square" />
+        <buttonMapping physical="1" logical="1" label="Cross" />
+        <buttonMapping physical="2" logical="2" label="Circle" />
+        <buttonMapping physical="3" logical="3" label="Triangle" />
+        <buttonMapping physical="4" logical="4" label="L1" />
+        <buttonMapping physical="5" logical="5" label="R1" />
+        <buttonMapping physical="8" logical="8" label="SET" />
+        <buttonMapping physical="9" logical="9" label="Options" />
+        <buttonMapping physical="10" logical="10" label="L3" />
+        <buttonMapping physical="11" logical="11" label="R3"/>
+        <buttonMapping physical="12" logical="12" label="PS" />
+        <buttonMapping physical="13" logical="13" label="Touch" />
+
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="LS-X" />
+        <axisMapping physical="Y" logical="1" scale="1" offset="0" label="LS-Y" />
+        <axisMapping physical="Z" logical="2" scale="1" offset="0" label="RS-X" />
+        <axisMapping physical="RX" logical="11" scale="-1" offset="0" label="L2" />
+        <axisMapping physical="RY" logical="10" scale="-1" offset="0" label="R2" />
+        <axisMapping physical="RZ" logical="3" scale="1" offset="0" label="RS-Y" />
+		<axisMapping physical="Slider" logical="3" scale="1" offset="0" label="RS-Y" />
+    </axisMappings>
+</deviceMapping>

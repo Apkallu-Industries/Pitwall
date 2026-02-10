@@ -1,0 +1,12 @@
+<deviceMapping backends="directInput">
+    <productKey productId="0023" vendorId="346E" />
+    <productName vendorId="346E">
+        <keyword text="Moza" />
+        <keyword text="S" />
+        <keyword text="Shifter" />
+    </productName>
+    <category>shifter</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+</deviceMapping>

@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="" xml:lang="">
+<head>
+  <meta charset="utf-8" />
+  <meta name="generator" content="pandoc" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+  <link rel="stylesheet" href="competition-rules.css">
+  <title>LMU_Competition Guidelines_V310.06.2025_ita-IT</title>
+  <style>
+    html {
+      color: #1a1a1a;
+      background-color: #fdfdfd;
+    }
+
+    body {
+      margin: 0 auto;
+      max-width: 36em;
+      padding-left: 50px;
+      padding-right: 50px;
+      padding-top: 50px;
+      padding-bottom: 50px;
+      hyphens: auto;
+      overflow-wrap: break-word;
+      text-rendering: optimizeLegibility;
+      font-kerning: normal;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        font-size: 0.9em;
+        padding: 12px;
+      }
+
+      h1 {
+        font-size: 1.8em;
+      }
+    }
+
+    @media print {
+      html {
+        background-color: white;
+      }
+
+      body {
+        background-color: transparent;
+        color: black;
+        font-size: 12pt;
+      }
+
+      p, h2, h3 {
+        orphans: 3;
+        widows: 3;
+      }
+
+      h2, h3, h4 {
+        page-break-after: avoid;
+      }
+    }
+
+    p {
+      margin: 1em 0;
+    }
+
+    a {
+      color: #1a1a1a;
+    }
+
+    a:visited {
+      color: #1a1a1a;
+    }
+
+    img {
+      max-width: 100%;
+    }
+
+    svg {
+      height: auto;
+      max-width: 100%;
+    }
+
+    h1, h2, h3, h4, h5, h6 {
+      margin-top: 1.4em;
+    }
+
+    h5, h6 {
+      font-size: 1em;
+      font-style: italic;
+    }
+
+    h6 {
+      font-weight: normal;
+    }
+
+    ol, ul {
+      padding-left: 1.7em;
+      margin-top: 1em;
+    }
+
+    li > ol, li > ul {
+      margin-top: 0;
+    }
+
+    blockquote {
+      margin: 1em 0 1em 1.7em;
+      padding-left: 1em;
+      border-left: 2px solid #e6e6e6;
+      color: #606060;
+    }
+
+    code {
+      font-family: Menlo, Monaco, Consolas, 'Lucida Console', monospace;
+      font-size: 85%;
+      margin: 0;
+      hyphens: manual;
+    }
+
+    pre {
+      margin: 1em 0;
+      overflow: auto;
+    }
+
+    pre code {
+      padding: 0;
+      overflow: visible;
+      overflow-wrap: normal;
+    }
+
+    .sourceCode {
+      background-color: transparent;
+      overflow: visible;
+    }
+
+    hr {
+      border: none;
+      border-top: 1px solid #1a1a1a;
+      height: 1px;
+      margin: 1em 0;
+    }
+
+    table {
+      margin: 1em 0;
+      border-collapse: collapse;
+      width: 100%;
+      overflow-x: auto;
+      display: block;
+      font-variant-numeric: lining-nums tabular-nums;
+    }
+
+    table caption {
+      margin-bottom: 0.75em;
+    }
+
+    tbody {
+      margin-top: 0.5em;
+      border-top: 1px solid #1a1a1a;
+      border-bottom: 1px solid #1a1a1a;
+    }
+
+    th {
+      border-top: 1px solid #1a1a1a;
+      padding: 0.25em 0.5em 0.25em 0.5em;
+    }
+
+    td {
+      padding: 0.125em 0.5em 0.25em 0.5em;
+    }
+
+    header {
+      margin-bottom: 4em;
+      text-align: center;
+    }
+
+    #TOC li {
+      list-style: none;
+    }
+
+    #TOC ul {
+      padding-left: 1.3em;
+    }
+
+    #TOC > ul {
+      padding-left: 0;
+    }
+
+    #TOC a:not(:hover) {
+      text-decoration: none;
+    }
+
+    code {
+      white-space: pre-wrap;
+    }
+
+    span.smallcaps {
+      font-variant: small-caps;
+    }
+
+    div.columns {
+      display: flex;
+      gap: min(4vw, 1.5em);
+    }
+
+    div.column {
+      flex: auto;
+      overflow-x: auto;
+    }
+
+    div.hanging-indent {
+      margin-left: 1.5em;
+      text-indent: -1.5em;
+    }
+
+    /* The extra [class] is a hack that increases specificity enough to
+       override a similar rule in reveal.js */
+    ul.task-list[class] {
+      list-style: none;
+    }
+
+    ul.task-list li input[type="checkbox"] {
+      font-size: inherit;
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1.6em;
+      vertical-align: middle;
+    }
+
+    .display.math {
+      display: block;
+      text-align: center;
+      margin: 0.5rem auto;
+    }
+  </style>
+</head>
+<body>
+<p style="font-size: 1.5rem; text-align: center">
+  <strong>LINEE GUIDA SULLE COMPETIZIONI ONLINE DI LE MANS
+    ULTIMATE
+  </strong>
+</p>
+<p style="font-size: 1.5rem; text-align: center">
+  <strong>V10.06.2025</strong>
+</p>
+<p>
+  <strong>PANORAMICA</strong>
+</p>
+<p>Le Mans Ultimate è una piattaforma di simulazione di corse
+  automobilistiche che presenta un'ampia gamma di competizioni ed eventi.
+  Le Linee guida sulle competizioni online sono pensate per comunicare,
+  spiegare e chiarire all'utente finale i principi generali di tutte le
+  diverse competizioni e la loro gestione.</p>
+<p>Le Linee guida sulle competizioni online possono essere
+  occasionalmente aggiornate, ma la loro ultima versione sarà sempre
+  caricata e resa disponibile sul sito web di RaceControl.GG.</p>
+<p>Motorsport Games e Le Mans Ultimate agiscono in qualità di unico
+  organo direttivo predisposto all'organizzazione di tutti gli eventi
+  sportivi ufficiali o approvati gestiti attraverso la piattaforma di Le
+  Mans Ultimate.</p>
+<p>
+  <strong>COMPETIZIONI</strong>
+</p>
+<p>Le competizioni online di Le Mans Ultimate prevedono tre pilastri
+  fondamentali, ovvero tre tipi di eventi in cui gli utenti possono
+  trovare diversi gradi di idoneità, frequenza degli eventi, procedure
+  d'iscrizione ed esperienze. Tutti questi sono disciplinati dalle Linee
+  guida sulle competizioni incluse nel presente documento.</p>
+<ul>
+  <li>
+    <p>
+      <strong>Gare giornaliere</strong>
+    </p>
+  </li>
+</ul>
+<p>Le gare giornaliere disponibili in Le Mans Ultimate forniscono
+  un'esperienza competitiva multigiocatore agli utenti finali attraverso
+  eventi periodici. Queste gare vengono svolte quotidianamente e sono
+  aperte a tutti i possessori di Le Mans Ultimate che dispongono dei
+  contenuti specifici richiesti per partecipare alla competizione.</p>
+<ul>
+  <li>
+    <p>
+      <strong>Eventi settimanali e speciali</strong>
+      <br />
+      Più sporadici rispetto alle gare giornaliere, questi eventi vengono
+      svolti occasionalmente e propongono un tipo diverso di sfida. Sono
+      disciplinati dal Codice di condotta incluso nel presente documento, ma
+      potrebbero prevedere ulteriori norme in base alle specifiche
+      competizioni.
+    </p>
+  </li>
+  <li>
+    <p>
+      <strong>Campionati online</strong>
+    </p>
+  </li>
+</ul>
+<p>Disponibili per i giocatori abbonati a RaceControl, questi eventi
+  sono composti da un certo numero di gare che insieme costituiscono un
+  "campionato" e vengono aggiornati ogni 6 settimane. In ogni gara, i
+  giocatori possono ottenere punti utili a determinare il loro piazzamento
+  nel campionato. Questi eventi saranno utilizzati come eventi di
+  qualificazione per le competizioni future, per esempio Le Mans
+  Virtual.</p>
+<ol type="1">
+  <li>
+    <p>
+      <strong>REGOLE GENERALI</strong>
+    </p>
+    <ol type="1">
+      <li><p>Per prendere parte a qualsiasi evento di gara online, i
+        partecipanti devono utilizzare il proprio nome e il proprio cognome. I
+        nomi non devono includere simboli, soprannomi, scritture semplificate,
+        abbreviazioni, tag di clan, nomi di squadra o nomi di terzi.</p></li>
+      <li><p>I partecipanti devono avere una connessione a Internet stabile.
+        Ciò significa che devono mantenere un ping non superiore a 150 ms
+        (secondo quanto visualizzato nel server di gara).</p></li>
+      <li><p>È risaputo che le connessioni Wi-Fi e GSM/3G/4G causano fenomeni
+        di ping estremamente elevato e lag: non utilizzate questi tipi di
+        connessione.</p></li>
+      <li><p>La responsabilità di controllare le prestazioni delle proprie
+        attrezzature spetta esclusivamente al partecipante. Pertanto, gli
+        eventuali problemi di prestazioni delle attrezzature che dovessero
+        verificarsi poco prima della competizione saranno ritenuti un evento
+        sfortunato.</p></li>
+      <li><p>I partecipanti sono tenuti ad avere familiarità con i regolamenti
+        della competizione, oltre che con le caratteristiche e le norme
+        pertinenti e specifiche della piattaforma utilizzata.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>LIMITI DEL CIRCUITO</strong>
+    </p>
+    <ol type="1">
+      <li><p>I limiti del circuito sono determinati dal sistema di rilevamento
+        dei tagli presente all'interno del gioco. In caso di violazione dei
+        limiti del circuito saranno emessi degli avvertimenti e,
+        successivamente, saranno applicate delle penalità.</p></li>
+      <li><p>In ogni gara, i piloti hanno a disposizione un certo numero di
+        punti limiti circuito prima di incorrere in una penalità di gioco. Il
+        numero sarà mostrato nella pagina di registrazione dell'evento.</p></li>
+      <li><p>Una volta scontata la penalità, il conteggio dei punti penalità
+        del partecipante sarà riportato a 0.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>CORSIA DEI BOX</strong>
+    </p>
+    <ol type="1">
+      <li><p>Nella corsia dei box, le collisioni sono attive. I partecipanti
+        devono guidare in modo sicuro per evitare di causare
+        collisioni.</p></li>
+      <li><p>I partecipanti devono entrare e uscire dai box e dalla relativa
+        corsia a una velocità sicura per le altre auto presenti ai box o nelle
+        vicinanze.</p></li>
+      <li><p>Le corsie di ingresso/uscita dei box sono considerate parte della
+        superficie di gara per le auto presenti sul circuito. I partecipanti che
+        entrano/escono dalla corsia dei box devono restare all'interno delle
+        linee della corsia di ingresso/uscita dei box con tutte e quattro le
+        ruote e non possono attraversarle.</p></li>
+      <li><p>I partecipanti che entrano ed escono dai box non devono toccare
+        né guidare sulla linea di ingresso.</p></li>
+      <li><p>I partecipanti presenti nella corsia dei box devono rispettare in
+        ogni momento i limiti di velocità ai box in tutte le sessioni.</p></li>
+      <li><p>I partecipanti devono restare nella "corsia veloce" della corsia
+        dei box fino a quando non raggiungono il proprio box. I partecipanti
+        sono tenuti a spostarsi in modo sicuro dalla "corsia veloce" per
+        accedere al proprio box.</p></li>
+      <li><p>Quando escono dal proprio box, i partecipanti devono reimmettersi
+        nella corsia dei box con prudenza e solo quando è sicuro farlo.</p></li>
+      <li><p>Ai partecipanti non è consentito passare attraverso l'area
+        compresa tra le auto ferme ai box e i garage.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>REGOLE DELLE BANDIERE</strong>
+    </p>
+    <ol type="1">
+      <li><p>La bandiera verde viene solitamente mostrata dallo starter per
+        indicare l'inizio di una gara. Durante la gara, viene mostrata alla fine
+        di un regime di cautela.</p></li>
+      <li><p>La bandiera a scacchi indica la fine di una gara.</p></li>
+      <li><p>Le bandiere gialle impongono ai partecipanti di rispettare il
+        "divieto di sorpasso con bandiera gialla". I partecipanti devono guidare
+        con prudenza ed essere pronti a rallentare per evitare un incidente
+        davanti a loro. Nel gioco, le bandiere gialle vengono segnalate al
+        giocatore attraverso l'HUD.</p></li>
+      <li><p>In caso di bandiera gialla, ai partecipanti è consentito
+        sorpassare gli altri veicoli solo se questi si muovono molto lentamente,
+        sono gravemente danneggiati o fermi.</p></li>
+      <li><p>Le bandiere blu invitano, ma non obbligano, i partecipanti
+        lenti/doppiati a lasciarsi sorpassare dalle auto più veloci, riducendo
+        così il tempo perso dalla stessa. Nelle gare più brevi, dove la perdita
+        di tempo potrebbe essere più determinante per le auto veloci, le regole
+        delle bandiere blu potrebbero essere applicate in maniera più
+        severa.</p></li>
+      <li><p>Ai partecipanti con bandiera blu non è consentito difendere la
+        propria posizione sul circuito contro un'auto in sorpasso e sono
+        pertanto tenuti a mantenere la propria traiettoria.</p></li>
+      <li><p>I partecipanti in procinto di essere doppiati devono adottare un
+        comportamento prevedibile senza effettuare cambi di direzione
+        improvvisi.</p></li>
+      <li><p>L'auto in sorpasso deve utilizzare gli abbaglianti per indicare
+        la propria intenzione di sorpassare o per segnalare la manovra di
+        sorpasso.</p></li>
+      <li><p>Ai partecipanti doppiati è consentito sdoppiarsi, a patto di
+        potersi allontanare dopo aver sorpassato il partecipante con un giro di
+        vantaggio.</p></li>
+      <li><p>La bandiera nera indica che un partecipante è stato squalificato
+        dalla competizione e terminerà pertanto la sessione con un risultato di
+        SQ.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>COMPORTAMENTO IN PISTA</strong>
+    </p>
+    <ol type="1">
+      <li><p>Il partecipante davanti ha il diritto di scegliere qualsiasi
+        traiettoria in qualsiasi sezione del tracciato. Il partecipante davanti
+        perde questo diritto nel momento in cui un partecipante in sorpasso
+        porta la propria ruota anteriore in linea con la ruota posteriore
+        dell'altro partecipante. A questo punto, i partecipanti sono ritenuti in
+        una posizione di "affiancamento" o "sovrapposizione" e devono concedersi
+        reciprocamente uno spazio di manovra sufficiente.</p></li>
+      <li><p>Modificare la traiettoria di guida (weaving) più di due volte per
+        impedire a un'auto in inseguimento di prendere la scia è considerato un
+        blocco e costituisce una manovra proibita.</p></li>
+      <li><p>Difendersi costituisce una manovra consentita e accettata solo
+        come reazione da parte del partecipante davanti. Non è consentito
+        difendersi in caso di sovrapposizione tra auto.</p></li>
+      <li><p>Mentre si trovano in una posizione di affiancamento, i
+        partecipanti non possono cambiare traiettoria nelle zone di
+        frenata.</p></li>
+      <li><p>Durante il sorpasso, la responsabilità per una guida corretta
+        spetta sia al partecipante in sorpasso sia a quello davanti. La
+        responsabilità di scegliere un momento adatto per effettuare un sorpasso
+        sicuro spetta esclusivamente al partecipante in sorpasso.</p></li>
+      <li><p>Tentare un sorpasso ritardando la frenata (dive-bombing) senza
+        aver stabilito una sovrapposizione sufficiente prima dell'ingresso in
+        curva è una manovra da evitare e potrebbe essere soggetta a penalità. Se
+        il partecipante che tenta il sorpasso perde il controllo dell'auto e
+        causa un contatto o una perdita di tempo a un altro partecipante, le
+        penalità applicate potrebbero essere più severe del solito.</p></li>
+      <li><p>Manovre come la prova dei freni, incalzare l'auto davanti
+        (punting) o urtarla per facilitare il sorpasso (bump-passing),
+        effettuare cambi di direzione durante la frenata, a prescindere che ci
+        sia contatto o meno, non sono consentite e saranno soggette a
+        penalità.</p></li>
+      <li><p>Ai concorrenti non è consentito spingere deliberatamente l'auto
+        di un altro concorrente per sfruttare la scia (bump-drafting).</p></li>
+      <li><p>È severamente proibito, durante tutte le sessioni, concedere
+        deliberatamente la scia per avvantaggiare altri concorrenti.</p></li>
+      <li><p>Prima dell'ingresso in una zona di frenata, i partecipanti devono
+        mantenere la propria traiettoria di curva e non devono effettuare
+        deviazioni nel tentativo di difendersi da un'altra auto.</p></li>
+      <li><p>I partecipanti che hanno perso il controllo dell'auto o sono in
+        testacoda devono tenere premuti i freni per consentire agli altri
+        partecipanti di prevedere più facilmente i loro movimenti. Dopo un
+        testacoda, il partecipante deve tenere premuti i freni per accertarsi
+        che l'auto non scivoli in avanti o all'indietro, creando così una
+        situazione imprevedibile per le auto in sorpasso. Scivolare o
+        reimmettersi sul circuito in modo pericoloso causando ulteriori
+        incidenti potrebbe comportare severe penalità, a prescindere che l'auto
+        incriminata fosse stata coinvolta o meno nell'incidente
+        iniziale.</p></li>
+      <li><p>Se riescono a mantenere il controllo dell'auto, i partecipanti
+        che finiscono fuori pista devono rallentare o attendere che il circuito
+        sia libero per reimmettersi in modo sicuro.</p></li>
+      <li><p>È consentito utilizzare gli abbaglianti per avvertire il
+        partecipante davanti dell'imminente sorpasso, il quale è tenuto ad
+        agevolare il sorpasso. Non è permesso effettuare più di tre (3)
+        lampeggiamenti ripetuti.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>PENALITÀ</strong>
+    </p>
+    <ol type="1">
+      <li><p>Le penalità possono essere ricevute sia durante la gara,
+        attraverso il sistema automatico di rilevamento dei tagli del circuito
+        presente nel gioco, sia dopo la gara in seguito alla procedura di
+        verifica delle segnalazioni.</p></li>
+      <li><p>Le penalità di gioco sono mostrate nell'HUD del giocatore (nella
+        parte centrale destra dello schermo e sul DMF).</p></li>
+      <li><p>Le penalità ricevute in seguito alla verifica delle segnalazioni
+        possono influire sul punteggio sicurezza del partecipante.</p></li>
+      <li><p>Le violazioni dei limiti del circuito sono applicate
+        automaticamente dal gioco. Se il gioco ritiene che il taglio sia stato
+        eccessivo, annullerà la penalità ordinaria e applicherà automaticamente
+        uno stop and go o un drive through.</p></li>
+      <li><p>I partecipanti che non scontano la penalità entro il tempo
+        previsto vengono squalificati automaticamente dal gioco.</p></li>
+      <li><p>Ai piloti è proibito guidare in direzione contraria o in
+        retromarcia per il circuito.</p></li>
+      <li><p>Se i partecipanti adottano ripetutamente un comportamento
+        antisportivo, l'organizzatore si riserva il diritto di ridurre il loro
+        punteggio sicurezza o di assegnare loro un ban o una sospensione in
+        maniera temporanea o permanente.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>SEGNALAZIONI E PROTESTE / GARE GIORNALIERE ED EVENTI
+        SPECIALI
+      </strong>
+    </p>
+    <ol type="1">
+      <li><p>Dopo la gara, è possibile effettuare delle segnalazioni contro
+        altri giocatori. Per farlo, occorre selezionare i puntini accanto al
+        nome del giocatore nella schermata dei risultati.</p></li>
+      <li>
+        <p>
+          <strong>Daily Races &amp; Special Events</strong>
+        </p>
+        <ol type="1">
+          <li><p>Un pilota può essere segnalato per "comportamento antisportivo" o
+            per "griefing" (accanimento).</p></li>
+          <li><p>Questa funzione non è destinata a segnalare normali incidenti
+            avvenuti sul circuito, bensì serve principalmente in questi casi:</p>
+            <ol type="1">
+              <li><p>Incidenti volontari contro altri piloti, anche dopo il termine
+                della gara.</p></li>
+              <li><p>Reimmissione non sicura che causa diverse collisioni.</p></li>
+              <li><p>Accanimento o insulti in chat.</p></li>
+            </ol>
+          </li>
+        </ol>
+      </li>
+      <li>
+        <p>
+          <strong>Campionati online</strong>
+        </p>
+        <ol type="1">
+          <li><p>È possibile presentare delle proteste in caso di "incidenti di
+            gara", oltre che nelle situazioni descritte in precedenza.</p></li>
+          <li><p>Le proteste presentate per i campionati online vengono esaminate
+            in modo prioritario e possono comportare quanto segue.</p>
+            <ol type="1">
+              <li><p>Ammonizione: mostrata sotto forma di avvertimento, la somma di
+                più ammonizioni può comportare un'ulteriore penalità.</p></li>
+              <li><p>Riduzione del grado sicurezza (GS): può essere applicata in caso
+                di incidenti e collisioni con colpa.</p></li>
+              <li><p>Sottrazione di punti campionato: i giocatori possono incorrere in
+                una sottrazione di punti in caso di infrazioni ripetute e incidenti
+                gravi.</p></li>
+              <li><p>Ban: se provocano incidenti ripetutamente o in maniera
+                volontaria, i giocatori possono ricevere un ban temporaneo dal gioco
+                online.</p></li>
+            </ol>
+          </li>
+        </ol>
+      </li>
+      <li><p>Abusare del sistema di segnalazione potrebbe comportare una
+        sospensione o un ban dai servizi online.</p></li>
+      <li><p>Una volta verificata la segnalazione e adottati gli eventuali
+        provvedimenti, le parti coinvolte riceveranno un'email
+        automatica.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>CHAT</strong>
+    </p>
+    <ol type="1">
+      <li><p>Ai partecipanti è consentito utilizzare la chat di testo
+        all'interno dell'auto durante le prove, durante il riscaldamento, dopo
+        le qualifiche e dopo la gara.</p></li>
+      <li><p>Anche la chat sui server è disciplinata dal Codice di condotta
+        disponibile in basso.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>SERVER PERSONALI</strong>
+    </p>
+    <ol type="1">
+      <li><p>I giocatori possono creare i propri server personali e
+        organizzare eventi individuali per se stessi, per i propri amici e per
+        la community attraverso RaceControl.gg.</p></li>
+      <li><p>Questi server possono essere utilizzati per organizzare gare
+        singole, leghe o competizioni.</p></li>
+      <li><p>Gli eventi organizzati sui server personali non sono considerati
+        "ufficiali" e la partecipazione non influirà sul proprio grado sicurezza
+        o pilota.</p></li>
+      <li><p>Le Linee guida sulle competizioni non si applicano ai server
+        personali: è responsabilità dell'host del server moderare, implementare
+        eventuali sistemi di protesta e applicare eventuali penalità.</p></li>
+      <li><p>Visita RaceControl.gg per consultare i termini di utilizzo
+        specifici dei server personali.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>
+        <mark>LIVREE PERSONALIZZATE</mark>
+      </strong>
+    </p>
+    <ol type="1">
+      <li>
+        <p>
+          <mark>I giocatori possono scaricare modelli di livree
+            personalizzate dal gioco, creare un design e caricarli sul gioco per noi
+            nelle gare online.
+          </mark>
+        </p>
+      </li>
+      <li>
+        <p>
+          <mark>I giocatori si impegnano a non caricare, pubblicare o
+            mostrare alcun Contenuto attraverso il gioco (anche sui veicoli) che sia
+            illegale, osceno, diffamatorio, minaccioso, lesivo della privacy,
+            offensivo o altrimenti inappropriato. Ciò include, a titolo
+            esemplificativo ma non esaustivo, contenuti che promuovono l'odio,
+            bandiere di Paesi sanzionati, conflitti, razzismo, intolleranza,
+            pornografia, tabacco, alcol, droghe illecite o armi da fuoco, o
+            contenuti che incoraggiano attività criminali o violano i diritti legali
+            di qualsiasi parte.
+          </mark>
+        </p>
+      </li>
+      <li>
+        <p>
+          <mark>I giocatori riconoscono di avere pieno diritto di inviare
+            le livree e di trasferire tutti i diritti, i titoli e gli interessi
+            sulle stesse agli organizzatori. I giocatori confermano inoltre che
+            qualsiasi contenuto non viola la proprietà intellettuale, la pubblicità,
+            la privacy o altri diritti di terze parti. 9.4 I giocatori accettano
+            inoltre di non includere marchi commerciali, loghi, elementi grafici o
+            materiali simili di terze parti nei contenuti, siano essi design di
+            veicoli, nomi di campionati, siti web o trasmissioni, a meno che non
+            abbiano ottenuto l'esplicita autorizzazione scritta del legittimo
+            proprietario.
+          </mark>
+        </p>
+      </li>
+      <li>
+        <p>
+          <mark>Qualsiasi contenuto ritenuto in violazione di questi
+            criteri può e sarà rimosso definitivamente.
+          </mark>
+        </p>
+      </li>
+      <li>
+        <p>
+          <mark>I giocatori possono inoltre contestare le livree per la
+            revisione manuale accedendo ai risultati dell'evento, cliccando sui tre
+            puntini accanto a un giocatore (o a una squadra) e poi su "Segnala". Un
+            modulo DMCA sarà inoltre disponibile su racecontrol.gg per segnalare
+            abusi di proprietà intellettuale da parte di terze
+            parti.
+          </mark>
+        </p>
+      </li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>TERMINI E CONDIZIONI</strong>
+    </p>
+    <ol type="1">
+      <li><p>I presenti Termini e condizioni riguardano tutti coloro che
+        partecipano al gioco online di Le Mans Ultimate ("Partecipanti"), così
+        come stabilito da Studio 397 BV/Motorsport Games Inc. e dalle rispettive
+        società controllate.</p></li>
+      <li><p>Idoneità: il gioco online di Le Mans Ultimate è aperto a tutti i
+        Partecipanti che rispettano i criteri di ammissione elencati qui
+        sotto.</p>
+        <ol type="1">
+          <li><p>Per partecipare al gioco online di Le Mans Ultimate, i
+            Partecipanti devono utilizzare il proprio nome completo e, in alcuni
+            casi, devono soddisfare ulteriori requisiti specifici della competizione
+            di cui verrà chiesta l'accettazione.</p></li>
+          <li><p>Partecipando al gioco online di Le Mans Ultimate, ogni
+            Partecipante conferma di soddisfare i requisiti di ammissione citati qui
+            sotto.</p></li>
+          <li><p>Motorsport Games Inc. e le sue società controllate si riservano
+            il diritto di verificare l'idoneità dei Partecipanti in qualsiasi
+            momento (per esempio, richiedendo ai Partecipanti una copia del
+            passaporto, della patente di guida o, se applicabile, del visto). Il
+            mancato rispetto delle procedure di verifica comporterà la squalifica
+            dal gioco online di Le Mans Ultimate.</p></li>
+          <li><p>In caso di controversie in merito all'idoneità di un Partecipante
+            a prendere parte al gioco online di Le Mans Ultimate, la decisione di
+            Motorsport Games Inc. e delle sue società controllate sarà considerata
+            definitiva.</p></li>
+        </ol>
+      </li>
+      <li><p>Ogni Partecipante deve accettare e rispettare il Codice di
+        condotta, consultabile qui sotto.</p></li>
+      <li><p>Non sarà accettata alcuna domanda presentata da rappresentanti,
+        terze parti o gruppi organizzati o generata automaticamente da un
+        computer. Non sarà accettata alcuna partecipazione incompleta,
+        illeggibile o danneggiata. Non sarà accettata alcuna partecipazione che
+        violi i presenti Termini e condizioni o qualsiasi istruzione di
+        partecipazione.</p></li>
+      <li><p>Motorsport Games Inc. e le sue società controllate non sono
+        responsabili per eventuali errori, omissioni, interruzioni,
+        eliminazioni, difetti, ritardi nel funzionamento o nella trasmissione,
+        guasti alla linea di comunicazione, furti, distruzioni, alterazioni o
+        accessi non autorizzati alle partecipazioni, né per eventuali
+        partecipazioni smarrite, danneggiate o tardive dovute a funzioni del
+        server, problemi tecnici, virus, bug o ad altre cause al di fuori del
+        ragionevole controllo di Motorsport Games Inc. e delle sue società
+        controllate.</p></li>
+      <li><p>Motorsport Games Inc. e le sue società controllate si riservano
+        il diritto di squalificare qualsiasi Partecipante qualora:</p>
+        <ol type="1">
+          <li><p>abbiano ragionevoli motivi di credere che il Partecipante non
+            soddisfi tutti i criteri di ammissione;</p></li>
+          <li><p>il Partecipante abbia fornito informazioni e/o dati personali
+            falsi, inesatti o ingannevoli;</p></li>
+          <li><p>il Partecipante violi i presenti Termini e condizioni, l'Accordo
+            con l'utente o il Codice di condotta;</p></li>
+          <li><p>il Partecipante non rispetti una qualsiasi ragionevole istruzione
+            fornita da Motorsport Games Inc., dalle sue società controllate o dai
+            rispettivi rappresentanti nell'ambito del gioco online di Le Mans
+            Ultimate;</p></li>
+          <li><p>il Partecipante non competa secondo uno spirito di fair
+            play.</p></li>
+          <li><p>I dati del Partecipante (nome e paese) saranno resi disponibili
+            sul/sui sito/siti web di Motorsport Games Inc. e delle sue società
+            controllate.</p></li>
+        </ol>
+      </li>
+      <li><p>Partecipando alla competizione, i Partecipanti acconsentono alla
+        divulgazione di tali dati personali sul/sui sito/siti web
+        menzionati.</p></li>
+      <li><p>I Partecipanti sono tenuti a collaborare con qualsiasi pubblicità
+        ragionevole derivante dal gioco online di Le Mans Ultimate, per esempio
+        attraverso post sui social media e sui siti web.</p></li>
+      <li><p>Motorsport Games Inc. e le sue società controllate (o qualsiasi
+        terza parte nominata da Motorsport Games Inc.) possono esercitare,
+        secondo la propria esclusiva discrezione, il diritto di utilizzare il
+        nome e l'immagine dei Partecipanti, così come i loro replay e commenti
+        relativi al gioco online di Le Mans Ultimate, per finalità promozionali,
+        commerciali e pubblicitarie in relazione al gioco online di Le Mans
+        Ultimate su qualsiasi canale, in tutto il mondo, senza preavviso e a
+        titolo gratuito.</p></li>
+      <li><p>I presenti Termini e condizioni sono disciplinati dalla legge
+        olandese e i tribunali dei Paesi Bassi hanno giurisdizione esclusiva su
+        qualsiasi controversia derivante dallo svolgimento del gioco online di
+        Le Mans Ultimate.</p></li>
+      <li><p>Protezione dei dati: Motorsport Games Inc. e le sue società
+        controllate possono utilizzare i dati personali raccolti per diverse
+        finalità, tra cui effettuare il matchmaking, verificare l'utilizzo di
+        trucchi, svolgere attività promozionali e perseguire altre finalità
+        collegate.</p></li>
+      <li><p>Qualsiasi informazione (inclusi dati e immagini) relativa a un
+        Partecipante ("dati personali"), che sia raccolta o trattata da
+        Motorsport Games Inc. e dalle sue società controllate all'inizio e
+        durante lo svolgimento del gioco online di Le Mans Ultimate, sarà
+        conservata e utilizzata da Motorsport Games Inc. e dalle sue società
+        controllate, così come dai rispettivi fornitori e collaboratori, per
+        amministrare il gioco online di Le Mans Ultimate in conformità con
+        l'Informativa sulla privacy
+        (https://motorsportgames.com/privacy-policy/) di Motorsport Games Inc. e
+        delle sue società controllate. </p></li>
+      <li><p>Motorsport Games Inc. e le sue società controllate potrebbero
+        inoltre utilizzare dati personali aggregati e anonimizzati allo scopo di
+        condurre ricerche di mercato o di favorire revisioni, sviluppi e
+        miglioramenti dei relativi servizi.</p></li>
+      <li><p>Partecipando al gioco online di Le Mans Ultimate, tutti i
+        Partecipanti acconsentono al trasferimento dei propri dati personali a
+        Motorsport Games Inc., alle sue società controllate e ai rispettivi
+        rappresentanti per finalità di amministrazione del gioco online di Le
+        Mans Ultimate. Motorsport Games Inc. e le sue società controllate sono
+        il titolare del trattamento di tutti i dati personali raccolti da
+        Motorsport Games Inc. e dalle sue società controllate durante il gioco
+        online di Le Mans Ultimate per le finalità elencate nei regolamenti in
+        materia di protezione dei dati, compreso il GDPR.</p></li>
+      <li>
+        <p>Motorsport Games Inc. e le sue società controllate confermano che
+          tutti i dati personali richiesti ai Partecipanti sono necessari per far
+          partecipare gli stessi al gioco online di Le Mans Ultimate. I
+          Partecipanti hanno il diritto di accedere a, rettificare, completare,
+          aggiornare, bloccare o eliminare i propri dati personali o di opporsi al
+          loro trattamento presentando una richiesta di accesso dell'interessato
+          sul sito web di Motorsport Games.
+          <a
+            href="https://app.termly.io/notify/f80da7c5-3b23-41a1-af0c-abb631d54209">
+            https://app.termly.io/notify/f80da7c5-3b23-41a1-af0c-abb631d54209
+          </a>
+        </p>
+      </li>
+      <li><p>I dati personali potrebbero essere inviati a server situati in
+        paesi non appartenenti all'Unione europea.</p></li>
+    </ol>
+  </li>
+  <li>
+    <p>
+      <strong>CONDOTTA</strong>
+    </p>
+    <ol type="1">
+      <li><p>Tutti i partecipanti sono responsabili delle proprie azioni
+        dentro e fuori dal circuito e sono tenuti a rispettare le regole
+        elencate nel presente documento.</p></li>
+      <li><p>Tutti i partecipanti devono rispettare qualsiasi ulteriore regola
+        condivisa dall'organizzatore prima di una competizione.</p></li>
+      <li><p>Tutti i partecipanti sono tenuti ad assumere un comportamento che
+        si rifletta positivamente sugli organizzatori (e su qualsiasi società a
+        loro affiliata), sulla stampa, sui presenti e sugli altri partecipanti,
+        così come sono tenuti a rispettare in ogni momento tutte le leggi e le
+        normative applicabili.</p></li>
+      <li><p>I partecipanti non devono assumere comportamenti che gli
+        organizzatori ritengano nocivi per l'attività commerciale, la
+        reputazione o le relazioni di un individuo o dei rispettivi
+        partner.</p></li>
+      <li><p>Non sarà in alcun modo tollerata nessuna forma di imbroglio,
+        gioco scorretto o vantaggio ottenuto in modo illecito. A titolo di
+        esempio, tali pratiche possono includere:</p>
+        <ol type="1">
+          <li><p>Modifiche all'hardware - Qualsiasi modifica apportata a un
+            componente hardware che ne consenta un funzionamento diverso da quello
+            previsto dal produttore. Tali modifiche includono l'aggiunta o
+            l'inserimento sull'hardware di qualsiasi elemento non originariamente
+            configurato dagli organizzatori.</p></li>
+          <li><p>Hackeraggio - Qualsiasi modifica apportata al gioco o a un altro
+            software da qualsiasi persona secondo una modalità diversa dai normali
+            aggiornamenti o patch del software.</p></li>
+          <li><p>Sfruttamento di glitch - L'utilizzo intenzionale di qualsiasi bug
+            di gioco nel tentativo di ottenere un vantaggio. Con "sfruttamento" si
+            intende l'utilizzo di qualsiasi funzione del gioco che, secondo quanto
+            determinato dagli organizzatori a loro esclusiva discrezione, non
+            funzioni come previsto.</p></li>
+          <li><p>Furto d'identità (compreso giocare con l'account di un altro
+            partecipante) - Da intendersi come giocare con l'account di un altro
+            partecipante oppure sollecitare, indurre, incoraggiare o spingere
+            qualcun altro a giocare con l'account di un altro partecipante.</p></li>
+          <li><p>Collusione - Qualsiasi accordo tra due (2) o più partecipanti e/o
+            altre persone per influenzare lo svolgimento di qualsiasi competizione o
+            gara e/o danneggiare partecipanti avversari.</p></li>
+          <li><p>Qualsiasi altro comportamento ritenuto una forma di imbroglio,
+            gioco scorretto o vantaggio ottenuto in modo illecito.</p></li>
+        </ol>
+      </li>
+      <li><p>Ai partecipanti spetta la responsabilità di informare al più
+        presto gli organizzatori in merito a qualsiasi forma di imbroglio, gioco
+        scorretto o vantaggio ottenuto in modo illecito da parte di un altro
+        partecipante di cui siano al corrente.</p></li>
+      <li><p>I partecipanti devono informare gli organizzatori in merito a
+        qualsiasi exploit sleale di cui vengono a conoscenza. Qualsiasi
+        partecipante che, secondo quanto determinato dagli organizzatori a loro
+        esclusiva discrezione, ha fatto ricorso a imbrogli o a qualsiasi pratica
+        descritta in precedenza potrebbe essere penalizzato e/o
+        squalificato.</p></li>
+      <li><p>In nessun caso sarà ammessa alcuna pratica di scommesse o gioco
+        d'azzardo da parte di qualsiasi partecipante o di qualunque persona
+        collegata a un partecipante. Inoltre, nessun partecipante o persona
+        collegata può trarre benefici diretti o indiretti da qualsiasi pratica
+        di scommesse o gioco d'azzardo.</p></li>
+      <li><p>I partecipanti non devono offrire né accettare qualsiasi regalo o
+        ricompensa in cambio di servizi promessi, resi o che verranno resi in
+        relazione alla competizione.</p></li>
+      <li><p>I partecipanti devono essere sempre rispettosi del personale
+        coinvolto dagli organizzatori, dagli sponsor e/o dai partner del torneo.
+        I partecipanti non devono ricorrere a gesti osceni, linguaggi impropri o
+        commenti offensivi, tra cui:</p>
+        <ol type="1">
+          <li><p>Incitamento all'odio o comportamento discriminatorio - I
+            partecipanti non possono utilizzare un linguaggio che sia ritenuto dagli
+            organizzatori osceno, scurrile, volgare, ingiurioso, intimidatorio,
+            oltraggioso, calunnioso, denigratorio, diffamatorio o altrimenti
+            offensivo o deplorevole, né possono promuovere o incitare un
+            comportamento disprezzante o discriminatorio in qualsiasi area di gara o
+            nei pressi della stessa, in qualsiasi momento, nel corso di una
+            trasmissione o al di fuori di essa.</p></li>
+          <li><p>I partecipanti non possono utilizzare strutture, servizi o
+            attrezzature forniti o resi disponibili dagli organizzatori o dai loro
+            collaboratori per pubblicare, trasmettere, divulgare o rendere
+            altrimenti disponibile qualsiasi comunicazione proibita di questo
+            tipo.</p></li>
+          <li><p>I partecipanti non possono utilizzare questo tipo di linguaggio
+            su social media, blog, forum, piattaforme di distribuzione digitale o
+            durante qualsiasi evento accessibile al pubblico, per esempio durante
+            uno streaming.</p></li>
+          <li><p>Qualsiasi violazione potrebbe comportare una squalifica dalla
+            competizione senza alcuna possibilità di presentare ricorso.</p></li>
+        </ol>
+      </li>
+      <li><p>Condotta o aggressione fisica o violenta - Non sarà tollerato
+        alcun abuso nei confronti degli organizzatori, delle loro società
+        affiliate o di altri partecipanti e tale pratica potrebbe comportare la
+        squalifica dalla competizione senza alcuna possibilità di presentare
+        ricorso.</p></li>
+      <li><p>Molestia di qualsiasi tipo - Qualsiasi tipo di molestia è
+        severamente proibito e potrebbe comportare una squalifica dalla
+        competizione senza alcuna possibilità di presentare ricorso. Con
+        "molestia" si intendono atti sistematici, ostili e ripetuti che si
+        verificano durante un periodo di tempo considerevole e che sono mirati a
+        isolare o ostracizzare una persona e/o a colpirne la dignità.</p></li>
+      <li><p>Parole, frasi o gesti discriminatori - Non saranno ammesse offese
+        alla dignità o all'integrità di una singola persona, di un gruppo di
+        persone, di un team, di un brand, di uno sponsor o di un paese
+        attraverso parole o azioni dispregiative o discriminatorie in relazione
+        alla razza, al colore della pelle, all'appartenenza etnica, nazionale o
+        sociale, al genere, alla lingua, alla religione, all'opinione politica o
+        di qualsiasi altro tipo, alla situazione economica, alla nascita o a
+        qualsiasi altro stato, all'orientamento sessuale o a qualsiasi
+        motivazione di altro tipo, e tale pratica potrebbe comportare una
+        squalifica dalla competizione senza alcuna possibilità di presentare
+        ricorso.</p></li>
+      <li><p>Trolling - Qualsiasi partecipante che pubblica messaggi
+        provocatori, irrilevanti o non pertinenti in una community online, come
+        un forum, una chat room, una piattaforma di distribuzione digitale o un
+        blog, con lo scopo principale di suscitare nei lettori una reazione
+        emotiva o di disturbare altrimenti una normale discussione. Qualsiasi
+        condotta ritenuta in violazione del presente Codice di condotta è
+        punibile secondo l'esclusiva discrezione degli organizzatori e potrebbe
+        comportare una squalifica dalla competizione senza alcuna possibilità di
+        presentare ricorso.</p></li>
+      <li><p>La pubblicazione sui social media da parte dei concorrenti di
+        contenuti negativi, destabilizzanti e dannosi per il brand riguardanti
+        gli organizzatori, il gioco, Motorsport Network, Motorsport Games,
+        Studio 397 e i loro partner in generale e/o qualsiasi altro
+        partecipante, compresi, a titolo di esempio, video e immagini di difetti
+        del gioco, potrebbe comportare la squalifica del partecipante
+        interessato dalla competizione senza alcuna possibilità di presentare
+        ricorso. I contenuti positivi e coinvolgenti sono fortemente
+        incoraggiati, a patto che vedano coinvolte aree consentite dagli
+        organizzatori.</p></li>
+    </ol>
+  </li>
+</ol>
+<blockquote>
+  <p>
+    <strong>----------------------------------------------------------------------------------------------------------
+    </strong>
+  </p>
+</blockquote>
+<p>
+  <strong>GLOSSARIO:</strong>
+</p>
+<ol type="1">
+  <li>
+    <p>
+      <strong>Partecipante:</strong>
+      qualsiasi persona coinvolta nella
+      competizione.
+    </p>
+  </li>
+  <li>
+    <p>
+      <strong>Organizzatore:</strong>
+      il personale di Studio 397 /
+      Motorsport Games e qualsiasi persona coinvolta nell'organizzazione della
+      competizione.
+    </p>
+  </li>
+  <li>
+    <p>
+      <strong>Competizione:</strong>
+      qualsiasi evento competitivo
+      organizzato e/o gestito da Studio 397 / Motorsport Games.
+    </p>
+  </li>
+</ol>
+</body>
+</html>

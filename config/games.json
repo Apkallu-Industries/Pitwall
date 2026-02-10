@@ -1,0 +1,93 @@
+[
+  {
+    "id": "iracing",
+    "name": "iRacing",
+    "entry": "iRacing/iRacing_Template/app.cjs",
+    "logo": "assets/games/iracing.png",
+    "icon": "assets/game-icons/iracing.ico",
+    "background": "assets/backgrounds/iracing_bg.png",
+    "dashboard": "IRacingLiveDashboard",
+    "color": "#0052cc",
+    "installed": true
+  },
+  {
+    "id": "pmr",
+    "name": "Project Motor Racing",
+    "entry": "apps/pmrApp.cjs",
+    "logo": "assets/games/PMR.png",
+    "icon": "assets/game-icons/PMR.ico",
+    "background": "assets/backgrounds/pmr_bg.png",
+    "dashboard": "PmrDashboard",
+    "color": "#e31e24",
+    "installed": true
+  },
+  {
+    "id": "acc",
+    "name": "Assetto Corsa Competizione",
+    "entry": "ACC/ACC_Template/app.cjs",
+    "logo": "assets/games/acc.png",
+    "icon": "assets/game-icons/acc.ico",
+    "background": "assets/backgrounds/acc_bg.png",
+    "dashboard": "AccDashboard",
+    "color": "#cf2e2e",
+    "installed": true
+  },
+  {
+    "id": "acevo",
+    "name": "Assetto Corsa EVO",
+    "entry": "ACE/ACE_Template/app.cjs",
+    "logo": "assets/games/accevo.png",
+    "icon": "assets/game-icons/accevo.ico",
+    "background": "assets/backgrounds/acevo_bg.png",
+    "dashboard": "ACEvoDashboard",
+    "color": "#ff4d00",
+    "installed": true
+  },
+  {
+    "id": "lmu",
+    "name": "Le Mans Ultimate",
+    "entry": "LMU/LMU_Template/app.cjs",
+    "logo": "assets/games/lmu.png",
+    "icon": "assets/game-icons/lmu.ico",
+    "background": "assets/backgrounds/lmu_bg.png",
+    "dashboard": "LmuDashboard",
+    "color": "#ff4d00",
+    "status": "ACTIVE",
+    "installed": true
+  },
+  {
+    "id": "rennsport",
+    "name": "RENNSPORT",
+    "entry": "apps/rennsportApp.cjs",
+    "logo": "assets/games/rennsport.png",
+    "icon": "assets/game-icons/rennsport.ico",
+    "background": "assets/games/rennsport.png",
+    "dashboard": "RennsportDashboard",
+    "color": "#22c55e",
+    "installed": true
+  },
+  {
+    "id": "beamng",
+    "name": "BeamNG.drive",
+    "status": "COMING SOON",
+    "entry": null,
+    "logo": "assets/games/beamng.png",
+    "icon": "assets/game-icons/beamng.ico",
+    "background": "assets/games/beamng.png",
+    "dashboard": "BeamNGDashboard",
+    "color": "#ff6600",
+    "installed": false
+  },
+  {
+    "id": "rf2",
+    "name": "rFactor 2",
+    "status": "COMING SOON",
+    "entry": null,
+    "logo": "assets/games/RFactor2.png",
+    "icon": "assets/game-icons/RFactor2.ico",
+    "background": "assets/games/RFactor2.png",
+    "dashboard": "RF2Dashboard",
+    "color": "#ffff00",
+    "installed": false
+  }
+]

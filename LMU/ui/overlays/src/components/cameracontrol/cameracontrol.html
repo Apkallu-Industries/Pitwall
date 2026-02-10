@@ -1,0 +1,168 @@
+<div class="table-wrapper">
+<table class="camera-control">
+    <thead>
+    <tr>
+        <th ng-if="!$ctrl.removeColumn('battleIndicator')" class="battle-indicator-column"></th>
+        <th class="pos-column">
+            <span>P</span>
+        </th>
+        <th class="class-pos-column">
+            <span>(C)</span>
+        </th>
+        <th class="number-column">
+            <span>#</span>
+        </th>
+        <th class="driver-column">
+            <span>Driver Name</span>
+        </th>
+        <th ng-if="!$ctrl.removeColumn('team')" class="team-column">
+            <span>Team</span>
+        </th>
+        <th ng-if="$ctrl.tableConfig.carImage" class="car-image-column">&nbsp;</th>
+        <th ng-if="$ctrl.tableConfig.tire" class="tire-column"></th>
+        <!-- <th ng-if="!$ctrl.removeColumn('class')" class="class-column">
+            <span>Class</span>
+        </th> -->
+        <th ng-if="!$ctrl.removeColumn('cameras')" class="cameras-column">
+            <span>Camera</span>
+        </th>
+        <th class="gap-column time-column">
+            <span>Gap</span>
+        </th>
+        <th class="int-column time-column">
+            <span>Interval</span>
+        </th>
+        <th class="s1-time-column time-column">
+            <span>S1</span>
+        </th>
+        <th class="s2-time-column time-column">
+            <span>S2</span>
+        </th>
+        <th class="s3-time-column time-column">
+            <span>S3</span>
+        </th>
+        <!-- <th class="last-lap-time-column time-column">
+            <span>Last</span>
+        </th> -->
+        <th class="best-lap-time-column time-column">
+            <span>Best</span>
+        </th>
+
+        <th class="status-column">
+            <span>Stat</span>
+        </th>
+        <th class="speed-column">
+            <span ng-bind="$ctrl.units === 1 ? 'MPH' : 'KPH'"></span>
+        </th>
+    </tr>
+    </thead>
+
+    <tbody>
+    <tr ng-repeat="driver in $ctrl.tableStandings | filterByCarClass:$ctrl.selectedCarClassFilter track by driver.slotID"
+    ng-class="[
+    {
+        hidden: $ctrl.filteredClasses.indexOf($ctrl.formatCarClassName(driver.carClass)) === -1,
+        selected: $ctrl.selectedDriver.slotID === driver.slotID,
+        pitting: $ctrl.isPitStatus(driver),
+        out: $ctrl.getDriverStatus(driver) === 'DNF' || $ctrl.getDriverStatus(driver) === 'DQ',
+        'last-sticky-row': !$ctrl.isLiveTimingMulticlassMode() && ($index + 1) === $ctrl.customConfig.liveTiming.stickyRows
+    },
+    $ctrl.formatCarClassName(driver.carClass)
+]"
+        style="{{ '--rowBgColor: ' + $ctrl.getRowBgColor(driver, $index) }}"
+    >
+        <td ng-if="!$ctrl.removeColumn('battleIndicator')"
+            class="battle-indicator-column"
+            ng-class="$ctrl.getBattleIndicatorClassAttr(driver)"
+        >
+        </td>
+        <td class="pos-column">
+            <span ng-bind="$ctrl.getPosition(driver)"></span>
+        </td>
+        <td class="class-pos-column">
+            <span ng-bind="$ctrl.getClassPosition(driver)"></span>
+        </td>
+        <td class="number-column">
+            <span ng-bind="$ctrl.getCarNumber(driver)"></span>
+        </td>
+        <td class="camera-control-driver driver-column" ng-click="$ctrl.selectDriver({ driver: driver })">
+            <span ng-bind="$ctrl.getDriverName(driver)"></span>
+        </td>
+        <td ng-if="!$ctrl.removeColumn('team')" class="team-column">
+            <span ng-bind="$ctrl.getTeamName(driver)"></span>
+        </td>
+        <td ng-if="$ctrl.tableConfig.carImage" class="car-image-column">
+            <img ng-src="{{ $ctrl.getCarImageSrc(driver) }}"
+                 fallback-image="{{ $ctrl.getCarFallbackImageSrc(driver) }}"
+                 alt=""
+            >
+        </td>
+        <td ng-if="$ctrl.tableConfig.tire" class="tire-column">
+            <div class="tire-indicator-container">
+                <span class="tire-indicator"
+                      ng-class="{ 'two-letters': $ctrl.getTireCompoundName('Front', driver).length === 2 }"
+                      style="{{ '--tire-color: ' + $ctrl.getTireColor('Front', driver) }}"
+                      ng-bind="$ctrl.getTireCompoundName('Front', driver)"
+                >
+                </span>
+                <span ng-if="$ctrl.getTireCompoundName('Front', driver) !== $ctrl.getTireCompoundName('Rear', driver)"
+                      class="tire-indicator"
+                      ng-class="{ 'two-letters': $ctrl.getTireCompoundName('Rear', driver).length === 2 }"
+                      style="{{ '--tire-color: ' + $ctrl.getTireColor('Rear', driver) }}"
+                      ng-bind="$ctrl.getTireCompoundName('Rear', driver)"
+                >
+                </span>
+            </div>
+        </td>
+        <!-- <td ng-if="!$ctrl.removeColumn('class')" class="class-column" ng-click="$ctrl.onClickCarClass(driver.carClass)">
+            <span ng-if="!$ctrl.tableConfig.classPositionBadge" ng-bind="driver.carClass"></span>
+            <class-position-badge
+                ng-if="$ctrl.tableConfig.classPositionBadge"
+                entry="driver"
+                dynamic-vehicle-class-colors="$ctrl.dynamicVehicleClassColors"
+                is-multiclass-mode="$ctrl.isLiveTimingMulticlassMode()"
+            >
+            </class-position-badge>
+        </td> -->
+        <td ng-if="!$ctrl.removeColumn('cameras')" class="cameras-column">
+            <button ng-click="$ctrl.selectCamera({ driver: driver, type: 'SCV_TRACKSIDE', trackSideGroup: 'GROUP1', shouldAdvance: false })">
+                Trackside
+            </button>
+            <button ng-click="$ctrl.selectCamera({ driver: driver, type: 'SCV_ONBOARD000', trackSideGroup: 'GROUP1', shouldAdvance: false })">
+                On-board
+            </button>
+        </td>
+        <td class="gap-column time-column">
+            <span ng-bind="$ctrl.displayGapCellValue(driver)"></span>
+        </td>
+        <td class="int-column time-column">
+            <span ng-bind="$ctrl.displayIntervalCellValue(driver)"></span>
+        </td>
+        <td class="sector-time-column time-column" ng-class="$ctrl.getSectorCellClass(driver, 1)">
+            <span ng-bind="$ctrl.displaySectorTimeCellValue(driver, 1)"></span>
+        </td>
+        <td class="sector-time-column time-column" ng-class="$ctrl.getSectorCellClass(driver, 2)">
+            <span ng-bind="$ctrl.displaySectorTimeCellValue(driver, 2)"></span>
+        </td>
+        <td class="sector-time-column s3-time-column time-column" ng-class="$ctrl.getSectorCellClass(driver, 3)">
+            <span ng-bind="$ctrl.displaySectorTimeCellValue(driver, 3)"></span>
+        </td>
+        <!-- <td class="last-lap-time-column time-column"
+            ng-class="{ 'green-time': $ctrl.isGreenLastLapTime(driver), 'purple-time': $ctrl.isPurpleLapTime(driver, 'last') }"
+        >
+            <span ng-bind="$ctrl.displayLastLapTime(driver)"></span>
+        </td> -->
+        <td class="best-lap-time-column time-column" ng-class="{ 'purple-time': $ctrl.isPurpleLapTime(driver, 'best') }">
+            <span ng-bind="$ctrl.displayBestLapTime(driver)"></span>
+        </td>
+        
+        <td class="status-column">
+            <span class="camera-control-driver-status" ng-bind="$ctrl.getDriverStatus(driver)"></span>
+        </td>
+        <td class="speed-column">
+            <span ng-bind="$ctrl.getCarSpeed(driver)"></span>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</div>

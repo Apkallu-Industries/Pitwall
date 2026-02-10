@@ -1,0 +1,151 @@
+.event-slide-overlay-container {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    left: 0;
+    margin: auto;
+    width: 60em;
+    height: 25em;
+}
+
+.event-slide-overlay {
+    width: 60em;
+    height: 25em;
+    text-transform: uppercase;
+    display: flex;
+    overflow: hidden;
+    position: relative;
+}
+
+.event-slide-overlay .swipe-wrapper {
+    width: 100%;
+    display: flex;
+}
+
+.event-slide-overlay .left,
+.event-slide-overlay .right {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+}
+
+.event-slide-overlay .left {
+    min-width: 60%;
+    max-width: 60%;
+}
+
+.event-slide-overlay .right {
+    flex: 1;
+}
+
+.event-slide-overlay .series-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex: 1;
+    padding: 5em;
+    overflow: hidden;
+}
+
+.event-slide-overlay .series-image img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+.event-slide-overlay .event-info,
+.event-slide-overlay .track-info {
+    min-height: 5em;
+}
+
+.event-slide-overlay .event-info {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.event-slide-overlay .event-info-entry {
+    display: flex;
+    flex-direction: column;
+    text-align: center;
+    margin: 0 0.75em;
+}
+
+.event-slide-overlay .info-value {
+    font-size: 1.1em;
+    font-weight: 500;
+}
+
+.event-slide-overlay .info-title {
+    font-size: 0.6em;
+}
+
+.event-slide-overlay .track-map-container {
+    display: flex;
+    justify-content: center;
+    overflow: hidden;
+    margin-top: 0.5em;
+}
+
+.event-slide-overlay track-map {
+    position: initial;
+}
+
+.event-slide-overlay .track-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: center;
+}
+
+/* Animations */
+@keyframes fade-in-event-slide {
+    from {
+        opacity: 0;
+    }
+
+    10% {
+        opacity: 0;
+    }
+
+    40% {
+        opacity: 1;
+    }
+
+    to {
+        opacity: 1;
+    }
+}
+
+@keyframes fade-out-event-slide {
+    from {
+        opacity: 1;
+    }
+
+    10% {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+.event-slide-overlay-container.ng-enter .swipe-wrapper {
+    opacity: 0;
+    animation: fade-in-event-slide 2.1s 1s;
+}
+
+.event-slide-overlay-container.ng-leave .swipe-wrapper {
+    opacity: 0;
+    animation: fade-out-event-slide 1s;
+}
+
+.event-slide-overlay-container.ng-leave .overlay-swipe {
+    animation: overlay-swipe-disable 1s;
+}

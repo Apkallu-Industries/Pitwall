@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <defs>
+    <radialGradient id="glow_canopy" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#06b6d4" stop-opacity="0.3"/>
+      <stop offset="60%" stop-color="#8b5cf6" stop-opacity="0.15"/>
+      <stop offset="100%" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="halo_bar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#06b6d4"/>
+      <stop offset="50%" stop-color="#22d3ee"/>
+      <stop offset="100%" stop-color="#06b6d4"/>
+    </linearGradient>
+    <linearGradient id="screen_fill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#0a0a0a"/>
+      <stop offset="100%" stop-color="#111"/>
+    </linearGradient>
+  </defs>
+  <!-- Background glow -->
+  <circle cx="32" cy="32" r="30" fill="url(#glow_canopy)"/>
+  <!-- Halo bar (top mounting rail) -->
+  <rect x="8" y="6" width="48" height="3" rx="1.5" fill="url(#halo_bar)" opacity="0.8"/>
+  <!-- Drop cables -->
+  <line x1="16" y1="9" x2="16" y2="14" stroke="#06b6d4" stroke-width="0.8" opacity="0.5"/>
+  <line x1="48" y1="9" x2="48" y2="14" stroke="#06b6d4" stroke-width="0.8" opacity="0.5"/>
+  <!-- Screen housing (the canopy) -->
+  <rect x="10" y="14" width="44" height="40" rx="3" fill="url(#screen_fill)" stroke="#06b6d4" stroke-width="1" stroke-opacity="0.4"/>
+  <!-- 4-panel grid lines -->
+  <line x1="32" y1="14" x2="32" y2="54" stroke="#06b6d4" stroke-width="0.5" stroke-opacity="0.3"/>
+  <line x1="10" y1="34" x2="54" y2="34" stroke="#06b6d4" stroke-width="0.5" stroke-opacity="0.3"/>
+  <!-- Panel 1: Delta trace (top-left) -->
+  <polyline points="14,28 17,26 20,30 23,24 26,27 29,22" stroke="#22d3ee" stroke-width="1" stroke-linecap="round" fill="none" opacity="0.7"/>
+  <!-- Panel 2: Corner dots (top-right) -->
+  <circle cx="38" cy="22" r="1.5" fill="#f59e0b" opacity="0.8"/>
+  <circle cx="43" cy="26" r="1.5" fill="#f59e0b" opacity="0.6"/>
+  <circle cx="48" cy="20" r="1.5" fill="#10b981" opacity="0.8"/>
+  <!-- Panel 3: Temp bar (bottom-left) -->
+  <rect x="14" y="38" width="3" height="10" rx="0.5" fill="#8b5cf6" opacity="0.6"/>
+  <rect x="19" y="40" width="3" height="8" rx="0.5" fill="#a78bfa" opacity="0.5"/>
+  <rect x="24" y="42" width="3" height="6" rx="0.5" fill="#c4b5fd" opacity="0.4"/>
+  <!-- Panel 4: Checklist (bottom-right) -->
+  <line x1="36" y1="40" x2="50" y2="40" stroke="#10b981" stroke-width="0.8" opacity="0.5" stroke-linecap="round"/>
+  <line x1="36" y1="44" x2="48" y2="44" stroke="#10b981" stroke-width="0.8" opacity="0.4" stroke-linecap="round"/>
+  <line x1="36" y1="48" x2="46" y2="48" stroke="#10b981" stroke-width="0.8" opacity="0.3" stroke-linecap="round"/>
+  <!-- PITWALL text -->
+  <text x="32" y="60" font-size="4" fill="#06b6d4" text-anchor="middle" font-family="monospace" font-weight="bold" letter-spacing="2" opacity="0.6">PITWALL</text>
+</svg>

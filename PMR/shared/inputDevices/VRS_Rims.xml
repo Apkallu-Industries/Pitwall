@@ -1,0 +1,14 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="A44C" vendorId="0483" />
+    <productName vendorId="0483">
+        <keyword text="VRS" />
+        <keyword text="Wheel" />
+	</productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings> <!-- These rims can have Input mapping “Legacy” & "Modern" options within the software, the user should always use Modern with PMR -->
+
+    </buttonMappings>
+    <axisMappings>
+
+    </axisMappings>
+</deviceMapping>

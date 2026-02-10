@@ -1,0 +1,2319 @@
+{
+  "PLACEHOLDER": {
+    "name": "PLACEHOLDER name",
+    "description": "Placeholder description"
+  },
+  "EMPTY_ELEMENT": " ",
+  "VIDEOOPT_VIDdriver": {
+    "name": "Monitor",
+    "description": "Choose full-screen display monitor."
+  },
+  "VIDEOOPT_VIDwindowMode": {
+    "name": "Window Mode",
+    "description": "Display mode for Le Mans Ultimate.",
+    "options": [
+      {
+        "name": "Windowed",
+        "description": "Displays in windowed mode."
+      },
+      {
+        "name": "Borderless",
+        "description": "Displays in windowed borderless mode."
+      },
+      {
+        "name": "Fullscreen",
+        "description": "Displays in fullscreen mode."
+      }
+    ]
+  },
+  "VIDEOOPT_VIDEOMODE": {
+    "name": "Resolution",
+    "description": "Select a resolution for LMU to display at."
+  },
+  "VIDEOOPT_VIDrefresh": {
+    "name": "Refresh Rate",
+    "description": "Change your refresh rate."
+  },
+  "VIDEOOPT_VIDvsync": {
+    "name": "Vertical Sync",
+    "description": "Use V-Sync to limit the FPS to your monitors refresh rate, limiting screen tearing.",
+    "options": [
+      {
+        "name": "Off",
+        "description": "No V-Sync."
+      },
+      {
+        "name": "Software",
+        "description": "Software-timed V-Sync."
+      },
+      {
+        "name": "Video",
+        "description": "DirectX managed V-Sync"
+      }
+    ]
+  },
+  "VIDEOOPT_postprocess_level": {
+    "name": "Post Effects",
+    "description": "Change post processing effects for a balance between realism and performance.",
+    "options": [
+      {
+        "name": "None",
+        "description": "Minimal post-processing for optimal color range."
+      },
+      {
+        "name": "Low",
+        "description": "Basic enhancements: tone mapping, exposure, color correction."
+      },
+      {
+        "name": "Medium",
+        "description": "Adds light shafts and depth-of-field effects."
+      },
+      {
+        "name": "High",
+        "description": "Improved detail on medium effects."
+      },
+      {
+        "name": "Ultra",
+        "description": "Max post processing for ultra-realism, requires a highend pc."
+      }
+    ]
+  },
+  "GRAPHOPT_motionblur": {
+    "name": "Motion Blur",
+    "description": "Adjusts motion blur application for all or specific cameras."
+  },
+  "VIDEOOPT_VIDfsaa": {
+    "name": "FSAA",
+    "description": "Sets fullscreen anti-aliasing level, balancing image smoothness and PC workload.",
+    "options": [
+      {
+        "name": "Off",
+        "description": "No anti-aliasing applied."
+      },
+      {
+        "name": "MSAA 2x/MSAA 4x/MSAA 8x",
+        "description": "Multi-Sample Anti-Aliasing; each level doubles pixel sampling."
+      }
+    ]
+  },
+  "VIDEOOPT_POSTFXAA": {
+    "name": "FXAA",
+    "description": "Less precise, less demanding anti-aliasing."
+  },
+  "VIDEOOPT_MULTIVIEW": {
+    "name": "Multiview",
+    "description": "Enables multi-monitor setup. Screen resolution must be 3.7x wider than it is high to enable multiview."
+  },
+  "VIDEOOPT_VR_setting": {
+    "name": "Display VR Mirror",
+    "description": "Shows the VR output on your external monitor(s)."
+  },
+  "GRAPHOPT_VR_hud_scale": {
+    "name": "HUD Scale",
+    "description": "Affects the scale of the HUD in VR."
+  },
+  "GRAPHOPT_VR_hud_depth": {
+    "name": "HUD Depth",
+    "description": "Affects the depth and the amount of curvature of the HUD in VR."
+  },
+  "GRAPHOPT_VR_menu_scale": {
+    "name": "Menu Scale",
+    "description": "Affects the scale of the menus in VR."
+  },
+  "GRAPHOPT_VR_menu_depth": {
+    "name": "Menu Depth",
+    "description": "Affects the depth and the amount of curvature of the menus in VR."
+  },
+  "GRAPHOPT_VR_IPD_scale": {
+    "name": "World Scale",
+    "description": "Affects the scale at which the world is displayed around you. Comparable to the fov settings for your monitor."
+  },
+  "GRAPHIC_PRESET": {
+    "name": "Graphic Preset",
+    "description": "Quickly switch graphics fidelity levels."
+  },
+  "GRAPHOPT_track": {
+    "name": "Circuit Detail",
+    "description": "Changes the level of detail on track."
+  },
+  "GRAPHOPT_player_detail": {
+    "name": "Player Detail",
+    "description": "Changes level of detail of player car inside and out."
+  },
+  "GRAPHOPT_opponent_detail": {
+    "name": "Opponent Detail",
+    "description": "Sets detail level for opponents' cars."
+  },
+  "GRAPHOPT_texture": {
+    "name": "Texture Detail",
+    "description": "Adjusts texture rendering detail."
+  },
+  "GRAPHOPT_TextureFilter": {
+    "name": "Texture Filter",
+    "description": "Adjusts the level of texture filtering."
+  },
+  "GRAPHOPT_texture_streaming": {
+    "name": "Texture Streaming",
+    "description": "Toggles texture streaming."
+  },
+  "GRAPHOPT_specialfx": {
+    "name": "Special Effects",
+    "description": "Sets the amount of special effects like smoke, spray, etc."
+  },
+  "GRAPHOPT_shadows": {
+    "name": "Shadows",
+    "description": "Sets shadow rendering quality."
+  },
+  "GRAPHOPT_shadow_blur": {
+    "name": "Shadow Blur",
+    "description": "Adjusts shadow smoothness."
+  },
+  "GRAPHOPT_soft_particles": {
+    "name": "Soft Particles",
+    "description": "Determines soft element interactions."
+  },
+  "GRAPHOPT_rain_drops": {
+    "name": "Rain Drops",
+    "description": "Sets rain rendering realism and detail."
+  },
+  "GRAPHOPT_road_reflections": {
+    "name": "Road Reflection",
+    "description": "Adjusts wet surface reflection detail."
+  },
+  "GRAPHOPT_env_reflections": {
+    "name": "Environment Reflection",
+    "description": "Adjusts surface reflection detail."
+  },
+  "GRAPHOPT_stabilize_horizon": {
+    "name": "Lock Horizon",
+    "description": "Can help mitigates nausea by stabilizing horizon especially in VR."
+  },
+  "GRAPHOPT_visible_vehicles": {
+    "name": "Visible Vehicles",
+    "description": "Sets the number of cars visible on track. Does not affect number of rendered vehicles from trackside cameras in replay or live modes."
+  },
+  "GRAPHOPT_extra_visible_vehicles": {
+    "name": "Broadcast Visible Vehicles",
+    "description": "The number of vehicles rendered in Broadcast situations. This includes live and replay."
+  },
+  "GRAPHOPT_live_tv_displays": {
+    "name": "Live TV Displays",
+    "description": "Toggles Live TV Displays on tracks."
+  },
+  "": {
+    "name": "Message Centre",
+    "description": "Turns on-screen message centre on/off."
+  },
+  "GAMEOPT_kph": {
+    "name": "Kph / Mph",
+    "description": "Switches speed unit between km/h and mph."
+  },
+  "GAMEOPT_kw": {
+    "name": "Battery Units",
+    "description": "Changes car battery display to % or kW/kWh."
+  },
+  "GAMEOPT_units": {
+    "name": "Units",
+    "description": "Choose between metric or imperial measurement."
+  },
+  "GRAPHOPT_driver_overlay_hud": {
+    "name": "HUD Enabled",
+    "description": "Toggles HUD display on/off."
+  },
+  "GRAPHOPT_driver_overlay_info_car": {
+    "name": "HUD Speedo",
+    "description": "Toggles HUD speedo on/off."
+  },
+  "GRAPHOPT_driver_overlay_standings": {
+    "name": "HUD Standings",
+    "description": "Toggles HUD standings on/off."
+  },
+  "GRAPHOPT_driver_overlay_info_timing": {
+    "name": "HUD Sector Timing",
+    "description": "Toggles HUD sector timing on/off."
+  },
+  "GRAPHOPT_driver_overlay_notifications_chat": {
+    "name": "HUD Chat",
+    "description": "Toggles HUD chat on/off."
+  },
+  "GRAPHOPT_driver_overlay_radar": {
+    "name": "HUD Radar",
+    "description": "Toggles HUD radar on/off."
+  },
+  "GRAPHOPT_driver_overlay_trackmap": {
+    "name": "HUD Track Map",
+    "description": "Switches between HUD track map modes."
+  },
+  "GRAPHOPT_driver_labels": {
+    "name": "HUD Driver Labels",
+    "description": "Switches between HUD driver label modes."
+  },
+  "GRAPHOPT_exaggerate_yaw": {
+    "name": "Exaggerate Yaw",
+    "description": "Alters camera turn towards car's yaw direction."
+  },
+  "GRAPHOPT_lookahead_radians": {
+    "name": "Look Ahead",
+    "description": "Turns camera towards steering direction."
+  },
+  "GRAPHOPT_head_physics": {
+    "name": "Head Physics",
+    "description": "Moves cockpit view based on driving forces."
+  },
+  "GRAPHOPT_car_vibration_mult1": {
+    "name": "Head Vibration",
+    "description": "Controls cockpit vibration effects."
+  },
+  "": {
+    "name": "HUD Selection",
+    "description": "Selects different HUD display types."
+  },
+  "GRAPHOPT_HUD_ultrawide_ratio": {
+    "name": "HUD Scale",
+    "description": "Set the position of the left and right HUD elements relative to your display ratio."
+  },
+  "GRAPHOPT_starting_view": {
+    "name": "Default View",
+    "description": "Sets default driving view."
+  },
+  "GRAPHOPT_rearview": {
+    "name": "Mirrors",
+    "description": "Toggles car mirrors on/off for performance."
+  },
+  "GRAPHOPT_steering_wheel": {
+    "name": "Steering Wheel",
+    "description": "Displays steering wheel on screen or not."
+  },
+  "GRAPHOPT_vfov": {
+    "name": "Vertical FOV",
+    "description": "Sets vertical field of vision."
+  },
+  "GAMEOPT_transparent_trainer_lap": {
+    "name": "Transparent Trainer",
+    "description": "Toggle ghost image of your best lap for practice."
+  },
+  "GAMEOPT_transparent_trainer_lead_time": {
+    "name": "Lead Time",
+    "description": "Sets lead time for trainer car in self-races."
+  },
+  "": {
+    "name": "Low Speed Info Screen Position",
+    "description": "Adjusts display position for pit and track info."
+  },
+  "": {
+    "name": "TLI Screen Vertical Position",
+    "description": "Changes Track Limits Info screen's vertical position."
+  },
+  "": {
+    "name": "TLI Screen Horizontal Position",
+    "description": "Changes Track Limits Info screen's horizontal position."
+  },
+  "DIFFICULTY_PRESET": {
+    "name": "Difficulty Preset",
+    "description": "Quickly switch between driving aids levels."
+  },
+  "DRIVEAIDS_vis_fast_line": {
+    "name": "Racing Line",
+    "description": "Displays the optimal racing line on track with speed guidance."
+  },
+  "DRIVEAIDS_auto_clutch": {
+    "name": "Auto Clutch",
+    "description": "Automates clutch during gear shifts."
+  },
+  "GAMEOPT_damagemultiplier": {
+    "name": "Damage Multiplier",
+    "description": "Adjusts the amount of damage your car takes."
+  },
+  "GAMEOPT_ai_driverstrength": {
+    "name": "AI Strength",
+    "description": "Sets AI opponents' speed relative to your performance."
+  },
+  "GAMEOPT_ai_aggression": {
+    "name": "AI Aggression",
+    "description": "Determines AI's racing style and overtaking behavior."
+  },
+  "GAMEOPT_ai_limiter": {
+    "name": "AI Limiter",
+    "description": "Controls AI field's performance range for closer racing."
+  },
+  "DRIVEAIDS_steering_help": {
+    "name": "Steering Help",
+    "description": "Aids in keeping the car on the ideal racing line."
+  },
+  "DRIVEAIDS_opposite_lock": {
+    "name": "Opposite Lock",
+    "description": "Prevents car spins during risky maneuvers."
+  },
+  "DRIVEAIDS_brake_help": {
+    "name": "Braking Help",
+    "description": "Aids in maintaining the ideal racing line through braking."
+  },
+  "DRIVEAIDS_stability_control": {
+    "name": "Stability Control",
+    "description": "Helps prevents the car from skidding and losing control."
+  },
+  "DRIVEAIDS_spin_recovery": {
+    "name": "Spin Recovery",
+    "description": "Auto-corrects car orientation after spins."
+  },
+  "DRIVEAIDS_invulnerable": {
+    "name": "Invulnerability",
+    "description": "Ignores collision damage, but not wear."
+  },
+  "DRIVEAIDS_shift_mode": {
+    "name": "Auto Shifting",
+    "description": "Automates gear shifting in various modes."
+  },
+  "DRIVEAIDS_throttle_control": {
+    "name": "Traction Control",
+    "description": "Limits acceleration to prevent traction loss."
+  },
+  "DRIVEAIDS_antilock_brakes": {
+    "name": "Anti-lock Brakes",
+    "description": "Prevents wheel lock-up under braking."
+  },
+  "DRIVEAIDS_autopit": {
+    "name": "Auto Pitlane",
+    "description": "Automates car control in pitlane."
+  },
+  "DRIVEAIDS_auto_blip": {
+    "name": "Auto Blip",
+    "description": "Smooths revs after downshifts."
+  },
+  "DRIVEAIDS_auto_lift": {
+    "name": "Auto Lift",
+    "description": "Automatically lifts throttle in manual-auto-clutch mode."
+  },
+  "DRIVEAIDS_hold_brakes": {
+    "name": "Hold Brakes",
+    "description": "Automatically holds brakes until a pedal is pressed."
+  },
+  "DRIVEAIDS_hold_clutch": {
+    "name": "Hold Clutch",
+    "description": "Automatically holds clutch until a pedal is pressed."
+  },
+  "DRIVEAIDS_repeat_shifts": {
+    "name": "Repeat Shifts",
+    "description": "Adds delay to prevent accidental double shifts."
+  },
+  "DRIVEAIDS_start_engine": {
+    "name": "Auto Start Engine",
+    "description": "Starts engine automatically in garage, pitlane, and for race starts."
+  },
+  "DRIVEAIDS_auto_wipers": {
+    "name": "Auto Windscreen Wipers",
+    "description": "Turns on wipers automatically in rain."
+  },
+  "DRIVEAIDS_auto_headlights": {
+    "name": "Auto Headlights",
+    "description": "Turns on headlights automatically in darkness."
+  },
+  "CONTROL_auto_reverse": {
+    "name": "Auto Reverse",
+    "description": "Automatically shifts to reverse when braking hold and auto shifting are on."
+  },
+  "CONTROL_track_ir": {
+    "name": "TrackIR",
+    "description": "Enables TrackIR support for controlling camera movement."
+  },
+  "DRIVEAIDS_automatic_pit_speed_limit": {
+    "name": "Auto pit speed limiter",
+    "description": "When entering or leaving the pits the speed limiter will automatically be turned on or off. Keep in mind that it will not reduce your speed to the pit lane speed limit. you must do this before entering the pits manually."
+  },
+  "REPLAYOPT_record_replays": {
+    "name": "Record Replays",
+    "description": "Records replay data when enabled."
+  },
+  "REPLAYOPT_replay_fidelity": {
+    "name": "Replay Fidelity",
+    "description": "Adjusts replay detail level. This impacts file size."
+  },
+  "REPLAYOPT_record_hotlaps": {
+    "name": "Record Hot Laps",
+    "description": "Records fastest laps, will record all laps when replays are on."
+  },
+  "REPLAYOPT_instant_replay": {
+    "name": "Instant Replay",
+    "description": "Sets duration for replay look-back."
+  },
+  "MP_NETWORK_upstream": {
+    "name": "Upstream",
+    "description": "Limits network upload bandwidth for game data."
+  },
+  "MP_NETWORK_downstream": {
+    "name": "Downstream",
+    "description": "Limits network download bandwidth for game data."
+  },
+  "MP_NETWORK_connection_type": {
+    "name": "Connection Type",
+    "description": "Manages network bandwidth for gameplay efficiency."
+  },
+  "SOUNDOPT_master_vol": {
+    "name": "Master Volume",
+    "description": "Adjusts overall game sound level."
+  },
+  "SOUNDOPT_onboard_vol": {
+    "name": "Onboard Volume",
+    "description": "Controls cockpit camera sound level."
+  },
+  "SOUNDOPT_spotter_vol": {
+    "name": "Spotter Volume",
+    "description": "Adjusts in-game spotter voice volume."
+  },
+  "UI music volume": {
+    "name": "UI Music Volume",
+    "description": "Sets menu music sound level."
+  },
+  "UI button click volume": {
+    "name": "UI Button Click Volume",
+    "description": "Adjusts button click sound level in UI."
+  },
+  "UI button hover volume": {
+    "name": "UI Button Hover Volume",
+    "description": "Sets button hover sound level in UI."
+  },
+  "SOUNDOPT_soundfx_vol": {
+    "name": "Sound Effects Volume",
+    "description": "Adjusts in-game environmental sound effects volume."
+  },
+  "SOUNDOPT_engine_vol": {
+    "name": "Engine Volume",
+    "description": "Adjusts car engine sound level."
+  },
+  "SOUNDOPT_tire_vol_ratio": {
+    "name": "Tyre Volume",
+    "description": "Controls tyre noise volume."
+  },
+  "SOUNDOPT_external_vol_ratio": {
+    "name": "External Volume Ratio",
+    "description": "Balances external and onboard sound levels."
+  },
+  "SOUNDOPT_max_effects": {
+    "name": "Number of Effects",
+    "description": "Sets max simultaneous in-game sound effects. Reducing this can reduce CPU load on weaker systems."
+  },
+  "GAMEOPT_spotter_detail": {
+    "name": "Spotter Detail",
+    "description": "Adjusts spotter's information level."
+  },
+  "GAMEOPT_spotter_laptimes": {
+    "name": "Spotter Lap Times",
+    "description": "Controls frequency of lap time updates from spotter."
+  },
+  "GAMEOPT_telemetry": {
+	"name": "Automatically Record Telemetry",
+    "description": "Enables automatic telemetry recording every time you drive. Recordings can be manually run when this is off or stopped via the Telemetry Recording key bind."
+  },
+  "SOUNDOPT_Channels": {
+    "name": "Speaker Configuration",
+    "description": "Selects optimal sound setup for speakers/headphones."
+  },
+  "SOUNDOPT_hrtf": {
+    "name": "HRTF Selection",
+    "description": "Chooses HRTF for 3D binaural sound. A head-related transfer function (HRTF) is a response that characterizes how an ear receives a sound from a point in space, choose from included or add your own in Le Mans Ultimate\\UserData\\HRTF."
+  },
+  "SOUNDOPT_mic_mode": {
+    "name": "Trackside Mode",
+    "description": "Adjusts sound perspective for trackside cameras. Immersive places virtual microphone at camera position, Broadcast uses pre-defined microphone positions."
+  },
+  "Calibrate": {
+    "name": "Calibrate Controls",
+    "description": "Fine-tune controller sensitivity."
+  },
+  "steering": {
+    "name": "Steering Sensitivity",
+    "description": "Adjusts steering wheel responsiveness."
+  },
+  "": {
+    "name": "Steering Deadzone",
+    "description": "Adjusts buffer zone before steering input registers."
+  },
+  "throttle": {
+    "name": "Throttle Sensitivity",
+    "description": "Adjusts throttle responsiveness."
+  },
+  "brake": {
+    "name": "Brake Sensitivity",
+    "description": "Adjusts brake responsiveness."
+  },
+  "clutch": {
+    "name": "Clutch Sensitivity",
+    "description": "Adjusts clutch responsiveness."
+  },
+  "Keyboard Throttle": {
+    "name": "Throttle Button Rate",
+    "description": "How quickly the throttle is pressed all the way down when pressed on keyboard."
+  },
+  "Keyboard Brake": {
+    "name": "Brake Button Rate",
+    "description": "How quickly the brake is pressed all the way down when pressed on keyboard."
+  },
+  "Keyboard Clutch": {
+    "name": "Clutch Button Rate",
+    "description": "How quickly the clutch is pressed all the way down when pressed on keyboard."
+  },
+  "": {
+    "name": "Type",
+    "description": "Selects steering device type."
+  },
+  "Steering torque filter": {
+    "name": "Force Feedback Strength Smoothing",
+    "description": "Smoothens force feedback for better feel."
+  },
+  "Range From Vehicle": {
+    "name": "Car Specific Multiplier",
+    "description": "Sets car-specific force feedback multiplier."
+  },
+  "Steering Bump Stop Degrees": {
+    "name": "Steering Bump Stop Degrees",
+    "description": "Sets the range over which the software bump stop applies."
+  },
+  "Steering torque minimum": {
+    "name": "Minimum Steering Torque",
+    "description": "Sets minimum force feedback strength. To be used to compensate for static friction of gear and belt wheels. Do not use on direct drive wheels."
+  },
+  "Steering torque sensitivity": {
+    "name": "Steering Torque Sensitivity",
+    "description": "Values above 100% increase force feedback strength at lower levels with out clipping. This is typically for lower powered steering wheels, do not use values above 100% on direct drive wheels."
+  },
+  "Steering effects strength": {
+    "name": "Force Feedback Strength",
+    "description": "Sets overall force feedback intensity."
+  },
+  "": {
+    "name": "Rotation Limit Mode",
+    "description": "Allows game to adjust wheel rotation per car."
+  },
+  "": {
+    "name": "Max Wheel Angle Mode",
+    "description": "Sets wheel angle limit read mode."
+  },
+  "": {
+    "name": "Default Max Wheel Angle",
+    "description": "Sets default max wheel rotation angle."
+  },
+  "Steer Torque Multiplier": {
+    "name": "Car Specific Force Feedback Strength",
+    "description": "Auto-sets steering range as per car."
+  },
+  "Steering Wheel Range": {
+    "name": "Steering Wheel Range",
+    "description": "Defines wheel rotation degrees."
+  },
+  "Steering Wheel Maximum Rotation": {
+    "name": "Steering Wheel Maximum Rotation",
+    "description": "Sets max steering wheel rotation angle."
+  },
+  "Jolt magnitude": {
+    "name": "Collision Strength",
+    "description": "Adjusts impact strength in collisions."
+  },
+  "Rumble strip magnitude": {
+    "name": "Curb Vibration Strength",
+    "description": "Adjusts vibration intensity on curbs."
+  },
+  "Rumble strip pull factor": {
+    "name": "Curb Pull Strength",
+    "description": "Adjusts pull intensity when hitting curbs."
+  },
+  "": {
+    "name": "Steering Rate",
+    "description": "Sets how quickly car's steer in response to input."
+  },
+  "": {
+    "name": "Return Rate Multiplier",
+    "description": "Controls steering wheel's return speed to center."
+  },
+  "": {
+    "name": "Snap Factor",
+    "description": "Adjusts steering responsiveness to input."
+  },
+  "": {
+    "name": "Filter Type",
+    "description": "Selects steering filter type for feedback or sensitivity."
+  },
+  "": {
+    "name": "Steering Aggression",
+    "description": "Sets car's turn-in aggression level."
+  },
+  "": {
+    "name": "Speed Sensitivity",
+    "description": "Adjusts steering sensitivity based on speed."
+  },
+  "Throttle": {
+    "name": "Throttle",
+    "description": "Assigns throttle pedal control."
+  },
+  "Brake": {
+    "name": "Brake",
+    "description": "Assigns brake pedal control."
+  },
+  "Steer Left": {
+    "name": "Steer Left",
+    "description": "Assigns left steering control."
+  },
+  "Steer Right": {
+    "name": "Steer Right",
+    "description": "Assigns right steering control."
+  },
+  "Shift Up": {
+    "name": "Shift Up",
+    "description": "Assigns sequential gear upshift."
+  },
+  "Shift Down": {
+    "name": "Shift Down",
+    "description": "Assigns sequential gear downshift."
+  },
+  "Clutch In": {
+    "name": "Clutch",
+    "description": "Assigns manual clutch pedal control."
+  },
+  "Neutral": {
+    "name": "Shift to Neutral",
+    "description": "Enables direct shifting to neutral gear."
+  },
+  "": {
+    "name": "Front Handbrake",
+    "description": "Controls front handbrake, primarily for rally racing."
+  },
+  "": {
+    "name": "Handbrake",
+    "description": "Assigns rear handbrake control."
+  },
+  "": {
+    "name": "Front Flap",
+    "description": "Operates DRS flaps for drag reduction."
+  },
+  "": {
+    "name": "Rear Flap",
+    "description": "Controls rear DRS flaps for aerodynamic advantage."
+  },
+  "": {
+    "name": "Reverse Gear",
+    "description": "Assigns control for reverse gear in H-shifters."
+  },
+  "": {
+    "name": "First Gear",
+    "description": "Assigns first gear control in H-shifters."
+  },
+  "": {
+    "name": "Second Gear",
+    "description": "Assigns second gear control in H-shifters."
+  },
+  "": {
+    "name": "Third Gear",
+    "description": "Assigns third gear control in H-shifters."
+  },
+  "": {
+    "name": "Fourth Gear",
+    "description": "Assigns fourth gear control in H-shifters."
+  },
+  "": {
+    "name": "Fifth Gear",
+    "description": "Assigns fifth gear control in H-shifters."
+  },
+  "": {
+    "name": "Sixth Gear",
+    "description": "Assigns sixth gear control in H-shifters."
+  },
+  "": {
+    "name": "Seventh Gear",
+    "description": "Assigns seventh gear control in H-shifters."
+  },
+  "": {
+    "name": "Eighth Gear",
+    "description": "Assigns eighth gear control in H-shifters."
+  },
+  "": {
+    "name": "Ninth Gear",
+    "description": "Assigns ninth gear control in H-shifters."
+  },
+  "": {
+    "name": "Alt Throttle",
+    "description": "Provides alternate throttle control assignments."
+  },
+  "": {
+    "name": "Alt Brake",
+    "description": "Provides alternate brake control assignments."
+  },
+  "": {
+    "name": "Alt Steer Left",
+    "description": "Alternative control for left steering, useful for quick tests."
+  },
+  "": {
+    "name": "Alt Steer Right",
+    "description": "Alternative control for right steering, ideal for rapid testing."
+  },
+  "": {
+    "name": "Alt Shift Up",
+    "description": "Provides an alternate control for gear upshifting."
+  },
+  "": {
+    "name": "Alt Shift Down",
+    "description": "Alternate control for gear downshifting, for testing purposes."
+  },
+  "": {
+    "name": "Increment Mixture",
+    "description": "Adjusts fuel-oxygen ratio for power and efficiency balance."
+  },
+  "": {
+    "name": "Decrement Mixture",
+    "description": "Fine-tunes engine mixture for performance or fuel saving."
+  },
+  "": {
+    "name": "Increment Boost",
+    "description": "Temporarily increases engine power, affecting wear and fuel use."
+  },
+  "": {
+    "name": "Decrement Boost",
+    "description": "Reduces engine boost for controlled power management."
+  },
+  "": {
+    "name": "Temporary Boost",
+    "description": "Activates short-term power boost in compatible vehicles."
+  },
+  "": {
+    "name": "Power Demand",
+    "description": "Provides temporary extra power on demand."
+  },
+  "": {
+    "name": "Engine Brake Map Up",
+    "description": "Adjusts engine braking effect for different driving conditions."
+  },
+  "": {
+    "name": "Engine Brake Map Down",
+    "description": "Fine-tunes engine braking intensity."
+  },
+  "Increment Regeneration": {
+    "name": "Increment Regeneration",
+    "description": "Selects next regeneration profile for electric motors."
+  },
+  "Decrement Regeneration": {
+    "name": "Decrement Regeneration",
+    "description": "Selects previous regeneration profile for electric motors."
+  },
+  "Increment Motor Map": {
+    "name": "Increment Motor Map",
+    "description": "Selects next power profiles for electric motors."
+  },
+  "Decrement Motor Map": {
+    "name": "Decrement Motor Map",
+    "description": "Selects previous electric motor power settings."
+  },
+  "": {
+    "name": "Increment Push 2 Pass Map",
+    "description": "Selects next push-to-pass profiles for adjustable boosts."
+  },
+  "": {
+    "name": "Decrement Push 2 Pass Map",
+    "description": "Selects previous push-to-pass settings for strategic power use."
+  },
+  "": {
+    "name": "Activate Push 2 Pass",
+    "description": "Enables temporary power boost in compatible cars."
+  },
+  "": {
+    "name": "Check Remaining Push 2 Pass Time",
+    "description": "Monitors remaining time for push-to-pass activation."
+  },
+  "": {
+    "name": "Arm Attack Mode",
+    "description": "Prepares attack mode in Formula E cars before activation zone."
+  },
+  "Bias Forward": {
+    "name": "Brake Bias Forward",
+    "description": "Adjusts brake pressure distribution towards the front."
+  },
+  "Bias Rearward": {
+    "name": "Brake Bias Backward",
+    "description": "Adjusts brake pressure distribution towards the rear."
+  },
+  "Brake Migration Forward": {
+    "name": "Brake Migration Forward",
+    "description": "Controls forward migration of brake balance."
+  },
+  "Brake Migration Rearward": {
+    "name": "Brake Migration Backward",
+    "description": "Controls backward migration of brake balance."
+  },
+  "Inc Front ARB": {
+    "name": "Stiffen Front ARB",
+    "description": "Increases front Anti-Roll Bar stiffness for handling tweaks."
+  },
+  "Dec Front ARB": {
+    "name": "Soften Front ARB",
+    "description": "Reduces front Anti-Roll Bar stiffness for smoother curves."
+  },
+  "Inc Rear ARB": {
+    "name": "Stiffen Rear ARB",
+    "description": "Adjusts rear Anti-Roll Bar stiffness for improved handling."
+  },
+  "Dec Rear ARB": {
+    "name": "Soften Rear ARB",
+    "description": "Lowers rear Anti-Roll Bar stiffness for better curve navigation."
+  },
+  "": {
+    "name": "Raise Track Bar",
+    "description": "Modifies track bar height for vehicle handling adjustments."
+  },
+  "": {
+    "name": "Lower Track Bar",
+    "description": "Adjusts track bar lower for handling customization."
+  },
+  "": {
+    "name": "Increase Wedge",
+    "description": "Alters cross weight for vehicle balance in oval racing."
+  },
+  "": {
+    "name": "Decrease Wedge",
+    "description": "Adjusts cross weight for improved vehicle stability."
+  },
+  "Ignition": {
+    "name": "Ignition",
+    "description": "Control to switch the car's power on or off."
+  },
+  "Starter": {
+    "name": "Starter",
+    "description": "Starts the engine manually, especially useful after stalling."
+  },
+  "Pit Request": {
+    "name": "Request Pitstop",
+    "description": "Notifies crew for pitstop preparation and allows pit menu navigation."
+  },
+  "Speed Limiter": {
+    "name": "Speed Limiter",
+    "description": "Enables Pit Lane Speed Limiter, does not automatically slow the car to pitlane speed."
+  },
+  "Headlights": {
+    "name": "Headlights",
+    "description": "Switches headlights on, off, or to auto mode."
+  },
+  "Headlights Pulse": {
+    "name": "Headlights Pulse",
+    "description": "Pulses headlights for signaling or attention."
+  },
+  "Wipers": {
+    "name": "Wipers",
+    "description": "Operates wipers at various speeds for rain conditions."
+  },
+  "": {
+    "name": "Horn",
+    "description": "Sounds a horn, rarely used in racing vehicles."
+  },
+  "": {
+    "name": "Launch Control",
+    "description": "Activates launch control for optimized starts in equipped cars."
+  },
+  "Toggle AI Control": {
+    "name": "Toggle AI Control",
+    "description": "Switches between AI and player control of the car."
+  },
+  "Steering Help": {
+    "name": "Steering Help",
+    "description": "Provides assisted steering to maintain optimal racing line."
+  },
+  "Opposite Lock": {
+    "name": "Opposite Lock",
+    "description": "Prevents spinning by restricting counter-steering."
+  },
+  "Braking Help": {
+    "name": "Braking Help",
+    "description": "Assists in braking to enter curves at safe speeds."
+  },
+  "Stability Control": {
+    "name": "Stability Control",
+    "description": "Enhances car stability with algorithmic assistance."
+  },
+  "Spin Recovery": {
+    "name": "Spin Recovery",
+    "description": "Automatically reorients car post-spin."
+  },
+  "Invulnerability": {
+    "name": "Invulnerability",
+    "description": "Shields car from damage in collisions and crashes."
+  },
+  "Auto Shifting": {
+    "name": "Auto Shifting",
+    "description": "Automates gear shifting, customizable for various preferences."
+  },
+  "": {
+    "name": "Traction Control",
+    "description": "Maintains tyre grip to prevent skidding or sliding."
+  },
+  "Anti-lock Brakes": {
+    "name": "Anti-lock Brakes",
+    "description": "Prevents wheel lock and skidding during hard braking."
+  },
+  "Auto Pit Lane": {
+    "name": "Auto Pit Lane",
+    "description": "Automates car control in the pitlane for optimal pit stops."
+  },
+  "Auto Clutch": {
+    "name": "Auto Clutch",
+    "description": "Automatically engages clutch to prevent stalling."
+  },
+  "": {
+    "name": "Driving Line",
+    "description": "Displays optimal racing path on the track, with dynamic color cues."
+  },
+  "TCOverride": {
+    "name": "Traction Control Override",
+    "description": "Assign a button which, when pressed disables traction control for the duration of the button press."
+  },
+  "Traction Control Up": {
+    "name": "Traction Control Increase",
+    "description": "Increase Threshold for Longitudinal Slip"
+  },
+  "Traction Control Down": {
+    "name": "Traction Control Decrease",
+    "description": "Decrease Threshold for Longitudinal Slip"
+  },
+  "Traction Control 2 Up": {
+    "name": "Traction Control Power Increase",
+    "description": "Increase Amount of throttle being cut"
+  },
+  "Traction Control 2 Down": {
+    "name": "Traction Control Power Decrease",
+    "description": "Decrease Amount of throttle being cut"
+  },
+  "Traction Control Slip Angle Up": {
+    "name": "Traction Control Slip Angle Increase",
+    "description": "Increase Threshold for Lateral Slip"
+  },
+  "Traction Control Slip Angle Down": {
+    "name": "Traction Control Slip Angle Decrease",
+    "description": "Decrease Threshold for Lateral Slip"
+  },
+  "Antilock Brake System Up": {
+    "name": "Onboard ABS Increase",
+    "description": "Adjusts anti-lock braking intensity."
+  },
+  "Antilock Brake System Down": {
+    "name": "Onboard ABS Decrease",
+    "description": "Reduces anti-lock braking control."
+  },
+  "": {
+    "name": "Driver Hot Swap",
+    "description": "Switches driver with passenger during race."
+  },
+  "": {
+    "name": "Passenger Select",
+    "description": "Chooses a team spectator as a potential passenger."
+  },
+  "Load Vehicles": {
+    "name": "Load Vehicles",
+    "description": "Forces loading of new cars joined mid-race."
+  },
+  "Instant Replay": {
+    "name": "Instant Replay",
+    "description": "Rewinds and replays recent race events."
+  },
+  "Pause": {
+    "name": "Pause Simulation",
+    "description": "Suspends game in single-player mode."
+  },
+  "Skip Formation": {
+    "name": "Skip Formation Lap",
+    "description": "Fast-forwards past the formation lap."
+  },
+  "": {
+    "name": "Restart Race",
+    "description": "Resets race to the beginning in single-player mode."
+  },
+  "Screenshot": {
+    "name": "Take Screenshot",
+    "description": "Captures and saves in-game screenshots."
+  },
+  "Display Vehicle Labels": {
+    "name": "Vehicle Labels",
+    "description": "Toggles vehicle labels."
+  },
+  "Time Acceleration": {
+    "name": "Time Acceleration",
+    "description": "Speeds up simulation in single-player mode."
+  },
+  "Alternate Esc": {
+    "name": "Alternate ESC",
+    "description": "Assigns alternative key for ESC function."
+  },
+  "Start/Stop Telemetry Recording": {
+    "name": "Telemetry Recording",
+    "description": "Starts a telemetry recording or stops the current recording session."
+  },
+  "Triples And Tires": {
+    "name": "Triple Screen Config",
+    "description": "Press Ctrl + your assigned key when on track in the cockpit to bring up the triple screen configuration tool"
+  },
+  "Framerate": {
+    "name": "Frame Rate",
+    "description": "Toggles on-screen frame rate display."
+  },
+  "CPU Time": {
+    "name": "CPU Time",
+    "description": "Displays CPU and GPU performance graphs."
+  },
+  "Push To change camera view": {
+    "name": "Change Driving Camera",
+    "description": "Cycles through various driving camera views."
+  },
+  "Driving Cameras": {
+    "name": "Driving Cameras",
+    "description": "Switches between different in-car camera views."
+  },
+  "Onboard Cameras": {
+    "name": "Onboard Cameras",
+    "description": "Cycles through different onboard car cameras."
+  },
+  "Swingman Camera": {
+    "name": "Swingman Camera",
+    "description": "Activates the free-moving swingman camera view."
+  },
+  "Spectator Cameras": {
+    "name": "Spectator Cameras",
+    "description": "Cycles through cameras placed around the track."
+  },
+  "Tracking Cameras": {
+    "name": "Tracking Cameras",
+    "description": "Switches to tracking broadcast cameras."
+  },
+  "Rear Look": {
+    "name": "Look Behind",
+    "description": "Changes camera to look behind."
+  },
+  "Look Left": {
+    "name": "Look Left",
+    "description": "Changes camera to look left."
+  },
+  "Look Right": {
+    "name": "Look Right",
+    "description": "Changes camera to look right."
+  },
+  "": {
+    "name": "Look Up",
+    "description": "Adjusts view to look upwards."
+  },
+  "": {
+    "name": "Look Down",
+    "description": "Adjusts view to look downwards."
+  },
+  "": {
+    "name": "Look Roll Left",
+    "description": "Rolls camera view left."
+  },
+  "": {
+    "name": "Look Roll Right",
+    "description": "Rolls camera view right."
+  },
+  "Adjust Seat Fore": {
+    "name": "Adjust Seat Forward",
+    "description": "Moves driver's seat forward."
+  },
+  "Adjust Seat Aft": {
+    "name": "Adjust Seat Backwards",
+    "description": "Moves driver's seat backward."
+  },
+  "Adjust Seat Up": {
+    "name": "Adjust Seat Up",
+    "description": "Raises driver's seat position."
+  },
+  "Adjust Seat Down": {
+    "name": "Adjust Seat Down",
+    "description": "Lowers driver's seat position."
+  },
+  "Increase Vertical FOV": {
+    "name": "Increase FOV (Pitch)",
+    "description": "Expands vertical field of vision. Hold Shift to pitch camera."
+  },
+  "Decrease Vertical FOV": {
+    "name": "Decrease FOV (Pitch)",
+    "description": "Contracts vertical field of vision. Hold Shift to pitch camera."
+  },
+  "Swingman Up": {
+    "name": "Swingman Camera Up",
+    "description": "Manually adjusts the swingman camera upward."
+  },
+  "Swingman Down": {
+    "name": "Swingman Camera Down",
+    "description": "Manually adjusts the swingman camera downward."
+  },
+  "Swingman Left": {
+    "name": "Swingman Camera Left",
+    "description": "Manually moves the swingman camera to the left."
+  },
+  "Swingman Right": {
+    "name": "Swingman Camera Right",
+    "description": "Manually moves the swingman camera to the right."
+  },
+  "Swingman Zoom In": {
+    "name": "Swingman Camera Zoom In",
+    "description": "Zooms in the swingman camera for a closer view."
+  },
+  "Swingman Zoom Out": {
+    "name": "Swingman Camera Zoom Out",
+    "description": "Zooms out the swingman camera for a wider view."
+  },
+  "Swingman Reset": {
+    "name": "Swingman Camera Reset",
+    "description": "Resets the swingman camera to its default position."
+  },
+  "Reset Force Feedback": {
+    "name": "Reset FFB",
+    "description": "Resets the force feedback system when needed."
+  },
+  "": {
+    "name": "Toggle HWPlugin",
+    "description": "Toggles the hardware plugin system on or off."
+  },
+  "": {
+    "name": "Custom Plugin #1",
+    "description": "Activates the first custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #2",
+    "description": "Activates the second custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #3",
+    "description": "Activates the third custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #4",
+    "description": "Activates the fourth custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #5",
+    "description": "Activates the fifth custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #6",
+    "description": "Activates the sixth custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #7",
+    "description": "Activates the seventh custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #8",
+    "description": "Activates the eighth custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #9",
+    "description": "Activates the ninth custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #10",
+    "description": "Activates the tenth custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #11",
+    "description": "Activates the eleventh custom plugin functionality."
+  },
+  "": {
+    "name": "Custom Plugin #12",
+    "description": "Activates the twelfth custom plugin functionality."
+  },
+  "VR : Re-Center head position": {
+    "name": "VR Centre head position",
+    "description": "Ensures the VR display is correctly centralised in relation to your head."
+  },
+  "VR : Increase IPD": {
+    "name": "VR Increase IPD (World Scale)   ",
+    "description": "Increases the scale at which the world is displayed around you. Comparable to the fov settings for your monitor."
+  },
+  "VR : Decrease IPD": {
+    "name": "VR Decrease IPD (World Scale)   ",
+    "description": "Decreases the scale at which the world is displayed around you. Comparable to the fov settings for your monitor."
+  },
+  "VR : Reset IPD": {
+    "name": "VR Reset IPD (World Scale)   ",
+    "description": "Resets to the default values."
+  },
+  "View Next Vehicle": {
+    "name": "View next vehicle",
+    "description": "Changes the camera view to the next or previous car by position in the current race."
+  },
+  "View Previous Vehicle": {
+    "name": "View previous vehicle",
+    "description": "Displays the previous car by position in the current race."
+  },
+  "View Original Vehicle": {
+    "name": "View original vehicle",
+    "description": "Returns camera view to your own car."
+  },
+  "Hold TV Camera": {
+    "name": "Cam hold TV camera",
+    "description": "Hold down key to view the current TV camera and prevents automatic switching."
+  },
+  "Pause TV Tracking": {
+    "name": "Cam pause TV tracking",
+    "description": "Whilst held, pauses tracking on TV cameras. When this key is pressed, press SHIFT to set the tracked car to the one closest to the camera you are looking at."
+  },
+  "Camera Zoom In": {
+    "name": "Cam zoom in",
+    "description": "Zoom the current camera in."
+  },
+  "Camera Zoom Out": {
+    "name": "Cam zoom out",
+    "description": "Zoom the current camera out."
+  },
+  "Camera Zoom Reset": {
+    "name": "Cam zoom reset",
+    "description": "Resets the current zoom in/out back to default."
+  },
+  "GAMEOPT_broadcast_trackingchange_blend": {
+    "name": "Tracking Change Blend",
+    "description": "Moves tracking camera focus point smoothly from one car to another."
+  },
+  "GAMEOPT_enable_plugins": {
+    "name": "Enable Plugins",
+    "description": "Enable or disable external plugins. Note changing this setting requires a game restart to take effect."
+  },
+  "GAMEOPT_broadcast_trackingchange_maxtimediff": {
+    "name": "Tracking Change Max Difference",
+    "description": "The maximum time difference between cars to have a blended tracking change."
+  },
+  "GAMEOPT_broadcast_trackingchange_timedelay": {
+    "name": "Focused Car Change Time Delay",
+    "description": "Time delay before changing focused car."
+  },
+  "GAMEOPT_broadcast_group_mode": {
+    "name": "Group Tracking Mode",
+    "description": "Tracking cameras will automatically adjust to the group centre tracking point of multiple vehicles and zoom the camera out as required. Activated in race sessions only by default."
+  },
+  "GAMEOPT_broadcast_group_range": {
+    "name": "Group Tracking Range",
+    "description": "This is the range in time that we consider cars from the currently viewed car."
+  },
+  "GAMEOPT_broadcast_group_lap1range": {
+    "name": "Group Tracking Range Lap 1",
+    "description": "Range in time that we consider cars from the currently viewed car on the first lap of a race only."
+  },
+  "GAMEOPT_broadcast_group_zoomstrength": {
+    "name": "Group Tracking Zoom Strength",
+    "description": "Allows the adjustment of how strong we zoom out to fit more cars on screen."
+  },
+  "GAMEOPT_broadcast_group_zoommax": {
+    "name": "Group Tracking Zoom Maximum",
+    "description": "A hard limit on the maximum amount the camera can zoom out."
+  },
+  "GAMEOPT_broadcast_persistent_zoom": {
+    "name": "Persistent Zoom",
+    "description": "Custom zooming in or out on the TV cameras to persist into the next camera. Useful for manual control on TV cameras (acts as a scalar on top of what the TV camera already does). Additionally, as the camera zooms in, any camera offsets are faded out to reduce the chance of the car being out of shot. Note, however, that it does not affect any offsets for group tracking."
+  },
+  "GAMEOPT_broadcast_custom_cameras": {
+    "name": "Custom Cameras",
+    "description": "Can load custom cameras from Userdata and Cameras. Must be enabled before loading content. The game's trace log files output the camera file names of each car during loading."
+  },
+  "Toggle Free Move": {
+    "name": "Enable Free Camera",
+    "description": "Gives you full control over the current camera's movements. This mode is automatically enabled when you select Spectator Cameras. To fully use this mode, set the Cam Move, Tilt and Zoom controls in addition to the Freemove and Freelook options beneath."
+  },
+  "Zero Free Move": {
+    "name": "Reset Free Camera",
+    "description": "Resets the current camera to starting position and settings."
+  },
+  "FreeLook Mouse Control Toggle": {
+    "name": "Toggle Free Camera Mouse Control",
+    "description": "Toggles the forced use of mouse input to change look direction when freemove is enabled."
+  },
+  "Toggle Free Lens": {
+    "name": "Enable Free Lens",
+    "description": "Allows limited lens adjustments with the keys defined below as well as enabling freemove at the same time. Note cannot be enabled when your car is moving or in Photo Mode."
+  },
+  "FreeLens Tracking Focus Toggle": {
+    "name": "Free Lens Focus Tracking",
+    "description": "Toggles if focus locks onto the currently viewed vehicle or not."
+  },
+  "FreeLens Focus Increase": {
+    "name": "Free Lens Focus Increase",
+    "description": "Adjust the focus distance. When tracking is enabled this is an offset from the viewed vehicle. When tracking is disabled, this is a static distance."
+  },
+  "FreeLens Focus Decrease": {
+    "name": "Free Lens Focus Decrease",
+    "description": "Adjust the focus distance. When tracking is enabled this is an offset from the viewed vehicle. When tracking is disabled, this is a static distance."
+  },
+  "FreeLens Aperture Increase": {
+    "name": "Free Lens Aperture Increase",
+    "description": "Adjust the camera aperture factor. Lower apertures will increase blurring outside of the focus point."
+  },
+  "FreeLens Aperture Decrease": {
+    "name": "Free Lens Aperture Decrease",
+    "description": "Adjust the camera aperture factor. Lower apertures will increase blurring outside of the focus point."
+  },
+  "FreeLens Exposure Increase": {
+    "name": "Free Lens Exposure Increase",
+    "description": "Adjust the exposure levels on the camera. This will make the image darker or brighter with in certain limits."
+  },
+  "FreeLens Exposure Decrease": {
+    "name": "Free Lens Exposure Decrease",
+    "description": "Adjust the exposure levels on the camera. This will make the image darker or brighter with in certain limits."
+  },
+  "Camera Slow Move": {
+    "name": "Free Camera Move Slowly",
+    "description": "Slow the currently controlled camera."
+  },
+  "Camera Move Forward": {
+    "name": "Free Camera Move Forward",
+    "description": "Move camera forward. Also required for Freelook mode."
+  },
+  "Camera Move Backward": {
+    "name": "Free Camera Move Backward",
+    "description": "Move camera backward. Also required for Freelook mode."
+  },
+  "Camera Move Left": {
+    "name": "Free Camera Move Left",
+    "description": "Move camera left. Also required for Freelook mode."
+  },
+  "Camera Move Right": {
+    "name": "Free Camera Move Right",
+    "description": "Move the camera right. Also required for Freelook mode."
+  },
+  "Camera Move Up": {
+    "name": "Free Camera Move Up",
+    "description": "Move the camera up. Also required for Freelook mode."
+  },
+  "Camera Move Down": {
+    "name": "Free Camera Move Down",
+    "description": "Move the camera down. Also required for Freelook mode."
+  },
+  "Camera Tilt Up": {
+    "name": "Free Camera Tilt Up",
+    "description": "Tilt camera up. Also required for Freelook. If you do not assign tilt up/down and turn you can use your mouse for these movements."
+  },
+  "Camera Tilt Down": {
+    "name": "Free Camera Tilt Down",
+    "description": "Tilt camera down. Also required for Freelook mode. If you do not assign tilt up/down and turn you can use your mouse for these movements."
+  },
+  "Camera Tilt Left": {
+    "name": "Free Camera Tilt Left",
+    "description": "Tilt the camera left. Also required for Freelook mode."
+  },
+  "Camera Tilt Right": {
+    "name": "Free Camera Tilt Right",
+    "description": "Tilt the camera right. Also required for Freelook mode."
+  },
+  "Camera Turn Left": {
+    "name": "Free Camera Turn Left",
+    "description": "These controls move the current camera and are required for Freelook mode."
+  },
+  "Camera Turn Right": {
+    "name": "Free Camera Turn Right",
+    "description": "These controls move the current camera and are required for Freelook mode."
+  },
+  "Toggle Mirror": {
+    "name": "Cycle Mirror",
+    "description": "Turns the mirror display on or off. Turning off can improve your frame rate."
+  },
+  "": {
+    "name": "Toggle HUD stats    ",
+    "description": "Toggles the HUD stats on or off."
+  },
+  "": {
+    "name": "Toggle HUD tach    ",
+    "description": "Toggles the HUD tach (items such as speedo, tach, revs, etc.) on or off."
+  },
+  "": {
+    "name": "Toggle HUD MFD    ",
+    "description": "Toggles the HUD MFD (Mult-Function Display) on or off."
+  },
+  "": {
+    "name": "Toggle overlays    ",
+    "description": "Toggles another layer of information."
+  },
+  "": {
+    "name": "Display mode    ",
+    "description": "Scroll through the different pages of the on-screen menu."
+  },
+  "": {
+    "name": "Message history   ",
+    "description": "Using the *Display mode* control you can cycle through all of the displays."
+  },
+  "": {
+    "name": "Standard display   ",
+    "description": "Using the *Display mode* control you can cycle through all of the displays."
+  },
+  "": {
+    "name": "Pit display   ",
+    "description": "Using the *Display mode* control you can cycle through all of the displays."
+  },
+  "": {
+    "name": "Vehicle status   ",
+    "description": "Using the *Display mode* control you can cycle through all of the displays."
+  },
+  "": {
+    "name": "Driving aids   ",
+    "description": "Using the *Display mode* control you can cycle through all of the displays."
+  },
+  "": {
+    "name": "Extra info   ",
+    "description": "Using the *Display mode* control you can cycle through all of the displays."
+  },
+  "": {
+    "name": "Race info   ",
+    "description": "Using the *Display mode* control you can cycle through all of the displays."
+  },
+  "": {
+    "name": "Standings display",
+    "description": "Using the *Display mode* control you can cycle through all of the displays."
+  },
+  "": {
+    "name": "Penalties display",
+    "description": "Using the *Display mode* control you can cycle through all of the displays."
+  },
+  "": {
+    "name": "Display vehicle labels    ",
+    "description": "Toggles on or off the display of the names of the drivers above each car."
+  },
+  "Toggle Cursor": {
+    "name": "Toggle Cursor",
+    "description": "Removes the cursor from the screen. Can be used when recording/streaming the screen."
+  },
+  "": {
+    "name": "Pit menu up   ",
+    "description": "Move up in the pitstop menu.    "
+  },
+  "": {
+    "name": "Pit menu down    ",
+    "description": "Move down in the pitstop menu.    "
+  },
+  "": {
+    "name": "Pit menu increment value    ",
+    "description": "Increments the value in the pitstop menu.    "
+  },
+  "": {
+    "name": "Pit menu decrement value    ",
+    "description": "Decrements in the pitstop menu.    "
+  },
+  "UI : Mouse Up": {
+    "name": "UI Mouse Up",
+    "description": "Assign keys to simulate mouse up actions in the UI."
+  },
+  "UI : Mouse Down": {
+    "name": "UI Mouse Down",
+    "description": "Assign keys to simulate mouse down actions in the UI."
+  },
+  "UI : Mouse Left": {
+    "name": "UI Mouse Left",
+    "description": "Assign keys to simulate mouse left actions in the UI."
+  },
+  "UI : Mouse Right": {
+    "name": "UI Mouse Right",
+    "description": "Assign keys to simulate mouse right actions in the UI."
+  },
+  "UI : Mouse Click": {
+    "name": "UI Mouse Click",
+    "description": "Assign keys to simulate mouse click actions in the UI."
+  },
+  "Replay Play": {
+    "name": "Replay Play/Pause",
+    "description": "Play/Pause the replay recording at the current position."
+  },
+  "Replay Slowmotion": {
+    "name": "Replay Slow-Motion",
+    "description": "Play replay at a slower speed. Replay must be playing, and this button held to active slow-motion."
+  },
+  "Replay Fast Forward": {
+    "name": "Replay Fast Forward",
+    "description": "Fast forward the replay. "
+  },
+  "Replay Fast Rewind": {
+    "name": "Replay Fast Rewind",
+    "description": "Modifies the rate at which the replay rewind key rewinds the replay. Does nothing on its own."
+  },
+  "Replay Reverse": {
+    "name": "Replay Rewind",
+    "description": "Rewind replay to an earlier point in the race."
+  },
+  "Replay Stop": {
+    "name": "Replay Stop",
+    "description": "Stops replay for duration of key press."
+  },
+  "Replay Save Location": {
+    "name": "Replay Save Location",
+    "description": "Choose where replays are saved on your computer."
+  },
+  "Realtime Chat": {
+    "name": "Realtime Chat",
+    "description": "Opens the chat window."
+  },
+  "": {
+    "name": "Voice chat PTT",
+    "description": "N/A"
+  },
+  "Quick Chat #10": {
+    "name": "Vote Yes",
+    "description": "Voting yes in an online session."
+  },
+  "Quick Chat #11": {
+    "name": "Vote No",
+    "description": "Voting no in an online session."
+  },
+  "Quick Chat #12": {
+    "name": "Ping",
+    "description": "Creates a network ping event checking the connection to the required server."
+  },
+  "Quick Chat #1": {
+    "name": "Quick Chat #1",
+    "description": "The 'quick chat' slots are placeholders in which you can put standard responses you are likely to use during a race. These can be changed by editing the file at: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nDefault is \"Slowing to pit\"."
+  },
+  "Quick Chat #2": {
+    "name": "Quick Chat #2",
+    "description": "The 'quick chat' slots are placeholders in which you can put standard responses you are likely to use during a race. These can be changed by editing the file at: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nDefault is \"Leaving pits\"."
+  },
+  "Quick Chat #3": {
+    "name": "Quick Chat #3",
+    "description": "The 'quick chat' slots are placeholders in which you can put standard responses you are likely to use during a race. These can be changed by editing the file at: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nDefault is \"Go Left\"."
+  },
+  "Quick Chat #4": {
+    "name": "Quick Chat #4",
+    "description": "The 'quick chat' slots are placeholders in which you can put standard responses you are likely to use during a race. These can be changed by editing the file at: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nDefault is \"Go Right\"."
+  },
+  "Quick Chat #5": {
+    "name": "Quick Chat #5",
+    "description": "The 'quick chat' slots are placeholders in which you can put standard responses you are likely to use during a race. These can be changed by editing the file at: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nDefault is \"Thank you\"."
+  },
+  "Quick Chat #6": {
+    "name": "Quick Chat #6",
+    "description": "The 'quick chat' slots are placeholders in which you can put standard responses you are likely to use during a race. These can be changed by editing the file at: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nDefault is \"Sorry\"."
+  },
+  "Quick Chat #7": {
+    "name": "Quick Chat #7",
+    "description": "The 'quick chat' slots are placeholders in which you can put standard responses you are likely to use during a race. These can be changed by editing the file at: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nDefault is \"Be careful at the first corner\"."
+  },
+  "Quick Chat #8": {
+    "name": "Quick Chat #8",
+    "description": "The 'quick chat' slots are placeholders in which you can put standard responses you are likely to use during a race. These can be changed by editing the file at: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nDefault is \"Good job\"."
+  },
+  "Quick Chat #9": {
+    "name": "Quick Chat #9",
+    "description": "The 'quick chat' slots are placeholders in which you can put standard responses you are likely to use during a race. These can be changed by editing the file at: \n'Le Mans Ultimate\\UserData\\player\\Settings.JSON' \nDefault is \"Good race\"."
+  },
+  "Driver Overlay Toggle HUD": {
+    "name": "Toggle HUD",
+    "description": "Toggle the HUD on, basic, and off when on track."
+  },
+  "Reset Delta Target Laptime": {
+    "name": "Reset Delta Target Laptime",
+    "description": "Resets the target laptime of delta, so that the next valid lap will be set as the target lap instead."
+  },
+  "Driver Overlay Cycle Track Map": {
+    "name": "Cycle Track Map",
+    "description": "Allows you to switch between full or zoomed track view."
+  },
+  "Driver Overlay Cycle Standings Data": {
+    "name": "Cycle Standings Data",
+    "description": "Allows you to toggle on or off extra standings data."
+  },
+  "": {
+    "name": "Settings ",
+    "description": "Define parameters for your single-player session, including weather presets, opponents, time of day, amount of rubber on track and more. "
+  },
+  "": {
+    "name": "Practice ",
+    "description": "A perfect time to get to know the track layout. "
+  },
+  "": {
+    "name": "Qualifying ",
+    "description": "Push for the fastest possible lap time to claim a good starting position for the race. "
+  },
+  "": {
+    "name": "Warmup ",
+    "description": "Perform final checks on the car and prepare for the race. "
+  },
+  "": {
+    "name": "Race",
+    "description": "Compete with your opponents for the win! "
+  },
+  "SESSSET_race_timescale": {
+    "name": "Time Scale",
+    "description": "Multiplying the time scale will accelerate the day/night cycle. "
+  },
+  "SESSSET_flag_rules": {
+    "name": "Flag Rules ",
+    "description": "Change how the flag rules are enforced. \"Full w/o DQ\" will show you warning notifications for things like speeding in the pitlane, but you can continue driving without being disqualified. "
+  },
+  "SESSSET_cut_rules": {
+    "name": "Track Limits Rules ",
+    "description": "Sets up penalty thresholds and warnings for infringements. In non-race sessions, the penalty will simply invalidate your current - and possibly next - lap. In a race, you earn track limit points. Once you pass the maximum track limits points allowed, a drivethrough penalty is issued. A warning will show when you are at risk of an infringement. You will have a brief opportunity to slow down while the situation is calculated to avoid a penalty. If you pass another driver while off-track illegally a notice will advise you to give the place back. When using the strict setting, thresholds for off-track and wall riding are reduced, while penalty points are increased and any off-tracks in non-race sessions will invalidate your lap. "
+  },
+  "": {
+    "name": "Fuel Usage",
+    "description": "Multiplying the fuel usage will increase the amount of fuel that is consumed by the engine. "
+  },
+  "SESSSET_Mech_Failures": {
+    "name": "Mechanical Failures",
+    "description": "\"Time Scaled\" will scale the reliability of the car components (engine, brakes) to the length of the session. This means you are more likely to see failures when this is set to “Normal” in shorter sessions. "
+  },
+  "": {
+    "name": "Tyre Wear ",
+    "description": "Multiplying the tyre wear will increase the degradation of the tyres caused by sliding and overheating. "
+  },
+  "": {
+    "name": "Weather Preset ",
+    "description": "Select a weather preset that will apply to all sessions. You can customize the weather for each session separately. "
+  },
+  "": {
+    "name": "Damage Multiplier ",
+    "description": "This setting lets you adjust how much damage your car sustains in collisions and crashes. "
+  },
+  "SESSSET_Num_Opponents": {
+    "name": "AI Drivers ",
+    "description": "N/A "
+  },
+  "": {
+    "name": "AI Strength ",
+    "description": "Determines the relative speed AI-controlled opponents will race you. This may require experimentation to find the best AI Strength setting to practice against. "
+  },
+  "SESSSET_AI_Aggression": {
+    "name": "AI Aggression ",
+    "description": "Determines how aggressively your AI-controlled opponents race against you (how they take corners and overtake you). "
+  },
+  "SESSSET_AI_Limiter": {
+    "name": "AI Limiter ",
+    "description": "A higher value will decrease the performance difference between AI drivers, leading to a more closely bunched field. "
+  },
+  "": {
+    "name": "Practice ",
+    "description": "In a practice session, you can run laps and get to know the track layout. "
+  },
+  "": {
+    "name": "Qualifying ",
+    "description": "In a qualifying session, you push for the fastest possible lap time to set your starting position for the race. "
+  },
+  "": {
+    "name": "Warmup ",
+    "description": "In a warmup session you can perform final checks on the car and prepare for the race. "
+  },
+  "": {
+    "name": "Race ",
+    "description": "The race session is the real thing, compete with your opponents for the win! "
+  },
+  "SESSSET_practice1_starting_time": {
+    "name": "Start Time ",
+    "description": "Set the start time of the session. "
+  },
+  "SESSSET_private_prac": {
+    "name": "Private Practice ",
+    "description": "Enabling private practice will make all opponents invisible. "
+  },
+  "": {
+    "name": "Practice Time ",
+    "description": "Set the length of the practice session. "
+  },
+  "SESSSET_private_qual": {
+    "name": "Private Qualifying ",
+    "description": "Enabling private qualifying will make all opponents invisible. "
+  },
+  "SESSSET_Qualify_Laps": {
+    "name": "Qualifying Laps ",
+    "description": "N/A "
+  },
+  "": {
+    "name": "Qualifying Time ",
+    "description": "Set the length of the qualifying session. "
+  },
+  "": {
+    "name": "Warmup Start Time ",
+    "description": "Set the start time of the warmup session. "
+  },
+  "SESSSET_formation": {
+    "name": "Race Start Type ",
+    "description": "Determine the start type of the race session. "
+  },
+  "SESSSET_Grid_Position": {
+    "name": "Grid Position ",
+    "description": "Determines your starting position for the race. "
+  },
+  "": {
+    "name": "Finish Criteria ",
+    "description": "Race will finish when a set criteria is reached in laps or time."
+  },
+  "": {
+    "name": "Race Laps ",
+    "description": "Set the length of the race session in laps. "
+  },
+  "": {
+    "name": "Race Time ",
+    "description": "Set the length of the race session in minutes. "
+  },
+  "SESSSET_cuts_allowed": {
+    "name": "Track Limits Points Allowed ",
+    "description": "In race sessions, warning points are awarded for track limits violations. If the number of points earned in one violation exceeds three points, the driver will be given an automatic drivethrough penalty. Otherwise, the points are added to a tally. Exceeding a set number of points will result in a drivethrough penalty. If you significantly go over the points tally you will be given a stop-go penalty, with a proportional time. "
+  },
+  "": {
+    "name": "Weather Preset ",
+    "description": "Select a weather preset. "
+  },
+  "": {
+    "name": "RealRoad ",
+    "description": "Select a RealRoad preset to change the amount of grip. Heavier presets will have more rubber build-up and will provide more grip. Setting is disabled unless the **Weather Preset** setting is set to **Scripted**. "
+  },
+  "SESSSET_pract1_realroad_wet": {
+    "name": "RealRoad Wet ",
+    "description": "Select the amount of water on track at the start of the session. Setting is disabled unless the **Weather Preset** setting is set to **Scripted**. "
+  },
+  "SESSSET_realroad_timescale_practice": {
+    "name": "RealRoad Time Scale ",
+    "description": "Multiplying the RealRoad time scale will accelerate the speed of track drying, rubber build-up and track wetness. "
+  },
+  "": {
+    "name": "RealRoad Temperatures ",
+    "description": "Setting this to **From file** loads track temperatures from a RealRoad file instead of being dynamically generated. "
+  },
+  "WNV_SKY": {
+    "name": "Sky ",
+    "description": "Select the type of cloud cover. "
+  },
+  "WNV_RAIN_CHANCE": {
+    "name": "Rain Chance ",
+    "description": "Each session is divided into five slots allowing you to create highly dynamic weather. "
+  },
+  "": {
+    "name": "Humidity ",
+    "description": "Humidity affects the evaporation of water when the track is wet. "
+  },
+  "WNV_TEMPERATURE": {
+    "name": "Temperature ",
+    "description": "Changes the ambient temperature. A higher temperature will make the engine run hotter. "
+  },
+  "": {
+    "name": "Wind Speed ",
+    "description": "Changes the wind speed."
+  },
+  "": {
+    "name": "Wind Direction ",
+    "description": "Changes the wind direction. "
+  },
+  "powertrain": {
+    "name": "Powertrain",
+    "description": "Adjust gearing and engine settings to get most out of the torque and horsepower on a given track. Electronic aids (anti-lock brakes, traction control) reduce mistakes under braking and acceleration. The differential (power, coast and preload) settings have a significant effect on car handling mostly during the corner entry and exit phases."
+  },
+  "": {
+    "name": "Engine and electronics",
+    "description": "This section lets you adjust settings related to the power your car's engine provides, which are specific for each car. The effect they produce will be different for each vehicle."
+  },
+  "VM_FUEL_LEVEL": {
+    "name": "Starting Fuel",
+    "description": "The amount of fuel you fill the car with before you start driving. The amount is usually given in litres or gallons. The number between brackets is the estimated number of laps you can drive with this amount of fuel."
+  },
+  "VM_VIRTUAL_ENERGY": {
+    "name": "Virtual Energy",
+    "description": "Virtual Energy in WEC is a tool to even out performance among various motor setups. It measures energy consumption from engines and hybrids. Each car gets an energy limit, and going over results in penalties. When making pit stops or planning your race distance, adjust Virtual Energy first."
+  },
+  "VM_FUEL_CAPACITY": {
+    "name": "Fuel Ratio",
+    "description": "The fuel ratio lets you adjust how much fuel you put in the car compared to the Virtual Energy needed. When conditions change or you alter your driving style, you might need more or less fuel to complete a stint. Adjust the ratio to ensure you have enough fuel for the stint. Cars with no hybrid or less efficient implementation will require higher ratios."
+  },
+  "VM_WATER_RADIATOR": {
+    "name": "Water Radiator Cover",
+    "description": "Apply a tape cover for the water compartment to keep it in the correct temperature range for various track conditions."
+  },
+  "VM_OIL_RADIATOR": {
+    "name": "Oil Radiator Cover",
+    "description": "Apply a tape cover for the oil compartment to keep it in the correct temperature range for various track conditions."
+  },
+  "VM_RATIO_SET": {
+    "name": "Ratio Set",
+    "description": "Setup the gear ratios for this car."
+  },
+  "VM_REV_LIMITER": {
+    "name": "Rev Limiter",
+    "description": "The maximum revs your engine can reach."
+  },
+  "VM_ENGINE_MIXTURE": {
+    "name": "Engine Mixture",
+    "description": "Choose different fuel maps for your engine, influencing the engine's power and fuel efficiency."
+  },
+  "": {
+    "name": "Boost mapping",
+    "description": "Choose different boost profiles for engines with adjustable turbo compression."
+  },
+  "": {
+    "name": "Brake map",
+    "description": "Choose different profiles for the strength the engine slows the car when the throttle is released."
+  },
+  "": {
+    "name": "Radiator size",
+    "description": "Affects the cooling of the engine as well as the amount of drag your car experiences."
+  },
+  "VM_TRACTIONCONTROLMAP": {
+    "name": "Onboard TC",
+    "description": "For newer cars, which have an updated TC (Traction Control) system, this option controls the longitudinal slip (similar to wheel spin)."
+  },
+  "VM_TRACTIONCONTROLPOWERCUTMAP": {
+    "name": "TC Power Cut",
+    "description": "The amount of power that is cut when traction control activates. Only available for the updated TC system. This option may be linked to the 'Onboard TC' so that this option cannot be controlled individually. This level can also be adjusted dynamically when driving when available."
+  },
+  "VM_TRACTIONCONTROLSLIPANGLEMAP": {
+    "name": "TC Slip Angle",
+    "description": "Controls how much slip angle (lateral side-slip) is allowed before the traction control activates. Only available for the updated TC system. This option may be linked to the \"Onboard TC\" so that this option cannot be controlled individually. This level can also be adjusted dynamically when driving when available."
+  },
+  "": {
+    "name": "Onboard ABS",
+    "description": "Level of assistance provided by the anti-locking braking systems for cars that have such systems installed. It can also be adjusted dynamically when driving."
+  },
+  "VM_REGEN_LEVEL": {
+    "name": "Regen level",
+    "description": "Allows you to choose different regeneration profiles for electric motors with adjustable regeneration levels."
+  },
+  "VM_ELECTRIC_MOTOR_MAP": {
+    "name": "Electric motor map",
+    "description": "Allows you to choose different motor profiles for electric motors with adjustable power levels."
+  },
+  "": {
+    "name": "Push 2 Pass map",
+    "description": "Allows you to choose different push-to-pass profiles for vehicles with adjustable boost levels."
+  },
+  "": {
+    "name": "1st gear",
+    "description": "Allows you to adjust the gear ratios for 1st gear (for cars that allow gear ratio adjustment). "
+  },
+  "": {
+    "name": "2nd gear",
+    "description": "Allows you to adjust the gear ratios for 2nd gear (for cars that allow gear ratio adjustment). "
+  },
+  "": {
+    "name": "3rd gear",
+    "description": "Allows you to adjust the gear ratios for 3rd gear (for cars that allow gear ratio adjustment)."
+  },
+  "": {
+    "name": "4th gear",
+    "description": "Allows you to adjust the gear ratios for 4th gear (for cars that allow gear ratio adjustment)."
+  },
+  "": {
+    "name": "5th gear",
+    "description": "Allows you to adjust the gear ratios for 5th gear (for cars that allow gear ratio adjustment)."
+  },
+  "": {
+    "name": "6th gear",
+    "description": "Allows you to adjust the gear ratios for 6th gear (for cars that allow gear ratio adjustment)."
+  },
+  "": {
+    "name": "7th gear",
+    "description": "Allows you to adjust the gear ratios for 7th gear (for cars that allow gear ratio adjustment)."
+  },
+  "": {
+    "name": "8th gear",
+    "description": "Allows you to adjust the gear ratios for 8th gear (for cars that allow gear ratio adjustment)."
+  },
+  "": {
+    "name": "9th gear",
+    "description": "Allows you to adjust the gear ratios for 9th gear (for cars that allow gear ratio adjustment)."
+  },
+  "": {
+    "name": "Final",
+    "description": "This allows you to (for cars that have this feature) change the differential of your car, which affects the ratio of your gears by applying this final ratio to the ratio of each individual gear."
+  },
+  "": {
+    "name": "Reverse",
+    "description": "This allows you to you change the ratio of the reverse gear, for the (relatively few) cars that allow this."
+  },
+  "": {
+    "name": "Automatic gearbox",
+    "description": "This section lets you turn autoshift on and off for upshifting and/or downshifting automatically in the few cars that support this."
+  },
+  "": {
+    "name": "Auto upshift",
+    "description": "Turns auto upshift on or off."
+  },
+  "": {
+    "name": "Auto downshift",
+    "description": "Turns auto downshift on or off."
+  },
+  "": {
+    "name": "Pump",
+    "description": "For cars with differentials of a 'limited slip' type, such as Formula 1 cars - this selector lets you determine what percentage of the maximum available torque is shifted to the wheel that has the least amount of traction. The actual torque received by each wheel is a function of this percentage, the difference in spin speed between the wheels, and the maximum available torque for your car."
+  },
+  "VM_DIFF_POWER": {
+    "name": "Power",
+    "description": "The amount of torque that is shifted to the outside wheel when taking a corner and accelerating."
+  },
+  "VM_DIFF_COAST": {
+    "name": "Coast",
+    "description": "The amount of torque that is shifted to the internal wheel when taking a corner and lifting the throttle."
+  },
+  "VM_DIFF_PRELOAD": {
+    "name": "Preload",
+    "description": "The amount of torque required before the differential starts shifting torque to one side."
+  },
+  "VM_FRONT_DIFF_POWER": {
+    "name": "Front Power",
+    "description": "The amount of torque that is shifted to the outside wheel when taking a corner and accelerating."
+  },
+  "VM_FRONT_DIFF_COAST": {
+    "name": "Front Coast",
+    "description": "The amount of torque that is shifted to the internal wheel when taking a corner and lifting the throttle."
+  },
+  "VM_FRONT_DIFF_PRELOAD": {
+    "name": "Front Preload",
+    "description": "The amount of torque required before the differential starts shifting torque to one side."
+  },
+  "": {
+    "name": "Torque split",
+    "description": "The distribution of torque between front and rear wheels in 4WD cars."
+  },
+  "": {
+    "name": "Strategy",
+    "description": "Adjust your pit strategy."
+  },
+  "": {
+    "name": "Number of stops",
+    "description": "Determine your pit stop refuelling strategy. The 'number of stops' allows you to enter up to three planned pitstops. Then for each planned stop you can determine how much fuel will be added to your car."
+  },
+  "": {
+    "name": "Stop 1",
+    "description": "Determine your pit stop refuelling strategy for the first stop. "
+  },
+  "": {
+    "name": "Stop 2",
+    "description": "Determine your pit stop refuelling strategy for the second stop. "
+  },
+  "": {
+    "name": "Stop 3",
+    "description": "Determine you pit stop refuelling strategy for the third stop. "
+  },
+  "wheels-and-brakes": {
+    "name": "Wheels & brakes",
+    "description": "Tyre compound affects overall grip levels and wear. Adjust pressure and camber to get the most grip out of the tyres on qualifying runs, and the best durability on longer stints."
+  },
+  "": {
+    "name": "Symmetrical",
+    "description": "You can turn symmetry on and off by clicking on the link symbol. When the icon is that of a broken link you can set different values for the left and right side of the car."
+  },
+  "WM_COMPOUND-W_FL": {
+    "name": "Compound",
+    "description": "A choice of different tyre compounds. Choosing then right tyres for the weather and track conditions is important."
+  },
+  "WM_PRESSURE-W_FL": {
+    "name": "Tyre pressure",
+    "description": "The 'psi' pressure in your tyres."
+  },
+  "WM_CAMBER-W_FL": {
+    "name": "Camber",
+    "description": "The angle with which a wheel leans either towards or away from the chassis."
+  },
+  "WM_BRAKEDISC-W_FL": {
+    "name": "Brake disc",
+    "description": "The thickness of the brake discs installed in your car's brakes. Thicker brake discs have more mass and therefore absorb more heat, which reduces the tendency to overheat."
+  },
+  "WM_COMPOUND-W_RL": {
+    "name": "Compound",
+    "description": "A choice of different tyre compounds, when available. Choosing then right tyres for the weather and track conditions is important."
+  },
+  "WM_PRESSURE-W_RL": {
+    "name": "Tyre pressure",
+    "description": "The 'psi' pressure in your tyres. "
+  },
+  "WM_CAMBER-W_RL": {
+    "name": "Camber",
+    "description": "The angle with which a wheel leans either towards or away from the chassis."
+  },
+  "WM_BRAKEDISC-W_RL": {
+    "name": "Brake disc",
+    "description": "The thickness of the brake discs installed in your car's brakes. Thicker brake discs have more mass and therefore absorb more heat, which reduces the tendency to overheat."
+  },
+  "VM_BRAKE_BALANCE": {
+    "name": "Brake bias",
+    "description": "The distribution of the braking power between the front and rear wheels when braking."
+  },
+  "VM_BRAKE_MIGRATION": {
+    "name": "Brake Migration",
+    "description": "N/A"
+  },
+  "VM_BRAKE_PRESSURE": {
+    "name": "Max pedal force",
+    "description": "The maximum effort you can apply to press down the brake pedal. The first value is the actual force applied, the value between brackets shows the selected value as a percentage of the maximum possible force available in your car."
+  },
+  "VM_BRAKE_DUCTS": {
+    "name": "Front brake duct blanking",
+    "description": "The amount of brake cooling applied to the front brakes. The value relates to the diameter of the cooling duct which affects the amount of air flowing through the duct over the brakes."
+  },
+  "VM_BRAKE_DUCTS_REAR": {
+    "name": "Rear brake duct blanking",
+    "description": "The amount of brake cooling applied to the rear brakes. The value relates to the diameter of the cooling duct which affects the amount of air flowing through the duct over the brakes."
+  },
+  "VM_ANTILOCKBRAKESYSTEMMAP": {
+    "name": "ABS",
+    "description": "Adjust the strength of the onboard anti-lock braking system."
+  },
+  "": {
+    "name": "Handbrake pressure",
+    "description": "The maximum force applied by your car's handbrake."
+  },
+  "suspension": {
+    "name": "Suspension",
+    "description": "With high downforce cars these settings are crucial for keeping the chassis at the correct height for maximum downforce through fast corners."
+  },
+  "WM_SPRING-W_FL": {
+    "name": "Spring rate",
+    "description": "Affects the spring stiffness of the suspension."
+  },
+  "WM_TENDERSPRING-W_FL": {
+    "name": "Tender spring rate",
+    "description": "Affects the stiffness (and length) of the tender springs."
+  },
+  "WM_PACKERS-W_FL": {
+    "name": "Packers",
+    "description": "The thickness of the packers: stiff elements, similar to washers. Typically, packers are used to prevent the underside of the car from hitting the road when pushed downwards."
+  },
+  "WM_RIDEHEIGHT-W_FL": {
+    "name": "Ride height",
+    "description": "The ground clearance for each corner of your car. The values you set are the distances from the ground before the car is fuelled up."
+  },
+  "WM_SRUBBER-W_FL": {
+    "name": "Spring rubber",
+    "description": "The presence and action of spring rubbers, add a 'cushion' effect to the way they limit spring compression. Spring rubbers are not often used."
+  },
+  "WM_SPRING-W_RL": {
+    "name": "Spring rate",
+    "description": "Affects the spring stiffness of the suspension. This is mostly used for cars that have to deal with a high downforce at high speeds."
+  },
+  "WM_TENDERSPRING-W_RL": {
+    "name": "Tender spring rate",
+    "description": "Affects the stiffness (and length) of the tender springs."
+  },
+  "WM_PACKERS-W_RL": {
+    "name": "Packers",
+    "description": "The thickness of the packers: stiff elements, that limit the distance the suspension can compress. Typically, packers are used to prevent the underside of the car from hitting the road when pushed downwards."
+  },
+  "WM_RIDEHEIGHT-W_RL": {
+    "name": "Ride height",
+    "description": "The ground clearance for each corner of your car. The values you set are the distances from the ground before the car is fuelled up."
+  },
+  "WM_SRUBBER-W_RL": {
+    "name": "Spring rubber",
+    "description": "The presence and action of spring rubbers, which are similar to packers but softer, so they add a 'cushion' effect to the way they limit spring compression. Spring rubbers are not often used."
+  },
+  "VM_FRONT_ANTISWAY": {
+    "name": "Anti-roll bar",
+    "description": "The stiffness of the anti-roll bar connecting the left and right wheel. Higher values mean stronger limitation of independent movements of the wheels in relation to each other when taking corners."
+  },
+  "VM_FRONT_TOEIN": {
+    "name": "Toe-in",
+    "description": "The steering response of the wheels when entering a corner."
+  },
+  "VM_REAR_ANTISWAY": {
+    "name": "Anti-roll bar",
+    "description": "The stiffness of the anti-roll bar connecting the left and right wheel. Higher values mean stronger limitation of independent movements of the wheels in relation to each other when taking corners."
+  },
+  "VM_REAR_TOEIN": {
+    "name": "Toe-in",
+    "description": "The steering response of the wheels when entering a corner."
+  },
+  "": {
+    "name": "Toe-in offset",
+    "description": "The toe offset of the wheels. This allows you to give the wheels an offset to the left or right when you steering wheel is in neutral position, i.e. when the car is supposed to drive in a straight line."
+  },
+  "VM_FRONT_WING": {
+    "name": "Front diffuser",
+    "description": "The angle of the front diffuser, affecting the downforce and drag your car experiences."
+  },
+  "VM_REAR_WING": {
+    "name": "Rear wing",
+    "description": "The angle of the rear wing, affecting the downforce and drag your car experiences."
+  },
+  "dampers": {
+    "name": "Dampers",
+    "description": "Dampers (slow/fast bump/rebound) can be used to fine-tune the handling in corner entries and exits, and also when driving over kerbs and bumps."
+  },
+  "": {
+    "name": "Front dampers",
+    "description": "The stiffness of your car's dampers that slow down the suspension's spring movements. Typically, the higher the number, the more the damper will resist the spring's movement and slow it down. These settings affect the balance of your car."
+  },
+  "": {
+    "name": "Rear dampers",
+    "description": "The stiffness of your car's dampers that slow down the suspension's spring movements. Typically, the higher the number, the more the damper will resist the spring's movement and slow it down. These settings affect the balance of your car."
+  },
+  "WM_SLOWBUMP-W_FL": {
+    "name": "Slow bump",
+    "description": "The 'slow' settings affect body movement of your car (up, down, sideways and roll) in moments of weight transfer, such as when braking, accelerating and entering corners. These settings affect the balance of your car. The 'bump' settings affect how much the damper slows down the suspension's spring *compression*."
+  },
+  "WM_SLOWREBOUND-W_FL": {
+    "name": "Slow rebound",
+    "description": "The 'slow' settings affect body movement of your car (up, down, sideways and roll) in moments of weight transfer, such as when braking, accelerating and entering corners. These settings affect the balance of your car. The 'rebound' settings slow down the suspension's spring *expansion*."
+  },
+  "WM_FASTBUMP-W_FL": {
+    "name": "Fast bump",
+    "description": "The 'fast' settings affect wheel movement when driving over bumps and irregularities on the road. These settings affect the way your car behaves when driving on rough surfaces. The 'bump' settings affect how much the damper slows down the suspension's spring *compression*."
+  },
+  "WM_FASTREBOUND-W_FL": {
+    "name": "Fast rebound",
+    "description": "The 'fast' settings affect wheel movement when driving over bumps and irregularities on the road. These settings affect the way your car behaves when driving on rough surfaces. The 'rebound' settings slow down the suspension's spring *expansion*."
+  },
+  "WM_SLOWBUMP-W_RL": {
+    "name": "Slow bump",
+    "description": "The 'slow' settings affect body movement of your car (up, down, sideways and roll) in moments of weight transfer, such as when braking, accelerating and entering corners. The 'bump' settings affect how much the damper slows down the suspension's spring *compression*."
+  },
+  "WM_SLOWREBOUND-W_RL": {
+    "name": "Slow rebound",
+    "description": "The 'slow' settings affect body movement of your car (up, down, sideways and roll) in moments of weight transfer, such as when braking, accelerating and entering corners. The 'rebound' settings slow down the suspension's spring *expansion*."
+  },
+  "WM_FASTBUMP-W_RL": {
+    "name": "Fast bump",
+    "description": "The 'fast' settings affect wheel movement when driving over bumps and irregularities on the road. The 'bump' settings affect how much the damper slows down the suspension's spring *compression*."
+  },
+  "WM_FASTREBOUND-W_RL": {
+    "name": "Fast rebound",
+    "description": "The 'fast' settings affect wheel movement when driving over bumps and irregularities on the road. The 'rebound' settings slow down the suspension's spring *expansion*."
+  },
+  "chassis-and-aero": {
+    "name": "Chassis & aero",
+    "description": "Adjust the balance of the car with weight distribution and the feel of the steering with caster and wheel range."
+  },
+  "": {
+    "name": "Flip ups",
+    "description": "This allows you to place one or more flip ups on the wings of your car to slightly alter your car's aerodynamics."
+  },
+  "": {
+    "name": "Track bar",
+    "description": "N/A"
+  },
+  "VM_LEFT_CASTER": {
+    "name": "Caster",
+    "description": "The caster angle. This affects the wheel alignment by changing the angle of the suspension when taking corners. Note that changing the caster settings also affects the dynamic camber of your car."
+  },
+  "VM_FRONT_WHEEL_TRACK": {
+    "name": "Front wheel track",
+    "description": "The track width of your front wheels (how far apart they are) and your rear wheels, respectively."
+  },
+  "VM_REAR_WHEEL_TRACK": {
+    "name": "Rear wheel track",
+    "description": "The track width of your front wheels (how far apart they are) and your rear wheels, respectively."
+  },
+  "VM_STEER_LOCK": {
+    "name": "Wheel Range (Lock)",
+    "description": "Changes the responsiveness of your steering wheel, or 'steering ratio', by changing the number of teeth in the steering pinion."
+  },
+  "VM_WEIGHT_VERTICAL": {
+    "name": "Vertical",
+    "description": "The vertical distance between the car's centre of gravity and the ground. For the few cars where this *is* adjustable you can change that value here."
+  },
+  "VM_WEIGHT_LATERAL": {
+    "name": "Lateral",
+    "description": "The lateral weight distribution by shifting the car's centre of gravity more to the left or the right of the car. In almost all cases, the lateral distribution is 50/50. The lateral distribution may also be changed when applying weight penalties. Such weight penalties are applied by placing metal plates in the car and it's up to the team to decide where to place those plates to provide optimal performance. "
+  },
+  "VM_WEIGHT_DISTRIB": {
+    "name": "Weight distribution",
+    "description": "The weight distribution of your car by shifting the car's centre of gravity more to the front or back of the car. This distribution is usually regulated and not allowed to be changed."
+  },
+  "": {
+    "name": "Wedge",
+    "description": "Used primarily in stock cars and IndyCar (known as weight jacker) on ovals. This affects the cross-weight in the car. Decreasing this setting will make the car oversteer more on ovals (left-hand turns)."
+  },
+  "VM_CHASSIS_ADJ_00": {
+    "name": "Chassis adjustment 0",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "VM_CHASSIS_ADJ_01": {
+    "name": "Chassis adjustment 1",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "VM_CHASSIS_ADJ_02": {
+    "name": "Chassis adjustment 2",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "VM_CHASSIS_ADJ_03": {
+    "name": "Chassis adjustment 3",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "VM_CHASSIS_ADJ_04": {
+    "name": "Chassis adjustment 4",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "VM_CHASSIS_ADJ_05": {
+    "name": "Chassis adjustment 5",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "VM_CHASSIS_ADJ_06": {
+    "name": "Chassis adjustment 6",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "VM_CHASSIS_ADJ_07": {
+    "name": "Chassis adjustment 7",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "VM_CHASSIS_ADJ_08": {
+    "name": "Chassis adjustment 8",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "VM_CHASSIS_ADJ_09": {
+    "name": "Chassis adjustment 9",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "": {
+    "name": "Chassis adjustment 10",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "": {
+    "name": "Chassis adjustment 11",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "": {
+    "name": "Chassis adjustment 12",
+    "description": "Which of these can be changed and what effect they have depends entirely on the make and model of your car."
+  },
+  "Driver Overlay Next MFD": {
+    "name": "Next MFD Page",
+    "description": "The next page on the MFD."
+  },
+  "Driver Overlay Previous MFD": {
+    "name": "Previous MFD Page",
+    "description": "The previous page on the MFD."
+  },
+  "Pit Menu Up": {
+    "name": "MFD Navigate Up",
+    "description": "Move up on the current MFD page."
+  },
+  "Pit Menu Down": {
+    "name": "MFD Navigate Down",
+    "description": "Move down on the current MFD page."
+  },
+  "Pit Menu Inc": {
+    "name": "MFD Increment Setting",
+    "description": "Increment the value on the current item on the current MFD page."
+  },
+  "Pit Menu Dec": {
+    "name": "MFD Decrement Setting",
+    "description": "Decrement the value on the current item on the current MFD page."
+  },
+  "Alternate Neutral Activation": {
+    "name": "Neutral Activation",
+    "description": "Pull both shift paddles to engage neutral."
+  },
+  "Stop Sequential if Neutral Configured": {
+    "name": "Prevent Downshifting to Neutral",
+    "description": "This prevents you from being able to downshift to Neutral when you have a dedicated Neutral button assigned."
+  },
+  "use leds": {
+    "name": "Wheel LEDS",
+    "description": "Use the Rev lights on supported devices."
+  },
+  "Hardware 3Digit Display": {
+    "name": "3 Digit Display",
+    "description": "Use the 3 Digit Display on supported devices."
+  },
+  "Brake Bias Axis": {
+    "name": "Brake Bias adjustment",
+    "description": "Enable rotary dials to be used for brake bias."
+  },
+  "Gear Select Button Hold": {
+    "name": "Gear select Hold button",
+    "description": "Hold assigned button to be able to select a gear."
+  },
+  "Never Release Device": {
+    "name": "Never Release Device",
+    "description": "Stops device from disconnecting due to inactivity."
+  },
+  "Steering Wheel Maximum Rotation From Driver": {
+    "name": "Steering Wheel Maximum Rotation From Driver",
+    "description": "Uses manufacturer software to determine the Maximum wheel rotation."
+  },
+  "Auto Reverse": {
+    "name": "Auto Reverse",
+    "description": "Automatically shifts to reverse when braking hold and auto shifting are on."
+  },
+  "Timezone": {
+    "name": "Timezone",
+    "description": "Selects your timezone."
+  }
+}

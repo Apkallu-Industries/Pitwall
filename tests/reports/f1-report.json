@@ -1,0 +1,120 @@
+{
+  "detectorVersion": "1.0.0-sprint1",
+  "timestamp": "2026-02-09T23:50:28.441Z",
+  "tracksScored": 1,
+  "aggregate": {
+    "tp": 10,
+    "fp": 0,
+    "fn": 0,
+    "precision": 1,
+    "recall": 1,
+    "f1": 1,
+    "avgLatencyMs": 5.7
+  },
+  "targets": {
+    "f1": 0.92,
+    "precision": 0.9,
+    "recall": 0.85
+  },
+  "pass": true,
+  "tracks": [
+    {
+      "track": "virginia 2022 full",
+      "detected": 10,
+      "groundTruth": 10,
+      "truePositives": 10,
+      "falsePositives": 0,
+      "falseNegatives": 0,
+      "fpInExclusionZones": 0,
+      "precision": 1,
+      "recall": 1,
+      "f1": 1,
+      "latencyMs": 5.7,
+      "passF1": true,
+      "passPrecision": true,
+      "passRecall": true,
+      "matches": [
+        {
+          "matched": true,
+          "gtLabel": "VIR_T1",
+          "gtPos": 0.135,
+          "detCorner": 1,
+          "detPos": 0.280333936214447,
+          "distance": 0.145333936214447
+        },
+        {
+          "matched": true,
+          "gtLabel": "VIR_T2",
+          "gtPos": 0.73,
+          "detCorner": 2,
+          "detPos": 0.7779050469398499,
+          "distance": 0.04790504693984987
+        },
+        {
+          "matched": true,
+          "gtLabel": "VIR_T5",
+          "gtPos": 2.2199999999999998,
+          "detCorner": 3,
+          "detPos": 2.2577394247055054,
+          "distance": 0.03773942470550562
+        },
+        {
+          "matched": true,
+          "gtLabel": "VIR_T6",
+          "gtPos": 2.89,
+          "detCorner": 4,
+          "detPos": 2.9235812425613403,
+          "distance": 0.03358124256134021
+        },
+        {
+          "matched": true,
+          "gtLabel": "VIR_T10",
+          "gtPos": 5.47,
+          "detCorner": 5,
+          "detPos": 5.498852014541626,
+          "distance": 0.028852014541626225
+        },
+        {
+          "matched": true,
+          "gtLabel": "VIR_L2_A",
+          "gtPos": 7.285,
+          "detCorner": 6,
+          "detPos": 7.344662666320801,
+          "distance": 0.05966266632080064
+        },
+        {
+          "matched": true,
+          "gtLabel": "VIR_L2_B",
+          "gtPos": 7.6899999999999995,
+          "detCorner": 7,
+          "detPos": 7.720521450042725,
+          "distance": 0.030521450042725107
+        },
+        {
+          "matched": true,
+          "gtLabel": "VIR_L2_C",
+          "gtPos": 8.525,
+          "detCorner": 8,
+          "detPos": 8.547556400299072,
+          "distance": 0.02255640029907191
+        },
+        {
+          "matched": true,
+          "gtLabel": "VIR_L3_A",
+          "gtPos": 10.54,
+          "detCorner": 9,
+          "detPos": 10.562944412231445,
+          "distance": 0.022944412231446165
+        },
+        {
+          "matched": true,
+          "gtLabel": "VIR_L3_B",
+          "gtPos": 12.91,
+          "detCorner": 10,
+          "detPos": 12.92940616607666,
+          "distance": 0.019406166076660014
+        }
+      ]
+    }
+  ]
+}

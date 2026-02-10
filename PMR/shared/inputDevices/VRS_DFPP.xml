@@ -1,0 +1,15 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="A3BE" vendorId="0483" />
+    <productName vendorId="0483">
+        <keyword text="VRS" />
+		<keyword text="DirectForce" />
+		<keyword text="Pro" />
+		<keyword text="Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        <axisMapping physical="Z" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="Y" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="X" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

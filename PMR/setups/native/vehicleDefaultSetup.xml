@@ -1,0 +1,7 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<table name="VehicleDefaultSetup" type="table">
+    <parameters>
+        <param name="ID_Porsche_917K_1970" type="string" value="Test"/>
+        <param name="ID_Porsche_992_GT3R" type="string" value="C:/Users/danym/OneDrive/Documents/My Games/ProjectMotorRacing/mods/PMR1_SetupsJesperPedersen/ID_Porsche_992_GT3R-GT3_Porsche911R992_MIDDF_JP.vset"/>
+    </parameters>
+</table name="VehicleDefaultSetup" type="table">

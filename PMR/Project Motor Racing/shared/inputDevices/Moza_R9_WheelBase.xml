@@ -1,0 +1,30 @@
+<deviceMapping backends="rawInput;macosXSdl"> <!-- D-Pad will only work if you have set it as D-Pad on the Moza Pit House App. Otherwise they will be recognized as simple buttons -->
+    <productKey productId="0002" vendorId="346E" />
+    <productName vendorId="346E">
+        <keyword text="MOZA" />
+        <keyword text="R9" />
+		<keyword text="Base" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+	<buttonMappings>
+		<buttonMapping physical="0" logical="1" label="A" /> <!--  -->
+		<buttonMapping physical="1" logical="2" label="B" /> <!--  -->
+		<buttonMapping physical="2" logical="0" label="X" /> <!--  -->
+		<buttonMapping physical="3" logical="3" label="Y" /> <!--  -->
+		<buttonMapping physical="12" logical="6" label="DownShift"/> <!-- Left Shift Paddle/L1/LB -->
+		<buttonMapping physical="13" logical="7" label="UpShift"/> <!-- Right Shift Paddle/R1/RB -->
+		<buttonMapping physical="18" logical="4" label="18" /> <!--  -->
+		<buttonMapping physical="20" logical="10" label="20" /> <!--  -->
+		<buttonMapping physical="22" logical="8" label="22" /> <!--  -->
+		<buttonMapping physical="31" logical="5" label="31" /> <!--  -->   
+		<buttonMapping physical="33" logical="11" label="33" /> <!--  -->
+		<buttonMapping physical="35" logical="9" label="35" /> <!--  -->
+	</buttonMappings>
+	<axisMappings>
+		<axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis"/> <!--  Steering Axis  -->
+		<axisMapping physical="Z" logical="10" scale="-1" offset="0" label="ACC" /> <!-- Early versions of the R9 V1 might clash with the pedals and display them at 50% until pressed, unbind the pedals from base if that happens -->
+        <axisMapping physical="Rz" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="Slider" logical="12" scale="-1" offset="0" label="CLT" />
+        <axisMapping physical="Dial" logical="13" scale="-1" offset="0" label="HBRK" />
+	</axisMappings>
+</deviceMapping>

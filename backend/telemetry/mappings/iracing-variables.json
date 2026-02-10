@@ -1,0 +1,121 @@
+{
+  "categories": {
+    "braking": {
+      "priority": 1,
+      "variables": {
+        "pedal": "Brake",
+        "raw": "BrakeRaw",
+        "lockup": "BrakeABSActive",
+        "bias": "dcBrakeBias"
+      }
+    },
+    "throttle": {
+      "priority": 1,
+      "variables": {
+        "pedal": "Throttle",
+        "raw": "ThrottleRaw"
+      }
+    },
+    "steering": {
+      "priority": 1,
+      "variables": {
+        "angle": "SteeringWheelAngle",
+        "pct": ["SteeringWheelPctTorque", "SteeringWheelPct"],
+        "torque": "SteeringWheelTorque"
+      }
+    },
+    "dynamics": {
+      "priority": 1,
+      "variables": {
+        "speed": "Speed",
+        "rpm": "RPM",
+        "gear": "Gear",
+        "yawRate": "YawRate",
+        "latAccel": "LatAccel",
+        "longAccel": "LongAccel",
+        "roll": "Roll",
+        "pitch": "Pitch"
+      }
+    },
+    "tyres": {
+      "priority": 2,
+      "variables": {
+        "LF": {
+          "inside": ["LFtempCL", "TireTempLF"],
+          "middle": "LFtempCM",
+          "outside": "LFtempCR",
+          "wear": "LFwearL",
+          "press": "LFpress"
+        },
+        "RF": {
+          "inside": ["RFtempCL", "TireTempRF"],
+          "middle": "RFtempCM",
+          "outside": "RFtempCR",
+          "wear": "RFwearL",
+          "press": "RFpress"
+        },
+        "LR": {
+          "inside": ["LRtempCL", "TireTempLR"],
+          "middle": "LRtempCM",
+          "outside": "LRtempCR",
+          "wear": "LRwearL",
+          "press": "LRpress"
+        },
+        "RR": {
+          "inside": ["RRtempCL", "TireTempRR"],
+          "middle": "RRtempCM",
+          "outside": "RRtempCR",
+          "wear": "RRwearL",
+          "press": "RRpress"
+        }
+      }
+    },
+    "engine": {
+      "priority": 2,
+      "variables": {
+        "fuel": "FuelLevel",
+        "waterTemp": "WaterTemp",
+        "oilTemp": "OilTemp",
+        "oilPress": "OilPress",
+        "warnings": "EngineWarnings"
+      }
+    },
+    "aero": {
+      "priority": 3,
+      "variables": {
+        "frontDownforce": "FrontDownforce",
+        "rearDownforce": "RearDownforce",
+        "drag": "AeroDrag",
+        "rideHeightLF": "LFrideHeight",
+        "rideHeightRF": "RFrideHeight",
+        "rideHeightLR": "LRrideHeight",
+        "rideHeightRR": "RRrideHeight",
+        "travelLF": "LFshockDefl",
+        "travelRF": "RFshockDefl",
+        "travelLR": "LRshockDefl",
+        "travelRR": "RRshockDefl",
+        "velocityLF": "LFshockVel",
+        "velocityRF": "RFshockVel",
+        "velocityLR": "LRshockVel",
+        "velocityRR": "RRshockVel"
+      }
+    },
+    "session": {
+      "priority": 1,
+      "variables": {
+        "time": "SessionTime",
+        "lap": "Lap",
+        "distPct": "LapDistPct",
+        "onTrack": "IsOnTrack",
+        "inPits": "OnPitRoad",
+        "flags": "SessionFlags",
+        "incidents": "PlayerCarIncidentCount"
+      }
+    }
+  },
+  "metadata": {
+    "provider": "iRacing",
+    "version": "1.3",
+    "description": "Professional-grade semantic dictionary for Cathedral telemetry signals including aero and suspension variables."
+  }
+}

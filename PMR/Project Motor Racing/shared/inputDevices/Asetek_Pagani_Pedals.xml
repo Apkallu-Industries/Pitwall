@@ -1,0 +1,12 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="F102" vendorId="2433" />
+    <productName vendorId="2433">
+        <keyword text="Asetek" />
+        <keyword text="Pagani" />
+        <keyword text="Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+
+    </axisMappings>
+</deviceMapping>

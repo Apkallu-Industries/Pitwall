@@ -1,0 +1,24 @@
+{
+  "adapter": {
+    "type": "shared-memory",
+    "pollingRateHz": 100,
+    "rawPassthrough": false,
+    "replayDetection": true,
+    "setupParsing": true
+  },
+  "intelligence": {
+    "enableSessionEngine": true,
+    "enableDriverDna": true,
+    "lapScoringThresholds": {
+      "braking": 80,
+      "rotation": 75,
+      "exit": 85
+    },
+    "incidentTracking": true
+  },
+  "ipc": {
+    "channelPrefix": "ace",
+    "broadcastIntervalMs": 20,
+    "debugLogging": false
+  }
+}

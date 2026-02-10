@@ -1,0 +1,11 @@
+
+<ul class="matListUnstyled">
+	<li class="matListItem" ng-repeat="entry in matCtrl.materialList">
+		<a ng-href="{{matCtrl.url(entry)}}" ng-click="matCtrl.changeState(entry)">{{entry.name}}</a>
+		<span class="floatRight">{{entry.shader}}</span>
+
+		<i id="paddedBreak">
+			<label>Source: </label>{{entry.sourcePath.toLowerCase()}}
+		</i>
+	</li>
+</ul>

@@ -1,0 +1,28 @@
+<deviceMapping backends="rawInput"> 
+    <productKey productId="7096" vendorId="10f5" /> 
+    <productName vendorId="10f5"> 
+        <keyword text="Turtle" /> 
+		<keyword text="Beach" /> 
+		<keyword text="VelocityOne" /> 
+		<keyword text="Multi-Shift" /> 
+		<keyword text="Shifter" /> 
+    </productName>
+    <category>shifter</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+	    <buttonMapping physical="8" logical="7" label="Upshift" />  <!-- UpShift Paddle/R1/RB -->
+        <buttonMapping physical="9" logical="6" label="DownShift" />  <!-- DownShift Paddle/L1/LB -->
+		<buttonMapping physical="7" logical="31" label="GR" />  <!-- Shifter: R -->
+        <buttonMapping physical="0" logical="25" label="G1" />	<!-- Shifter: 1st -->
+		<buttonMapping physical="1" logical="26" label="G2" />	<!-- Shifter: 2nd -->
+		<buttonMapping physical="2" logical="27" label="G3" />	<!-- Shifter: 3rd -->
+		<buttonMapping physical="3" logical="28" label="G4" />	<!-- Shifter: 4th -->
+		<buttonMapping physical="4" logical="29" label="G5" />	<!-- Shifter: 5th -->
+		<buttonMapping physical="5" logical="30" label="G6" />  <!-- Shifter: 6th -->
+        <buttonMapping physical="6" logical="32" label="G7" />  <!-- Shifter: 7th -->
+    </buttonMappings>
+	
+	<axisMappings>
+        <axisMapping physical="Z" logical="13" scale="1" offset="1" label="HBRK" /> <!-- Handbrake -->
+    </axisMappings>
+	
+</deviceMapping>

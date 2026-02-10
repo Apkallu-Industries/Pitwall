@@ -1,0 +1,143 @@
+{
+  "track": "virginia 2022 full",
+  "trackLengthKm": 5.26,
+  "labeledBy": "auto-detected-v1.0.0-sprint1+manual-review",
+  "labelDate": "2026-02-09",
+  "olapResolution": "~47m/sample",
+  "notes": [
+    "Labeled from OLAP multi-lap data (Porsche 992R GT3, 398 samples, 18.8km ≈ 3.6 laps)",
+    "At OLAP ~48m spacing, only major turning events are detectable (7-10 per circuit)",
+    "Positions are cumulative across laps — corners repeat every ~5km",
+    "Ground truth should be refined against onboard video when available"
+  ],
+  "corners": [
+    {
+      "id": "VIR_T1",
+      "label": "Turn 1 — Start/Finish curve",
+      "startPosKm": 0.05,
+      "endPosKm": 0.22,
+      "peakCurvature": 0.000126,
+      "direction": "right",
+      "severity": "medium",
+      "confidence": 0.7,
+      "notes": "Gentle curve exiting pit straight, marginal at OLAP resolution"
+    },
+    {
+      "id": "VIR_T2",
+      "label": "Turn 2-3 — First braking zone",
+      "startPosKm": 0.63,
+      "endPosKm": 0.83,
+      "peakCurvature": 0.000277,
+      "direction": "left",
+      "severity": "medium",
+      "confidence": 0.9,
+      "notes": "Clear curvature peak, first real corner after start"
+    },
+    {
+      "id": "VIR_T5",
+      "label": "Turn 5 — Climbing esses / heavy braking",
+      "startPosKm": 2.07,
+      "endPosKm": 2.37,
+      "peakCurvature": 0.000557,
+      "direction": "right",
+      "severity": "heavy",
+      "confidence": 1.0,
+      "notes": "Highest curvature peak in dataset — primary braking zone. Classified as HAIRPIN."
+    },
+    {
+      "id": "VIR_T6",
+      "label": "Turn 6 — Post-braking complex",
+      "startPosKm": 2.74,
+      "endPosKm": 3.04,
+      "peakCurvature": 0.000511,
+      "direction": "left",
+      "severity": "heavy",
+      "confidence": 1.0,
+      "notes": "Second highest curvature — tight turn following T5 hairpin"
+    },
+    {
+      "id": "VIR_T10",
+      "label": "Turn 10 — Oak Tree approach (lap 2 repeat zone)",
+      "startPosKm": 5.34,
+      "endPosKm": 5.60,
+      "peakCurvature": 0.000463,
+      "direction": "right",
+      "severity": "medium",
+      "confidence": 0.95,
+      "notes": "Appears at ~5.3km = ~0.3km into second lap, or Oak Tree area. Strong curvature signal."
+    },
+    {
+      "id": "VIR_L2_A",
+      "label": "Lap 2 — first turning cluster (A)",
+      "startPosKm": 7.17,
+      "endPosKm": 7.40,
+      "peakCurvature": 0.000353,
+      "direction": "left",
+      "severity": "medium",
+      "confidence": 0.85,
+      "notes": "Maps to ~2.17km single-circuit position — repeat of T5 area"
+    },
+    {
+      "id": "VIR_L2_B",
+      "label": "Lap 2 — first turning cluster (B)",
+      "startPosKm": 7.57,
+      "endPosKm": 7.81,
+      "peakCurvature": 0.000360,
+      "direction": "right",
+      "severity": "medium",
+      "confidence": 0.85,
+      "notes": "Maps to ~2.6km single-circuit position — repeat of T6 area"
+    },
+    {
+      "id": "VIR_L2_C",
+      "label": "Lap 2 — Oak Tree / Hog Pen area",
+      "startPosKm": 8.41,
+      "endPosKm": 8.64,
+      "peakCurvature": 0.000418,
+      "direction": "left",
+      "severity": "medium",
+      "confidence": 0.90,
+      "notes": "Maps to ~3.4km single-circuit position"
+    },
+    {
+      "id": "VIR_L3_A",
+      "label": "Lap 3 — repeat zone",
+      "startPosKm": 10.45,
+      "endPosKm": 10.63,
+      "peakCurvature": 0.000206,
+      "direction": "right",
+      "severity": "light",
+      "confidence": 0.75,
+      "notes": "Maps to ~0.45km single-circuit — T1 area repeat. Lower curvature."
+    },
+    {
+      "id": "VIR_L3_B",
+      "label": "Lap 3 — mid-circuit repeat",
+      "startPosKm": 12.83,
+      "endPosKm": 12.99,
+      "peakCurvature": 0.000183,
+      "direction": "left",
+      "severity": "light",
+      "confidence": 0.70,
+      "notes": "Maps to ~2.8km — T6 area repeat. Lower curvature in later laps."
+    }
+  ],
+  "falsePositiveZones": [
+    {
+      "startPosKm": 3.5,
+      "endPosKm": 5.0,
+      "notes": "Back straight + gentle kinks — no real corner should be detected here"
+    },
+    {
+      "startPosKm": 15.5,
+      "endPosKm": 18.0,
+      "notes": "Late-lap data where track position may be degraded"
+    }
+  ],
+  "matchToleranceKm": 0.25,
+  "expectedCornerCount": {
+    "min": 8,
+    "max": 12,
+    "optimal": 10
+  }
+}

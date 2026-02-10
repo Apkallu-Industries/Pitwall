@@ -1,0 +1,6 @@
+<div class="car-manufacturer-indicator image-wrapper">
+    <img ng-if="$ctrl.manufacturerImageSrc" ng-src="{{$ctrl.manufacturerImageSrc}}" alt="">
+</div>
+
+<div class="car-number-indicator car-number content" ng-style="$ctrl.getCarNumberStyle()" ng-bind="$ctrl.getCarNumber()">
+</div>

@@ -1,0 +1,17 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="59D7" vendorId="045B" />
+    <productName vendorId="045B">
+        <keyword text="Eduardo" />
+		<keyword text="Cavalli" />
+        <keyword text="FFBeast" />
+        <keyword text="Wheel" />
+        <keyword text="Base" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="15" />	
+    </axisMappings>
+</deviceMapping>

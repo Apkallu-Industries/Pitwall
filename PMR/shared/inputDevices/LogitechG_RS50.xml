@@ -1,0 +1,48 @@
+<deviceMapping backends="rawInput;macosXSdl"> 
+    <productKey productId="C276" vendorId="046D" />
+    <productName vendorId="046D">
+        <keyword text="Logitech" />
+        <keyword text="RS50" />
+        <keyword text="Base" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="0" logical="1" label="A" />
+        <buttonMapping physical="1" logical="0" label="X" />
+        <buttonMapping physical="2" logical="2" label="B"/>
+        <buttonMapping physical="3" logical="3" label="Y" />
+        <buttonMapping physical="4" logical="7" label="UpShift" />
+        <buttonMapping physical="5" logical="6" label="DownShift" />
+        <buttonMapping physical="6" logical="5" label="RT" /> <!-- LB/RB in this wheel are paddles, RT/LT tend to be the triggers so it's not possible to exactly match with the what a user would experience on the Xbox Controller -->
+        <buttonMapping physical="7" logical="4" label="LT" /> <!-- Setting these as having the same behavior as LB/RB would on a Xbox controller -->
+        <buttonMapping physical="8" logical="8" label="View" />
+        <buttonMapping physical="9" logical="9" label="Menu" />
+        <buttonMapping physical="10" logical="11" label="RSB" />
+        <buttonMapping physical="11" logical="10" label="LSB" />
+		<buttonMapping physical="12" logical="25" label="G1" />
+		<buttonMapping physical="13" logical="26" label="G2" />
+		<buttonMapping physical="14" logical="27" label="G3" />
+		<buttonMapping physical="15" logical="28" label="G4" />
+		<buttonMapping physical="16" logical="29" label="G5" />
+		<buttonMapping physical="17" logical="30" label="G6" />
+		<buttonMapping physical="18" logical="32" label="G7" /> <!-- This wheel supports Gear 8 but does not exist in-game, according to Logitech this would be physical 19 -->>
+		<buttonMapping physical="20" logical="31" label="GR" />  
+        <buttonMapping physical="21" logical="33" label="RightDial+" />
+        <buttonMapping physical="22" logical="34" label="RightDial-" />
+		<buttonMapping physical="23" logical="35" label="RightDialPress" />
+        <buttonMapping physical="24" logical="36" label="LeftDial-" />
+        <buttonMapping physical="25" logical="37" label="LeftDial+" />
+        <buttonMapping physical="26" logical="38" label="LeftDialPress" />
+        <buttonMapping physical="27" logical="12" label="XBOX" />
+		<buttonMapping physical="28" logical="39" label="GL" /> 
+        <buttonMapping physical="29" logical="40" label="GR" />
+    </buttonMappings>
+	
+	<axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" />
+        <axisMapping physical="Rx" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="Ry" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="Rz" logical="12" scale="-1" offset="0" label="CLT" />
+		<axisMapping physical="Y" logical="13" scale="-1" offset="0" label="HBRK" />
+	</axisMappings>
+</deviceMapping>

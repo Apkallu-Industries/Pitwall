@@ -1,0 +1,15 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="B695" vendorId="044F" />
+    <productName vendorId="044F">
+		<keyword text="Thrustmaster" />
+        <keyword text="TSS-Handbrake" />
+    </productName>
+    <category>shifter</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        <buttonMapping physical="0" logical="6" label="DownShift" />
+		<buttonMapping physical="1" logical="7" label="UpShift" />
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="Y" logical="13" scale="1" offset="1" label="HBRK" /> <!-- According to https://support.thrustmaster.com/en/kb/1740-en/ -->
+    </axisMappings>
+</deviceMapping>

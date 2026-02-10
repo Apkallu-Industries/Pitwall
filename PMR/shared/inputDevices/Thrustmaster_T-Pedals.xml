@@ -1,0 +1,15 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="B678" vendorId="044F" />
+    <productName vendorId="044F">
+        <keyword text="Thrustmaster" />
+        <keyword text="T-Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="RZ" logical="10" scale="1" offset="0" label="ACC" />
+        <axisMapping physical="Z" logical="11" scale="1" offset="0" label="BRK" />
+        <axisMapping physical="Slider" logical="12" scale="1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

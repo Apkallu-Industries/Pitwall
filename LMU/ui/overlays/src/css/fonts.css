@@ -1,0 +1,35 @@
+/* ubuntu-300 - latin */
+@font-face {
+    font-family: 'Ubuntu';
+    font-style: normal;
+    font-weight: 300;
+    src: url('../../assets/fonts/Ubuntu/ubuntu-v14-latin-300.eot'); /* IE9 Compat Modes */
+    src: local('Ubuntu Light'), local('Ubuntu-Light'),
+    url('../../assets/fonts/Ubuntu/ubuntu-v14-latin-300.eot?#iefix') format('embedded-opentype'), /* IE6-IE8 */
+    url('../../assets/fonts/Ubuntu/ubuntu-v14-latin-300.woff2') format('woff2'), /* Super Modern Browsers */
+    url('../../assets/fonts/Ubuntu/ubuntu-v14-latin-300.woff') format('woff'), /* Modern Browsers */
+    url('../../assets/fonts/Ubuntu/ubuntu-v14-latin-300.ttf') format('truetype'), /* Safari, Android, iOS */
+    url('../../assets/fonts/Ubuntu/ubuntu-v14-latin-300.svg#Ubuntu') format('svg'); /* Legacy iOS */
+}
+
+@font-face {
+	font-family: 'Heebo';
+	font-style: normal;
+	font-weight: 300;
+	src: url('../../assets/fonts/Heebo/Heebo.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'Antonio';
+	font-style: normal;
+	font-weight: 300;
+	src: url('../../assets/fonts/Antonio/Antonio.ttf') format('truetype');
+}
+
+@font-face {
+	font-family: 'BebasNeue';
+	font-style: normal;
+	font-weight: 500;
+	src: url('../../assets/fonts/BebasNeue/Bebas Neue Bold.otf') format("opentype");
+	src: local('Bebas Neue'), local('Bebas Neue Bold');
+}

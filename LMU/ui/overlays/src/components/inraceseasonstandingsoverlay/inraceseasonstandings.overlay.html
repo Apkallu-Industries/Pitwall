@@ -1,0 +1,36 @@
+<div class="inrace-season-standings-overlay simple-standings-box overlay-element swipe-component border"
+     ng-class="$ctrl.getCssCarClassName()"
+     ng-style="$ctrl.getBorderLeftStyle()"
+>
+    <h2 ng-if="$ctrl.displayedStandings.length > 0" class="overlay-header">
+        <span>Live standings</span>
+    </h2>
+    <ul ng-if="$ctrl.displayedStandings.length > 0" class="standings-list">
+        <li ng-repeat="entry in $ctrl.displayedStandings | orderBy:$ctrl.getPositionProp() | limitTo:$ctrl.getLimitTo():$ctrl.getStartIndex() track by $index"
+            class="standings-entry"
+            ng-class="$ctrl.getRowClass(entry, $first, $index)"
+        >
+            <div class="standings-entry-wrapper">
+                <position-field entry="entry"
+                                selected-car-class="$ctrl.getSelectedCarClass()"
+                                class="position-wrapper"
+                >
+                </position-field>
+                <entry-data-field config="$ctrl.entryDataField"
+                                  driver="entry"
+                                  cars="$ctrl.cars"
+                                  custom-config="$ctrl.customConfig"
+                >
+                </entry-data-field>
+                <entry-name-field entry="entry"
+                                  selected-name-type="$ctrl.selectedNameType"
+                                  driver-name-type-id="$ctrl.driverNameTypeId"
+                >
+                </entry-name-field>
+                <div class="dynamic-data-field-wrapper">
+                    <span class="gap" ng-bind="$ctrl.displayPoints(entry)"></span>
+                </div>
+            </div>
+        </li>
+    </ul>
+</div>

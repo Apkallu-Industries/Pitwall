@@ -1,0 +1,3906 @@
+{
+  "generated": "2026-02-09T18:01:25.659Z",
+  "source": "C:\\Users\\danym\\OneDrive\\Documents\\iRacing\\lapfiles",
+  "driver": "Dany Mitchel",
+  "customerID": 899551,
+  "summary": {
+    "total": 82,
+    "olap": 60,
+    "blap": 22,
+    "tracks": 28,
+    "cars": 27,
+    "totalTelemetrySamples": 209738
+  },
+  "sessionTypeBreakdown": {
+    "Official Practice": 5,
+    "Local Practice": 68,
+    "Time Trial": 8,
+    "Race Event": 1
+  },
+  "drivingAidBreakdown": {
+    "Auto-clutch + auto-blip + ABS": 13,
+    "No assists": 68,
+    "Rally aids (TC + blip)": 1
+  },
+  "driverFingerprint": {
+    "customerID": 899551,
+    "driverName": "Dany Mitchel",
+    "l1_identity": "f6ac2eb00e067e98"
+  },
+  "tracks": [
+    "algarve gp",
+    "barcelona historic",
+    "bathurst",
+    "charlotte 2025 legendsoval",
+    "daytona 2011 road",
+    "daytona rallycross short",
+    "imola gp",
+    "interlagos gp",
+    "limaland",
+    "limerock 2019 chicanes",
+    "limerock 2019 chicanewestb",
+    "limerock 2019 classic",
+    "limerock 2019 gp",
+    "monza combinedchicanes",
+    "monza full",
+    "navarra speedshort",
+    "nurburgring combinedshorta",
+    "nurburgring combinedshortb",
+    "nurburgring gp",
+    "nurburgring gpshort",
+    "nurburgring nordschleife",
+    "nurburgring nordschleifetourist",
+    "phoenix rallycross",
+    "sebring international",
+    "silverstone 2019 gp",
+    "spa combined",
+    "watkinsglen 2021 fullcourse",
+    "wildwest full"
+  ],
+  "cars": [
+    {
+      "internal": "acuransxevo22gt3",
+      "display": "Acura NSX Evo 22 GT3"
+    },
+    {
+      "internal": "amvantageevogt3",
+      "display": "Aston Martin Vantage Evo GT3"
+    },
+    {
+      "internal": "audir18",
+      "display": "Audi R18"
+    },
+    {
+      "internal": "audir8lmsevo2gt3",
+      "display": "Audi R8 LMS Evo 2 GT3"
+    },
+    {
+      "internal": "bmwm4gt3",
+      "display": "BMW M4 GT3"
+    },
+    {
+      "internal": "bmwm8gte",
+      "display": "BMW M8 GTE"
+    },
+    {
+      "internal": "chevyvettez06rgt3",
+      "display": "Chevrolet Corvette Z06R GT3"
+    },
+    {
+      "internal": "crosscartn11",
+      "display": "CrossCar TN1.1"
+    },
+    {
+      "internal": "dallarair18",
+      "display": "Dallara IR-18 IndyCar"
+    },
+    {
+      "internal": "dirtministock",
+      "display": "Dirt Mini Stock"
+    },
+    {
+      "internal": "ferrari296gt3",
+      "display": "Ferrari 296 GT3"
+    },
+    {
+      "internal": "ferrari499p",
+      "display": "Ferrari 499P"
+    },
+    {
+      "internal": "fordgt\\gt3",
+      "display": "Ford GT GT3"
+    },
+    {
+      "internal": "fordmustanggt3",
+      "display": "Ford Mustang GT3"
+    },
+    {
+      "internal": "formulavee",
+      "display": "Formula Vee"
+    },
+    {
+      "internal": "lotus79",
+      "display": "Lotus 79"
+    },
+    {
+      "internal": "mclaren720sgt3",
+      "display": "McLaren 720S GT3"
+    },
+    {
+      "internal": "mercedesamgevogt3",
+      "display": "Mercedes AMG Evo GT3"
+    },
+    {
+      "internal": "porsche963gtp",
+      "display": "Porsche 963 GTP"
+    },
+    {
+      "internal": "porsche9922cup",
+      "display": "Porsche 992/2 Cup"
+    },
+    {
+      "internal": "porsche992cup",
+      "display": "Porsche 992 Cup"
+    },
+    {
+      "internal": "porsche992rgt3",
+      "display": "Porsche 992R GT3"
+    },
+    {
+      "internal": "protrucks\\pro2lite",
+      "display": "Pro Trucks Pro 2 Lite"
+    },
+    {
+      "internal": "radicalsr10",
+      "display": "Radical SR10"
+    },
+    {
+      "internal": "raygr22",
+      "display": "Ray GR22"
+    },
+    {
+      "internal": "superformulalights324",
+      "display": "Super Formula Lights 324"
+    },
+    {
+      "internal": "vwbeetlegrc\\lite",
+      "display": "VW Beetle GRC Lite"
+    }
+  ],
+  "trackCarMatrix": {
+    "algarve gp": [
+      "ferrari296gt3",
+      "porsche992rgt3"
+    ],
+    "barcelona historic": [
+      "amvantageevogt3"
+    ],
+    "bathurst": [
+      "bmwm4gt3"
+    ],
+    "charlotte 2025 legendsoval": [
+      "dallarair18"
+    ],
+    "daytona 2011 road": [
+      "audir18"
+    ],
+    "daytona rallycross short": [
+      "crosscartn11"
+    ],
+    "imola gp": [
+      "superformulalights324"
+    ],
+    "interlagos gp": [
+      "porsche9922cup"
+    ],
+    "limaland": [
+      "dirtministock"
+    ],
+    "limerock 2019 chicanes": [
+      "acuransxevo22gt3",
+      "amvantageevogt3",
+      "audir8lmsevo2gt3",
+      "bmwm4gt3",
+      "chevyvettez06rgt3",
+      "ferrari499p",
+      "fordmustanggt3",
+      "formulavee",
+      "mclaren720sgt3",
+      "mercedesamgevogt3",
+      "porsche992rgt3",
+      "radicalsr10"
+    ],
+    "limerock 2019 chicanewestb": [
+      "porsche992rgt3"
+    ],
+    "limerock 2019 classic": [
+      "raygr22"
+    ],
+    "limerock 2019 gp": [
+      "amvantageevogt3",
+      "audir18",
+      "audir8lmsevo2gt3",
+      "chevyvettez06rgt3",
+      "ferrari296gt3",
+      "fordgt\\gt3",
+      "porsche992rgt3"
+    ],
+    "monza combinedchicanes": [
+      "amvantageevogt3",
+      "bmwm4gt3",
+      "ferrari296gt3",
+      "fordmustanggt3",
+      "mclaren720sgt3",
+      "porsche992rgt3"
+    ],
+    "monza full": [
+      "amvantageevogt3",
+      "mclaren720sgt3",
+      "porsche992rgt3"
+    ],
+    "navarra speedshort": [
+      "amvantageevogt3"
+    ],
+    "nurburgring combinedshorta": [
+      "porsche992cup"
+    ],
+    "nurburgring combinedshortb": [
+      "lotus79"
+    ],
+    "nurburgring gpshort": [
+      "porsche992rgt3"
+    ],
+    "nurburgring gp": [
+      "porsche992rgt3"
+    ],
+    "nurburgring nordschleifetourist": [
+      "audir18",
+      "porsche963gtp",
+      "porsche992rgt3"
+    ],
+    "nurburgring nordschleife": [
+      "acuransxevo22gt3",
+      "amvantageevogt3",
+      "lotus79",
+      "porsche992rgt3",
+      "superformulalights324"
+    ],
+    "phoenix rallycross": [
+      "vwbeetlegrc\\lite"
+    ],
+    "sebring international": [
+      "porsche9922cup"
+    ],
+    "silverstone 2019 gp": [
+      "amvantageevogt3",
+      "radicalsr10"
+    ],
+    "spa combined": [
+      "bmwm8gte"
+    ],
+    "watkinsglen 2021 fullcourse": [
+      "porsche9922cup"
+    ],
+    "wildwest full": [
+      "protrucks\\pro2lite"
+    ]
+  },
+  "bestLapsPerTrack": {
+    "algarve gp": {
+      "lapNumber": 1,
+      "lapIndex": 0,
+      "timeSeconds": 1446.893,
+      "timeFormatted": "24:06.893",
+      "car": "ferrari296gt3",
+      "carDisplay": "Ferrari 296 GT3",
+      "fileType": "OLAP"
+    },
+    "barcelona historic": {
+      "lapNumber": 3,
+      "lapIndex": 2,
+      "timeSeconds": 1369.378,
+      "timeFormatted": "22:49.378",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "fileType": "OLAP"
+    },
+    "bathurst": {
+      "lapNumber": 7,
+      "lapIndex": 6,
+      "timeSeconds": 1.31,
+      "timeFormatted": "0:01.310",
+      "car": "bmwm4gt3",
+      "carDisplay": "BMW M4 GT3",
+      "fileType": "OLAP"
+    },
+    "charlotte 2025 legendsoval": {
+      "lapNumber": 3,
+      "lapIndex": 2,
+      "timeSeconds": 7.316,
+      "timeFormatted": "0:07.316",
+      "car": "dallarair18",
+      "carDisplay": "Dallara IR-18 IndyCar",
+      "fileType": "OLAP"
+    },
+    "daytona 2011 road": {
+      "lapNumber": 3,
+      "lapIndex": 2,
+      "timeSeconds": 454.38,
+      "timeFormatted": "7:34.380",
+      "car": "audir18",
+      "carDisplay": "Audi R18",
+      "fileType": "OLAP"
+    },
+    "daytona rallycross short": {
+      "lapNumber": 1,
+      "lapIndex": 0,
+      "timeSeconds": 503.129,
+      "timeFormatted": "8:23.129",
+      "car": "crosscartn11",
+      "carDisplay": "CrossCar TN1.1",
+      "fileType": "BLAP"
+    },
+    "imola gp": {
+      "lapNumber": 4,
+      "lapIndex": 3,
+      "timeSeconds": 650.017,
+      "timeFormatted": "10:50.017",
+      "car": "superformulalights324",
+      "carDisplay": "Super Formula Lights 324",
+      "fileType": "OLAP"
+    },
+    "interlagos gp": {
+      "lapNumber": 4,
+      "lapIndex": 3,
+      "timeSeconds": 490.35,
+      "timeFormatted": "8:10.350",
+      "car": "porsche9922cup",
+      "carDisplay": "Porsche 992/2 Cup",
+      "fileType": "OLAP"
+    },
+    "limaland": {
+      "lapNumber": 3,
+      "lapIndex": 2,
+      "timeSeconds": 1.432,
+      "timeFormatted": "0:01.432",
+      "car": "dirtministock",
+      "carDisplay": "Dirt Mini Stock",
+      "fileType": "BLAP"
+    },
+    "limerock 2019 chicanes": {
+      "lapNumber": 3,
+      "lapIndex": 2,
+      "timeSeconds": 348.138,
+      "timeFormatted": "5:48.138",
+      "car": "acuransxevo22gt3",
+      "carDisplay": "Acura NSX Evo 22 GT3",
+      "fileType": "OLAP"
+    },
+    "limerock 2019 chicanewestb": {
+      "lapNumber": 3,
+      "lapIndex": 2,
+      "timeSeconds": 363.426,
+      "timeFormatted": "6:03.426",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "fileType": "BLAP"
+    },
+    "limerock 2019 classic": {
+      "lapNumber": 3,
+      "lapIndex": 2,
+      "timeSeconds": 363.652,
+      "timeFormatted": "6:03.652",
+      "car": "raygr22",
+      "carDisplay": "Ray GR22",
+      "fileType": "BLAP"
+    },
+    "limerock 2019 gp": {
+      "lapNumber": 3,
+      "lapIndex": 2,
+      "timeSeconds": 348.523,
+      "timeFormatted": "5:48.523",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "fileType": "BLAP"
+    },
+    "monza combinedchicanes": {
+      "lapNumber": 4,
+      "lapIndex": 3,
+      "timeSeconds": 749.916,
+      "timeFormatted": "12:29.916",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "fileType": "OLAP"
+    },
+    "monza full": {
+      "lapNumber": 2,
+      "lapIndex": 1,
+      "timeSeconds": 749.743,
+      "timeFormatted": "12:29.743",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "fileType": "OLAP"
+    },
+    "navarra speedshort": {
+      "lapNumber": 3,
+      "lapIndex": 2,
+      "timeSeconds": 2.56,
+      "timeFormatted": "0:02.560",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "fileType": "BLAP"
+    },
+    "nurburgring combinedshorta": {
+      "lapNumber": 1,
+      "lapIndex": 0,
+      "timeSeconds": 929.307,
+      "timeFormatted": "15:29.307",
+      "car": "porsche992cup",
+      "carDisplay": "Porsche 992 Cup",
+      "fileType": "OLAP"
+    },
+    "nurburgring combinedshortb": {
+      "lapNumber": 12,
+      "lapIndex": 11,
+      "timeSeconds": 1291.248,
+      "timeFormatted": "21:31.248",
+      "car": "lotus79",
+      "carDisplay": "Lotus 79",
+      "fileType": "OLAP"
+    },
+    "nurburgring gpshort": {
+      "lapNumber": 6,
+      "lapIndex": 5,
+      "timeSeconds": 2.654,
+      "timeFormatted": "0:02.654",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "fileType": "OLAP"
+    },
+    "nurburgring gp": {
+      "lapNumber": 6,
+      "lapIndex": 5,
+      "timeSeconds": 3.096,
+      "timeFormatted": "0:03.096",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "fileType": "OLAP"
+    },
+    "nurburgring nordschleifetourist": {
+      "lapNumber": 11,
+      "lapIndex": 10,
+      "timeSeconds": 0.197,
+      "timeFormatted": "0:00.197",
+      "car": "audir18",
+      "carDisplay": "Audi R18",
+      "fileType": "OLAP"
+    },
+    "nurburgring nordschleife": {
+      "lapNumber": 12,
+      "lapIndex": 11,
+      "timeSeconds": 0.597,
+      "timeFormatted": "0:00.597",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "fileType": "OLAP"
+    },
+    "phoenix rallycross": {
+      "lapNumber": 2,
+      "lapIndex": 1,
+      "timeSeconds": 522.421,
+      "timeFormatted": "8:42.421",
+      "car": "vwbeetlegrc\\lite",
+      "carDisplay": "VW Beetle GRC Lite",
+      "fileType": "OLAP"
+    },
+    "sebring international": {
+      "lapNumber": 4,
+      "lapIndex": 3,
+      "timeSeconds": 517.615,
+      "timeFormatted": "8:37.615",
+      "car": "porsche9922cup",
+      "carDisplay": "Porsche 992/2 Cup",
+      "fileType": "OLAP"
+    },
+    "silverstone 2019 gp": {
+      "lapNumber": 6,
+      "lapIndex": 5,
+      "timeSeconds": 1.87,
+      "timeFormatted": "0:01.870",
+      "car": "radicalsr10",
+      "carDisplay": "Radical SR10",
+      "fileType": "OLAP"
+    },
+    "spa combined": {
+      "lapNumber": 6,
+      "lapIndex": 5,
+      "timeSeconds": 0.125,
+      "timeFormatted": "0:00.125",
+      "car": "bmwm8gte",
+      "carDisplay": "BMW M8 GTE",
+      "fileType": "BLAP"
+    },
+    "watkinsglen 2021 fullcourse": {
+      "lapNumber": 4,
+      "lapIndex": 3,
+      "timeSeconds": 834.734,
+      "timeFormatted": "13:54.734",
+      "car": "porsche9922cup",
+      "carDisplay": "Porsche 992/2 Cup",
+      "fileType": "BLAP"
+    },
+    "wildwest full": {
+      "lapNumber": 2,
+      "lapIndex": 1,
+      "timeSeconds": 264.834,
+      "timeFormatted": "4:24.834",
+      "car": "protrucks\\pro2lite",
+      "carDisplay": "Pro Trucks Pro 2 Lite",
+      "fileType": "OLAP"
+    }
+  },
+  "files": [
+    {
+      "file": "algarve gp/899551_ferrari296gt3.olap",
+      "exportFile": "algarve_gp__899551_ferrari296gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "ferrari296gt3",
+      "carDisplay": "Ferrari 296 GT3",
+      "track": "algarve gp",
+      "date": "2026.01.02.01",
+      "totalLaps": 3,
+      "bestLap": {
+        "lapNumber": 1,
+        "lapIndex": 0,
+        "timeSeconds": 1446.893,
+        "timeFormatted": "24:06.893"
+      },
+      "sessionType": {
+        "name": "Official Practice",
+        "official": true,
+        "competitive": false,
+        "raw": 21
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 2289,
+        "maxTrackPosKm": 42.8746,
+        "speedStats": {
+          "min": 1.19,
+          "max": 255.58,
+          "avg": 96.6499,
+          "range": 254.39
+        },
+        "telemetryLapCount": 3
+      }
+    },
+    {
+      "file": "algarve gp/899551_porsche992rgt3.olap",
+      "exportFile": "algarve_gp__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "algarve gp",
+      "date": "2026.01.02.01",
+      "totalLaps": 3,
+      "bestLap": {
+        "lapNumber": 1,
+        "lapIndex": 0,
+        "timeSeconds": 1446.893,
+        "timeFormatted": "24:06.893"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2289,
+        "maxTrackPosKm": 43.6619,
+        "speedStats": {
+          "min": 1.15,
+          "max": 255.7,
+          "avg": 63.6446,
+          "range": 254.55
+        },
+        "telemetryLapCount": 3
+      }
+    },
+    {
+      "file": "barcelona historic/899551_amvantageevogt3.olap",
+      "exportFile": "barcelona_historic__899551_amvantageevogt3_OLAP.json",
+      "type": "OLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "barcelona historic",
+      "date": "2025.09.24.01",
+      "totalLaps": 3,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 1369.378,
+        "timeFormatted": "22:49.378"
+      },
+      "sessionType": {
+        "name": "Time Trial",
+        "official": false,
+        "competitive": true,
+        "raw": 49
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 2338,
+        "maxTrackPosKm": 42.146,
+        "speedStats": {
+          "min": 1.02,
+          "max": 255.55,
+          "avg": 105.9027,
+          "range": 254.53
+        },
+        "telemetryLapCount": 3
+      }
+    },
+    {
+      "file": "bathurst/899551_bmwm4gt3.olap",
+      "exportFile": "bathurst__899551_bmwm4gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "bmwm4gt3",
+      "carDisplay": "BMW M4 GT3",
+      "track": "bathurst",
+      "date": "2026.02.02.02",
+      "totalLaps": 8,
+      "bestLap": {
+        "lapNumber": 7,
+        "lapIndex": 6,
+        "timeSeconds": 1.31,
+        "timeFormatted": "0:01.310"
+      },
+      "sessionType": {
+        "name": "Official Practice",
+        "official": true,
+        "competitive": false,
+        "raw": 21
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 3069,
+        "maxTrackPosKm": 3.1404,
+        "speedStats": {
+          "min": 1.05,
+          "max": 255.93,
+          "avg": 128.4464,
+          "range": 254.88
+        },
+        "telemetryLapCount": 3
+      }
+    },
+    {
+      "file": "charlotte 2025 legendsoval/899551_dallarair18.olap",
+      "exportFile": "charlotte_2025_legendsoval__899551_dallarair18_OLAP.json",
+      "type": "OLAP",
+      "car": "dallarair18",
+      "carDisplay": "Dallara IR-18 IndyCar",
+      "track": "charlotte 2025 legendsoval",
+      "date": "2026.01.02.01",
+      "totalLaps": 3,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 7.316,
+        "timeFormatted": "0:07.316"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 115,
+        "maxTrackPosKm": 1.537212043782621e+30,
+        "speedStats": {
+          "min": 1.87,
+          "max": 255.83,
+          "avg": 131.7296,
+          "range": 253.96
+        },
+        "telemetryLapCount": 34
+      }
+    },
+    {
+      "file": "daytona 2011 road/899551_audir18.olap",
+      "exportFile": "daytona_2011_road__899551_audir18_OLAP.json",
+      "type": "OLAP",
+      "car": "audir18",
+      "carDisplay": "Audi R18",
+      "track": "daytona 2011 road",
+      "date": "2026.01.02.01",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 454.38,
+        "timeFormatted": "7:34.380"
+      },
+      "sessionType": {
+        "name": "Official Practice",
+        "official": true,
+        "competitive": false,
+        "raw": 21
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 2844,
+        "maxTrackPosKm": 30.6262,
+        "speedStats": {
+          "min": 1.04,
+          "max": 238,
+          "avg": 78.6845,
+          "range": 236.96
+        },
+        "telemetryLapCount": 5
+      }
+    },
+    {
+      "file": "daytona rallycross short/899551_crosscartn11.blap",
+      "exportFile": "daytona_rallycross_short__899551_crosscartn11_BLAP.json",
+      "type": "BLAP",
+      "car": "crosscartn11",
+      "carDisplay": "CrossCar TN1.1",
+      "track": "daytona rallycross short",
+      "date": "2026.01.02.01",
+      "totalLaps": 2,
+      "bestLap": {
+        "lapNumber": 1,
+        "lapIndex": 0,
+        "timeSeconds": 503.129,
+        "timeFormatted": "8:23.129"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 574,
+        "maxTrackPosKm": 26.4991,
+        "speedStats": {
+          "min": 1.06,
+          "max": 242,
+          "avg": 43.5322,
+          "range": 240.94
+        },
+        "telemetryLapCount": 2
+      }
+    },
+    {
+      "file": "daytona rallycross short/899551_crosscartn11.olap",
+      "exportFile": "daytona_rallycross_short__899551_crosscartn11_OLAP.json",
+      "type": "OLAP",
+      "car": "crosscartn11",
+      "carDisplay": "CrossCar TN1.1",
+      "track": "daytona rallycross short",
+      "date": "2026.01.02.01",
+      "totalLaps": 2,
+      "bestLap": {
+        "lapNumber": 1,
+        "lapIndex": 0,
+        "timeSeconds": 503.129,
+        "timeFormatted": "8:23.129"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 574,
+        "maxTrackPosKm": 21.6405,
+        "speedStats": {
+          "min": 1.09,
+          "max": 216.17,
+          "avg": 38.5294,
+          "range": 215.08
+        },
+        "telemetryLapCount": 2
+      }
+    },
+    {
+      "file": "imola gp/899551_superformulalights324.olap",
+      "exportFile": "imola_gp__899551_superformulalights324_OLAP.json",
+      "type": "OLAP",
+      "car": "superformulalights324",
+      "carDisplay": "Super Formula Lights 324",
+      "track": "imola gp",
+      "date": "2026.01.02.01",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 650.017,
+        "timeFormatted": "10:50.017"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1340,
+        "maxTrackPosKm": 21.3766,
+        "speedStats": {
+          "min": 1.12,
+          "max": 228,
+          "avg": 53.0858,
+          "range": 226.88
+        },
+        "telemetryLapCount": 3
+      }
+    },
+    {
+      "file": "interlagos gp/899551_porsche9922cup.olap",
+      "exportFile": "interlagos_gp__899551_porsche9922cup_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche9922cup",
+      "carDisplay": "Porsche 992/2 Cup",
+      "track": "interlagos gp",
+      "date": "2026.01.02.01",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 490.35,
+        "timeFormatted": "8:10.350"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1203,
+        "maxTrackPosKm": 25.4404,
+        "speedStats": {
+          "min": 1.39,
+          "max": 253.88,
+          "avg": 70.8157,
+          "range": 252.49
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limaland/899551_dirtministock.blap",
+      "exportFile": "limaland__899551_dirtministock_BLAP.json",
+      "type": "BLAP",
+      "car": "dirtministock",
+      "carDisplay": "Dirt Mini Stock",
+      "track": "limaland",
+      "date": "2026.01.02.01",
+      "totalLaps": 3,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 1.432,
+        "timeFormatted": "0:01.432"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 212,
+        "maxTrackPosKm": 8.2345,
+        "speedStats": {
+          "min": 1.65,
+          "max": 255.85,
+          "avg": 129.7389,
+          "range": 254.2
+        },
+        "telemetryLapCount": 1
+      }
+    },
+    {
+      "file": "limaland/899551_dirtministock.olap",
+      "exportFile": "limaland__899551_dirtministock_OLAP.json",
+      "type": "OLAP",
+      "car": "dirtministock",
+      "carDisplay": "Dirt Mini Stock",
+      "track": "limaland",
+      "date": "2026.01.02.01",
+      "totalLaps": 3,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 1.432,
+        "timeFormatted": "0:01.432"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 212,
+        "maxTrackPosKm": 11.8699,
+        "speedStats": {
+          "min": 1.65,
+          "max": 255.92,
+          "avg": 129.6657,
+          "range": 254.27
+        },
+        "telemetryLapCount": 1
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_acuransxevo22gt3.olap",
+      "exportFile": "limerock_2019_chicanes__899551_acuransxevo22gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "acuransxevo22gt3",
+      "carDisplay": "Acura NSX Evo 22 GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 20.9272,
+        "speedStats": {
+          "min": 2.96,
+          "max": 244.32,
+          "avg": 148.2138,
+          "range": 241.36
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_amvantageevogt3.blap",
+      "exportFile": "limerock_2019_chicanes__899551_amvantageevogt3_BLAP.json",
+      "type": "BLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 21.0828,
+        "speedStats": {
+          "min": 1.83,
+          "max": 255.75,
+          "avg": 138.1522,
+          "range": 253.92
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_amvantageevogt3.olap",
+      "exportFile": "limerock_2019_chicanes__899551_amvantageevogt3_OLAP.json",
+      "type": "OLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 20.6743,
+        "speedStats": {
+          "min": 2,
+          "max": 255.36,
+          "avg": 108.416,
+          "range": 253.36
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_audir8lmsevo2gt3.olap",
+      "exportFile": "limerock_2019_chicanes__899551_audir8lmsevo2gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "audir8lmsevo2gt3",
+      "carDisplay": "Audi R8 LMS Evo 2 GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 22.2468,
+        "speedStats": {
+          "min": 2,
+          "max": 255.53,
+          "avg": 165.247,
+          "range": 253.53
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_bmwm4gt3.olap",
+      "exportFile": "limerock_2019_chicanes__899551_bmwm4gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "bmwm4gt3",
+      "carDisplay": "BMW M4 GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 21.902,
+        "speedStats": {
+          "min": 2,
+          "max": 255.7,
+          "avg": 174.5037,
+          "range": 253.7
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_chevyvettez06rgt3.blap",
+      "exportFile": "limerock_2019_chicanes__899551_chevyvettez06rgt3_BLAP.json",
+      "type": "BLAP",
+      "car": "chevyvettez06rgt3",
+      "carDisplay": "Chevrolet Corvette Z06R GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 21.1207,
+        "speedStats": {
+          "min": 2,
+          "max": 252.41,
+          "avg": 112.3283,
+          "range": 250.41
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_chevyvettez06rgt3.olap",
+      "exportFile": "limerock_2019_chicanes__899551_chevyvettez06rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "chevyvettez06rgt3",
+      "carDisplay": "Chevrolet Corvette Z06R GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 21.1207,
+        "speedStats": {
+          "min": 1.34,
+          "max": 255,
+          "avg": 122.4057,
+          "range": 253.66
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_ferrari499p.olap",
+      "exportFile": "limerock_2019_chicanes__899551_ferrari499p_OLAP.json",
+      "type": "OLAP",
+      "car": "ferrari499p",
+      "carDisplay": "Ferrari 499P",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 733,
+        "maxTrackPosKm": 13.865,
+        "speedStats": {
+          "min": 3.01,
+          "max": 222,
+          "avg": 130.4031,
+          "range": 218.99
+        },
+        "telemetryLapCount": 3
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_fordmustanggt3.blap",
+      "exportFile": "limerock_2019_chicanes__899551_fordmustanggt3_BLAP.json",
+      "type": "BLAP",
+      "car": "fordmustanggt3",
+      "carDisplay": "Ford Mustang GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 22.1956,
+        "speedStats": {
+          "min": 2,
+          "max": 255.7,
+          "avg": 173.9415,
+          "range": 253.7
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_fordmustanggt3.olap",
+      "exportFile": "limerock_2019_chicanes__899551_fordmustanggt3_OLAP.json",
+      "type": "OLAP",
+      "car": "fordmustanggt3",
+      "carDisplay": "Ford Mustang GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 22.1956,
+        "speedStats": {
+          "min": 2,
+          "max": 255.7,
+          "avg": 173.9415,
+          "range": 253.7
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_formulavee.blap",
+      "exportFile": "limerock_2019_chicanes__899551_formulavee_BLAP.json",
+      "type": "BLAP",
+      "car": "formulavee",
+      "carDisplay": "Formula Vee",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 27.1544,
+        "speedStats": {
+          "min": 2,
+          "max": 208,
+          "avg": 92.0689,
+          "range": 206
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_formulavee.olap",
+      "exportFile": "limerock_2019_chicanes__899551_formulavee_OLAP.json",
+      "type": "OLAP",
+      "car": "formulavee",
+      "carDisplay": "Formula Vee",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 27.1544,
+        "speedStats": {
+          "min": 2,
+          "max": 224.08,
+          "avg": 92.4312,
+          "range": 222.08
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_mclaren720sgt3.blap",
+      "exportFile": "limerock_2019_chicanes__899551_mclaren720sgt3_BLAP.json",
+      "type": "BLAP",
+      "car": "mclaren720sgt3",
+      "carDisplay": "McLaren 720S GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 21.6016,
+        "speedStats": {
+          "min": 2,
+          "max": 224.41,
+          "avg": 135.9499,
+          "range": 222.41
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_mclaren720sgt3.olap",
+      "exportFile": "limerock_2019_chicanes__899551_mclaren720sgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "mclaren720sgt3",
+      "carDisplay": "McLaren 720S GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 20.9793,
+        "speedStats": {
+          "min": 2.13,
+          "max": 224.41,
+          "avg": 140.1576,
+          "range": 222.28
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_mercedesamgevogt3.olap",
+      "exportFile": "limerock_2019_chicanes__899551_mercedesamgevogt3_OLAP.json",
+      "type": "OLAP",
+      "car": "mercedesamgevogt3",
+      "carDisplay": "Mercedes AMG Evo GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 464,
+        "maxTrackPosKm": 15.5029,
+        "speedStats": {
+          "min": 9,
+          "max": 181,
+          "avg": 107.1646,
+          "range": 172
+        },
+        "telemetryLapCount": 2
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_porsche992rgt3.blap",
+      "exportFile": "limerock_2019_chicanes__899551_porsche992rgt3_BLAP.json",
+      "type": "BLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 21.508,
+        "speedStats": {
+          "min": 1.97,
+          "max": 181.5,
+          "avg": 115.0311,
+          "range": 179.53
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_porsche992rgt3.olap",
+      "exportFile": "limerock_2019_chicanes__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 21.4158,
+        "speedStats": {
+          "min": 1.97,
+          "max": 215,
+          "avg": 127.9004,
+          "range": 213.03
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanes/899551_radicalsr10.olap",
+      "exportFile": "limerock_2019_chicanes__899551_radicalsr10_OLAP.json",
+      "type": "OLAP",
+      "car": "radicalsr10",
+      "carDisplay": "Radical SR10",
+      "track": "limerock 2019 chicanes",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.138,
+        "timeFormatted": "5:48.138"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1184,
+        "maxTrackPosKm": 22.6884,
+        "speedStats": {
+          "min": 1.65,
+          "max": 234,
+          "avg": 125.8276,
+          "range": 232.35
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanewestb/899551_porsche992rgt3.blap",
+      "exportFile": "limerock_2019_chicanewestb__899551_porsche992rgt3_BLAP.json",
+      "type": "BLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "limerock 2019 chicanewestb",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 363.426,
+        "timeFormatted": "6:03.426"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1192,
+        "maxTrackPosKm": 20.6982,
+        "speedStats": {
+          "min": 1.34,
+          "max": 255.61,
+          "avg": 128.1522,
+          "range": 254.27
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 chicanewestb/899551_porsche992rgt3.olap",
+      "exportFile": "limerock_2019_chicanewestb__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "limerock 2019 chicanewestb",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 363.426,
+        "timeFormatted": "6:03.426"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1192,
+        "maxTrackPosKm": 20.6982,
+        "speedStats": {
+          "min": 2.34,
+          "max": 254.29,
+          "avg": 117.5249,
+          "range": 251.95
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 classic/899551_raygr22.blap",
+      "exportFile": "limerock_2019_classic__899551_raygr22_BLAP.json",
+      "type": "BLAP",
+      "car": "raygr22",
+      "carDisplay": "Ray GR22",
+      "track": "limerock 2019 classic",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 363.652,
+        "timeFormatted": "6:03.652"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1177,
+        "maxTrackPosKm": 20.593,
+        "speedStats": {
+          "min": 2,
+          "max": 218,
+          "avg": 109.5491,
+          "range": 216
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 classic/899551_raygr22.olap",
+      "exportFile": "limerock_2019_classic__899551_raygr22_OLAP.json",
+      "type": "OLAP",
+      "car": "raygr22",
+      "carDisplay": "Ray GR22",
+      "track": "limerock 2019 classic",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 363.652,
+        "timeFormatted": "6:03.652"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1177,
+        "maxTrackPosKm": 20.593,
+        "speedStats": {
+          "min": 2,
+          "max": 205,
+          "avg": 101.8638,
+          "range": 203
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_amvantageevogt3.blap",
+      "exportFile": "limerock_2019_gp__899551_amvantageevogt3_BLAP.json",
+      "type": "BLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 16.1779,
+        "speedStats": {
+          "min": 1.58,
+          "max": 255.61,
+          "avg": 135.5093,
+          "range": 254.03
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_amvantageevogt3.olap",
+      "exportFile": "limerock_2019_gp__899551_amvantageevogt3_OLAP.json",
+      "type": "OLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 15.6891,
+        "speedStats": {
+          "min": 1.11,
+          "max": 255.61,
+          "avg": 122.4987,
+          "range": 254.5
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_audir18.blap",
+      "exportFile": "limerock_2019_gp__899551_audir18_BLAP.json",
+      "type": "BLAP",
+      "car": "audir18",
+      "carDisplay": "Audi R18",
+      "track": "limerock 2019 gp",
+      "date": "2025.10.16.02",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 14.8832,
+        "speedStats": {
+          "min": 1.23,
+          "max": 174,
+          "avg": 60.6382,
+          "range": 172.77
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_audir18.olap",
+      "exportFile": "limerock_2019_gp__899551_audir18_OLAP.json",
+      "type": "OLAP",
+      "car": "audir18",
+      "carDisplay": "Audi R18",
+      "track": "limerock 2019 gp",
+      "date": "2025.10.16.02",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 14.8832,
+        "speedStats": {
+          "min": 1.18,
+          "max": 165,
+          "avg": 60.9281,
+          "range": 163.82
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_audir8lmsevo2gt3.blap",
+      "exportFile": "limerock_2019_gp__899551_audir8lmsevo2gt3_BLAP.json",
+      "type": "BLAP",
+      "car": "audir8lmsevo2gt3",
+      "carDisplay": "Audi R8 LMS Evo 2 GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.10.16.02",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 15.8643,
+        "speedStats": {
+          "min": 1.65,
+          "max": 234.66,
+          "avg": 93.8832,
+          "range": 233.01
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_audir8lmsevo2gt3.olap",
+      "exportFile": "limerock_2019_gp__899551_audir8lmsevo2gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "audir8lmsevo2gt3",
+      "carDisplay": "Audi R8 LMS Evo 2 GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.10.16.02",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 15.8643,
+        "speedStats": {
+          "min": 1.09,
+          "max": 241.22,
+          "avg": 102.6396,
+          "range": 240.13
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_chevyvettez06rgt3.blap",
+      "exportFile": "limerock_2019_gp__899551_chevyvettez06rgt3_BLAP.json",
+      "type": "BLAP",
+      "car": "chevyvettez06rgt3",
+      "carDisplay": "Chevrolet Corvette Z06R GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.10.16.02",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 15.8588,
+        "speedStats": {
+          "min": 1.35,
+          "max": 243.13,
+          "avg": 126.1014,
+          "range": 241.78
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_chevyvettez06rgt3.olap",
+      "exportFile": "limerock_2019_gp__899551_chevyvettez06rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "chevyvettez06rgt3",
+      "carDisplay": "Chevrolet Corvette Z06R GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.10.16.02",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 15.8588,
+        "speedStats": {
+          "min": 1.35,
+          "max": 241,
+          "avg": 127.8252,
+          "range": 239.65
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_ferrari296gt3.olap",
+      "exportFile": "limerock_2019_gp__899551_ferrari296gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "ferrari296gt3",
+      "carDisplay": "Ferrari 296 GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.10.16.02",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 17.2462,
+        "speedStats": {
+          "min": 1.14,
+          "max": 235.5,
+          "avg": 101.3342,
+          "range": 234.36
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_fordgtgt3.blap",
+      "exportFile": "limerock_2019_gp__899551_fordgtgt3_BLAP.json",
+      "type": "BLAP",
+      "car": "fordgt\\gt3",
+      "carDisplay": "Ford GT GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.10.16.02",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 16.0288,
+        "speedStats": {
+          "min": 1.12,
+          "max": 226,
+          "avg": 93.9165,
+          "range": 224.88
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_fordgtgt3.olap",
+      "exportFile": "limerock_2019_gp__899551_fordgtgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "fordgt\\gt3",
+      "carDisplay": "Ford GT GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.10.16.02",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 16.0288,
+        "speedStats": {
+          "min": 1.12,
+          "max": 243.18,
+          "avg": 107.7823,
+          "range": 242.06
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_porsche992rgt3.blap",
+      "exportFile": "limerock_2019_gp__899551_porsche992rgt3_BLAP.json",
+      "type": "BLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 16.3911,
+        "speedStats": {
+          "min": 1.34,
+          "max": 206.09,
+          "avg": 102.2297,
+          "range": 204.75
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "limerock 2019 gp/899551_porsche992rgt3.olap",
+      "exportFile": "limerock_2019_gp__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "limerock 2019 gp",
+      "date": "2025.09.24.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 348.523,
+        "timeFormatted": "5:48.523"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1168,
+        "maxTrackPosKm": 16.068,
+        "speedStats": {
+          "min": 1.48,
+          "max": 255,
+          "avg": 111.9759,
+          "range": 253.52
+        },
+        "telemetryLapCount": 4
+      }
+    },
+    {
+      "file": "monza combinedchicanes/899551_amvantageevogt3.olap",
+      "exportFile": "monza_combinedchicanes__899551_amvantageevogt3_OLAP.json",
+      "type": "OLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "monza combinedchicanes",
+      "date": "2026.02.02.02",
+      "totalLaps": 7,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 749.916,
+        "timeFormatted": "12:29.916"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1313,
+        "maxTrackPosKm": 34.013,
+        "speedStats": {
+          "min": 41.98,
+          "max": 255.71,
+          "avg": 238.1682,
+          "range": 213.73
+        },
+        "telemetryLapCount": 1
+      }
+    },
+    {
+      "file": "monza combinedchicanes/899551_bmwm4gt3.olap",
+      "exportFile": "monza_combinedchicanes__899551_bmwm4gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "bmwm4gt3",
+      "carDisplay": "BMW M4 GT3",
+      "track": "monza combinedchicanes",
+      "date": "2026.02.02.02",
+      "totalLaps": 7,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 749.916,
+        "timeFormatted": "12:29.916"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2760,
+        "maxTrackPosKm": 36893488147419103000,
+        "speedStats": {
+          "min": 1.98,
+          "max": 255.68,
+          "avg": 141.9542,
+          "range": 253.7
+        },
+        "telemetryLapCount": 51
+      }
+    },
+    {
+      "file": "monza combinedchicanes/899551_ferrari296gt3.olap",
+      "exportFile": "monza_combinedchicanes__899551_ferrari296gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "ferrari296gt3",
+      "carDisplay": "Ferrari 296 GT3",
+      "track": "monza combinedchicanes",
+      "date": "2026.02.02.02",
+      "totalLaps": 7,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 749.916,
+        "timeFormatted": "12:29.916"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 4621,
+        "maxTrackPosKm": 1.853937177416921e+38,
+        "speedStats": {
+          "min": 1.1,
+          "max": 255.93,
+          "avg": 123.1411,
+          "range": 254.83
+        },
+        "telemetryLapCount": 876
+      }
+    },
+    {
+      "file": "monza combinedchicanes/899551_fordmustanggt3.olap",
+      "exportFile": "monza_combinedchicanes__899551_fordmustanggt3_OLAP.json",
+      "type": "OLAP",
+      "car": "fordmustanggt3",
+      "carDisplay": "Ford Mustang GT3",
+      "track": "monza combinedchicanes",
+      "date": "2026.02.02.02",
+      "totalLaps": 8,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 749.916,
+        "timeFormatted": "12:29.916"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 4620,
+        "maxTrackPosKm": 8.17684785404953e+37,
+        "speedStats": {
+          "min": 1.11,
+          "max": 256,
+          "avg": 114.2796,
+          "range": 254.89
+        },
+        "telemetryLapCount": 596
+      }
+    },
+    {
+      "file": "monza combinedchicanes/899551_mclaren720sgt3.olap",
+      "exportFile": "monza_combinedchicanes__899551_mclaren720sgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "mclaren720sgt3",
+      "carDisplay": "McLaren 720S GT3",
+      "track": "monza combinedchicanes",
+      "date": "2026.02.02.02",
+      "totalLaps": 7,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 749.916,
+        "timeFormatted": "12:29.916"
+      },
+      "sessionType": {
+        "name": "Official Practice",
+        "official": true,
+        "competitive": false,
+        "raw": 21
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 5006,
+        "maxTrackPosKm": 36893488147419103000,
+        "speedStats": {
+          "min": 1.11,
+          "max": 255.75,
+          "avg": 128.1362,
+          "range": 254.64
+        },
+        "telemetryLapCount": 1453
+      }
+    },
+    {
+      "file": "monza combinedchicanes/899551_porsche992rgt3.blap",
+      "exportFile": "monza_combinedchicanes__899551_porsche992rgt3_BLAP.json",
+      "type": "BLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "monza combinedchicanes",
+      "date": "2026.02.02.02",
+      "totalLaps": 7,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 749.916,
+        "timeFormatted": "12:29.916"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 5006,
+        "maxTrackPosKm": 34.3767,
+        "speedStats": {
+          "min": 1.41,
+          "max": 255.66,
+          "avg": 169.136,
+          "range": 254.25
+        },
+        "telemetryLapCount": 7
+      }
+    },
+    {
+      "file": "monza combinedchicanes/899551_porsche992rgt3.olap",
+      "exportFile": "monza_combinedchicanes__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "monza combinedchicanes",
+      "date": "2026.02.02.02",
+      "totalLaps": 7,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 749.916,
+        "timeFormatted": "12:29.916"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 5006,
+        "maxTrackPosKm": 34.1709,
+        "speedStats": {
+          "min": 1.24,
+          "max": 255.75,
+          "avg": 157.9168,
+          "range": 254.51
+        },
+        "telemetryLapCount": 7
+      }
+    },
+    {
+      "file": "monza full/899551_amvantageevogt3.olap",
+      "exportFile": "monza_full__899551_amvantageevogt3_OLAP.json",
+      "type": "OLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "monza full",
+      "date": "2026.01.02.01",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 2,
+        "lapIndex": 1,
+        "timeSeconds": 749.743,
+        "timeFormatted": "12:29.743"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2874,
+        "maxTrackPosKm": 36.0365,
+        "speedStats": {
+          "min": 1.09,
+          "max": 254.32,
+          "avg": 166.8073,
+          "range": 253.23
+        },
+        "telemetryLapCount": 5
+      }
+    },
+    {
+      "file": "monza full/899551_mclaren720sgt3.olap",
+      "exportFile": "monza_full__899551_mclaren720sgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "mclaren720sgt3",
+      "carDisplay": "McLaren 720S GT3",
+      "track": "monza full",
+      "date": "2026.01.02.01",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 2,
+        "lapIndex": 1,
+        "timeSeconds": 749.743,
+        "timeFormatted": "12:29.743"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2874,
+        "maxTrackPosKm": 36.566,
+        "speedStats": {
+          "min": 1.33,
+          "max": 241,
+          "avg": 156.0075,
+          "range": 239.67
+        },
+        "telemetryLapCount": 5
+      }
+    },
+    {
+      "file": "monza full/899551_porsche992rgt3.blap",
+      "exportFile": "monza_full__899551_porsche992rgt3_BLAP.json",
+      "type": "BLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "monza full",
+      "date": "2026.01.02.01",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 2,
+        "lapIndex": 1,
+        "timeSeconds": 749.743,
+        "timeFormatted": "12:29.743"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2874,
+        "maxTrackPosKm": 36.2621,
+        "speedStats": {
+          "min": 2,
+          "max": 255.32,
+          "avg": 162.6006,
+          "range": 253.32
+        },
+        "telemetryLapCount": 5
+      }
+    },
+    {
+      "file": "monza full/899551_porsche992rgt3.olap",
+      "exportFile": "monza_full__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "monza full",
+      "date": "2026.01.02.01",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 2,
+        "lapIndex": 1,
+        "timeSeconds": 749.743,
+        "timeFormatted": "12:29.743"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2874,
+        "maxTrackPosKm": 35.9815,
+        "speedStats": {
+          "min": 1.18,
+          "max": 247.68,
+          "avg": 155.6218,
+          "range": 246.5
+        },
+        "telemetryLapCount": 5
+      }
+    },
+    {
+      "file": "navarra speedshort/899551_amvantageevogt3.blap",
+      "exportFile": "navarra_speedshort__899551_amvantageevogt3_BLAP.json",
+      "type": "BLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "navarra speedshort",
+      "date": "2025.09.24.01",
+      "totalLaps": 3,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 2.56,
+        "timeFormatted": "0:02.560"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 650,
+        "maxTrackPosKm": 4.9645,
+        "speedStats": {
+          "min": 1.02,
+          "max": 255.66,
+          "avg": 127.1691,
+          "range": 254.64
+        },
+        "telemetryLapCount": 1
+      }
+    },
+    {
+      "file": "navarra speedshort/899551_amvantageevogt3.olap",
+      "exportFile": "navarra_speedshort__899551_amvantageevogt3_OLAP.json",
+      "type": "OLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "navarra speedshort",
+      "date": "2025.09.24.01",
+      "totalLaps": 3,
+      "bestLap": {
+        "lapNumber": 3,
+        "lapIndex": 2,
+        "timeSeconds": 2.56,
+        "timeFormatted": "0:02.560"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 650,
+        "maxTrackPosKm": 4.9645,
+        "speedStats": {
+          "min": 1.02,
+          "max": 255.66,
+          "avg": 127.1691,
+          "range": 254.64
+        },
+        "telemetryLapCount": 1
+      }
+    },
+    {
+      "file": "nurburgring combinedshorta/899551_porsche992cup.olap",
+      "exportFile": "nurburgring_combinedshorta__899551_porsche992cup_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992cup",
+      "carDisplay": "Porsche 992 Cup",
+      "track": "nurburgring combinedshorta",
+      "date": "2025.12.16.02",
+      "totalLaps": 12,
+      "bestLap": {
+        "lapNumber": 1,
+        "lapIndex": 0,
+        "timeSeconds": 929.307,
+        "timeFormatted": "15:29.307"
+      },
+      "sessionType": {
+        "name": "Official Practice",
+        "official": true,
+        "competitive": false,
+        "raw": 21
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 11826,
+        "maxTrackPosKm": 35.2724,
+        "speedStats": {
+          "min": 1.03,
+          "max": 227,
+          "avg": 65.4548,
+          "range": 225.97
+        },
+        "telemetryLapCount": 2
+      }
+    },
+    {
+      "file": "nurburgring combinedshortb/899551_lotus79.olap",
+      "exportFile": "nurburgring_combinedshortb__899551_lotus79_OLAP.json",
+      "type": "OLAP",
+      "car": "lotus79",
+      "carDisplay": "Lotus 79",
+      "track": "nurburgring combinedshortb",
+      "date": "2026.01.02.01",
+      "totalLaps": 12,
+      "bestLap": {
+        "lapNumber": 12,
+        "lapIndex": 11,
+        "timeSeconds": 1291.248,
+        "timeFormatted": "21:31.248"
+      },
+      "sessionType": {
+        "name": "Time Trial",
+        "official": false,
+        "competitive": true,
+        "raw": 49
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 3282,
+        "maxTrackPosKm": 58.632,
+        "speedStats": {
+          "min": 1.04,
+          "max": 225,
+          "avg": 54.1648,
+          "range": 223.96
+        },
+        "telemetryLapCount": 3
+      }
+    },
+    {
+      "file": "nurburgring gpshort/899551_porsche992rgt3.olap",
+      "exportFile": "nurburgring_gpshort__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "nurburgring gpshort",
+      "date": "2026.02.02.02",
+      "totalLaps": 6,
+      "bestLap": {
+        "lapNumber": 6,
+        "lapIndex": 5,
+        "timeSeconds": 2.654,
+        "timeFormatted": "0:02.654"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2280,
+        "maxTrackPosKm": 2.260331052279033e+37,
+        "speedStats": {
+          "min": 1.02,
+          "max": 256,
+          "avg": 128.8892,
+          "range": 254.98
+        },
+        "telemetryLapCount": 117
+      }
+    },
+    {
+      "file": "nurburgring gp/899551_porsche992rgt3.olap",
+      "exportFile": "nurburgring_gp__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "nurburgring gp",
+      "date": "2026.02.02.02",
+      "totalLaps": 6,
+      "bestLap": {
+        "lapNumber": 6,
+        "lapIndex": 5,
+        "timeSeconds": 3.096,
+        "timeFormatted": "0:03.096"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2282,
+        "maxTrackPosKm": 8.440598280294456e+37,
+        "speedStats": {
+          "min": 1.18,
+          "max": 256,
+          "avg": 125.085,
+          "range": 254.82
+        },
+        "telemetryLapCount": 76
+      }
+    },
+    {
+      "file": "nurburgring nordschleifetourist/899551_audir18.olap",
+      "exportFile": "nurburgring_nordschleifetourist__899551_audir18_OLAP.json",
+      "type": "OLAP",
+      "car": "audir18",
+      "carDisplay": "Audi R18",
+      "track": "nurburgring nordschleifetourist",
+      "date": "2025.12.16.02",
+      "totalLaps": 11,
+      "bestLap": {
+        "lapNumber": 11,
+        "lapIndex": 10,
+        "timeSeconds": 0.197,
+        "timeFormatted": "0:00.197"
+      },
+      "sessionType": {
+        "name": "Time Trial",
+        "official": false,
+        "competitive": true,
+        "raw": 49
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 9298,
+        "maxTrackPosKm": 3.4027721518889914e+38,
+        "speedStats": {
+          "min": 1.08,
+          "max": 256,
+          "avg": 102.8853,
+          "range": 254.92
+        },
+        "telemetryLapCount": 2595
+      }
+    },
+    {
+      "file": "nurburgring nordschleifetourist/899551_porsche963gtp.olap",
+      "exportFile": "nurburgring_nordschleifetourist__899551_porsche963gtp_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche963gtp",
+      "carDisplay": "Porsche 963 GTP",
+      "track": "nurburgring nordschleifetourist",
+      "date": "2026.01.02.01",
+      "totalLaps": 11,
+      "bestLap": {
+        "lapNumber": 11,
+        "lapIndex": 10,
+        "timeSeconds": 1.827,
+        "timeFormatted": "0:01.827"
+      },
+      "sessionType": {
+        "name": "Time Trial",
+        "official": false,
+        "competitive": true,
+        "raw": 49
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 9298,
+        "maxTrackPosKm": 3.397876586682958e+38,
+        "speedStats": {
+          "min": 1.01,
+          "max": 256,
+          "avg": 124.869,
+          "range": 254.99
+        },
+        "telemetryLapCount": 2992
+      }
+    },
+    {
+      "file": "nurburgring nordschleifetourist/899551_porsche992rgt3.olap",
+      "exportFile": "nurburgring_nordschleifetourist__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "nurburgring nordschleifetourist",
+      "date": "2025.12.16.02",
+      "totalLaps": 11,
+      "bestLap": {
+        "lapNumber": 11,
+        "lapIndex": 10,
+        "timeSeconds": 0.534,
+        "timeFormatted": "0:00.534"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2883,
+        "maxTrackPosKm": 2.3402,
+        "speedStats": {
+          "min": 1.05,
+          "max": 255.99,
+          "avg": 127.1361,
+          "range": 254.94
+        },
+        "telemetryLapCount": 1
+      }
+    },
+    {
+      "file": "nurburgring nordschleife/899551_acuransxevo22gt3.olap",
+      "exportFile": "nurburgring_nordschleife__899551_acuransxevo22gt3_OLAP.json",
+      "type": "OLAP",
+      "car": "acuransxevo22gt3",
+      "carDisplay": "Acura NSX Evo 22 GT3",
+      "track": "nurburgring nordschleife",
+      "date": "2025.09.24.01",
+      "totalLaps": 10,
+      "bestLap": {
+        "lapNumber": 10,
+        "lapIndex": 9,
+        "timeSeconds": 978.432,
+        "timeFormatted": "16:18.432"
+      },
+      "sessionType": {
+        "name": "Time Trial",
+        "official": false,
+        "competitive": true,
+        "raw": 49
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 9299,
+        "maxTrackPosKm": 3.296433912226198e+38,
+        "speedStats": {
+          "min": 1.07,
+          "max": 256,
+          "avg": 138.2709,
+          "range": 254.93
+        },
+        "telemetryLapCount": 779
+      }
+    },
+    {
+      "file": "nurburgring nordschleife/899551_amvantageevogt3.olap",
+      "exportFile": "nurburgring_nordschleife__899551_amvantageevogt3_OLAP.json",
+      "type": "OLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "nurburgring nordschleife",
+      "date": "2025.10.17.01",
+      "totalLaps": 12,
+      "bestLap": {
+        "lapNumber": 12,
+        "lapIndex": 11,
+        "timeSeconds": 2.187,
+        "timeFormatted": "0:02.187"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 9296,
+        "maxTrackPosKm": 3.3908517741167332e+38,
+        "speedStats": {
+          "min": 1.01,
+          "max": 255.99,
+          "avg": 124.6904,
+          "range": 254.98
+        },
+        "telemetryLapCount": 2424
+      }
+    },
+    {
+      "file": "nurburgring nordschleife/899551_lotus79.olap",
+      "exportFile": "nurburgring_nordschleife__899551_lotus79_OLAP.json",
+      "type": "OLAP",
+      "car": "lotus79",
+      "carDisplay": "Lotus 79",
+      "track": "nurburgring nordschleife",
+      "date": "2025.12.16.02",
+      "totalLaps": 12,
+      "bestLap": {
+        "lapNumber": 12,
+        "lapIndex": 11,
+        "timeSeconds": 0.781,
+        "timeFormatted": "0:00.781"
+      },
+      "sessionType": {
+        "name": "Time Trial",
+        "official": false,
+        "competitive": true,
+        "raw": 49
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 10316,
+        "maxTrackPosKm": 3.1415,
+        "speedStats": {
+          "min": 1.01,
+          "max": 255.99,
+          "avg": 129.1524,
+          "range": 254.98
+        },
+        "telemetryLapCount": 7
+      }
+    },
+    {
+      "file": "nurburgring nordschleife/899551_porsche992rgt3.olap",
+      "exportFile": "nurburgring_nordschleife__899551_porsche992rgt3_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche992rgt3",
+      "carDisplay": "Porsche 992R GT3",
+      "track": "nurburgring nordschleife",
+      "date": "2025.12.16.02",
+      "totalLaps": 12,
+      "bestLap": {
+        "lapNumber": 12,
+        "lapIndex": 11,
+        "timeSeconds": 0.597,
+        "timeFormatted": "0:00.597"
+      },
+      "sessionType": {
+        "name": "Time Trial",
+        "official": false,
+        "competitive": true,
+        "raw": 49
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 10316,
+        "maxTrackPosKm": 3.1412,
+        "speedStats": {
+          "min": 1.04,
+          "max": 255.95,
+          "avg": 129.2297,
+          "range": 254.91
+        },
+        "telemetryLapCount": 6
+      }
+    },
+    {
+      "file": "nurburgring nordschleife/899551_superformulalights324.olap",
+      "exportFile": "nurburgring_nordschleife__899551_superformulalights324_OLAP.json",
+      "type": "OLAP",
+      "car": "superformulalights324",
+      "carDisplay": "Super Formula Lights 324",
+      "track": "nurburgring nordschleife",
+      "date": "2026.01.02.01",
+      "totalLaps": 10,
+      "bestLap": {
+        "lapNumber": 10,
+        "lapIndex": 9,
+        "timeSeconds": 978.432,
+        "timeFormatted": "16:18.432"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 9299,
+        "maxTrackPosKm": 2.346001009495465e+38,
+        "speedStats": {
+          "min": 1.06,
+          "max": 256,
+          "avg": 130.6477,
+          "range": 254.94
+        },
+        "telemetryLapCount": 1433
+      }
+    },
+    {
+      "file": "phoenix rallycross/899551_vwbeetlegrclite.olap",
+      "exportFile": "phoenix_rallycross__899551_vwbeetlegrclite_OLAP.json",
+      "type": "OLAP",
+      "car": "vwbeetlegrc\\lite",
+      "carDisplay": "VW Beetle GRC Lite",
+      "track": "phoenix rallycross",
+      "date": "2026.01.02.01",
+      "totalLaps": 2,
+      "bestLap": {
+        "lapNumber": 2,
+        "lapIndex": 1,
+        "timeSeconds": 522.421,
+        "timeFormatted": "8:42.421"
+      },
+      "sessionType": {
+        "name": "Race Event",
+        "official": true,
+        "competitive": true,
+        "raw": 53
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": true,
+        "tractionControl": true,
+        "abs": false,
+        "label": "Rally aids (TC + blip)",
+        "raw": 6
+      },
+      "telemetry": {
+        "activeSamples": 614,
+        "maxTrackPosKm": 28.8698,
+        "speedStats": {
+          "min": 1.03,
+          "max": 235,
+          "avg": 50.6551,
+          "range": 233.97
+        },
+        "telemetryLapCount": 2
+      }
+    },
+    {
+      "file": "sebring international/899551_porsche9922cup.olap",
+      "exportFile": "sebring_international__899551_porsche9922cup_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche9922cup",
+      "carDisplay": "Porsche 992/2 Cup",
+      "track": "sebring international",
+      "date": "2026.01.02.01",
+      "totalLaps": 7,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 517.615,
+        "timeFormatted": "8:37.615"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 392,
+        "maxTrackPosKm": 18.9134,
+        "speedStats": {
+          "min": 1.69,
+          "max": 195,
+          "avg": 89.5804,
+          "range": 193.31
+        },
+        "telemetryLapCount": 1
+      }
+    },
+    {
+      "file": "silverstone 2019 gp/899551_amvantageevogt3.blap",
+      "exportFile": "silverstone_2019_gp__899551_amvantageevogt3_BLAP.json",
+      "type": "BLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "silverstone 2019 gp",
+      "date": "2025.09.24.01",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 1,
+        "lapIndex": 0,
+        "timeSeconds": 780.939,
+        "timeFormatted": "13:00.939"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2898,
+        "maxTrackPosKm": 41.1809,
+        "speedStats": {
+          "min": 1.04,
+          "max": 238,
+          "avg": 133.9988,
+          "range": 236.96
+        },
+        "telemetryLapCount": 5
+      }
+    },
+    {
+      "file": "silverstone 2019 gp/899551_amvantageevogt3.olap",
+      "exportFile": "silverstone_2019_gp__899551_amvantageevogt3_OLAP.json",
+      "type": "OLAP",
+      "car": "amvantageevogt3",
+      "carDisplay": "Aston Martin Vantage Evo GT3",
+      "track": "silverstone 2019 gp",
+      "date": "2025.09.24.01",
+      "totalLaps": 6,
+      "bestLap": {
+        "lapNumber": 6,
+        "lapIndex": 5,
+        "timeSeconds": 2.245,
+        "timeFormatted": "0:02.245"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2896,
+        "maxTrackPosKm": 6.1523,
+        "speedStats": {
+          "min": 1.03,
+          "max": 255.92,
+          "avg": 127.4701,
+          "range": 254.89
+        },
+        "telemetryLapCount": 2
+      }
+    },
+    {
+      "file": "silverstone 2019 gp/899551_radicalsr10.olap",
+      "exportFile": "silverstone_2019_gp__899551_radicalsr10_OLAP.json",
+      "type": "OLAP",
+      "car": "radicalsr10",
+      "carDisplay": "Radical SR10",
+      "track": "silverstone 2019 gp",
+      "date": "2025.09.24.01",
+      "totalLaps": 6,
+      "bestLap": {
+        "lapNumber": 6,
+        "lapIndex": 5,
+        "timeSeconds": 1.87,
+        "timeFormatted": "0:01.870"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 1981,
+        "maxTrackPosKm": 8.4564,
+        "speedStats": {
+          "min": 1.11,
+          "max": 255.61,
+          "avg": 126.7117,
+          "range": 254.5
+        },
+        "telemetryLapCount": 1
+      }
+    },
+    {
+      "file": "spa combined/899551_bmwm8gte.blap",
+      "exportFile": "spa_combined__899551_bmwm8gte_BLAP.json",
+      "type": "BLAP",
+      "car": "bmwm8gte",
+      "carDisplay": "BMW M8 GTE",
+      "track": "spa combined",
+      "date": "2025.10.16.02",
+      "totalLaps": 6,
+      "bestLap": {
+        "lapNumber": 6,
+        "lapIndex": 5,
+        "timeSeconds": 0.125,
+        "timeFormatted": "0:00.125"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 3463,
+        "maxTrackPosKm": 4.6737,
+        "speedStats": {
+          "min": 1.18,
+          "max": 256,
+          "avg": 127.6797,
+          "range": 254.82
+        },
+        "telemetryLapCount": 1
+      }
+    },
+    {
+      "file": "spa combined/899551_bmwm8gte.olap",
+      "exportFile": "spa_combined__899551_bmwm8gte_OLAP.json",
+      "type": "OLAP",
+      "car": "bmwm8gte",
+      "carDisplay": "BMW M8 GTE",
+      "track": "spa combined",
+      "date": "2025.10.16.02",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 5,
+        "lapIndex": 4,
+        "timeSeconds": 477.574,
+        "timeFormatted": "7:57.574"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 3465,
+        "maxTrackPosKm": 38.7402,
+        "speedStats": {
+          "min": 1.17,
+          "max": 201,
+          "avg": 124.4093,
+          "range": 199.83
+        },
+        "telemetryLapCount": 5
+      }
+    },
+    {
+      "file": "watkinsglen 2021 fullcourse/899551_porsche9922cup.blap",
+      "exportFile": "watkinsglen_2021_fullcourse__899551_porsche9922cup_BLAP.json",
+      "type": "BLAP",
+      "car": "porsche9922cup",
+      "carDisplay": "Porsche 992/2 Cup",
+      "track": "watkinsglen 2021 fullcourse",
+      "date": "2025.12.16.02",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 834.734,
+        "timeFormatted": "13:54.734"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 2703,
+        "maxTrackPosKm": 29.2974,
+        "speedStats": {
+          "min": 1.12,
+          "max": 194,
+          "avg": 74.7724,
+          "range": 192.88
+        },
+        "telemetryLapCount": 5
+      }
+    },
+    {
+      "file": "watkinsglen 2021 fullcourse/899551_porsche9922cup.olap",
+      "exportFile": "watkinsglen_2021_fullcourse__899551_porsche9922cup_OLAP.json",
+      "type": "OLAP",
+      "car": "porsche9922cup",
+      "carDisplay": "Porsche 992/2 Cup",
+      "track": "watkinsglen 2021 fullcourse",
+      "date": "2025.12.16.02",
+      "totalLaps": 5,
+      "bestLap": {
+        "lapNumber": 4,
+        "lapIndex": 3,
+        "timeSeconds": 834.734,
+        "timeFormatted": "13:54.734"
+      },
+      "sessionType": {
+        "name": "Time Trial",
+        "official": false,
+        "competitive": true,
+        "raw": 49
+      },
+      "drivingAids": {
+        "autoClutch": true,
+        "autoBlip": true,
+        "tractionControl": false,
+        "abs": true,
+        "label": "Auto-clutch + auto-blip + ABS",
+        "raw": 19
+      },
+      "telemetry": {
+        "activeSamples": 2703,
+        "maxTrackPosKm": 28.876,
+        "speedStats": {
+          "min": 1.12,
+          "max": 196,
+          "avg": 68.2564,
+          "range": 194.88
+        },
+        "telemetryLapCount": 5
+      }
+    },
+    {
+      "file": "wildwest full/899551_protruckspro2lite.olap",
+      "exportFile": "wildwest_full__899551_protruckspro2lite_OLAP.json",
+      "type": "OLAP",
+      "car": "protrucks\\pro2lite",
+      "carDisplay": "Pro Trucks Pro 2 Lite",
+      "track": "wildwest full",
+      "date": "2026.01.02.01",
+      "totalLaps": 4,
+      "bestLap": {
+        "lapNumber": 2,
+        "lapIndex": 1,
+        "timeSeconds": 264.834,
+        "timeFormatted": "4:24.834"
+      },
+      "sessionType": {
+        "name": "Local Practice",
+        "official": false,
+        "competitive": false,
+        "raw": 17
+      },
+      "drivingAids": {
+        "autoClutch": false,
+        "autoBlip": false,
+        "tractionControl": false,
+        "abs": false,
+        "label": "No assists",
+        "raw": 1
+      },
+      "telemetry": {
+        "activeSamples": 698,
+        "maxTrackPosKm": 36893488147419103000,
+        "speedStats": {
+          "min": 1.94,
+          "max": 248.63,
+          "avg": 146.5867,
+          "range": 246.69
+        },
+        "telemetryLapCount": 110
+      }
+    }
+  ]
+}

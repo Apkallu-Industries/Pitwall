@@ -1,0 +1,21 @@
+<deviceMapping backends="directInput">
+    <productKey productId="F754" vendorId="04D8" />
+    <productName vendorId="04D8">
+        <keyword text="FS1" />
+        <keyword text="Shifter" />
+        <keyword text="Adapter" />
+    </productName>
+    <category>shifter</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+		<buttonMapping physical="0" logical="25" label="G1" />
+		<buttonMapping physical="1" logical="26" label="G2" />
+		<buttonMapping physical="2" logical="27" label="G3" />
+		<buttonMapping physical="3" logical="28" label="G4" />
+		<buttonMapping physical="4" logical="29" label="G5"/>
+		<buttonMapping physical="5" logical="30" label="G6" />
+		<buttonMapping physical="6" logical="32" label="G7" />
+		<buttonMapping physical="7" logical="31" label="GR" />
+		<buttonMapping physical="8" logical="6" label="DownShift" />
+		<buttonMapping physical="9" logical="7" label="UpShift" />		
+    </buttonMappings>
+</deviceMapping>

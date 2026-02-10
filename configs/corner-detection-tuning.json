@@ -1,0 +1,68 @@
+{
+  "version": "1.0.0-sprint1",
+  "description": "Corner detection tuning parameters for iRacing OLAP telemetry. Validated on VIR Full Course (Porsche 992R GT3, McLaren 720S GT3).",
+  "lastUpdated": "2026-02-09",
+  "defaults": {
+    "minCurvature": 0.00008,
+    "maxStraightCurvature": 0.00005,
+    "speedReductionThreshold": 0,
+    "minCornerLength": 0,
+    "maxCornerLength": 600,
+    "minSeparation": 50,
+    "mergeGapM": 30,
+    "minCornerSamples": 1,
+    "peakExpansionMaxSamples": 2,
+    "peakExpansionThreshold": 0.5,
+    "minLateralG": 0.15,
+    "maxLongitudinalG": 2.5,
+    "notes": "Tuned for OLAP ~48m/sample resolution. At this resolution, 7-10 major turning events detectable per 5km circuit."
+  },
+  "tracks": {
+    "virginia 2022 full": {
+      "circuitLengthKm": 5.26,
+      "expectedCorners": "17-20 (high-res), 7-10 (OLAP)",
+      "validatedCorners": 10,
+      "validatedCar": "porsche992rgt3",
+      "validatedDate": "2026-02-09",
+      "curvatureProfile": {
+        "p50": 0.000091,
+        "p90": 0.000418,
+        "p95": 0.000463,
+        "max": 0.000557
+      },
+      "overrides": {}
+    },
+    "monza full": {
+      "circuitLengthKm": 5.79,
+      "expectedCorners": "11 (high-res), 5-8 (OLAP)",
+      "overrides": {},
+      "notes": "Pending validation"
+    },
+    "monza combinedchicanes": {
+      "circuitLengthKm": 5.79,
+      "expectedCorners": "11 (high-res), 5-8 (OLAP)",
+      "overrides": {},
+      "notes": "Pending validation" 
+    },
+    "bathurst": {
+      "circuitLengthKm": 6.213,
+      "expectedCorners": "23 (high-res), 10-14 (OLAP)",
+      "overrides": {},
+      "notes": "Pending validation"
+    },
+    "nurburgring gp": {
+      "circuitLengthKm": 5.148,
+      "expectedCorners": "15 (high-res), 7-10 (OLAP)",
+      "overrides": {},
+      "notes": "Pending validation"
+    }
+  },
+  "knownLimitations": [
+    "OLAP speed is sparse — only encoded at braking zones. Most corners show 0-1 km/h placeholder speed.",
+    "OLAP ~48m/sample resolution limits detection to 7-10 major turning events per 5km circuit.",
+    "Multi-lap blocks (e.g., 18.8km for 5.26km circuit) contain cumulative positions across ~3-4 laps.",
+    "Per-circuit segmentation deferred to Sprint 2 (full multi-lap data used for Sprint 1).",
+    "Speed-based corner classification (HAIRPIN/MEDIUM_SPEED/HIGH_SPEED) unreliable without real speed data.",
+    "17-20 corners per circuit requires BLAP or live telemetry at 60Hz resolution."
+  ]
+}

@@ -1,0 +1,33 @@
+<deviceMapping backends="rawInput;macosXSdl" >
+    <productKey productId="0676" vendorId="3285" />
+    <productName vendorId="3285">
+        <keyword text="RevoSim" />
+        <keyword text="Racing" />
+		<keyword text="Wheel" />
+    </productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>		
+        <buttonMapping physical="0" logical="18" label="DP-Down" />		<!-- D-Pad Down -->
+        <buttonMapping physical="1" logical="17" label="DP-Right" />	<!-- D-Pad Right -->
+        <buttonMapping physical="2" logical="16" label="DP-Up" />		<!-- D-Pad Up -->
+		<buttonMapping physical="3" logical="19" label="DP-Left" />		<!-- D-Pad Left -->
+		<buttonMapping physical="10" logical="0" label="X" />			<!-- Would be equivalent to Square/X -->
+        <buttonMapping physical="6" logical="1" label="A" />			<!-- Would be equivalent to Cross/A -->
+        <buttonMapping physical="5" logical="2" label="B" />			<!-- Would be equivalent to Circle/B -->
+        <buttonMapping physical="9" logical="3" label="Y" />			<!-- Would be equivalent to Triangle/Y -->
+		<buttonMapping physical="18" logical="4" label="LT" />			<!-- Would be L1/LB on gamepad but those are often the paddles -->
+		<buttonMapping physical="16" logical="5" label="RT" />			<!-- Would be R1/RB on gamepad but those are often the paddles -->
+        <buttonMapping physical="4" logical="7" label="UpShift" />		<!-- Right Shift Paddle/R1/RB -->
+        <buttonMapping physical="17" logical="6" label="DownShift" />	<!-- Left Shift Paddle/L1/LB -->
+        <buttonMapping physical="8" logical="8" label="Back" />			<!-- Would be equivalent to Create/Back -->
+        <buttonMapping physical="13" logical="9" label="Start" />		<!-- Would be equivalent to Options/Start -->
+		<buttonMapping physical="7" logical="10" label="LSB" />		 
+		<buttonMapping physical="15" logical="11" label="RSB" />
+    </buttonMappings>
+	
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="9" /> <!-- Steering Axis -->
+        <axisMapping physical="Rx" logical="10" scale="-1" offset="0" label="RX-Axis" /> <!-- Pedals via Base - Accelerator -->
+        <axisMapping physical="Ry" logical="11" scale="-1" offset="0" label="RY-Axis" /> <!-- Pedals via Base - Brakes -->
+    </axisMappings>
+</deviceMapping>

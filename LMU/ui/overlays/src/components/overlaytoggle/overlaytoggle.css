@@ -1,0 +1,32 @@
+overlay-toggle {
+    display: block;
+}
+
+overlay-toggle button {
+    border:0;
+    width: 100%;
+}
+
+overlay-toggle button {
+    background: rgb(20, 20, 20);
+    color: #FFF;
+    opacity: 0.3;
+}
+
+overlay-toggle checkbox {
+    cursor: pointer;
+}
+
+.circle-toggle {
+    border: 1px solid #0B5AB860;
+    height: 0.9rem;
+    width: 0.9rem;
+    display: inline-block;
+    border-radius: 50%;
+    margin-right: 0.75rem;
+}
+
+.circle-toggle.visible {
+    background: #FF1E44;
+    border-color: #FF1E4480;
+}

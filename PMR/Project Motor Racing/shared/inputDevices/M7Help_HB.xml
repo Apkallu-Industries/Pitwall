@@ -1,0 +1,14 @@
+<deviceMapping backends="directInput;macosXSdl">
+    <productKey productId="9992" vendorId="9992" />
+    <productName vendorId="9992">
+        <keyword text="M7help" />
+        <keyword text="Handbrake" />
+    </productName>
+    <category>unknown</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+        
+    </buttonMappings>
+    <axisMappings>
+        
+    </axisMappings>
+</deviceMapping>

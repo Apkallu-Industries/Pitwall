@@ -1,0 +1,213 @@
+.season-standings-overlay-container {
+    position: absolute;
+}
+
+.season-standings-overlay-container season-standings-overlay {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.season-standings-overlay-container,
+season-standings-overlay {
+    height: 43.7em;
+}
+
+season-standings-overlay {
+    text-transform: uppercase;
+}
+
+season-standings-overlay result-header {
+    width: 100%;
+}
+
+season-standings-overlay .result-header .session-track-wrapper {
+    margin-left: 5em;
+    max-width: initial;
+}
+
+season-standings-overlay .result-header .topic {
+    font-style: normal;
+    font-weight: 500;
+    font-size: 1.1em;
+}
+
+season-standings-overlay .standings-table {
+    margin-top: 0.2em;
+    min-width: 100%;
+    max-width: 100%;
+    table-layout: fixed;
+}
+
+season-standings-overlay .standings-table tbody tr,
+season-standings-overlay .standings-table tbody td {
+    height: 4em;
+}
+
+season-standings-overlay .standings-table .cell-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    height: 100%;
+    margin-left: 0;
+}
+
+season-standings-overlay .standings-table tr:not(.first-row) .cell-wrapper {
+    border-top: solid 0.1em rgba(255, 255, 255, 0.05);
+}
+
+season-standings-overlay .standings-table entry-data-field {
+    margin-left: 0;
+}
+
+season-standings-overlay .standings-table entry-info {
+    margin-left: 0;
+    padding: 0 1em;
+}
+
+season-standings-overlay .standings-table .car-image-wrapper {
+    margin-left: 0;
+    height: 2.5em;
+    align-self: flex-end;
+    padding-right: 1em;
+    text-align: right;
+}
+
+season-standings-overlay .standings-table .points-column {
+    text-align: center;
+    width: 3em;
+}
+
+season-standings-overlay .standings-table .points-column.overall-points {
+    width: 4em;
+}
+
+season-standings-overlay .standings-table .first-row .points-wrapper {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    position: relative;
+    justify-content: center;
+}
+
+season-standings-overlay .standings-table .points-column .column-header {
+    font-size: 0.6em;
+    position: absolute;
+    top: 0.4em;
+    left: 0;
+    right: 0;
+}
+
+season-standings-overlay .standings-table .position-change {
+    width: 2em;
+    text-align: center;
+}
+
+season-standings-overlay .standings-table .position-change span {
+    font-size: 0.75em;
+    font-weight: 600;
+}
+
+season-standings-overlay .standings-table .position-indicator-wrapper {
+    margin-right: 0;
+    margin-left: 0;
+    text-align: center;
+    width: 3.5em;
+}
+
+season-standings-overlay .standings-table .entry-data-field-wrapper {
+    text-align: center;
+    width: 3em;
+}
+
+season-standings-overlay .standings-table .position-change .cell-wrapper {
+    padding-left: 1em;
+}
+
+season-standings-overlay .standings-table .position-up {
+    color: #4fd34e;
+}
+
+season-standings-overlay .standings-table .position-down {
+    color: red;
+}
+
+.season-standings-overlay-container.ng-enter {
+    transition: opacity 500ms;
+    opacity: 0;
+}
+
+.season-standings-overlay-container.ng-enter-active {
+    opacity: 1;
+}
+
+.season-standings-overlay-container.ng-leave {
+    transition: opacity 500ms;
+    opacity: 1;
+}
+
+.season-standings-overlay-container.ng-leave-active {
+    opacity: 0;
+}
+
+/* Row animation for flipping pages */
+@keyframes enter-row {
+    from {
+        opacity: 0;
+        display: none;
+    }
+
+    50% {
+        opacity: 0;
+        display: none;
+    }
+
+    51% {
+        opacity: 0;
+        display: initial;
+    }
+
+    to {
+        opacity: 1;
+        display: initial;
+    }
+}
+
+@keyframes leave-row {
+    from {
+        opacity: 1;
+    }
+
+    50% {
+        opacity: 0;
+    }
+
+    to {
+        opacity: 0;
+    }
+}
+
+season-standings-overlay .standings-table tr {
+    --anim-delay-per-row: 30ms;
+}
+
+season-standings-overlay .standings-table tr.ng-enter {
+    animation: enter-row 1s ease forwards;
+    animation-delay: calc(var(--index) * var(--anim-delay-per-row));
+    opacity: 0;
+    /*  Use display: none to prevent entering rows from pushing the leaving rows down. We're using a table in this
+        overlay slide, so cannot use max-height: */
+    display: none;
+}
+
+season-standings-overlay .standings-table tr.ng-leave {
+    --total-duration: calc(var(--dynamic-row-count) * var(--anim-delay-per-row));
+    animation: leave-row 500ms ease;
+    animation-delay: calc(var(--total-duration) - var(--index) * var(--anim-delay-per-row));
+    opacity: 1;
+}
+
+season-standings-overlay .standings-table tr.ng-enter img,
+season-standings-overlay .standings-table tr.ng-enter .car-number-indicator {
+    opacity: 0;
+}

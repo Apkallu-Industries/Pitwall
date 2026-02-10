@@ -1,0 +1,173 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<inputBinding version="19" bindingVersion="1" mouseSensitivityScaleX="1" mouseSensitivityScaleY="1">
+
+    <actionBinding action="PAUSE" >
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_pause" />
+    </actionBinding>
+
+    <actionBinding action="SKIP_MESSAGE_BOX" >
+        <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_LEFT" index="3" />
+    </actionBinding>
+
+
+    <actionBinding action="MENU" >
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_esc" />
+    </actionBinding>
+
+    <actionBinding action="HONK" >
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_0" />
+    </actionBinding>
+
+    <actionBinding action="MENU_ACCEPT">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_return" />
+    </actionBinding>
+
+    <actionBinding action="MENU_ACTIVATE">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_space" />
+    </actionBinding>
+
+    <actionBinding action="MENU_BACK">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_esc" />
+    </actionBinding>
+
+    <actionBinding action="MENU_CANCEL">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_backspace" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_PREV">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_q" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_NEXT">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_e" />
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_1">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_x" index="1"/>
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_2">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_c" index="1"/>
+    </actionBinding>
+
+    <!-- PC ONLY -->
+    <actionBinding action="TAKE_SCREENSHOT">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_print" />
+    </actionBinding>
+
+    <actionBinding action="CHAT">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_t" />
+    </actionBinding>
+
+    <actionBinding action="PUSH_TO_TALK">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_period" />
+    </actionBinding>
+
+    <actionBinding action="RESET_HEAD_TRACKING">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_f8" />
+    </actionBinding>
+
+    <!-- AXES  -->
+    <actionBinding action="MENU_AXIS_UP_DOWN">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_up" axisComponent="+"/>
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_down" axisComponent="-"/>
+    </actionBinding>
+
+    <actionBinding action="MENU_AXIS_LEFT_RIGHT">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_left" axisComponent="-"/>
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_right" axisComponent="+"/>
+    </actionBinding>
+
+    <actionBinding action="AXIS_STEER_X_ASSISTED_VEHICLE">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_d" axisComponent="+"/>
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_a" axisComponent="-"/>
+    </actionBinding>
+
+    <actionBinding action="AXIS_ACCELERATE_SMOOTHED_VEHICLE">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_w" axisComponent="+"/>
+    </actionBinding>
+
+    <actionBinding action="AXIS_BRAKE_SMOOTHED_VEHICLE">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_s" axisComponent="+"/>
+    </actionBinding>
+
+    <actionBinding action="AXIS_CLUTCH_SMOOTHED_VEHICLE">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_v" axisComponent="+"/>
+    </actionBinding>
+
+    <actionBinding action="AXIS_HANDBRAKE_SMOOTHED_VEHICLE">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_space"  axisComponent="+"/>
+    </actionBinding>
+
+    <actionBinding action="SHIFT_GEAR_UP" >
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift" />
+    </actionBinding>
+
+    <actionBinding action="SHIFT_GEAR_DOWN" >
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lctrl" />
+    </actionBinding>
+
+    <!-- LOCKED INPUTS -->
+
+    <actionBinding action="DEBUG_VEHICLE_1">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_1" />
+    </actionBinding>
+
+    <actionBinding action="DEBUG_VEHICLE_2">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_2" />
+    </actionBinding>
+
+    <actionBinding action="DEBUG_VEHICLE_3">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_3" />
+    </actionBinding>
+
+    <actionBinding action="DEBUG_VEHICLE_4">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_4" />
+    </actionBinding>
+
+    <actionBinding action="DEBUG_VEHICLE_5">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_5" />
+    </actionBinding>
+
+    <actionBinding action="DEBUG_VEHICLE_6">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_6" />
+    </actionBinding>
+
+    <actionBinding action="DEBUG_VEHICLE_7">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_7" />
+    </actionBinding>
+
+    <actionBinding action="DEBUG_VEHICLE_8">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_8" />
+    </actionBinding>
+
+    <actionBinding action="DEBUG_VEHICLE_9">
+        <binding device="KB_MOUSE_DEFAULT" input="KEY_lshift KEY_9" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_UPDOWN_DRAG">
+        <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_LEFT AXIS_Y" inputComponent="+" axisComponent="-" index="3" />
+        <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_LEFT AXIS_Y" inputComponent="-" axisComponent="+" index="3" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_LEFTRIGHT_DRAG">
+        <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_LEFT AXIS_X" inputComponent="+" axisComponent="+" index="3" />
+        <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_LEFT AXIS_X" inputComponent="-" axisComponent="-" index="3" />
+    </actionBinding>
+
+    <actionBinding action="MOUSE_ALT_COMMAND_BUTTON">
+        <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_LEFT" index="3"/>
+    </actionBinding>
+
+    <actionBinding action="MOUSE_ALT_COMMAND2_BUTTON">
+        <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_RIGHT" index="3"/>
+    </actionBinding>
+
+    <actionBinding action="MOUSE_ALT_COMMAND3_BUTTON">
+        <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_MIDDLE" index="3"/>
+    </actionBinding>
+
+    <actionBinding action="MOUSE_ALT_COMMAND4_BUTTON">
+        <binding device="KB_MOUSE_DEFAULT" input="MOUSE_BUTTON_LEFT MOUSE_BUTTON_RIGHT" index="3"/>
+    </actionBinding>
+</inputBinding>

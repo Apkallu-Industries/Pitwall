@@ -1,0 +1,79 @@
+# --- SOVEREIGN CATHEDRAL GITIGNORE ---
+
+# 🏛️ Core Exclusions
+node_modules/
+dist/
+dist-ssr/
+release/
+out/
+out-obf/
+build/
+.gemini/
+.agent/
+*.local
+
+# 🔧 Editor & System
+.vscode/*
+!.vscode/extensions.json
+.idea/
+.DS_Store
+Thumbs.db
+*.suo
+*.sln
+*.sw?
+*.bak
+*.old
+*.tmp
+
+# 🔐 Security & Secrets
+.env
+configs/global.json
+shared/config/secrets.json
+
+# 🏎️ Sim-Specific Archives & Legacy
+/Archive/
+Simulator-Controller-main/
+MOZA_SDK/
+Rennsport/rF2SharedMemoryMapPlugin-3.7.14.2/
+/DDRE_Alpha_1/
+
+# 🧪 Research & Temp
+**/rF2_Shared_Memory_Research.md
+
+# 📦 Binary & Large Assets
+*.exe
+*.dll
+*.pdb
+*.msi
+*.so
+*.dylib
+*.zip
+*.7z
+*.rar
+*.data
+*.shm
+*.bin
+*.csv
+*.log
+*.sharc
+*.dds
+*.webm
+
+# 📊 Database & Telemetry
+*.db
+*.db.backup-*
+*.sqlite
+*.vset
+*.carsetup
+
+# 🎭 Multimedia (Excluding source assets)
+*.wav
+*.mp3
+*.ico
+
+# 🛠️ Build Artifacts (Logs)
+logs/
+npm-debug.log*
+yarn-debug.log*
+pnpm-debug.log*
+lerna-debug.log*

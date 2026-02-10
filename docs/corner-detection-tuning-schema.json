@@ -1,0 +1,283 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Corner Detection Tuning Dashboard",
+  "description": "Configuration and metrics tracking for corner detection algorithm tuning",
+  "type": "object",
+  "properties": {
+    "detectorVersion": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$",
+      "description": "Semantic version of the detector implementation"
+    },
+    "lastUpdated": {
+      "type": "string",
+      "format": "date-time",
+      "description": "ISO timestamp of last configuration change"
+    },
+    "configuration": {
+      "type": "object",
+      "properties": {
+        "curvatureThresholds": {
+          "type": "object",
+          "properties": {
+            "enter": {
+              "type": "number",
+              "minimum": 0.0001,
+              "maximum": 0.1,
+              "description": "Curvature threshold to start corner detection (1/radius)",
+              "default": 0.001
+            },
+            "exit": {
+              "type": "number", 
+              "minimum": 0.00005,
+              "maximum": 0.01,
+              "description": "Curvature threshold to end corner detection",
+              "default": 0.0002
+            }
+          },
+          "required": ["enter", "exit"]
+        },
+        "speedThresholds": {
+          "type": "object",
+          "properties": {
+            "deceleration": {
+              "type": "number",
+              "minimum": -10.0,
+              "maximum": -0.1,
+              "description": "Deceleration threshold for braking detection (m/s²)",
+              "default": -1.5
+            },
+            "brakeHoldMs": {
+              "type": "number",
+              "minimum": 20,
+              "maximum": 500,
+              "description": "Required sustained braking duration (milliseconds)",
+              "default": 80
+            },
+            "turnInThreshold": {
+              "type": "number",
+              "minimum": 0.01,
+              "maximum": 0.5,
+              "description": "Heading rate threshold for turn-in detection (rad/s)",
+              "default": 0.05
+            }
+          },
+          "required": ["deceleration", "brakeHoldMs", "turnInThreshold"]
+        },
+        "geometryConstraints": {
+          "type": "object",
+          "properties": {
+            "mergeGapM": {
+              "type": "number",
+              "minimum": 1.0,
+              "maximum": 50.0,
+              "description": "Maximum gap between corners to merge (meters)",
+              "default": 8.0
+            },
+            "minCornerSamples": {
+              "type": "number",
+              "minimum": 5,
+              "maximum": 200,
+              "description": "Minimum samples required for valid corner",
+              "default": 20
+            },
+            "apexStrategy": {
+              "type": "string",
+              "enum": ["minSpeed", "minLateral", "minSpeedThenLat"],
+              "description": "Strategy for apex point selection",
+              "default": "minSpeedThenLat"
+            }
+          },
+          "required": ["mergeGapM", "minCornerSamples", "apexStrategy"]
+        }
+      },
+      "required": ["curvatureThresholds", "speedThresholds", "geometryConstraints"]
+    },
+    "trackSpecificOverrides": {
+      "type": "object",
+      "patternProperties": {
+        "^[a-zA-Z0-9_-]+$": {
+          "type": "object",
+          "description": "Track-specific configuration overrides",
+          "properties": {
+            "trackName": {
+              "type": "string"
+            },
+            "trackType": {
+              "type": "string",
+              "enum": ["road_course", "street_circuit", "oval", "karting"]
+            },
+            "overrides": {
+              "type": "object",
+              "description": "Subset of configuration to override for this track"
+            },
+            "reasoning": {
+              "type": "string",
+              "description": "Explanation for why overrides are needed"
+            }
+          },
+          "required": ["trackName", "trackType", "overrides"]
+        }
+      }
+    },
+    "validationMetrics": {
+      "type": "object",
+      "properties": {
+        "testResults": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "timestamp": {
+                "type": "string",
+                "format": "date-time"
+              },
+              "testName": {
+                "type": "string",
+                "description": "Name of test case (e.g., 'monza_practice_lap1')"
+              },
+              "f1Score": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "F1 score vs hand-labeled baseline"
+              },
+              "precision": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "recall": {
+                "type": "number", 
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "apexMAE": {
+                "type": "number",
+                "minimum": 0.0,
+                "description": "Mean absolute error of apex detection (meters)"
+              },
+              "brakePointMAE": {
+                "type": "number",
+                "minimum": 0.0,
+                "description": "Mean absolute error of brake point detection (seconds)"
+              },
+              "latencyMs": {
+                "type": "number",
+                "minimum": 0.0,
+                "description": "Processing latency (milliseconds)"
+              },
+              "cornersDetected": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "cornersExpected": {
+                "type": "integer",
+                "minimum": 0
+              }
+            },
+            "required": ["timestamp", "testName", "f1Score", "precision", "recall", "latencyMs"]
+          }
+        },
+        "qualityTargets": {
+          "type": "object",
+          "properties": {
+            "minF1Score": {
+              "type": "number",
+              "minimum": 0.8,
+              "maximum": 1.0,
+              "default": 0.92,
+              "description": "Minimum acceptable F1 score"
+            },
+            "maxLatencyMs": {
+              "type": "number",
+              "minimum": 50,
+              "maximum": 1000,
+              "default": 150,
+              "description": "Maximum acceptable latency (ms)"
+            },
+            "maxApexMAE": {
+              "type": "number",
+              "minimum": 0.1,
+              "maximum": 5.0,
+              "default": 0.5,
+              "description": "Maximum apex detection error (meters)"
+            },
+            "maxBrakePointMAE": {
+              "type": "number",
+              "minimum": 0.05,
+              "maximum": 1.0,
+              "default": 0.2,
+              "description": "Maximum brake point detection error (seconds)"
+            }
+          },
+          "required": ["minF1Score", "maxLatencyMs", "maxApexMAE", "maxBrakePointMAE"]
+        },
+        "regressionSummary": {
+          "type": "object",
+          "properties": {
+            "lastRunTimestamp": {
+              "type": "string",
+              "format": "date-time"
+            },
+            "filesProcessed": {
+              "type": "integer",
+              "minimum": 0
+            },
+            "averageF1": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "averageLatency": {
+              "type": "number",
+              "minimum": 0.0
+            },
+            "falsePositiveRate": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "falseNegativeRate": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            }
+          },
+          "required": ["lastRunTimestamp", "filesProcessed", "averageF1", "averageLatency"]
+        }
+      },
+      "required": ["qualityTargets"]
+    },
+    "changelog": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "version": {
+            "type": "string"
+          },
+          "changes": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "impactSummary": {
+            "type": "string",
+            "description": "Summary of performance impact from changes"
+          },
+          "author": {
+            "type": "string"
+          }
+        },
+        "required": ["timestamp", "version", "changes", "author"]
+      }
+    }
+  },
+  "required": ["detectorVersion", "lastUpdated", "configuration", "validationMetrics"]
+}

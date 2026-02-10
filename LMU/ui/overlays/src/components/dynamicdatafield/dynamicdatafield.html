@@ -1,0 +1,29 @@
+<div ng-show="$ctrl.showArrow()" class="arrow-wrapper">
+    <span class="arrow" ng-class="$ctrl.getArrowClass()"></span>
+</div>
+<div class="dynamic-data-field-wrapper" ng-show="$ctrl.showDynamicDataElem()">
+    <span ng-if="$ctrl.overlayInfo.dynamicData !== 'tireName' || $ctrl.isInSpecialState($ctrl.driver)"
+          class="gap content dynamic-data-field"
+          ng-class="[{ 'driver-pitting': $ctrl.getPittingStatus(), 'driver-red': $ctrl.getRedStatus() }, $ctrl.getEnergyClass()]"
+          ng-bind="$ctrl.displayDynamicValue()"
+    >
+    </span>
+
+    <div ng-if="$ctrl.overlayInfo.dynamicData === 'tireName' && !$ctrl.isInSpecialState($ctrl.driver)"
+         class="dynamic-data-field tire-indicator-container"
+    >
+        <span class="tire-indicator"
+              ng-class="{ 'two-letters': $ctrl.getTireCompoundName('Front').length === 2 }"
+              style="{{ '--tire-color: ' + $ctrl.getTireColor('Front') }}"
+              ng-bind="$ctrl.getTireCompoundName('Front')"
+        >
+        </span>
+        <span ng-if="$ctrl.getTireCompoundName('Front') !== $ctrl.getTireCompoundName('Rear')"
+              class="tire-indicator"
+              ng-class="{ 'two-letters': $ctrl.getTireCompoundName('Rear').length === 2 }"
+              style="{{ '--tire-color: ' + $ctrl.getTireColor('Rear') }}"
+              ng-bind="$ctrl.getTireCompoundName('Rear')"
+        >
+        </span>
+    </div>
+</div>

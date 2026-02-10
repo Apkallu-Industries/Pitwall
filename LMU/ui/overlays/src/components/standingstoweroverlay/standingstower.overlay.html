@@ -1,0 +1,138 @@
+<div ng-if="$ctrl.overlayEnabled && !$ctrl.carClassChanged"
+	 class="standings-tower-overlay"
+	 ng-class="{
+					'hide-field2': $ctrl.overlayInfo.hideField === 'field2',
+					'hide-field3': $ctrl.overlayInfo.hideField === 'field3'
+					}"
+>
+	<div ng-if="$ctrl.selectedCarClass === 'Multiclass'" class="standings multi-class-mode">
+		<div class="group-wrapper">
+			<div ng-repeat="carClass in $ctrl.carClasses track by carClass.name"
+				 class="standings-group"
+				 ng-class="{ first: $first }"
+			>
+				<h3 class="class-heading" ng-bind="$ctrl.getStandingsGroupHeading(carClass.name)"></h3>
+
+				<ul class="flatlist standings-list"
+					ng-class="{
+					'hide-field2': $ctrl.overlayInfo.hideField === 'field2',
+					'hide-field3': $ctrl.overlayInfo.hideField === 'field3'
+					}"
+				>
+					<li ng-repeat="entry in carClass.entries | limitTo:$ctrl.config.multiClassRowCount track by entry.slotID"
+						class="standings-entry standings-slot"
+						ng-class="$ctrl.getRowClass(entry, $first)"
+						tower-row
+					>
+						<span class="border" ng-style="$ctrl.getStandingsGroupBorderStyle(carClass.name)"></span>
+						<div class="standings-entry-wrapper">
+							<position-field entry="entry"
+											selected-car-class="$ctrl.overlayInfo.carClass"
+											class="position-wrapper"
+							>
+							</position-field>
+							<entry-data-field config="$ctrl.entryDataField"
+											  driver="entry"
+											  cars="$ctrl.cars"
+											  custom-config="$ctrl.customConfig"
+											  ng-class="{ 'hide-field': $ctrl.overlayInfo.hideField === 'field2' }"
+											  hideable-field
+							>
+							</entry-data-field>
+							<entry-name-field ng-if="$ctrl.overlayInfo.hideField !== 'field3'"
+											  entry="entry"
+											  selected-name-type="$ctrl.overlayInfo.showName"
+											  driver-name-type-id="$ctrl.overlayInfo.driverNameTypeId"
+											  hideable-field
+							>
+							</entry-name-field>
+							<dynamic-data-field driver="entry"
+												drivers="$ctrl.drivers"
+												session-info="$ctrl.sessionInfo"
+												pit-lane-duration="$ctrl.getEntryPitDuration(entry, 'pitLaneDuration')"
+												pit-box-duration="$ctrl.getEntryPitDuration(entry, 'pitBoxDuration')"
+												pit-lane-timer-enabled="$ctrl.pitLaneTimerEnabled"
+												pit-box-timer-enabled="$ctrl.pitBoxTimerEnabled"
+												overlay-info="$ctrl.overlayInfo"
+												starting-order="$ctrl.startingOrder"
+												car-class="$ctrl.overlayInfo.carClass"
+												tires="$ctrl.customConfig.tires"
+							>
+							</dynamic-data-field>
+						</div>
+					</li>
+				</ul>
+			</div>
+		</div>
+	</div>
+
+	<div ng-if="$ctrl.selectedCarClass !== 'Multiclass'" class="standings single-class-mode">
+		<h3 class="class-heading" ng-bind="$ctrl.getStandingsGroupHeading($ctrl.selectedCarClass)"></h3>
+		<div class="standings-group first">
+			<ul class="flatlist single-class-mode-list standings-list"
+				ng-class="{
+				'hide-field2': $ctrl.overlayInfo.hideField === 'field2',
+				'hide-field3': $ctrl.overlayInfo.hideField === 'field3'
+				}"
+			>
+				<li ng-repeat="entry in $ctrl.singleCarClassEntries
+				| singleClassMode:$ctrl.config:$ctrl.scrollingListIndex track by entry.slotID"
+					class="standings-entry standings-slot"
+					ng-class="$ctrl.getRowClass(entry, $first, $index)"
+                    style="{{
+                    '--single-class-mode-row-index: ' + ($index - $ctrl.config.scrollingListConfig.topRowCount) + '; ' +
+                    '--dynamic-scroll-row-count: ' + $ctrl.dynamicScrollRowCount
+                    }}"
+					tower-row
+				>
+					
+					<div class="standings-entry-wrapper">
+						<position-field entry="entry"
+										selected-car-class="$ctrl.overlayInfo.carClass"
+                                        class="position-wrapper"
+						>
+						</position-field>
+						<span class="border" ng-style="$ctrl.getStandingsGroupBorderStyle(entry.carClass)"></span>
+						<entry-data-field config="$ctrl.entryDataField"
+										  driver="entry"
+										  cars="$ctrl.cars"
+										  custom-config="$ctrl.customConfig"
+										  ng-class="{ 'hide-field': $ctrl.overlayInfo.hideField === 'field2' }"
+										  hideable-field
+						>
+						</entry-data-field>
+						<entry-name-field ng-if="$ctrl.overlayInfo.hideField !== 'field3'"
+										  entry="entry"
+										  selected-name-type="$ctrl.overlayInfo.showName"
+										  driver-name-type-id="$ctrl.overlayInfo.driverNameTypeId"
+										  hideable-field
+						>
+						</entry-name-field>
+						<dynamic-data-field driver="entry"
+											drivers="$ctrl.drivers"
+											session-info="$ctrl.sessionInfo"
+											pit-lane-duration="$ctrl.getEntryPitDuration(entry, 'pitLaneDuration')"
+											pit-box-duration="$ctrl.getEntryPitDuration(entry, 'pitBoxDuration')"
+											pit-lane-timer-enabled="$ctrl.pitLaneTimerEnabled"
+                                            pit-box-timer-enabled="$ctrl.pitBoxTimerEnabled"
+                                            overlay-info="$ctrl.overlayInfo"
+											starting-order="$ctrl.startingOrder"
+											car-class="$ctrl.overlayInfo.carClass"
+											tires="$ctrl.customConfig.tires"
+						>
+						</dynamic-data-field>
+					</div>
+				</li>
+			</ul>
+		</div>
+	</div>
+</div>
+
+<div swipe-wrapper>
+	<div ng-if="$ctrl.overlayEnabled && !$ctrl.carClassChanged"
+		 class="overlay-swipe-tower overlay-swipe"
+		 ng-class="$ctrl.getCssCarClassName($ctrl.selectedCarClass)"
+		 ng-style="$ctrl.getSwipeStyle($ctrl.selectedCarClass)"
+	>
+	</div>
+</div>

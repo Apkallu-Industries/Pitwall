@@ -1,0 +1,48 @@
+<ul class="standings-ticker flatlist"
+    ng-class="{ 'overlay-show': $ctrl.overlayInfo.visible && $ctrl.drivers.length > 0 }"
+>
+    <li ng-repeat="entry in $ctrl.drivers | limitTo:$ctrl.elementLimit:$ctrl.limitIndex track by entry.slotID"
+        class="ticker-slot "
+        ng-class="['ticker-slot-id-' + entry.slotID, { 'entry-faded-out': $ctrl.getFadedOut(entry) }]"
+    >
+        <div class="animation-wrapper border"
+             ng-if="$ctrl.showSlots"
+             ng-class="$ctrl.getCssCarClassName(entry.carClass)"
+             ng-style="$ctrl.getBorderLeftStyle(entry)"
+             entry-animation-wrapper
+        >
+            <position-field entry="entry"
+                            selected-car-class="$ctrl.carClass"
+                            class="position-indicator-wrapper"
+            >
+            </position-field>
+            <entry-data-field config="$ctrl.entryDataField"
+                              driver="entry"
+                              cars="$ctrl.cars"
+                              custom-config="$ctrl.customConfig"
+            >
+            </entry-data-field>
+            <div class="name-gap-wrapper">
+                <entry-name-field entry="entry"
+                                  selected-name-type="$ctrl.selectedNameType"
+                                  driver-name-type-id="$ctrl.driverNameTypeId"
+                                  class="name content"
+                >
+                </entry-name-field>
+                <dynamic-data-field driver="entry"
+                                    drivers="$ctrl.drivers"
+                                    session-info="$ctrl.sessionInfo"
+                                    pit-lane-duration="$ctrl.getEntryPitDuration(entry, 'pitLaneDuration')"
+                                    pit-box-duration="$ctrl.getEntryPitDuration(entry, 'pitBoxDuration')"
+                                    pit-lane-timer-enabled="$ctrl.pitLaneTimerEnabled"
+                                    pit-box-timer-enabled="$ctrl.pitBoxTimerEnabled"
+                                    overlay-info="$ctrl.overlayInfo"
+                                    starting-order="$ctrl.startingOrder"
+                                    car-class="$ctrl.carClass"
+                                    tires="$ctrl.customConfig.tires"
+                >
+                </dynamic-data-field>
+            </div>
+        </div>
+    </li>
+</ul>

@@ -1,0 +1,2303 @@
+﻿{
+  "PLACEHOLDER": {
+    "name": "プレースホルダー名",
+    "description": "プレースホルダーの説明"
+  },
+  "EMPTY_ELEMENT": " ",
+  "VIDEOOPT_VIDdriver": {
+    "name": "モニター",
+    "description": "フルスクリーン表示モニターを選択します。"
+  },
+  "VIDEOOPT_VIDwindowMode": {
+    "name": "ウィンドウモード",
+    "description": "『Le Mans Ultimate』のディスプレイモードです。",
+    "options": [
+      {
+        "name": "ウィンドウ",
+        "description": "ウィンドウモードで表示します。"
+      },
+      {
+        "name": "ボーダーレス",
+        "description": "ボーダーレスウィンドウモードで表示します。"
+      },
+      {
+        "name": "フルスクリーン",
+        "description": "フルスクリーンモードで表示します。"
+      }
+    ]
+  },
+  "VIDEOOPT_VIDEOMODE": {
+    "name": "解像度",
+    "description": "『LMU』の解像度を設定します。"
+  },
+  "VIDEOOPT_VIDrefresh": {
+    "name": "リフレッシュレート",
+    "description": "リフレッシュレートを設定します。"
+  },
+  "VIDEOOPT_VIDvsync": {
+    "name": "垂直同期",
+    "description": "垂直同期を使用してFPSをモニターのリフレッシュレートに制限し、画面のちらつきを抑制します。",
+    "options": [
+      {
+        "name": "オフ",
+        "description": "垂直同期を使用しません。"
+      },
+      {
+        "name": "ソフトウェア",
+        "description": "ソフトウェアによる垂直同期を行います。"
+      },
+      {
+        "name": "ビデオ",
+        "description": "DirectXが垂直同期を管理します"
+      }
+    ]
+  },
+  "VIDEOOPT_postprocess_level": {
+    "name": "ポスト効果",
+    "description": "ポスト処理効果を設定します。これにより、リアルな描画とパフォーマンスのバランスを調整できます。",
+    "options": [
+      {
+        "name": "なし",
+        "description": "最小限のポスト処理で最適な色域を実現します。"
+      },
+      {
+        "name": "低",
+        "description": "基本的な補正を行います（トーンマッピング、露出補正、色補正）。"
+      },
+      {
+        "name": "中",
+        "description": "ライトシャフトと被写界深度効果を追加します。"
+      },
+      {
+        "name": "高",
+        "description": "中設定の詳細な部分を改善します。"
+      },
+      {
+        "name": "最高",
+        "description": "最もリアルな描画を実現するため、最大級のポスト処理を行います（高性能PCが必要です）。"
+      }
+    ]
+  },
+  "GRAPHOPT_motionblur": {
+    "name": "モーションブラー",
+    "description": "すべてのカメラまたは特定のカメラに対するモーションブラーの適用を調整します。"
+  },
+  "VIDEOOPT_VIDfsaa": {
+    "name": "FSAA",
+    "description": "フルスクリーンアンチエイリアシングレベルを設定し、画像の滑らかさとPCの負荷のバランスを調整します。",
+    "options": [
+      {
+        "name": "オフ",
+        "description": "アンチエイリアシングを適用しません。"
+      },
+      {
+        "name": "MSAA 2x/MSAA 4x/MSAA 8x",
+        "description": "マルチサンプルアンチエイリアシング。各レベルでピクセルサンプリングが倍増します。"
+      }
+    ]
+  },
+  "VIDEOOPT_POSTFXAA": {
+    "name": "FXAA",
+    "description": "精度と負荷を抑えたアンチエイリアシングです。"
+  },
+  "VIDEOOPT_MULTIVIEW": {
+    "name": "マルチビュー",
+    "description": "マルチモニター設定を有効にします。マルチビューを有効にするには、画面解像度の幅が、高さの3.7倍以上必要です。"
+  },
+  "VIDEOOPT_VR_setting": {
+    "name": "VRミラーの表示",
+    "description": "外部モニターにVR出力を表示します。"
+  },
+  "GRAPHOPT_VR_hud_scale": {
+    "name": "HUDスケール",
+    "description": "VRでのHUDスケールに影響します。"
+  },
+  "GRAPHOPT_VR_hud_depth": {
+    "name": "HUDの深度",
+    "description": "VRでのHUDの深度と屈曲の程度に影響します。"
+  },
+  "GRAPHOPT_VR_menu_scale": {
+    "name": "メニュースケール",
+    "description": "VRでのメニュースケールに影響します。"
+  },
+  "GRAPHOPT_VR_menu_depth": {
+    "name": "メニューの深度",
+    "description": "VRでのメニューの深度と屈曲の程度に影響します。"
+  },
+  "GRAPHOPT_VR_IPD_scale": {
+    "name": "ワールドスケール",
+    "description": "周囲のワールドが表示されるスケールに影響します。モニター用の視野角（FOV）設定に相当します。"
+  },
+  "GRAPHIC_PRESET": {
+    "name": "グラフィックのプリセット",
+    "description": "グラフィックの忠実度レベルを素早く切り替えます。"
+  },
+  "GRAPHOPT_track": {
+    "name": "サーキットのディテール",
+    "description": "コースのディテールのレベルを変更します。"
+  },
+  "GRAPHOPT_player_detail": {
+    "name": "プレイヤーのディテール",
+    "description": "プレイヤーのマシン内外のディテールのレベルを変更します。"
+  },
+  "GRAPHOPT_opponent_detail": {
+    "name": "対戦相手のディテール",
+    "description": "対戦相手マシンのディテールのレベルを設定します。"
+  },
+  "GRAPHOPT_texture": {
+    "name": "テクスチャーのディテール",
+    "description": "テクスチャのレンダリングのディテールを調整します。"
+  },
+  "GRAPHOPT_TextureFilter": {
+    "name": "テクスチャフィルタ",
+    "description": "テクスチャフィルタリングのレベルを調整します。"
+  },
+  "GRAPHOPT_specialfx": {
+    "name": "特殊効果",
+    "description": "煙や水しぶきなどの特殊効果の程度を設定します。"
+  },
+  "GRAPHOPT_shadows": {
+    "name": "影",
+    "description": "影のレンダリング品質を設定します。"
+  },
+  "GRAPHOPT_shadow_blur": {
+    "name": "影のブラー",
+    "description": "影の滑らかさを調整します。"
+  },
+  "GRAPHOPT_soft_particles": {
+    "name": "ソフトパーティクル",
+    "description": "ソフト要素の相互作用を設定します。"
+  },
+  "GRAPHOPT_rain_drops": {
+    "name": "雨粒",
+    "description": "雨のレンダリングのリアルさとディテールを設定します。"
+  },
+  "GRAPHOPT_road_reflections": {
+    "name": "道の反射",
+    "description": "濡れた路面の反射のディテールを調整します。"
+  },
+  "GRAPHOPT_env_reflections": {
+    "name": "環境の反射",
+    "description": "表面の反射のディテールを調整します。"
+  },
+  "GRAPHOPT_stabilize_horizon": {
+    "name": "水平線の固定",
+    "description": "特にVRにおいて、水平線を安定させることで吐き気を軽減するのに役立ちます。"
+  },
+  "GRAPHOPT_visible_vehicles": {
+    "name": "マシンの表示",
+    "description": "コース上に表示されるマシンの数を設定します。リプレイモードやライブモードにおけるコース脇カメラでレンダリングされるマシン数には影響しません。"
+  },
+  "GRAPHOPT_live_tv_displays": {
+    "name": "Live TV表示",
+    "description": "コース上でのLive TV表示を切り替えます。"
+  },
+  "": {
+    "name": "メッセージセンター",
+    "description": "画面上メッセージセンターのオン/オフを切り替えます。"
+  },
+  "GAMEOPT_enable_plugins": {
+    "name": "プラグインを有効化",
+    "description": "外部プラグインを有効または無効にします。なお、この設定を変更するには、変更を反映させるためにゲームを再起動する必要があります。"
+  },
+  "GAMEOPT_kph": {
+    "name": "Kph / Mph",
+    "description": "速度単位をキロ（km/h）とマイル（mph）で切り替えます。"
+  },
+  "GAMEOPT_kw": {
+    "name": "バッテリー単位",
+    "description": "マシンのバッテリー表示を%とkW/kWhで切り替えます。"
+  },
+  "GAMEOPT_units": {
+    "name": "単位",
+    "description": "メートル法またはヤード・ポンド法のいずれかを選択します。"
+  },
+  "GRAPHOPT_driver_overlay_hud": {
+    "name": "HUDの有効化",
+    "description": "HUD表示のオン/オフを切り替えます。"
+  },
+  "GRAPHOPT_driver_overlay_info_car": {
+    "name": "HUDのスピードメーター",
+    "description": "HUDでのスピードメーター表示のオン/オフを切り替えます。"
+  },
+  "GRAPHOPT_driver_overlay_standings": {
+    "name": "HUDの順位",
+    "description": "HUDでの順位表示のオン/オフを切り替えます。"
+  },
+  "GRAPHOPT_driver_overlay_info_timing": {
+    "name": "HUDのセクタータイム",
+    "description": "HUDでのセクタータイム表示のオン/オフを切り替えます。"
+  },
+  "GRAPHOPT_driver_overlay_notifications_chat": {
+    "name": "HUDのチャット",
+    "description": "HUDでのチャット表示のオン/オフを切り替えます。"
+  },
+  "GRAPHOPT_driver_overlay_radar": {
+    "name": "HUDのレーダー",
+    "description": "HUDでのレーダー表示のオン/オフを切り替えます。"
+  },
+  "GRAPHOPT_driver_overlay_trackmap": {
+    "name": "HUDのコースマップ",
+    "description": "HUDのコースマップモードを切り替えます。"
+  },
+  "GRAPHOPT_driver_labels": {
+    "name": "HUDのドライバーラベル",
+    "description": "HUDのドライバーラベルモードを切り替えます。"
+  },
+  "GRAPHOPT_exaggerate_yaw": {
+    "name": "ヨー角の誇張",
+    "description": "カメラの向きをマシンのヨー方向に向けます。"
+  },
+  "GRAPHOPT_lookahead_radians": {
+    "name": "前方を見る",
+    "description": "カメラをステアリングの方向に向けます。"
+  },
+  "GRAPHOPT_head_physics": {
+    "name": "頭の物理演算",
+    "description": "運転中にかかる力に合わせて運転席の視点を動かします。"
+  },
+  "GRAPHOPT_car_vibration_mult1": {
+    "name": "頭の振動",
+    "description": "運転席の振動効果を設定します。"
+  },
+  "": {
+    "name": "HUDの選択",
+    "description": "HUDの表示タイプを選択します。"
+  },
+  "GRAPHOPT_HUD_ultrawide_ratio": {
+    "name": "HUDスケール",
+    "description": "左右のHUD要素の位置を、ディスプレイの比率に合わせて設定します。"
+  },
+  "GRAPHOPT_starting_view": {
+    "name": "デフォルトビュー",
+    "description": "デフォルトの運転ビューに設定します。"
+  },
+  "GRAPHOPT_rearview": {
+    "name": "ミラー",
+    "description": "パフォーマンスのために、マシンミラーのオン/オフを切り替えます。"
+  },
+  "GRAPHOPT_steering_wheel": {
+    "name": "ハンドル",
+    "description": "画面上のハンドル表示のオン/オフを切り替えます。"
+  },
+  "GRAPHOPT_vfov": {
+    "name": "垂直FOV",
+    "description": "垂直視野角を設定します。"
+  },
+  "GAMEOPT_transparent_trainer_lap": {
+    "name": "透明トレーナー",
+    "description": "練習用のベストラップのゴースト表示のオン/オフを切り替えます。"
+  },
+  "GAMEOPT_transparent_trainer_lead_time": {
+    "name": "リードタイム",
+    "description": "自己レースでのトレーナーマシンのリードタイムを設定します。"
+  },
+  "": {
+    "name": "低速情報画面の位置",
+    "description": "ピットとコース情報の表示位置を調整します。"
+  },
+  "": {
+    "name": "TLIの画面位置（縦）",
+    "description": "トラックリミット情報画面の縦方向の位置を変更します。"
+  },
+  "": {
+    "name": "TLIの画面位置（横）",
+    "description": "トラックリミット情報画面の横方向の位置を変更します。"
+  },
+  "DIFFICULTY_PRESET": {
+    "name": "難易度のプリセット",
+    "description": "ドライビング補助レベルを素早く切り替えます。"
+  },
+  "DRIVEAIDS_vis_fast_line": {
+    "name": "走行ライン",
+    "description": "コース上の走行ラインを、速度ガイダンス付きで可視化します。"
+  },
+  "DRIVEAIDS_auto_clutch": {
+    "name": "オートクラッチ",
+    "description": "ギアシフト中のクラッチを自動化します。"
+  },
+  "GAMEOPT_damagemultiplier": {
+    "name": "ダメージ倍率",
+    "description": "操作するマシンが受けるダメージ量を調整します。"
+  },
+  "GAMEOPT_ai_driverstrength": {
+    "name": "AIの強さ",
+    "description": "AI対戦相手の速度を、プレイヤーのパフォーマンスに応じて設定します。"
+  },
+  "GAMEOPT_ai_aggression": {
+    "name": "AIの積極性",
+    "description": "AIのレーススタイルと追い越し行動を設定します。"
+  },
+  "GAMEOPT_ai_limiter": {
+    "name": "AIリミッター",
+    "description": "AIフィールドの性能範囲を制御し、互いにより肉薄するレースを実現します。"
+  },
+  "DRIVEAIDS_steering_help": {
+    "name": "ステアリング補助",
+    "description": "マシンが理想的な走行ラインを維持するよう補助します。"
+  },
+  "DRIVEAIDS_opposite_lock": {
+    "name": "カウンターステア",
+    "description": "リスクのある操縦中のマシンのスピンを防止します。"
+  },
+  "DRIVEAIDS_brake_help": {
+    "name": "ブレーキング補助",
+    "description": "ブレーキング中に理想的な走行ラインを維持するよう補助します。"
+  },
+  "DRIVEAIDS_stability_control": {
+    "name": "スタビリティコントロール",
+    "description": "車がスリップや制御不能に陥らないよう補助します。"
+  },
+  "DRIVEAIDS_spin_recovery": {
+    "name": "スピン復帰",
+    "description": "スピン後にマシンの向きを自動修正します。"
+  },
+  "DRIVEAIDS_invulnerable": {
+    "name": "ダメージ無効",
+    "description": "衝突によるダメージを無視します（摩耗は無視しません）。"
+  },
+  "DRIVEAIDS_shift_mode": {
+    "name": "自動シフト",
+    "description": "さまざまなモードでのギアシフトを自動で行います。"
+  },
+  "DRIVEAIDS_throttle_control": {
+    "name": "トラクションコントロール",
+    "description": "加速を抑え、タイヤの空転を防止します。"
+  },
+  "DRIVEAIDS_antilock_brakes": {
+    "name": "アンチロックブレーキ",
+    "description": "ブレーキ時の車輪ロックを防止します。"
+  },
+  "DRIVEAIDS_autopit": {
+    "name": "自動ピットレーン",
+    "description": "ピットレーンでのマシン操縦を自動で行います。"
+  },
+  "DRIVEAIDS_auto_blip": {
+    "name": "オートブリップ",
+    "description": "シフトダウン後の回転数の持ち上げを滑らかにします。"
+  },
+  "DRIVEAIDS_auto_lift": {
+    "name": "オートリフト",
+    "description": "マニュアル・オート・クラッチモードで自動的にスロットルを上げます。"
+  },
+  "DRIVEAIDS_hold_brakes": {
+    "name": "ブレーキホールド",
+    "description": "ペダルが押されるまで自動的にブレーキをホールドします。"
+  },
+  "DRIVEAIDS_hold_clutch": {
+    "name": "クラッチホールド",
+    "description": "ペダルが押されるまで自動的にクラッチをホールドします。"
+  },
+  "DRIVEAIDS_repeat_shifts": {
+    "name": "シフトリピート",
+    "description": "誤って二重シフトが入るのを防ぐため、遅延を追加します。"
+  },
+  "DRIVEAIDS_start_engine": {
+    "name": "自動エンジン始動",
+    "description": "ガレージ、ピットレーン内、およびレーススタート時にエンジンを自動的に始動します。"
+  },
+  "DRIVEAIDS_auto_wipers": {
+    "name": "自動ワイパー",
+    "description": "雨天時にワイパーを自動的にオンにします。"
+  },
+  "DRIVEAIDS_auto_headlights": {
+    "name": "自動ヘッドライト",
+    "description": "暗くなるとヘッドライトが自動的に点灯します。"
+  },
+  "CONTROL_auto_reverse": {
+    "name": "自動バック",
+    "description": "ブレーキホールドとオートシフトが作動している場合、自動的にバックに切り替わります。"
+  },
+  "CONTROL_track_ir": {
+    "name": "TrackIR",
+    "description": "カメラの動きを制御するためのTrackIRサポートを有効にします。"
+  },
+  "DRIVEAIDS_automatic_pit_speed_limit": {
+    "name": "自動ピットスピードリミッター",
+    "description": "ピットへの進入時または退出時に、スピードリミッターが自動的に作動または解除されます。ただし、ピットレーンの速度制限値まで自動的に減速することはなく、ピット進入前に手動で減速操作を行う必要があります。"
+  },
+  "REPLAYOPT_record_replays": {
+    "name": "リプレイの記録",
+    "description": "可能な場合、リプレイデータを記録します。"
+  },
+  "REPLAYOPT_replay_fidelity": {
+    "name": "リプレイの忠実度",
+    "description": "リプレイのディテールレベルを調整します。これはファイルサイズに影響します。"
+  },
+  "REPLAYOPT_record_hotlaps": {
+    "name": "最速ラップの記録",
+    "description": "最速ラップを記録します。リプレイがオンの場合、全ラップを記録します。"
+  },
+  "REPLAYOPT_instant_replay": {
+    "name": "インスタントリプレイ",
+    "description": "リプレイの振り返り時間を設定します。"
+  },
+  "MP_NETWORK_upstream": {
+    "name": "アップストリーム",
+    "description": "ゲームデータのネットワークアップロード帯域幅を制限します。"
+  },
+  "MP_NETWORK_downstream": {
+    "name": "ダウンストリーム",
+    "description": "ゲームデータのネットワークダウンロード帯域幅を制限します。"
+  },
+  "MP_NETWORK_connection_type": {
+    "name": "接続の種類",
+    "description": "ゲームプレイの効率化のためにネットワーク帯域幅を管理します。"
+  },
+  "SOUNDOPT_master_vol": {
+    "name": "マスター音量",
+    "description": "ゲーム全体の音量を調整します。"
+  },
+  "SOUNDOPT_onboard_vol": {
+    "name": "車内音量",
+    "description": "運転席カメラの音量を調整します。"
+  },
+  "SOUNDOPT_spotter_vol": {
+    "name": "スポッター音量",
+    "description": "ゲーム内スポッターのボイス音量を調整します。"
+  },
+  "UI music volume": {
+    "name": "UI BGM音量",
+    "description": "メニューBGMの音量を調整します。"
+  },
+  "UI button click volume": {
+    "name": "UIボタンクリック音量",
+    "description": "UIのボタンクリック音量を調整します。"
+  },
+  "UI button hover volume": {
+    "name": "UIボタン選択音量",
+    "description": "UIボタン選択時の音量を調整します。"
+  },
+  "SOUNDOPT_soundfx_vol": {
+    "name": "サウンドエフェクト音量",
+    "description": "ゲーム内の環境サウンドエフェクトの音量を調整します。"
+  },
+  "SOUNDOPT_engine_vol": {
+    "name": "エンジン音量",
+    "description": "マシンのエンジンの音量を調整します。"
+  },
+  "SOUNDOPT_tire_vol_ratio": {
+    "name": "タイヤ音量",
+    "description": "タイヤのノイズの音量を調整します。"
+  },
+  "SOUNDOPT_external_vol_ratio": {
+    "name": "外部音声比率",
+    "description": "車外と車内の音量バランスを調整します。"
+  },
+  "SOUNDOPT_max_effects": {
+    "name": "エフェクト数",
+    "description": "ゲーム内の同時再生可能な最大サウンドエフェクト数を設定します。この値を減らすことで、低スペックシステムでのCPU負荷を軽減できます。"
+  },
+  "GAMEOPT_spotter_detail": {
+    "name": "スポッターのディテール",
+    "description": "スポッターの情報レベルを調整します。"
+  },
+  "GAMEOPT_spotter_laptimes": {
+    "name": "スポッターのラップタイム",
+    "description": "スポッターからのラップタイムに関する報告の頻度を設定します。"
+  },
+  "SOUNDOPT_Channels": {
+    "name": "スピーカーの構成設定",
+    "description": "スピーカー/ヘッドフォンに最適なサウンド設定を選択します。"
+  },
+  "SOUNDOPT_hrtf": {
+    "name": "HRTFの選択",
+    "description": "3Dバイノーラルサウンド用にHRTFを選択します。頭部伝達関数（HRTF）とは、空間内の特定の地点から音がどのように耳に届くかを特徴付ける応答曲線です。付属のHRTFから選択するか、Le Mans Ultimate\\UserData\\HRTFフォルダに独自のHRTFを追加してください。"
+  },
+  "SOUNDOPT_mic_mode": {
+    "name": "コース脇モード",
+    "description": "コース脇カメラのサウンドの遠近感を調整します。「没入型」ではカメラ位置に仮想マイクを配置し、「放送」では事前設定されたマイク位置を使用します。"
+  },
+  "Calibrate": {
+    "name": "キャリブレーション設定",
+    "description": "コントローラーの感度を微調整します。"
+  },
+  "steering": {
+    "name": "ステアリングの感度",
+    "description": "ハンドルの反応性を調整します。"
+  },
+  "": {
+    "name": "ステアリングのデッドゾーン",
+    "description": "ステアリング入力を検知するまでのバッファゾーンを調整します。"
+  },
+  "throttle": {
+    "name": "スロットルの感度",
+    "description": "スロットルの反応性を調整します。"
+  },
+  "brake": {
+    "name": "ブレーキの感度",
+    "description": "ブレーキの反応性を調整します。"
+  },
+  "clutch": {
+    "name": "クラッチの感度",
+    "description": "クラッチの反応性を調整します。"
+  },
+  "Keyboard Throttle": {
+    "name": "スロットルのボタンレート",
+    "description": "キーボード入力によってスロットルが完全に押し下げられるまでの速さです。"
+  },
+  "Keyboard Brake": {
+    "name": "ブレーキのボタンレート",
+    "description": "キーボード入力によってブレーキが完全に押し下げられるまでの速さです。"
+  },
+  "Keyboard Clutch": {
+    "name": "クラッチのボタンレート",
+    "description": "キーボード入力によってクラッチが完全に押し下げられるまでの速さです。"
+  },
+  "": {
+    "name": "種類",
+    "description": "ステアリング装置の種類を選択します。"
+  },
+  "Steering torque filter": {
+    "name": "フォースフィードバックの強さの平滑化",
+    "description": "フォースフィードバックを滑らかにし、感触を向上させます。"
+  },
+  "Range From Vehicle": {
+    "name": "マシン固有の倍率",
+    "description": "フォースフィードバックにマシン固有の倍率を設定します。"
+  },
+  "Steering Bump Stop Degrees": {
+    "name": "ステアリング バンプストップの角度",
+    "description": "ソフトウェアバンプストップが適用される範囲を設定します。"
+  },
+  "Steering torque minimum": {
+    "name": "最小ステアリングトルク",
+    "description": "最小のフォースフィードバック強度を設定します。ギアおよびベルト駆動輪の静摩擦を補正するために使用します。ダイレクトドライブホイールでは使用しないでください。"
+  },
+  "Steering torque sensitivity": {
+    "name": "ステアリングトルクの感度",
+    "description": "この値が100%を超えると、クリッピングなしで低レベルでのフォースフィードバック強度を増加させます。これは通常、低操舵力のハンドル向けです。ダイレクトドライブホイールでは100%を超える値を使用しないでください。"
+  },
+  "Steering effects strength": {
+    "name": "フォースフィードバックの強さ",
+    "description": "フォースフィードバックの全体的な強さを設定します。"
+  },
+  "": {
+    "name": "回転制限モード",
+    "description": "マシンごとにハンドル回転を調整できるようにします。"
+  },
+  "": {
+    "name": "最大ハンドル角度モード",
+    "description": "ハンドル角度制限の読み取りモードを設定します。"
+  },
+  "": {
+    "name": "既定の最大ハンドル角度",
+    "description": "既定の最大ハンドル回転角度を設定します。"
+  },
+  "Steer Torque Multiplier": {
+    "name": "マシン固有のフォースフィードバックの強さ",
+    "description": "マシンごとにステアリング範囲を自動設定します。"
+  },
+  "Steering Wheel Range": {
+    "name": "ハンドリングの範囲",
+    "description": "ハンドルの回転角度を設定します。"
+  },
+  "Steering Wheel Maximum Rotation": {
+    "name": "ハンドルの最大回転角度",
+    "description": "ハンドルの最大回転角度を設定します。"
+  },
+  "Jolt magnitude": {
+    "name": "衝突の強さ",
+    "description": "衝突時の衝撃の強さを調整します。"
+  },
+  "Rumble strip magnitude": {
+    "name": "縁石の振動強度",
+    "description": "縁石の振動強度を調整します。"
+  },
+  "Rumble strip pull factor": {
+    "name": "縁石の引き込み力",
+    "description": "縁石にぶつかった際の引き込み力を設定します。"
+  },
+  "": {
+    "name": "ステアリング反応速度",
+    "description": "入力に対するマシンのステアリングの反応速度を設定します。"
+  },
+  "": {
+    "name": "復帰速度倍率",
+    "description": "ハンドルセンターへの復帰速度を調整します。"
+  },
+  "": {
+    "name": "スナップファクター",
+    "description": "入力に対するステアリングの感度を設定します。"
+  },
+  "": {
+    "name": "フィルタータイプ",
+    "description": "フィードバックまたは感度用のステアリングフィルタータイプを選択します。"
+  },
+  "": {
+    "name": "ステアリング反応",
+    "description": "マシンのコーナリング移行時のステアリングの反応度合いを設定します。"
+  },
+  "": {
+    "name": "速度に応じた感度",
+    "description": "速度に応じたステアリングの感度を調整します。"
+  },
+  "Throttle": {
+    "name": "スロットル",
+    "description": "スロットルペダル操作を割り当てます。"
+  },
+  "Brake": {
+    "name": "ブレーキ",
+    "description": "ブレーキペダル操作を割り当てます。"
+  },
+  "Steer Left": {
+    "name": "ステアリング（左）",
+    "description": "左方向へのステアリング操作を割り当てます。"
+  },
+  "Steer Right": {
+    "name": "ステアリング（右）",
+    "description": "右方向へのステアリング操作を割り当てます。"
+  },
+  "Shift Up": {
+    "name": "シフトアップ",
+    "description": "ギアのシフトアップ操作を割り当てます。"
+  },
+  "Shift Down": {
+    "name": "シフトダウン",
+    "description": "ギアのシフトダウン操作を割り当てます。"
+  },
+  "Clutch In": {
+    "name": "クラッチ",
+    "description": "マニュアルのクラッチペダル操作を割り当てます。"
+  },
+  "Neutral": {
+    "name": "ニュートラルにシフト",
+    "description": "ニュートラルギアへのダイレクトシフトを有効にします。"
+  },
+  "": {
+    "name": "フロントハンドブレーキ",
+    "description": "フロントハンドブレーキを操作します。主にラリーレースで使用します。"
+  },
+  "": {
+    "name": "ハンドブレーキ",
+    "description": "リアハンドブレーキ操作を割り当てます。"
+  },
+  "": {
+    "name": "フロントフラップ",
+    "description": "抵抗低減のためDRSフラップを作動させます。"
+  },
+  "": {
+    "name": "リアフラップ",
+    "description": "リアDRSフラップを操作し、空気抵抗を受けづらくします。"
+  },
+  "": {
+    "name": "バックギア",
+    "description": "Hシフトレバーでのバックギア操作を割り当てます。"
+  },
+  "": {
+    "name": "1速ギア",
+    "description": "Hシフトレバーでの1速ギア操作を割り当てます。"
+  },
+  "": {
+    "name": "2速ギア",
+    "description": "Hシフトレバーでの2速ギア操作を割り当てます。"
+  },
+  "": {
+    "name": "3速ギア",
+    "description": "Hシフトレバーでの3速ギア操作を割り当てます。"
+  },
+  "": {
+    "name": "4速ギア",
+    "description": "Hシフトレバーでの4速ギア操作を割り当てます。"
+  },
+  "": {
+    "name": "5速ギア",
+    "description": "Hシフトレバーでの5速ギア操作を割り当てます。"
+  },
+  "": {
+    "name": "6速ギア",
+    "description": "Hシフトレバーでの6速ギア操作を割り当てます。"
+  },
+  "": {
+    "name": "7速ギア",
+    "description": "Hシフトレバーでの7速ギア操作を割り当てます。"
+  },
+  "": {
+    "name": "8速ギア",
+    "description": "Hシフトレバーでの8速ギア操作を割り当てます。"
+  },
+  "": {
+    "name": "9速ギア",
+    "description": "Hシフトレバーでの9速ギア操作を割り当てます。"
+  },
+  "": {
+    "name": "スロットル（サブ）",
+    "description": "スロットルのサブ入力割り当てが可能になります。"
+  },
+  "": {
+    "name": "ブレーキ（サブ）",
+    "description": "ブレーキのサブ入力割り当てが可能になります。"
+  },
+  "": {
+    "name": "ステアリング（左、サブ）",
+    "description": "左方向へのステアリングのサブ入力。簡単なテストに便利です。"
+  },
+  "": {
+    "name": "ステアリング（右、サブ）",
+    "description": "右方向へのステアリングのサブ入力。簡単なテストに便利です。"
+  },
+  "": {
+    "name": "シフトアップ（サブ）",
+    "description": "ギアシフトアップのサブ入力です。"
+  },
+  "": {
+    "name": "シフトダウン（サブ）",
+    "description": "ギアシフトダウンのサブ入力です。テスト目的に使用します。"
+  },
+  "": {
+    "name": "混合増加",
+    "description": "燃料と酸素の比率を調整し、出力と効率のバランスを調整します。"
+  },
+  "": {
+    "name": "混合減少",
+    "description": "エンジンの混合気を調整し、性能向上または燃費向上を図ります。"
+  },
+  "": {
+    "name": "ブースト増加",
+    "description": "エンジン出力を一時的に増加させます。これは摩耗と燃料消費に影響します。"
+  },
+  "": {
+    "name": "ブースト減少",
+    "description": "エンジンブーストを低減し、出力を抑えます。"
+  },
+  "": {
+    "name": "一時ブースト",
+    "description": "対応マシンにおいて、短時間の出力ブーストを起動します。"
+  },
+  "": {
+    "name": "一時出力",
+    "description": "必要に応じて一時的に追加の出力を供給します。"
+  },
+  "": {
+    "name": "エンジンブレーキマップ（アップ）",
+    "description": "様々な走行状況に応じてエンジンブレーキの効果を調整します。"
+  },
+  "": {
+    "name": "エンジンブレーキマップ（ダウン）",
+    "description": "エンジンブレーキの強さを微調整します。"
+  },
+  "Increment Regeneration": {
+    "name": "回生増加",
+    "description": "次の電気モーター用回生プロファイルを選択します。"
+  },
+  "Decrement Regeneration": {
+    "name": "回生減少",
+    "description": "前の電気モーター用回生プロファイルを選択します。"
+  },
+  "Increment Motor Map": {
+    "name": "モーターマップ増加",
+    "description": "次の電気モーター用出力プロファイルを選択します。"
+  },
+  "Decrement Motor Map": {
+    "name": "モーターマップ減少",
+    "description": "前の電気モーター出力設定を選択します。"
+  },
+  "": {
+    "name": "プッシュ・トゥ・パス マップ増加",
+    "description": "次のプッシュ・トゥ・パス・プロファイルを選択し、ブーストを調整可能にします。"
+  },
+  "": {
+    "name": "プッシュ・トゥ・パス マップ減少",
+    "description": "前のプッシュ・トゥ・パス設定を選択し、戦略的な出力増加を可能にします。"
+  },
+  "": {
+    "name": "プッシュ・トゥ・パス起動",
+    "description": "対応マシンにおいて、一時的な出力ブーストが可能になります。"
+  },
+  "": {
+    "name": "プッシュ・トゥ・パスの残り時間確認",
+    "description": "プッシュ・トゥ・パス起動の残り時間を確認します。"
+  },
+  "": {
+    "name": "アームアタックモード",
+    "description": "起動ゾーン前にフォーミュラEカーのアタックモードを準備します。"
+  },
+  "Bias Forward": {
+    "name": "ブレーキバイアス（前輪）",
+    "description": "ブレーキ圧の配分を前輪側に調整します。"
+  },
+  "Bias Rearward": {
+    "name": "ブレーキバイアス（後輪）",
+    "description": "ブレーキ圧の配分を後輪側に調整します。"
+  },
+  "Brake Migration Forward": {
+    "name": "ブレーキマイグレーション（前方）",
+    "description": "ブレーキバランスの前方への移動を調節します。"
+  },
+  "Brake Migration Rearward": {
+    "name": "ブレーキマイグレーション（後方）",
+    "description": "ブレーキバランスの後方への移動を調節します。"
+  },
+  "Inc Front ARB": {
+    "name": "高剛性フロントARB",
+    "description": "フロントアンチロールバーの剛性を高め、ハンドリング性能を向上させます。"
+  },
+  "Dec Front ARB": {
+    "name": "低剛性フロントARB",
+    "description": "フロントアンチロールバーの剛性を低減し、より滑らかなカーブ走行を実現します。"
+  },
+  "Inc Rear ARB": {
+    "name": "高剛性リアARB",
+    "description": "リアアンチロールバーの剛性を調整し、ハンドリング性能を向上させます。"
+  },
+  "Dec Rear ARB": {
+    "name": "低剛性リアARB",
+    "description": "リアアンチロールバーの剛性を低減し、より滑らかなカーブ走行を実現します。"
+  },
+  "": {
+    "name": "高位置トラックバー",
+    "description": "トラックバーの高さを変更し、マシンのハンドリング性能を調整します。"
+  },
+  "": {
+    "name": "低位置トラックバー",
+    "description": "トラックバーの高さを下げ、ハンドリング性能を調整します。"
+  },
+  "": {
+    "name": "ウェッジ増加",
+    "description": "オーバルトラックでのマシンバランス調整のためクロスウェイトを調整します。"
+  },
+  "": {
+    "name": "ウェッジ減少",
+    "description": "クロスウェイトを調整し、マシンの安定性を向上します。"
+  },
+  "Ignition": {
+    "name": "イグニッション",
+    "description": "マシン電源のオン/オフを切り替えます。"
+  },
+  "Starter": {
+    "name": "スターター",
+    "description": "エンジンを手動で始動します。特にエンスト後に有効です。"
+  },
+  "Pit Request": {
+    "name": "ピットストップ要請",
+    "description": "クルーにピットストップ準備を通知し、ピットメニューの操作を可能にします。"
+  },
+  "Speed Limiter": {
+    "name": "スピードリミッター",
+    "description": "ピットレーンスピードリミッターを有効にします（マシンは自動的にピットレーン速度まで減速しません）。"
+  },
+  "Headlights": {
+    "name": "ヘッドライト",
+    "description": "ヘッドライトのオン/オフ、自動モードを切り替えます。"
+  },
+  "Headlights Pulse": {
+    "name": "ヘッドライト点滅",
+    "description": "ヘッドライトを点滅させ、合図や注意を促します。"
+  },
+  "Wipers": {
+    "name": "ワイパー",
+    "description": "雨天時にワイパーを作動させます（スピード切替可）。"
+  },
+  "": {
+    "name": "クラクション",
+    "description": "クラクションを鳴らします。レースマシンではほとんど使用しません。"
+  },
+  "": {
+    "name": "ローンチコントロール",
+    "description": "搭載しているローンチコントロールを起動し、最適なスタートを切ります。"
+  },
+  "Toggle AI Control": {
+    "name": "AI操作を切り替え",
+    "description": "マシンのAI操作/プレイヤー操作を切り替えます。"
+  },
+  "Steering Help": {
+    "name": "ステアリング補助",
+    "description": "ステアリングを補助し、最適な走行ラインを維持します。"
+  },
+  "Opposite Lock": {
+    "name": "カウンターステア",
+    "description": "カウンターステアを抑え、スピンを防ぎます。"
+  },
+  "Braking Help": {
+    "name": "ブレーキング補助",
+    "description": "安全な速度でカーブに突入するようブレーキングを補助します。"
+  },
+  "Stability Control": {
+    "name": "スタビリティコントロール",
+    "description": "アルゴリズムによる補助でマシンの安定性を向上させます。"
+  },
+  "Spin Recovery": {
+    "name": "スピン復帰",
+    "description": "マシンがスピンした後に自動的に復帰します。"
+  },
+  "Invulnerability": {
+    "name": "ダメージ無効",
+    "description": "マシンが衝突やクラッシュによるダメージを受けなくなります。"
+  },
+  "Auto Shifting": {
+    "name": "自動シフト",
+    "description": "ギアシフトを自動化します。設定は細かくカスタマイズ可能です。"
+  },
+  "": {
+    "name": "トラクションコントロール",
+    "description": "タイヤのグリップを維持し、スリップや横滑りを防止します。"
+  },
+  "Anti-lock Brakes": {
+    "name": "アンチロックブレーキ",
+    "description": "急ブレーキ時のホイールロックやスリップを防止します。"
+  },
+  "Auto Pit Lane": {
+    "name": "自動ピットレーン",
+    "description": "ピットレーンでのマシン操縦を自動で行い、最適なピットストップを行います。"
+  },
+  "Auto Clutch": {
+    "name": "オートクラッチ",
+    "description": "自動的にクラッチを繋ぎ、エンストを防止します。"
+  },
+  "": {
+    "name": "走行ライン",
+    "description": "コース上に最適な走行経路を表示し、動的なカラーガイドを表示します。"
+  },
+  "TCOverride": {
+    "name": "トラクションコントロール上書き",
+    "description": "ボタンを割り当て、そのボタン押下中はトラクションコントロールを無効化します。"
+  },
+  "Traction Control Up": {
+    "name": "トラクションコントロール増加",
+    "description": "縦方向スリップの閾値を上昇させる"
+  },
+  "Traction Control Down": {
+    "name": "トラクションコントロール減少",
+    "description": "縦方向スリップの閾値を低下させる"
+  },
+  "Traction Control 2 Up": {
+    "name": "トラクションコントロールパワー増加",
+    "description": "スロットルカット量を増加させる"
+  },
+  "Traction Control 2 Down": {
+    "name": "トラクションコントロールパワー減少",
+    "description": "スロットルカット量を減少させる"
+  },
+  "Traction Control Slip Angle Up": {
+    "name": "トラクションコントロールスリップ角度増加",
+    "description": "横方向スリップの閾値を上昇させる"
+  },
+  "Traction Control Slip Angle Down": {
+    "name": "トラクションコントロールスリップ角度減少",
+    "description": "横方向スリップの閾値を低下させる"
+  },
+  "Antilock Brake System Up": {
+    "name": "車載ABS増加",
+    "description": "アンチロックブレーキの強さを調整します。"
+  },
+  "Antilock Brake System Down": {
+    "name": "車載ABS減少",
+    "description": "アンチロックブレーキ制御を抑えます。"
+  },
+  "": {
+    "name": "ドライバー即時交代",
+    "description": "レース中にドライバーと同乗者を交代します。"
+  },
+  "": {
+    "name": "同乗者選択",
+    "description": "チーム観戦者を同乗者候補として選択します。"
+  },
+  "Load Vehicles": {
+    "name": "マシンをロード",
+    "description": "レース中に新しく参加したマシンをロードさせます。"
+  },
+  "Instant Replay": {
+    "name": "インスタントリプレイ",
+    "description": "最新のレースイベントを巻き戻し、リプレイします。"
+  },
+  "Pause": {
+    "name": "シミュレーションを一時停止",
+    "description": "シングルプレイヤーモードでゲームを一時停止します。"
+  },
+  "Skip Formation": {
+    "name": "フォーメーションラップをスキップ",
+    "description": "フォーメーションラップを早送りします。"
+  },
+  "": {
+    "name": "レースを再スタート",
+    "description": "シングルプレイヤーモードでレースを最初からやり直します。"
+  },
+  "Screenshot": {
+    "name": "スクリーンショットを撮影",
+    "description": "ゲーム内スクリーンショットを撮影、保存します。"
+  },
+  "Display Vehicle Labels": {
+    "name": "マシンラベル",
+    "description": "マシンラベルを切り替えます。"
+  },
+  "Time Acceleration": {
+    "name": "時間加速",
+    "description": "シングルプレイヤーモードでシミュレーションを加速します。"
+  },
+  "Alternate Esc": {
+    "name": "サブEscキー",
+    "description": "Escキーの機能を別のキーに割り当てます。"
+  },
+  "Triples And Tires": {
+    "name": "3画面設定",
+    "description": "運転席かつコース上で、Ctrlキーと割り当てられたキーを同時に押すと、3画面設定ツールが表示されます"
+  },
+  "Framerate": {
+    "name": "フレームレート",
+    "description": "画面上のフレームレート表示のオン/オフを切り替えます。"
+  },
+  "CPU Time": {
+    "name": "CPU時間",
+    "description": "CPUおよびGPUのパフォーマンスグラフを表示します。"
+  },
+  "Push To change camera view": {
+    "name": "走行カメラを変更",
+    "description": "走行カメラビューを切り替えます。"
+  },
+  "Driving Cameras": {
+    "name": "走行カメラ",
+    "description": "車内カメラビューを切り替えます。"
+  },
+  "Onboard Cameras": {
+    "name": "車載カメラ",
+    "description": "車載カメラを切り替えます。"
+  },
+  "Swingman Camera": {
+    "name": "チェイスビューカメラ",
+    "description": "自由に動かせるチェイスビューカメラを有効にします。"
+  },
+  "Spectator Cameras": {
+    "name": "観戦カメラ",
+    "description": "コース上に配置したカメラを切り替えます。"
+  },
+  "Tracking Cameras": {
+    "name": "追跡カメラ",
+    "description": "テレビ放送のような追跡カメラに切り替えます。"
+  },
+  "Rear Look": {
+    "name": "後方を見る",
+    "description": "後方カメラに切り替えます。"
+  },
+  "Look Left": {
+    "name": "左を見る",
+    "description": "左方向カメラに切り替えます。"
+  },
+  "Look Right": {
+    "name": "右を見る",
+    "description": "右方向カメラに切り替えます。"
+  },
+  "": {
+    "name": "上を見る",
+    "description": "上を見るようにビューを調整します。"
+  },
+  "": {
+    "name": "下を見る",
+    "description": "下を見るようにビューを調整します。"
+  },
+  "": {
+    "name": "左を見る（ロール）",
+    "description": "カメラを左にロールさせます。"
+  },
+  "": {
+    "name": "右を見る（ロール）",
+    "description": "カメラを右にロールさせます。"
+  },
+  "Adjust Seat Fore": {
+    "name": "座席調節（前方）",
+    "description": "運転座席を前にずらします。"
+  },
+  "Adjust Seat Aft": {
+    "name": "座席調節（後方）",
+    "description": "運転座席を後ろにずらします。"
+  },
+  "Adjust Seat Up": {
+    "name": "座席調節（上方向）",
+    "description": "運転座席を上げます。"
+  },
+  "Adjust Seat Down": {
+    "name": "座席調節（下方向）",
+    "description": "運転座席を下げます。"
+  },
+  "Increase Vertical FOV": {
+    "name": "FOV拡大（ピッチ）",
+    "description": "垂直方向の視野を広げます。Shiftキーを押しながら操作するとカメラのピッチを調整できます。"
+  },
+  "Decrease Vertical FOV": {
+    "name": "FOV縮小（ピッチ）",
+    "description": "垂直方向の視野を狭めます。Shiftキーを押しながら操作するとカメラのピッチを調整できます。"
+  },
+  "Swingman Up": {
+    "name": "チェイスビュー（上方向）",
+    "description": "チェイスビューカメラを手動で上方向へ調整します。"
+  },
+  "Swingman Down": {
+    "name": "チェイスビューカメラ（下方向）",
+    "description": "チェイスビューカメラを手動で下方向へ調整します。"
+  },
+  "Swingman Left": {
+    "name": "チェイスビューカメラ（左方向）",
+    "description": "チェイスビューカメラを手動で左方向へ動かします。"
+  },
+  "Swingman Right": {
+    "name": "チェイスビューカメラ（右方向）",
+    "description": "チェイスビューカメラを手動で右方向へ動かします。"
+  },
+  "Swingman Zoom In": {
+    "name": "チェイスビューカメラ（ズームイン）",
+    "description": "チェイスビューカメラをズームインします。"
+  },
+  "Swingman Zoom Out": {
+    "name": "チェイスビューカメラ（ズームアウト）",
+    "description": "チェイスビューカメラをズームアウトします。"
+  },
+  "Swingman Reset": {
+    "name": "チェイスビューカメラをリセット",
+    "description": "チェイスビューカメラをデフォルトの位置にリセットします。"
+  },
+  "Reset Force Feedback": {
+    "name": "FFBをリセット",
+    "description": "必要に応じてフォースフィードバックシステムをリセットします。"
+  },
+  "": {
+    "name": "ハードウェアプラグインを切り替え",
+    "description": "ハードウェアプラグインシステムのオン/オフを切り替えます。"
+  },
+  "": {
+    "name": "カスタムプラグイン1",
+    "description": "1番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン2",
+    "description": "2番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン3",
+    "description": "3番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン4",
+    "description": "4番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン5",
+    "description": "5番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン6",
+    "description": "6番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン7",
+    "description": "7番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン8",
+    "description": "8番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン9",
+    "description": "9番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン10",
+    "description": "10番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン11",
+    "description": "11番目のカスタムプラグイン機能を起動します。"
+  },
+  "": {
+    "name": "カスタムプラグイン12",
+    "description": "12番目のカスタムプラグイン機能を起動します。"
+  },
+  "VR : Re-Center head position": {
+    "name": "VRの中央ヘッドポジション",
+    "description": "VRディスプレイが頭部に対して正しく中央に位置するようにします。"
+  },
+  "VR : Increase IPD": {
+    "name": "VR IPD拡大（ワールドスケール）   ",
+    "description": "周囲のワールドが表示されるスケールを拡大します。モニター用の視野角（FOV）設定に相当します。"
+  },
+  "VR : Decrease IPD": {
+    "name": "VR IPD縮小（ワールドスケール）   ",
+    "description": "周囲のワールドが表示されるスケールを縮小します。モニター用の視野角（FOV）設定に相当します。"
+  },
+  "VR : Reset IPD": {
+    "name": "VR IPDリセット（ワールドスケール）   ",
+    "description": "デフォルトの値にリセットします。"
+  },
+  "View Next Vehicle": {
+    "name": "次のマシンを表示",
+    "description": "現在のレースにおける位置に基づき、カメラの視点を次のマシンまたは前のマシンに切り替えます。"
+  },
+  "View Previous Vehicle": {
+    "name": "前のマシンを表示",
+    "description": "現在のレースにおける位置に基づいて前のマシンを表示します。"
+  },
+  "View Original Vehicle": {
+    "name": "プレイヤーのマシンを表示",
+    "description": "カメラビューをプレイヤーのマシンに戻します。"
+  },
+  "Hold TV Camera": {
+    "name": "テレビカメラの固定",
+    "description": "キーを押したままにすると、現在のテレビカメラを表示し、自動切り替えをしないようにします。"
+  },
+  "Pause TV Tracking": {
+    "name": "テレビカメラ追跡の一時停止",
+    "description": "押している間は、テレビカメラの追跡を一時停止します。このキーを押した状態でShiftキーを押すと、追跡対象のマシンをカメラに最も近いマシンに設定します。"
+  },
+  "Camera Zoom In": {
+    "name": "カメラをズームイン",
+    "description": "現在のカメラをズームインします。"
+  },
+  "Camera Zoom Out": {
+    "name": "カメラをズームアウト",
+    "description": "現在のカメラをズームアウトします。"
+  },
+  "Camera Zoom Reset": {
+    "name": "カメラズームをリセット",
+    "description": "カメラのズームイン/ズームアウト状態をデフォルトに戻します。"
+  },
+  "GAMEOPT_broadcast_trackingchange_blend": {
+    "name": "追跡変更のブレンド",
+    "description": "追跡カメラのフォーカスポイントを、マシンから別のマシンへと滑らかに移動させます。"
+  },
+  "GAMEOPT_broadcast_trackingchange_maxtimediff": {
+    "name": "最長タイム差による追跡変更",
+    "description": "マシン間の最長タイム差によって、ブレンドされた追跡変更を行います。"
+  },
+  "GAMEOPT_broadcast_trackingchange_timedelay": {
+    "name": "フォーカス対象変更の遅延",
+    "description": "フォーカス対象のマシンを変更するまでの遅延です。"
+  },
+  "GAMEOPT_broadcast_group_mode": {
+    "name": "グループ追跡モード",
+    "description": "追跡カメラは複数台のマシンのグループ中心追跡ポイントに自動調整され、必要に応じてカメラをズームアウトします。デフォルトではレースセッション中のみ作動します。"
+  },
+  "GAMEOPT_broadcast_group_range": {
+    "name": "グループ追跡範囲",
+    "description": "現在表示されている車両を起点とした、グループ内と見なされるマシンのタイム範囲です。"
+  },
+  "GAMEOPT_broadcast_group_lap1range": {
+    "name": "グループ追跡範囲（第1ラップ）",
+    "description": "現在表示されている車両を起点とした、グループ内と見なされるマシンのタイム範囲です。これはレースの第1ラップでのみ有効です。"
+  },
+  "GAMEOPT_broadcast_group_zoomstrength": {
+    "name": "グループ追跡ズームの強さ",
+    "description": "ズームアウトの強さを調整します。これにより、画面に表示できるマシン数を増やすことができます。"
+  },
+  "GAMEOPT_broadcast_group_zoommax": {
+    "name": "グループ追跡ズームの最大量",
+    "description": "カメラがズームアウトできる最大量に対するハードリミットです。"
+  },
+  "GAMEOPT_broadcast_persistent_zoom": {
+    "name": "持続ズーム",
+    "description": "テレビカメラのズームイン/アウトのカスタマイズを次のカメラに引き継ぎます。テレビカメラの手動制御に便利です（既存のTVカメラ動作にスケーリング効果を追加）。さらに、カメラがズームインする際、カメラオフセットをフェードアウトさせ、マシンがフレーム外になる可能性を低くします。ただし、グループ追跡のオフセットには影響しない点に注意してください。"
+  },
+  "GAMEOPT_broadcast_custom_cameras": {
+    "name": "カスタムカメラ",
+    "description": "UserdataとCamerasからカスタムカメラを読み込めます。コンテンツを読み込む前に、必ずこの設定を有効化してください。ゲームのトレースログファイルは、読み込み中の各マシンのカメラファイル名を出力します。"
+  },
+  "Toggle Free Move": {
+    "name": "フリーカメラを有効化",
+    "description": "現在のカメラの動きを完全に制御できます。このモードは観客カメラを選択すると自動的に有効になります。このモードを最大限に活用するには、下のフリームーブとフリールックオプションに加えて、カメラムーブ、ティルト、ズームのコントロールを設定してください。"
+  },
+  "Zero Free Move": {
+    "name": "フリーカメラをリセット",
+    "description": "現在のカメラの位置と設定を初期状態にリセットします。"
+  },
+  "FreeLook Mouse Control Toggle": {
+    "name": "フリーカメラのマウス操作を切り替え",
+    "description": "フリームーブが有効な場合、視線方向の変更にマウス入力を強制的に使用するかどうかの切り替えを行います。"
+  },
+  "Toggle Free Lens": {
+    "name": "フリーレンズを有効化",
+    "description": "以下のキーで限定的なレンズ調整が可能となり、同時にフリームーブも有効になります（注：走行中またはフォトモード中は有効化できません）。"
+  },
+  "FreeLens Tracking Focus Toggle": {
+    "name": "フリーレンズのフォーカス追跡",
+    "description": "現在表示中のマシンにフォーカスが固定されるかどうかを切り替えます。"
+  },
+  "FreeLens Focus Increase": {
+    "name": "フリーレンズの焦点距離増加",
+    "description": "焦点距離を調整します。追跡が有効な場合、これは表示中のマシンからのオフセット距離です。追跡が無効な場合、これは固定距離です。"
+  },
+  "FreeLens Focus Decrease": {
+    "name": "フリーレンズの焦点距離減少",
+    "description": "焦点距離を調整します。追跡が有効な場合、これは表示中のマシンからのオフセット距離です。追跡が無効な場合、これは固定距離です。"
+  },
+  "FreeLens Aperture Increase": {
+    "name": "フリーレンズの絞り値増加",
+    "description": "カメラの絞り値を調整します。絞り値を小さくすると、焦点外のボケが増加します。"
+  },
+  "FreeLens Aperture Decrease": {
+    "name": "フリーレンズの絞り値減少",
+    "description": "カメラの絞り値を調整します。絞り値を小さくすると、焦点外のボケが増加します。"
+  },
+  "FreeLens Exposure Increase": {
+    "name": "フリーレンズの露出レベル増加",
+    "description": "カメラの露出レベルを調整します。これにより、一定の範囲内で画像が暗くなる、または明るくなります。"
+  },
+  "FreeLens Exposure Decrease": {
+    "name": "フリーレンズの露出レベル減少",
+    "description": "カメラの露出レベルを調整します。これにより、一定の範囲内で画像が暗くなる、または明るくなります。"
+  },
+  "Camera Slow Move": {
+    "name": "フリーカメラを低速化",
+    "description": "操作中のカメラを低速化します。"
+  },
+  "Camera Move Forward": {
+    "name": "フリーカメラを前方に移動",
+    "description": "カメラを前方に動かします。フリールックモードでは必須の設定です。"
+  },
+  "Camera Move Backward": {
+    "name": "フリーカメラを前方に移動",
+    "description": "カメラを後方に動かします。フリールックモードでは必須の設定です。"
+  },
+  "Camera Move Left": {
+    "name": "フリーカメラを左に移動",
+    "description": "カメラを左に動かします。フリールックモードでは必須の設定です。"
+  },
+  "Camera Move Right": {
+    "name": "フリーカメラを右に移動",
+    "description": "カメラを右に動かします。フリールックモードでは必須の設定です。"
+  },
+  "Camera Move Up": {
+    "name": "フリーカメラを上に移動",
+    "description": "カメラを上に動かします。フリールックモードでは必須の設定です。"
+  },
+  "Camera Move Down": {
+    "name": "フリーカメラを下に移動",
+    "description": "カメラを下に動かします。フリールックモードでは必須の設定です。"
+  },
+  "Camera Tilt Up": {
+    "name": "フリーカメラを上に傾ける",
+    "description": "カメラを上に傾けます。フリールックモードでは必須の設定です。上下傾けと回転を割り当てない場合、これらの操作にはマウスを使用できます。"
+  },
+  "Camera Tilt Down": {
+    "name": "フリーカメラを下に傾ける",
+    "description": "カメラを下に傾けます。フリールックモードでは必須の設定です。上下傾けと回転を割り当てない場合、これらの操作にはマウスを使用できます。"
+  },
+  "Camera Tilt Left": {
+    "name": "フリーカメラを左に傾ける",
+    "description": "カメラを左に傾けます。フリールックモードでは必須の設定です。"
+  },
+  "Camera Tilt Right": {
+    "name": "フリーカメラを右に傾ける",
+    "description": "カメラを右に傾けます。フリールックモードでは必須の設定です。"
+  },
+  "Camera Turn Left": {
+    "name": "フリーカメラを左に回転させる",
+    "description": "現在のカメラを移動させます。フリールックモードでは必須の設定です。"
+  },
+  "Camera Turn Right": {
+    "name": "フリーカメラを右に回転させる",
+    "description": "現在のカメラを移動させます。フリールックモードでは必須の設定です。"
+  },
+  "Toggle Mirror": {
+    "name": "ミラーを切り替える",
+    "description": "ミラー表示のオン/オフを切り替えます。オフにすると、フレームレートが改善します。"
+  },
+  "": {
+    "name": "HUD情報表示を切り替える    ",
+    "description": "HUD情報表示のオン/オフを切り替えます。"
+  },
+  "": {
+    "name": "HUDタコメーター表示を切り替える    ",
+    "description": "HUDタコメーター表示（速度、回転数などの項目）のオン/オフを切り替えます。"
+  },
+  "": {
+    "name": "HUD MFD表示を切り替える    ",
+    "description": "HUD MFD（多機能ディスプレイ）表示のオン/オフを切り替えます。"
+  },
+  "": {
+    "name": "オーバーレイを切り替える    ",
+    "description": "別の情報レイヤーに切り替えます。"
+  },
+  "": {
+    "name": "画面切り替え    ",
+    "description": "画面上メニューの各ページをスクロールします。"
+  },
+  "": {
+    "name": "メッセージ履歴   ",
+    "description": "*画面切り替え*操作を使用すると、画面を切り替えることができます。"
+  },
+  "": {
+    "name": "通常画面   ",
+    "description": "*画面切り替え*操作を使用すると、画面を切り替えることができます。"
+  },
+  "": {
+    "name": "ピット画面   ",
+    "description": "*画面切り替え*操作を使用すると、画面を切り替えることができます。"
+  },
+  "": {
+    "name": "マシンのステータス   ",
+    "description": "*画面切り替え*操作を使用すると、画面を切り替えることができます。"
+  },
+  "": {
+    "name": "ドライビング補助   ",
+    "description": "*画面切り替え*操作を使用すると、画面を切り替えることができます。"
+  },
+  "": {
+    "name": "その他の情報   ",
+    "description": "*画面切り替え*操作を使用すると、画面を切り替えることができます。"
+  },
+  "": {
+    "name": "レース情報   ",
+    "description": "*画面切り替え*操作を使用すると、画面を切り替えることができます。"
+  },
+  "": {
+    "name": "順位画面",
+    "description": "*画面切り替え*操作を使用すると、画面を切り替えることができます。"
+  },
+  "": {
+    "name": "ペナルティ画面",
+    "description": "*画面切り替え*操作を使用すると、画面を切り替えることができます。"
+  },
+  "": {
+    "name": "マシンラベルを表示    ",
+    "description": "各マシン上部のドライバー名表示のオン/オフを切り替えます。"
+  },
+  "Toggle Cursor": {
+    "name": "カーソルを切り替え",
+    "description": "画面のカーソル表示のオン/オフを切り替えます。録画または配信中に便利です。"
+  },
+  "": {
+    "name": "ピットメニュー上移動   ",
+    "description": "ピットストップメニューで上に移動します。    "
+  },
+  "": {
+    "name": "ピットメニュー下移動    ",
+    "description": "ピットストップメニューで下に移動します。    "
+  },
+  "": {
+    "name": "ピットメニュー値増加    ",
+    "description": "ピットストップメニュー内の値を増加させます。    "
+  },
+  "": {
+    "name": "ピットメニュー値減少    ",
+    "description": "ピットストップメニュー内の値を減少させます。    "
+  },
+  "UI : Mouse Up": {
+    "name": "UIマウス（上操作）",
+    "description": "UIでのマウスの上方向操作をシミュレートするキーを割り当てます。"
+  },
+  "UI : Mouse Down": {
+    "name": "UIマウス（下操作）",
+    "description": "UIでのマウスの下方向操作をシミュレートするキーを割り当てます。"
+  },
+  "UI : Mouse Left": {
+    "name": "UIマウス（左操作）",
+    "description": "UIでのマウスの左方向操作をシミュレートするキーを割り当てます。"
+  },
+  "UI : Mouse Right": {
+    "name": "UIマウス（右操作）",
+    "description": "UIでのマウスの右方向操作をシミュレートするキーを割り当てます。"
+  },
+  "UI : Mouse Click": {
+    "name": "UIマウス（クリック）",
+    "description": "UIでのマウスのクリック操作をシミュレートするキーを割り当てます。"
+  },
+  "Replay Play": {
+    "name": "リプレイを再生/一時停止",
+    "description": "リプレイ記録を現在の位置で再生/一時停止します。"
+  },
+  "Replay Slowmotion": {
+    "name": "リプレイをスロー再生",
+    "description": "リプレイをスローで再生します。リプレイ再生中に割り当てたボタンを押し続けることでスロー再生になります。"
+  },
+  "Replay Fast Forward": {
+    "name": "リプレイを早送り",
+    "description": "リプレイを早送りします。 "
+  },
+  "Replay Fast Rewind": {
+    "name": "リプレイを早戻し",
+    "description": "リプレイの早戻し速度を変更します。単独では何も行いません。"
+  },
+  "Replay Reverse": {
+    "name": "リプレイを巻き戻し",
+    "description": "レースのリプレイを前の時間に巻き戻します。"
+  },
+  "Replay Stop": {
+    "name": "リプレイを停止",
+    "description": "キーを押している間、リプレイの再生を停止します。"
+  },
+  "Replay Save Location": {
+    "name": "リプレイの保存場所",
+    "description": "PCでのリプレイの保存場所を選択します。"
+  },
+  "Realtime Chat": {
+    "name": "リアルタイムチャット",
+    "description": "チャットウィンドウを開きます。"
+  },
+  "": {
+    "name": "ボイスチャットPTT",
+    "description": "N/A"
+  },
+  "Quick Chat #10": {
+    "name": "YESに投票",
+    "description": "オンラインセッションでYESに投票します。"
+  },
+  "Quick Chat #11": {
+    "name": "NOに投票",
+    "description": "オンラインセッションでNOに投票します。"
+  },
+  "Quick Chat #12": {
+    "name": "Ping",
+    "description": "指定されたサーバーへの接続を確認するネットワークPingイベントを作成します。"
+  },
+  "Quick Chat #1": {
+    "name": "クイックチャット1",
+    "description": "「クイックチャット」スロットは、レース中に使用しそうな一般的なメッセージを配置できるプレースホルダーです。これは以下のファイルを編集することで変更できます：\nLe Mans Ultimate\\UserData\\player\\Settings.JSON\nデフォルトは「ピットインのために減速中」です。"
+  },
+  "Quick Chat #2": {
+    "name": "クイックチャット2",
+    "description": "「クイックチャット」スロットは、レース中に使用しそうな一般的なメッセージを配置できるプレースホルダーです。これは以下のファイルを編集することで変更できます：\nLe Mans Ultimate\\UserData\\player\\Settings.JSON\nデフォルトは「ピットから発進中」です。"
+  },
+  "Quick Chat #3": {
+    "name": "クイックチャット3",
+    "description": "「クイックチャット」スロットは、レース中に使用しそうな一般的なメッセージを配置できるプレースホルダーです。これは以下のファイルを編集することで変更できます：\nLe Mans Ultimate\\UserData\\player\\Settings.JSON\nデフォルトは「左に行こう」です。"
+  },
+  "Quick Chat #4": {
+    "name": "クイックチャット4",
+    "description": "「クイックチャット」スロットは、レース中に使用しそうな一般的なメッセージを配置できるプレースホルダーです。これは以下のファイルを編集することで変更できます：\nLe Mans Ultimate\\UserData\\player\\Settings.JSON\nデフォルトは「右に行こう」です。"
+  },
+  "Quick Chat #5": {
+    "name": "クイックチャット5",
+    "description": "「クイックチャット」スロットは、レース中に使用しそうな一般的なメッセージを配置できるプレースホルダーです。これは以下のファイルを編集することで変更できます：\nLe Mans Ultimate\\UserData\\player\\Settings.JSON\nデフォルトは「ありがとう」です。"
+  },
+  "Quick Chat #6": {
+    "name": "クイックチャット6",
+    "description": "「クイックチャット」スロットは、レース中に使用しそうな一般的なメッセージを配置できるプレースホルダーです。これは以下のファイルを編集することで変更できます：\nLe Mans Ultimate\\UserData\\player\\Settings.JSON\nデフォルトは「ごめんなさい」です。"
+  },
+  "Quick Chat #7": {
+    "name": "クイックチャット7",
+    "description": "「クイックチャット」スロットは、レース中に使用しそうな一般的なメッセージを配置できるプレースホルダーです。これは以下のファイルを編集することで変更できます：\nLe Mans Ultimate\\UserData\\player\\Settings.JSON\nデフォルトは「第1コーナーに注意」です。"
+  },
+  "Quick Chat #8": {
+    "name": "クイックチャット8",
+    "description": "「クイックチャット」スロットは、レース中に使用しそうな一般的なメッセージを配置できるプレースホルダーです。これは以下のファイルを編集することで変更できます：\nLe Mans Ultimate\\UserData\\player\\Settings.JSON\nデフォルトは「グッジョブ」です。"
+  },
+  "Quick Chat #9": {
+    "name": "クイックチャット9",
+    "description": "「クイックチャット」スロットは、レース中に使用しそうな一般的なメッセージを配置できるプレースホルダーです。これは以下のファイルを編集することで変更できます：\nLe Mans Ultimate\\UserData\\player\\Settings.JSON\nデフォルトは「グッドレース」です。"
+  },
+  "Driver Overlay Toggle HUD": {
+    "name": "HUDを切り替え",
+    "description": "コース上でのHUD表示のオン/オフ、またはベーシック表示を切り替えます。"
+  },
+  "Reset Delta Target Laptime": {
+    "name": "デルタの目標ラップタイムをリセット",
+    "description": "デルタの目標ラップタイムをリセットし、代わりに次の有効なラップを目標ラップとして設定します。"
+  },
+  "Driver Overlay Cycle Track Map": {
+    "name": "コースマップを切り替え",
+    "description": "コースマップの全体表示/ズーム表示を切り替えます。"
+  },
+  "Driver Overlay Cycle Standings Data": {
+    "name": "順位データの切り替え",
+    "description": "追加の順位データ表示のオン/オフを切り替えます。"
+  },
+  "": {
+    "name": "設定 ",
+    "description": "シングルプレイヤーセッションのパラメータを設定します。これには、天候プリセット、対戦相手、時間帯、コース上のタイヤの量などが含まれます。 "
+  },
+  "": {
+    "name": "プラクティス ",
+    "description": "コースレイアウトのチェックが行える練習時間です。 "
+  },
+  "": {
+    "name": "予選 ",
+    "description": "レースで有利なスタート位置を確保するため、可能な限り最速のラップタイムを狙います。 "
+  },
+  "": {
+    "name": "ウォームアップ ",
+    "description": "マシンの最終チェックを行い、レースに備えます。 "
+  },
+  "": {
+    "name": "レース",
+    "description": "対戦相手と勝負し、勝利を掴みましょう！ "
+  },
+  "SESSSET_race_timescale": {
+    "name": "タイムスケール",
+    "description": "タイムスケールを増やすと、昼夜のサイクルが加速します。 "
+  },
+  "SESSSET_flag_rules": {
+    "name": "フラッグルール ",
+    "description": "フラッグルールの適用方法を変更します。「フル（失格なし）」を選択すると、ピットレーンでの速度超過などに対して警告通知が表示されますが、失格処分を受けずに走行を継続できます。 "
+  },
+  "SESSSET_cut_rules": {
+    "name": "トラックリミットルール ",
+    "description": "違反に対するペナルティの閾値と警告を設定します。非レースセッションでは、ペナルティは単純に、ペナルティのあったラップを（場合によっては次のラップを含めて）無効扱いとします。レース中はトラックリミットポイントが加算され、許容上限を超えるとドライブスルーペナルティが科されます。違反の危険がある際には警告が表示されます。ペナルティ回避のため、状況が計算される短い間に減速する機会が与えられます。ルールに反したコース外走行中に他ドライバーを抜いた場合、順位を返すよう通知が表示されます。この設定を厳しく設定すると、コース外走行と壁沿い走行の閾値が引き下げられ、ペナルティポイントが増加します。また非レースセッションでのコース外走行は、そのラップが無効扱いとなります。 "
+  },
+  "": {
+    "name": "燃料使用量",
+    "description": "燃料使用量を増加させると、エンジンが消費する燃料の量が増加します。 "
+  },
+  "SESSSET_Mech_Failures": {
+    "name": "機械故障",
+    "description": "「タイムスケール」では、セッションの長さに応じてマシンのコンポーネント（エンジン、ブレーキ）の信頼性が変化します。つまり、短いセッションで「ノーマル」に設定した場合、故障が発生する可能性が高くなります。 "
+  },
+  "": {
+    "name": "タイヤの摩耗 ",
+    "description": "タイヤの摩耗を増加させると、スリップや過熱によるタイヤの劣化が進みやすくなります。 "
+  },
+  "": {
+    "name": "天候のプリセット ",
+    "description": "すべてのセッションに適用される天候のプリセットを選択します。セッションごとに天候を個別にカスタマイズできます。 "
+  },
+  "": {
+    "name": "ダメージ倍率 ",
+    "description": "この設定では、衝突やクラッシュ時にマシンが受けるダメージ量を調整できます。 "
+  },
+  "SESSSET_Num_Opponents": {
+    "name": "AIドライバー ",
+    "description": "N/A "
+  },
+  "": {
+    "name": "AIの強さ ",
+    "description": "AIが操作する対戦相手があなたと競走する際の相対的な速度を設定します。AIの強さを最適な練習相手となる程度に設定するには、試行錯誤が必要になる場合があります。 "
+  },
+  "SESSSET_AI_Aggression": {
+    "name": "AIの積極性 ",
+    "description": "AIが操作する対戦相手が、あなたに対してどれほど積極的にレースを行うかを決定します（コーナーの取り方や追い抜き方など）。 "
+  },
+  "SESSSET_AI_Limiter": {
+    "name": "AIリミッター ",
+    "description": "より高い値を設定すると、AIドライバー間の性能差が縮まり、集団走行がより密になります。 "
+  },
+  "": {
+    "name": "プラクティス ",
+    "description": "プラクティスセッションではコースを周回し、コースチェックを行うことができます。 "
+  },
+  "": {
+    "name": "予選 ",
+    "description": "予選セッションでは、レースで有利なスタート位置を確保するため、可能な限り最速のラップタイムを狙います。 "
+  },
+  "": {
+    "name": "ウォームアップ ",
+    "description": "ウォームアップセッションでは、マシンの最終チェックを行い、レースに備えます。 "
+  },
+  "": {
+    "name": "レース ",
+    "description": "本番となるレースセッションです。対戦相手と勝負し、勝利を掴みましょう！ "
+  },
+  "SESSSET_practice1_starting_time": {
+    "name": "開始時間 ",
+    "description": "セッションの開始時間を設定します。 "
+  },
+  "SESSSET_private_prac": {
+    "name": "プライベートプラクティス ",
+    "description": "プライベートプラクティスを有効にすると、すべての対戦相手が表示されなくなります。 "
+  },
+  "": {
+    "name": "プラクティス時間 ",
+    "description": "プラクティスセッションの長さを設定します。 "
+  },
+  "SESSSET_private_qual": {
+    "name": "プライベート予選 ",
+    "description": "プライベート予選を有効にすると、すべての対戦相手が表示されなくなります。 "
+  },
+  "SESSSET_Qualify_Laps": {
+    "name": "予選ラップ ",
+    "description": "N/A "
+  },
+  "": {
+    "name": "予選時間 ",
+    "description": "予選セッションの長さを設定します。 "
+  },
+  "": {
+    "name": "ウォームアップ開始時間 ",
+    "description": "ウォームアップセッションの開始時間を設定します。 "
+  },
+  "SESSSET_formation": {
+    "name": "レース開始タイプ ",
+    "description": "レースセッションの開始タイプを設定します。 "
+  },
+  "SESSSET_Grid_Position": {
+    "name": "グリッドポジション ",
+    "description": "レースでのあなたのスタート位置を設定します。 "
+  },
+  "": {
+    "name": "フィニッシュ基準 ",
+    "description": "ここで設定された基準ラップまたは基準タイムに達するとレース終了となります。"
+  },
+  "": {
+    "name": "レースラップ ",
+    "description": "レースセッションのラップ数を設定します。 "
+  },
+  "": {
+    "name": "レース時間 ",
+    "description": "レースセッションの時間（分）を設定します。 "
+  },
+  "SESSSET_cuts_allowed": {
+    "name": "トラックリミットポイントの許容値 ",
+    "description": "レースセッション中、トラックリミット違反に対して警告ポイントが付与されます。1回の違反で付与されたポイントが3ポイントを超える場合、ドライバーには自動的にドライブスルーペナルティが科されます。それ以外の場合はポイントが累積され、設定されたポイント数を超えるとドライブスルーペナルティが発生します。ポイント累積が著しく超過した場合、それに比例した時間のストップ＆ゴーペナルティが科されます。 "
+  },
+  "": {
+    "name": "天候のプリセット ",
+    "description": "天候のプリセットを選択します。 "
+  },
+  "": {
+    "name": "RealRoad ",
+    "description": "「RealRoad」プリセットを選択すると、グリップ量が変化します。重いプリセットほどゴムの堆積量が増え、グリップが向上します。**天候のプリセット**設定が**スクリプト**に設定されていない限り、この設定は無効です。 "
+  },
+  "SESSSET_pract1_realroad_wet": {
+    "name": "RealRoad（濡れ） ",
+    "description": "セッション開始時のコース路面の濡れ具合を選択します。**天候のプリセット**設定が**スクリプト**に設定されていない限り、この設定は無効です。 "
+  },
+  "SESSSET_realroad_timescale_practice": {
+    "name": "RealRoad（タイムスケール） ",
+    "description": "RealRoadのタイムスケールを増やすと、コースの乾燥、ゴムの堆積、およびコースの濡れの進行が速まります。 "
+  },
+  "": {
+    "name": "RealRoad（温度） ",
+    "description": "これを**ファイルから**に設定すると、コースの温度は動的に生成されるのではなく、RealRoadファイルから読み込まれます。 "
+  },
+  "WNV_SKY": {
+    "name": "空 ",
+    "description": "雲のかかり具合を選択します。 "
+  },
+  "WNV_RAIN_CHANCE": {
+    "name": "降水確率 ",
+    "description": "各セッションは5つのスロットに分割されており、非常にダイナミックな天候を作成できます。 "
+  },
+  "": {
+    "name": "湿度 ",
+    "description": "湿度は、コースが濡れている際の水分蒸発に影響します。 "
+  },
+  "WNV_TEMPERATURE": {
+    "name": "気温 ",
+    "description": "大気温度を変更します。気温が高いほど、エンジンは高温で動作します。 "
+  },
+  "": {
+    "name": "風速 ",
+    "description": "風速を変更します。"
+  },
+  "": {
+    "name": "風向き ",
+    "description": "風向きを変更します。 "
+  },
+  "powertrain": {
+    "name": "パワートレイン",
+    "description": "任意のコースでトルクと馬力を最大限に引き出せるようギア設定とエンジン設定を調整します。電子制御装置（アンチロックブレーキ、トラクションコントロール）は、ブレーキング時と加速時のミスを軽減します。デフ（パワー、コースト、プリロード）の設定は、特にコーナー進入時と脱出時のマシンの操作に大きな影響します。"
+  },
+  "": {
+    "name": "エンジンと電子機器",
+    "description": "このセクションでは、エンジン出力に関連する設定をマシンごとに個別に調整できます。設定による効果はマシンごとに異なります。"
+  },
+  "VM_FUEL_LEVEL": {
+    "name": "開始時燃料",
+    "description": "走行開始前にマシンに給油する燃料の量です。通常はリットルまたはガロンで表示されます。括弧内の数値は、この燃料量で走行可能な推定ラップ数です。"
+  },
+  "VM_VIRTUAL_ENERGY": {
+    "name": "仮想エネルギー",
+    "description": "WECにおける仮想エネルギーは、様々なモーター設定間の性能差を均一化するツールであり、エンジンとハイブリッドからのエネルギー消費量を計測します。各マシンにはエネルギー制限が設定され、超過するとペナルティが発生します。ピットストップ時やレース距離の計画時は、最初に仮想エネルギーを調整することをお勧めします。"
+  },
+  "VM_FUEL_CAPACITY": {
+    "name": "燃料比",
+    "description": "この燃料比により、必要な仮想エネルギーに対してマシンに投入する燃料量を調整します。状況やドライビングスタイルの違いにより、1スティントを完走するために必要な燃料量が増減する場合があります。スティントを完走するのに十分な燃料を確保できるよう比率を調整してください。ハイブリッドシステムを搭載していないマシンや効率の低いシステムを採用したマシンでは、より高い比率が必要となります。"
+  },
+  "VM_WATER_RADIATOR": {
+    "name": "水冷ラジエーターカバー",
+    "description": "水タンク部にテープカバーを装着し、様々な路面状況において適切な温度範囲を維持できるようにします。"
+  },
+  "VM_OIL_RADIATOR": {
+    "name": "オイル式ラジエーターカバー",
+    "description": "オイルタンク部にテープカバーを装着し、様々な路面状況において適切な温度範囲を維持できるようにします。"
+  },
+  "VM_RATIO_SET": {
+    "name": "比率設定",
+    "description": "このマシンのギア比を設定します。"
+  },
+  "VM_REV_LIMITER": {
+    "name": "レブリミッター",
+    "description": "エンジンが到達できる最大回転数です。"
+  },
+  "VM_ENGINE_MIXTURE": {
+    "name": "エンジン燃料混合",
+    "description": "使用するエンジン用に複数の異なる燃料マップを選択します。これはエンジンの出力と燃料効率に影響します。"
+  },
+  "": {
+    "name": "ブーストマッピング",
+    "description": "調整可能なターボ圧縮を備えたエンジン用に複数の異なるブーストプロファイルを選択します。"
+  },
+  "": {
+    "name": "ブレーキマップ",
+    "description": "スロットルを離した際にエンジンがマシンを減速させる強さについて、複数の異なるプロファイルを選択します。"
+  },
+  "": {
+    "name": "ラジエーターサイズ",
+    "description": "エンジンの冷却に影響を与え、また、マシンが受ける空気抵抗の量にも影響します。"
+  },
+  "VM_TRACTIONCONTROLMAP": {
+    "name": "搭載TC",
+    "description": "新型車では、改良されたTC（トラクションコントロール）システムを搭載しており、このオプションは縦方向のスリップ（ホイールスピンに類似）を制御します。"
+  },
+  "VM_TRACTIONCONTROLPOWERCUTMAP": {
+    "name": "TC出力カット",
+    "description": "トラクションコントロール作動時に削減される出力値です。改良されたTCシステムでのみ利用可能です。この設定は「搭載TC」と連動している場合があり、個別に設定できないことがあります。また、対応している場合、走行中に動的に調整することも可能です。"
+  },
+  "VM_TRACTIONCONTROLSLIPANGLEMAP": {
+    "name": "TCスリップ角度",
+    "description": "トラクションコントロールが作動する前に許容されるスリップ角度（横方向のスリップ）の大きさを制御します。改良されたTCシステムでのみ利用可能です。この設定は「搭載TC」と連動している場合があり、個別に設定できないことがあります。また、対応している場合、走行中に動的に調整することも可能です。"
+  },
+  "": {
+    "name": "搭載ABS",
+    "description": "アンチロックブレーキ・システムを搭載した車両における、同システムによる制動補助レベルです。走行中に動的に調整することも可能です。"
+  },
+  "VM_REGEN_LEVEL": {
+    "name": "回生レベル",
+    "description": "調整可能な回生レベルを備えた電気モーター向けに、複数の異なる回生プロファイルを選択できます。"
+  },
+  "VM_ELECTRIC_MOTOR_MAP": {
+    "name": "電気モーターマップ",
+    "description": "調整可能な出力レベルを備えた電気モーター向けに、複数の異なるモータープロファイルを選択できます。"
+  },
+  "": {
+    "name": "プッシュ・トゥ・パス マップ",
+    "description": "調整可能なブーストレベルを備えたマシン向けに、複数の異なるプッシュ・トゥ・パスプロファイルを選択できます。"
+  },
+  "": {
+    "name": "1速ギア",
+    "description": "1速ギアのギア比を調整できます（ギア比調整が可能なマシン用の設定です）。 "
+  },
+  "": {
+    "name": "2速ギア",
+    "description": "2速ギアのギア比を調整できます（ギア比調整が可能なマシン用の設定です）。 "
+  },
+  "": {
+    "name": "3速ギア",
+    "description": "3速ギアのギア比を調整できます（ギア比調整が可能なマシン用の設定です）。"
+  },
+  "": {
+    "name": "4速ギア",
+    "description": "4速ギアのギア比を調整できます（ギア比調整が可能なマシン用の設定です）。"
+  },
+  "": {
+    "name": "5速ギア",
+    "description": "5速ギアのギア比を調整できます（ギア比調整が可能なマシン用の設定です）。"
+  },
+  "": {
+    "name": "6速ギア",
+    "description": "6速ギアのギア比を調整できます（ギア比調整が可能なマシン用の設定です）。"
+  },
+  "": {
+    "name": "7速ギア",
+    "description": "7速ギアのギア比を調整できます（ギア比調整が可能なマシン用の設定です）。"
+  },
+  "": {
+    "name": "8速ギア",
+    "description": "8速ギアのギア比を調整できます（ギア比調整が可能なマシン用の設定です）。"
+  },
+  "": {
+    "name": "9速ギア",
+    "description": "9速ギアのギア比を調整できます（ギア比調整が可能なマシン用の設定です）。"
+  },
+  "": {
+    "name": "ファイナル",
+    "description": "マシンのデフを変更できます（この機能を備えたマシンのみ設定可能です）。これは、このファイナルギア比を個々のギア比にそれぞれ適用することで、ギアの比率に影響します。"
+  },
+  "": {
+    "name": "バック",
+    "description": "バックギアのギア比を変更できます。この機能を備えた（比較的少数の）マシンのみ設定可能です。"
+  },
+  "": {
+    "name": "オートマチックトランスミッション",
+    "description": "オートシフト機能のオン/オフを切り替えられます。オンにした場合、数少ない対応マシンでシフトアップ/シフトダウンを自動的に行います。"
+  },
+  "": {
+    "name": "オートシフトアップ",
+    "description": "オートシフトアップのオン/オフを切り替えます。"
+  },
+  "": {
+    "name": "オートシフトダウン",
+    "description": "オートシフトダウンのオン/オフを切り替えます。"
+  },
+  "": {
+    "name": "パンプ",
+    "description": "F1マシンなど「リミテッドスリップ」タイプのデフを備えたマシンで、最大トルク値の何%を最も低いホイールに伝達するかをここで設定できます。各ホイールが実際に受けるトルクは、ここで設定した割合、ホイール間の回転速度差、およびマシンの最大トルク値によって決まります。"
+  },
+  "VM_DIFF_POWER": {
+    "name": "パワー",
+    "description": "コーナー進入時に加速する際に、外側のホイールに伝達されるトルク量です。"
+  },
+  "VM_DIFF_COAST": {
+    "name": "コースト",
+    "description": "コーナー進入時にスロットルを上げる際に、内側のホイールに伝達されるトルク量です。"
+  },
+  "VM_DIFF_PRELOAD": {
+    "name": "プリロード",
+    "description": "デフがトルクを片側に配分し始める前に必要なトルク量です。"
+  },
+  "VM_FRONT_DIFF_POWER": {
+    "name": "フロントパワー",
+    "description": "コーナー進入時に加速する際に、外側のホイールに伝達されるトルク量です。"
+  },
+  "VM_FRONT_DIFF_COAST": {
+    "name": "フロントコースト",
+    "description": "コーナー進入時にスロットルを戻す際に、内側のホイールに伝達されるトルク量です。"
+  },
+  "VM_FRONT_DIFF_PRELOAD": {
+    "name": "フロントプリロード",
+    "description": "デフがトルクを片側に配分し始める前に必要なトルク量です。"
+  },
+  "": {
+    "name": "トルク配分",
+    "description": "4WDマシンの前輪と後輪におけるトルク配分です。"
+  },
+  "": {
+    "name": "戦略",
+    "description": "ピット戦略を調整します。"
+  },
+  "": {
+    "name": "ストップ回数",
+    "description": "ピットストップ時の補給戦略を設定します。「ストップ回数」では、最大3回の計画されたピットストップを設定できます。その後、計画されたピットストップごとに、マシンに補給する燃料量を設定できます。"
+  },
+  "": {
+    "name": "ストップ1",
+    "description": "最初のピットストップでの補給戦略を設定します。 "
+  },
+  "": {
+    "name": "ストップ2",
+    "description": "2番目のピットストップでの補給戦略を設定します。 "
+  },
+  "": {
+    "name": "トップ3",
+    "description": "3番目のピットストップでの補給戦略を設定します。 "
+  },
+  "wheels-and-brakes": {
+    "name": "タイヤ＆ブレーキ",
+    "description": "タイヤコンパウンドは総合的なグリップレベルと摩耗に影響します。予選走行ではタイヤから最大限のグリップを引き出し、また長距離走行では耐久性を最大限高められるよう、空気圧とキャンバーを調整してください。"
+  },
+  "": {
+    "name": "シンメトリー",
+    "description": "リンクのアイコンをクリックすると、シンメトリーのオン/オフを切り替えます。アイコンが切れたリンクの形状のときは、マシンの左右で異なる値を設定できます。"
+  },
+  "WM_COMPOUND-W_FL": {
+    "name": "コンパウンド",
+    "description": "さまざまなタイヤコンパウンドから選択します。天候や路面状況に適したタイヤを選ぶことが重要です。"
+  },
+  "WM_PRESSURE-W_FL": {
+    "name": "タイヤ空気圧",
+    "description": "タイヤの空気圧です（psi単位）。"
+  },
+  "WM_CAMBER-W_FL": {
+    "name": "キャンバー",
+    "description": "ホイールがシャーシに向かって/離れて傾く角度です。"
+  },
+  "WM_BRAKEDISC-W_FL": {
+    "name": "ブレーキディスク",
+    "description": "マシンのブレーキに装着されているブレーキディスクの厚さです。厚いブレーキディスクは質量が大きいため、より多くの熱を吸収し、オーバーヒートしにくくなります。"
+  },
+  "WM_COMPOUND-W_RL": {
+    "name": "コンパウンド",
+    "description": "さまざまなタイヤコンパウンドから選択します（使用可能な場合）。天候や路面状況に適したタイヤを選ぶことが重要です。"
+  },
+  "WM_PRESSURE-W_RL": {
+    "name": "タイヤ空気圧",
+    "description": "タイヤの空気圧です（psi単位）。 "
+  },
+  "WM_CAMBER-W_RL": {
+    "name": "キャンバー",
+    "description": "ホイールがシャーシに向かって/離れて傾く角度です。"
+  },
+  "WM_BRAKEDISC-W_RL": {
+    "name": "ブレーキディスク",
+    "description": "マシンのブレーキに装着されているブレーキディスクの厚さです。厚いブレーキディスクは質量が大きいため、より多くの熱を吸収し、過熱しにくくなります。"
+  },
+  "VM_BRAKE_BALANCE": {
+    "name": "ブレーキバイアス",
+    "description": "ブレーキング時の前輪と後輪への制動力の配分です。"
+  },
+  "VM_BRAKE_MIGRATION": {
+    "name": "ブレーキマイグレーション",
+    "description": "N/A"
+  },
+  "VM_BRAKE_PRESSURE": {
+    "name": "最大ペダルフォース",
+    "description": "ブレーキペダルを踏み込む際に加えられる力の最大値です。先頭の数値は実際に加えられた力、括弧内の数値は選択された値が現在のマシンの最大ペダルフォースの何%かを示します。"
+  },
+  "VM_BRAKE_DUCTS": {
+    "name": "ブレーキダクトブランキング（フロント）",
+    "description": "フロントブレーキに適用されるブレーキ冷却量です。この値は冷却ダクトの直径に関連し、ブレーキ上を流れるダクト内の空気流量に影響します。"
+  },
+  "VM_BRAKE_DUCTS_REAR": {
+    "name": "ブレーキダクトブランキング（リア）",
+    "description": "リアブレーキに適用されるブレーキ冷却量です。この値は冷却ダクトの直径に関連し、ブレーキ上を流れるダクト内の空気流量に影響します。"
+  },
+  "VM_ANTILOCKBRAKESYSTEMMAP": {
+    "name": "ABS",
+    "description": "搭載されているアンチロック・ブレーキシステムの強さを調整します。"
+  },
+  "": {
+    "name": "ハンドブレーキ圧",
+    "description": "マシンのハンドブレーキが加えるフォースの最大値です。"
+  },
+  "suspension": {
+    "name": "サスペンション",
+    "description": "ダウンフォースの高いマシンでは、高速コーナリングでダウンフォースを最大限得るために、これらの設定がシャーシを適切な高さに保つ上で極めて重要です。"
+  },
+  "WM_SPRING-W_FL": {
+    "name": "スプリングレート",
+    "description": "サスペンションのスプリングの硬さに影響します。"
+  },
+  "WM_TENDERSPRING-W_FL": {
+    "name": "テンダースプリングレート",
+    "description": "テンダースプリングの硬さと長さに影響します。"
+  },
+  "WM_PACKERS-W_FL": {
+    "name": "パッカー",
+    "description": "パッカー（ワッシャーに似た、剛性のある部品）の厚さです。通常、パッカーはマシンが押し下げられた際に車体下部が路面に接触するのを防ぐために使用されます。"
+  },
+  "WM_RIDEHEIGHT-W_FL": {
+    "name": "車高",
+    "description": "マシンの各コーナーの最低地上高です。設定値は、燃料を満タンにする前の地面からの距離です。"
+  },
+  "WM_SRUBBER-W_FL": {
+    "name": "スプリングゴム",
+    "description": "スプリングゴムがあることで、スプリングの圧縮を制限する方法に「クッション」効果が加わります。通常、あまり使用されません。"
+  },
+  "WM_SPRING-W_RL": {
+    "name": "スプリングレート",
+    "description": "サスペンションのスプリングの硬さに影響します。これは主に、高速走行時に高いダウンフォースを扱う必要があるマシンに使用されます。"
+  },
+  "WM_TENDERSPRING-W_RL": {
+    "name": "テンダースプリングレート",
+    "description": "テンダースプリングの硬さと長さに影響します。"
+  },
+  "WM_PACKERS-W_RL": {
+    "name": "パッカー",
+    "description": "パッカー（サスペンションの圧縮可能距離を制限する、剛性のある部品）の厚さです。通常、パッカーはマシンが押し下げられた際に車体下部が路面に接触するのを防ぐために使用されます。"
+  },
+  "WM_RIDEHEIGHT-W_RL": {
+    "name": "車高",
+    "description": "マシンの各コーナーの最低地上高です。設定値は、燃料を満タンにする前の地面からの距離です。"
+  },
+  "WM_SRUBBER-W_RL": {
+    "name": "スプリングゴム",
+    "description": "スプリングゴムはパッカーと似ていますがそれよりも柔軟なため、スプリングの圧縮を制限する方法に「クッション」効果が加わります。通常、あまり使用されません。"
+  },
+  "VM_FRONT_ANTISWAY": {
+    "name": "アンチロールバー",
+    "description": "左右のホイールを接続するアンチロールバーの剛性です。値が高いほど、コーナリング時にホイール同士の独立した動きが強く制限されます。"
+  },
+  "VM_FRONT_TOEIN": {
+    "name": "トーイン",
+    "description": "コーナー進入時のホイールのステアリングレスポンスです。"
+  },
+  "VM_REAR_ANTISWAY": {
+    "name": "アンチロールバー",
+    "description": "左右のホイールを接続するアンチロールバーの剛性です。値が高いほど、コーナリング時にホイール同士の独立した動きが強く制限されます。"
+  },
+  "VM_REAR_TOEIN": {
+    "name": "トーイン",
+    "description": "コーナー進入時のホイールのステアリングレスポンスです。"
+  },
+  "": {
+    "name": "トーインオフセット",
+    "description": "ホイールトーのオフセットです。これにより、ハンドルがニュートラル位置にあるとき、つまり、マシンが直進するはずの状態において、ホイールの左右どちらかにオフセットを加えることができます。"
+  },
+  "VM_FRONT_WING": {
+    "name": "フロントディフューザー",
+    "description": "フロントデフューザーの角度です。これはマシンが受けるダウンフォースと抗力に影響します。"
+  },
+  "VM_REAR_WING": {
+    "name": "リアウイング",
+    "description": "リアウイングの角度です。これはマシンが受けるダウンフォースと抗力に影響します。"
+  },
+  "dampers": {
+    "name": "ダンパー",
+    "description": "ダンパー（スロー/ファスト バンプ/リバウンド）は、コーナー進入時や脱出時、また縁石や凹凸のある路面を走行する際のハンドリングを微調整するために使用できます。"
+  },
+  "": {
+    "name": "フロントダンパー",
+    "description": "サスペンションのスプリングの動きを遅らせる、マシンのダンパーの硬さです。一般的に数値が高いほど、ダンパーはスプリングの動きに抵抗し、その動きを遅くします。これらの設定はマシンのバランスに影響します。"
+  },
+  "": {
+    "name": "リアダンパー",
+    "description": "サスペンションのスプリングの動きを遅らせる、マシンのダンパーの硬さです。一般的に数値が高いほど、ダンパーはスプリングの動きに抵抗し、その動きを遅くします。これらの設定はマシンのバランスに影響します。"
+  },
+  "WM_SLOWBUMP-W_FL": {
+    "name": "スローバンプ",
+    "description": "「スロー」設定は、ブレーキング時、加速時、コーナリング進入時など重量移動が発生する瞬間のマシンの車体動作（上下動、横揺れ、ロール）に影響します。これらの設定はマシンのバランスに影響します。「バンプ」設定は、ダンパーがサスペンションのスプリング*圧縮*をどれだけ減速させるかに影響します。"
+  },
+  "WM_SLOWREBOUND-W_FL": {
+    "name": "スローリバウンド",
+    "description": "「スロー」設定は、ブレーキング時、加速時、コーナリング時など重量移動が発生する瞬間のマシンの車体動作（上下動、横揺れ、ロール）に影響します。これらの設定はマシンのバランスに影響します。「リバウンド」設定は、サスペンションのスプリング*伸長*を遅くします。"
+  },
+  "WM_FASTBUMP-W_FL": {
+    "name": "ファストバンプ",
+    "description": "「ファスト」設定は、不規則な路面や凹凸のある場所を走行する際のホイールの動きに影響します。これらの設定は、荒れた路面でのマシンの挙動に影響します。「バンプ」設定は、ダンパーがサスペンションのスプリング*圧縮*をどれだけ減速させるかに影響します。"
+  },
+  "WM_FASTREBOUND-W_FL": {
+    "name": "ファストリバウンド",
+    "description": "「ファスト」設定は、不規則な路面や凹凸のある場所を走行する際のホイールの動きに影響します。これらの設定は、荒れた路面でのマシンの挙動に影響します。「リバウンド」設定は、サスペンションのスプリング*伸長*を遅くします。"
+  },
+  "WM_SLOWBUMP-W_RL": {
+    "name": "スローバンプ",
+    "description": "「スロー」設定は、ブレーキング時、加速時、コーナリング進入時など重量移動が発生する瞬間のマシンの車体動作（上下動、横揺れ、ロール）に影響します。「バンプ」設定は、ダンパーがサスペンションのスプリング*圧縮*をどれだけ減速させるかに影響します。"
+  },
+  "WM_SLOWREBOUND-W_RL": {
+    "name": "スローリバウンド",
+    "description": "「スロー」設定は、ブレーキング時、加速時、コーナリング時など重量移動が発生する瞬間のマシンの車体動作（上下動、横揺れ、ロール）に影響します。「リバウンド」設定は、サスペンションのスプリング*伸長*を遅くします。"
+  },
+  "WM_FASTBUMP-W_RL": {
+    "name": "ファストバンプ",
+    "description": "「ファスト」設定は、不規則な路面や凹凸のある場所を走行する際のホイールの動きに影響します。「バンプ」設定は、ダンパーがサスペンションのスプリング*圧縮*をどれだけ減速させるかに影響します。"
+  },
+  "WM_FASTREBOUND-W_RL": {
+    "name": "ファストリバウンド",
+    "description": "「ファスト」設定は、不規則な路面や凹凸のある場所を走行する際のホイールの動きに影響します。「リバウンド」設定は、サスペンションのスプリング*伸長*を遅くします。"
+  },
+  "chassis-and-aero": {
+    "name": "シャーシ＆エアロ",
+    "description": "重量配分でマシンのバランスを調整し、キャスター角とホイール範囲でステアリングの感触を調整します。"
+  },
+  "": {
+    "name": "フリップアップ",
+    "description": "これにより、マシンのウイングに1つ以上のフリップアップ部品を設置し、車の空力特性をわずかに調整できます。"
+  },
+  "": {
+    "name": "トラックバー",
+    "description": "N/A"
+  },
+  "VM_LEFT_CASTER": {
+    "name": "キャスター角",
+    "description": "キャスターの角度です。これはコーナリング時にサスペンションの角度を変えることで、ホイールアライメントに影響を与えます。キャスター角設定の変更は、マシンの動的キャンバーにも影響を与える点に注意してください。"
+  },
+  "VM_FRONT_WHEEL_TRACK": {
+    "name": "トレッド幅（フロント）",
+    "description": "フロントホイールのトレッド幅（左右の距離）とリアホイールのトレッド幅をそれぞれ示します。"
+  },
+  "VM_REAR_WHEEL_TRACK": {
+    "name": "トレッド幅（リア）",
+    "description": "フロントホイールのトレッド幅（左右の距離）とリアホイールのトレッド幅をそれぞれ示します。"
+  },
+  "VM_STEER_LOCK": {
+    "name": "ハンドル回転角（ロック）",
+    "description": "ステアリングピニオンのラック数を変更することで、ハンドルの反応性、すなわち「ステアリング比」を変化させます。"
+  },
+  "VM_WEIGHT_VERTICAL": {
+    "name": "垂直",
+    "description": "マシンの重心と地面との垂直方向の距離です。ごく一部のマシンにおいてこの値が*調整可能*な場合、この設定で変更できます。"
+  },
+  "VM_WEIGHT_LATERAL": {
+    "name": "横方向",
+    "description": "車両の重心を左右どちらかに移動させることで重量の横方向配分を変更します。ほぼすべての場合で、横方向配分は50/50となります。重量ペナルティを適用する際にも横方向配分が変化する場合があります。こうした重量ペナルティは車体に金属プレートを設置することで適用され、最適な性能を得るためのプレート配置はチームの判断に委ねられます。 "
+  },
+  "VM_WEIGHT_DISTRIB": {
+    "name": "重量配分",
+    "description": "車両の重心を前方や後方に移動させることで、車両の重量配分を変更します。これは通常規制されており、変更は許可されていません。"
+  },
+  "": {
+    "name": "ウェッジ",
+    "description": "主にオーバルトラックで、ストックカーやインディカー（ウェイトジャッカーとも）に使用されます。これはマシンのクロスウェイトに影響します。この設定を下げると、オーバルトラック（左回りコーナー）で車両のオーバーステアが増加します。"
+  },
+  "VM_CHASSIS_ADJ_00": {
+    "name": "シャーシ調整0",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "VM_CHASSIS_ADJ_01": {
+    "name": "シャーシ調整1",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "VM_CHASSIS_ADJ_02": {
+    "name": "シャーシ調整2",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "VM_CHASSIS_ADJ_03": {
+    "name": "シャーシ調整3",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "VM_CHASSIS_ADJ_04": {
+    "name": "シャーシ調整4",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "VM_CHASSIS_ADJ_05": {
+    "name": "シャーシ調整5",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "VM_CHASSIS_ADJ_06": {
+    "name": "シャーシ調整6",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "VM_CHASSIS_ADJ_07": {
+    "name": "シャーシ調整7",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "VM_CHASSIS_ADJ_08": {
+    "name": "シャーシ調整8",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "VM_CHASSIS_ADJ_09": {
+    "name": "シャーシ調整9",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "": {
+    "name": "シャーシ調整10",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "": {
+    "name": "シャーシ調整11",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "": {
+    "name": "シャーシ調整12",
+    "description": "これらのうち変更可能な項目と、それらが及ぼす影響は使用するマシンのメーカーおよびモデルによってまったく異なります。"
+  },
+  "Driver Overlay Next MFD": {
+    "name": "次のMFDページへ",
+    "description": "MFDの次のページへ移動します。"
+  },
+  "Driver Overlay Previous MFD": {
+    "name": "前のMFDページへ",
+    "description": "MFDの前のページへ移動します。"
+  },
+  "Pit Menu Up": {
+    "name": "MFDナビゲーション（上方向）",
+    "description": "現在のMFDページで上方向に移動します。"
+  },
+  "Pit Menu Down": {
+    "name": "MFDナビゲーション（下方向）",
+    "description": "現在のMFDページで下方向に移動します。"
+  },
+  "Pit Menu Inc": {
+    "name": "MFD値増加",
+    "description": "現在のMFDページ上で表示している項目の値を増加させます。"
+  },
+  "Pit Menu Dec": {
+    "name": "MFD値減少",
+    "description": "現在のMFDページ上で表示している項目の値を減少させます。"
+  },
+  "Alternate Neutral Activation": {
+    "name": "ニュートラルアクティベーション",
+    "description": "両方のシフトレバーを引いてニュートラルに入れます。"
+  },
+  "Stop Sequential if Neutral Configured": {
+    "name": "ニュートラルへのシフトダウンを禁止",
+    "description": "専用のニュートラルボタンが割り当てられている場合、ニュートラルにシフトダウンできなくなります。"
+  },
+  "use leds": {
+    "name": "ホイールLED",
+    "description": "対応デバイスでシフトライトを使用します。"
+  },
+  "Hardware 3Digit Display": {
+    "name": "3桁表示ディスプレイ",
+    "description": "対応デバイスで3桁表示ディスプレイを使用します。"
+  },
+  "Brake Bias Axis": {
+    "name": "ブレーキバイアス調整",
+    "description": "ブレーキバイアス調整に回転式ダイヤルを使用可能にします。"
+  },
+  "Gear Select Button Hold": {
+    "name": "ギア選択ボタン（長押し）",
+    "description": "割り当てられたボタンを押し続けると、ギアを選択できます。"
+  },
+  "Never Release Device": {
+    "name": "デバイスを切断しない",
+    "description": "非アクティブのデバイスを切断しないようにします。"
+  },
+  "Steering Wheel Maximum Rotation From Driver": {
+    "name": "ドライバーで指定されたハンドルの最大回転角度",
+    "description": "メーカーのソフトウェアを使用して、ハンドルの最大回転角度を決定します。"
+  },
+  "Auto Reverse": {
+    "name": "自動バック",
+    "description": "ブレーキホールドとオートシフトが作動している場合、自動的にバックに切り替わります。"
+  },
+  "Timezone": {
+    "name": "タイムゾーン",
+    "description": "タイムゾーンを選択します。"
+  }
+}

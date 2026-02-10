@@ -1,0 +1,90 @@
+{
+    "name": "R3E",
+    "structs": {
+        "shared": {
+            "pack": 1,
+            "fields": [
+                {
+                    "name": "version_major",
+                    "type": "int",
+                    "offset": 0
+                },
+                {
+                    "name": "version_minor",
+                    "type": "int",
+                    "offset": 4
+                },
+                {
+                    "name": "game_paused",
+                    "type": "int",
+                    "offset": 20
+                },
+                {
+                    "name": "car_speed",
+                    "type": "float",
+                    "offset": 889
+                },
+                {
+                    "name": "engine_rps",
+                    "type": "float",
+                    "offset": 892
+                },
+                {
+                    "name": "max_engine_rps",
+                    "type": "float",
+                    "offset": 893
+                },
+                {
+                    "name": "gear",
+                    "type": "int",
+                    "offset": 897
+                },
+                {
+                    "name": "num_gears",
+                    "type": "int",
+                    "offset": 901
+                },
+                {
+                    "name": "fuel_left",
+                    "type": "float",
+                    "offset": 917
+                },
+                {
+                    "name": "throttle",
+                    "type": "float",
+                    "offset": 941
+                },
+                {
+                    "name": "brake",
+                    "type": "float",
+                    "offset": 946
+                },
+                {
+                    "name": "clutch",
+                    "type": "float",
+                    "offset": 951
+                },
+                {
+                    "name": "position",
+                    "type": "int",
+                    "offset": 800
+                },
+                {
+                    "name": "completed_laps",
+                    "type": "int",
+                    "offset": 804
+                },
+                {
+                    "name": "track_name",
+                    "type": "char[64]",
+                    "offset": 691
+                },
+                {
+                    "name": "layout_name",
+                    "type": "char[64]",
+                    "offset": 755
+                }
+            ]
+        }
+    }
+}

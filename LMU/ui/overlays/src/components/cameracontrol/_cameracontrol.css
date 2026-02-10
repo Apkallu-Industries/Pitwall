@@ -1,0 +1,251 @@
+@font-face {
+    font-family: 'Heebo';
+    font-style: normal;
+    font-weight: 300;
+    src: url('../../../assets/fonts/Heebo/Heebo.ttf') format('truetype');
+}
+
+.table-wrapper {
+    max-height: 87vh;
+    overflow-y: auto;
+    padding-right: 2rem;
+}
+
+table.camera-control {
+    border-spacing: 0;
+    display: block;
+    width: 100%;
+}
+
+table.camera-control thead, table.camera-control tbody {
+    display: table-header-group;
+}
+
+table.camera-control thead {
+    display: table-header-group;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+}
+
+table.camera-control tbody {
+    max-height: 82vh;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+table.camera-control th, table.camera-control td {
+    box-sizing: border-box;
+}
+
+.camera-control tr {
+    height: 3.3rem;
+}
+
+.camera-control tr.Hyper-class:hover {
+    background-color: hsl(1, 80.1%, 78%, 0.5);
+}
+
+.camera-control tr.LMP2_ELMS-class:hover,
+.camera-control tr.LMP2-class:hover {
+    background-color: hsl(208, 100%, 80%, 0.5);
+}
+
+.camera-control tr.LMP3-class:hover {
+    background-color: hsl(from #411c52 h s l / 0.5);
+}
+
+.camera-control tr.GTE-class:hover, .camera-control tr.GT3-class:hover {
+    background-color: hsla(143, 100%, 29%, 0.7);
+}
+
+.camera-control tbody tr {
+    background-color: var(--rowBgColor);
+}
+
+.camera-control th {
+    background-color: #07070e;
+    height: 4rem;
+}
+
+.camera-control th, .camera-control td {
+    padding: 0.3rem 1rem;
+    text-align: left;
+}
+
+.gap-column, .int-column, .s1-time-column, .s2-time-column, .s3-time-column, .best-lap-time-column, .sector-time-column {
+    text-align: right !important;
+}
+
+.camera-control th, .camera-control td {
+    font-size: 1.5rem;
+    font-family: "Heebo";
+}
+
+.camera-control .camera-control-driver-status {
+    text-transform: uppercase;
+}
+
+.camera-control tr.pitting .camera-control-driver-status {
+    color: deepskyblue;
+}
+
+.camera-control tr.out .camera-control-driver-status {
+    color: red;
+}
+
+.camera-control .number-column,
+.camera-control .class-column,
+.camera-control .status-column {
+    width: 5.5rem;
+}
+
+.camera-control .pos-column, .camera-control .class-pos-column, .camera-control .number-column {
+    width: 5.5rem;
+}
+
+.camera-control .pos-column {
+    padding-left: 2.5rem;
+}
+
+.camera-control .status-column {
+    width: 12rem;
+}
+
+.camera-control .status-column span {
+    text-transform: capitalize;
+}
+
+.camera-control .cameras-column {
+    text-align: center;
+    width: 34rem;
+}
+
+.camera-control .speed-column {
+    text-align: center;
+    width: 9rem;
+}
+
+.camera-control .pos-column,
+.camera-control .class-pos-column,
+.camera-control .number-column,
+.camera-control .class-column,
+.camera-control .status-column {
+    text-align: center;
+}
+
+.camera-control .time-column {
+    width: 9.2rem;
+}
+
+.camera-control .gap-column {
+    width: 10.5rem;
+}
+
+.camera-control .int-column {
+    width: 10.5rem;
+}
+
+.camera-control .driver-column {
+    width: 34rem;
+    font-weight: 700;
+}
+
+.camera-control td.car-image-column {
+    padding: 0;
+}
+
+.camera-control .car-image-column img {
+    max-width: 8rem;
+    max-height: 2.5rem;
+}
+
+.camera-control th.battle-indicator-column,
+.camera-control td.battle-indicator-column {
+    background-color: #1a1a1a;
+    padding: 0;
+    width: 0.35rem;
+}
+
+.camera-control .battle-indicator-column.red {
+    background-color: red;
+}
+
+.camera-control .battle-indicator-column.white {
+    background-color: #fff;
+}
+
+.camera-control .battle-indicator-column.grey {
+    background-color: #777;
+}
+
+.camera-control button,
+.camera-control td.class-column,
+.camera-control td.last-lap-time-column,
+.camera-control td.best-lap-time-column,
+.camera-control td.sector-time-column {
+    color: white;
+    font-size: 1.5rem;
+    font-family: 'Heebo';
+
+}
+
+.camera-control button {
+    margin: 0 2rem;
+}
+
+.camera-control td.green-time {
+    color: #4fd34e;
+}
+
+.camera-control td.purple-time {
+    color: #db55e6;
+}
+
+.camera-control .hidden {
+    display: none !important;
+}
+
+@media only screen and (max-width: 1920px) {
+    .table-wrapper {
+        max-height: 83vh;
+    }
+
+    .camera-control .cameras-column {
+        text-align: center;
+        width: 52rem;
+    }
+
+    .camera-control button {
+        margin: 0 1rem;
+    }
+
+    .camera-control .status-column {
+        width: 22.5rem;
+    }
+
+    .camera-control .status-column span {
+        text-transform: capitalize;
+    }
+
+    .camera-control .time-column {
+        width: 8.2rem;
+    }
+
+    .camera-control th, .camera-control td {
+        font-size: 1.2rem;
+        font-family: "Heebo";
+    }
+
+
+    .camera-control button,
+    .camera-control td.class-column,
+    .camera-control td.last-lap-time-column,
+    .camera-control td.best-lap-time-column,
+    .camera-control td.sector-time-column {
+        color: white;
+        font-size: 1.2rem;
+        font-family: 'Heebo';
+
+    }
+}

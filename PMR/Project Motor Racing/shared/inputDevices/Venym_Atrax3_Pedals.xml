@@ -1,0 +1,13 @@
+<deviceMapping backends="directInput;macosXSdl">	<!-- These pedals can only be detected in-game with directInput -->
+    <productKey productId="1501" vendorId="3441" />
+    <productName vendorId="3441">
+        <keyword text="Venym" />
+        <keyword text="ATRAX 3" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+		<axisMapping physical="RX" logical="10" scale="-1" offset="0" label="ACC" />
+        <axisMapping physical="RY" logical="11" scale="-1" offset="0" label="BRK" />
+        <axisMapping physical="RZ" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

@@ -1,0 +1,649 @@
+﻿<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<inputBinding version="16" bindingVersion="1" mouseSensitivityScaleX="1" mouseSensitivityScaleY="1">
+    <actionBinding action="JUMP">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="ACTIVATE_HANDTOOL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="INTERACT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="THROW_OBJECT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="ROTATE_OBJECT_LEFT_RIGHT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="-" axisComponent="-" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="ROTATE_OBJECT_UP_DOWN">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="ENTER">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="CROUCH">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_LIGHTS_FPS">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="CAMERA_SWITCH">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_12" />
+    </actionBinding>
+
+    <actionBinding action="ACTIVATE_OBJECT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="ANIMAL_PET">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_11" />
+    </actionBinding>
+
+
+    <actionBinding action="SKIP_MESSAGE_BOX">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="CAMERA_ZOOM_IN">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_17" />
+    </actionBinding>
+
+    <actionBinding action="CAMERA_ZOOM_OUT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_19" />
+    </actionBinding>
+
+    <actionBinding action="SWITCH_VEHICLE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_18" />
+    </actionBinding>
+
+    <actionBinding action="SWITCH_VEHICLE_BACK">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_20" />
+    </actionBinding>
+
+
+    <actionBinding action="MENU">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_25" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_STORE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_25" />
+    </actionBinding>
+
+
+    <actionBinding action="ATTACH">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="SWITCH_IMPLEMENT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_AI">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="HONK">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_25" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_MOTOR_STATE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TIPSTATE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_LIGHTS">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_LIGHTS_EXTERNAL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_BEACON_LIGHTS">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_17" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TIPSIDE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_19" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TURNLIGHT_LEFT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_20" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TURNLIGHT_RIGHT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_18" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_CRABSTEERING">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_WORKMODE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TENSION_BELTS">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_12" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_BALE_TYPES">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_12" />
+    </actionBinding>
+
+    <actionBinding action="BALE_COUNTER_RESET">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 BUTTON_19" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_ACTION_CONTROL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="LOWER_IMPLEMENT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="IMPLEMENT_EXTRA">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="IMPLEMENT_EXTRA2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="IMPLEMENT_EXTRA3">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="IMPLEMENT_EXTRA4">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_17" />
+    </actionBinding>
+
+    <actionBinding action="FOLDABLESTEPS_NEXT_POS">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="FOLDABLESTEPS_NEXT_NEG">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="DOUBLED_SPRAY_AMOUNT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_18" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_SEEDS">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_PIPE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_19" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_COVER">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_20" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_CHOPPER">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_18" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_MAP_SIZE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="VARIABLE_WORK_WIDTH_LEFT">
+    </actionBinding>
+
+    <actionBinding action="VARIABLE_WORK_WIDTH_RIGHT">
+    </actionBinding>
+
+    <actionBinding action="VARIABLE_WORK_WIDTH_TOGGLE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_12" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_CUT_LENGTH_BACK">
+    </actionBinding>
+    <actionBinding action="WOOD_HARVESTER_DROP">
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_WOOD_HARVESTER_TILT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_18" />
+    </actionBinding>
+
+    <actionBinding action="YARDER_CONTROL_LEFTRIGHT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="YARDER_CONTROL_UPDOWN">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="YARDER_FOLLOW_ME">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="YARDER_FOLLOW_HOME">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="YARDER_FOLLOW_PICKUP">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_12" />
+    </actionBinding>
+
+    <actionBinding action="YARDER_ATTACH">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="YARDER_DETACH">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="YARDER_SETUP_ROPE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="WINCH_CONTROL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="WINCH_CONTROL_VEHICLE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="WINCH_ATTACH_MODE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="WINCH_ATTACH">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="WINCH_DETACH">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_4" />
+    </actionBinding>
+
+
+    <actionBinding action="CHANGE_DRIVING_DIRECTION">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_TIPSTATE_GROUND">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="TOGGLE_CRUISE_CONTROL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="RADIO_TOGGLE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 BUTTON_17" />
+    </actionBinding>
+
+    <actionBinding action="RADIO_NEXT_CHANNEL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 BUTTON_18" />
+    </actionBinding>
+
+    <actionBinding action="RADIO_PREVIOUS_CHANNEL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 BUTTON_20" />
+    </actionBinding>
+
+
+    <actionBinding action="INGAMEMAP_ACCEPT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_12" />
+    </actionBinding>
+
+    <actionBinding action="MENU_ACTIVATE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="MENU_ACCEPT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="MENU_BACK">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="MENU_CANCEL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_PREV">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_NEXT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6" />
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_1">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_12" />
+    </actionBinding>
+
+    <actionBinding action="UNLOAD">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 BUTTON_4" />
+    </actionBinding>
+
+    <!-- AXES  -->
+    <actionBinding action="MENU_AXIS_UP_DOWN">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="-" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_17" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_19" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="MENU_AXIS_LEFT_RIGHT">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_18" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_20" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CONSTRUCTION_MENU_UP_DOWN">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_17" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_19" axisComponent="-" />
+    </actionBinding>
+    <actionBinding action="AXIS_CONSTRUCTION_MENU_LEFT_RIGHT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_18" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_20" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_RUN">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_11" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_PLACEMENT_ROTATE_CAMERA">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_PLACEMENT_ROTATE_OBJECT">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_PLACEMENT_CHANGE_HEIGHT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_MOVE_FORWARD_PLAYER">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_MOVE_SIDE_PLAYER">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_UPDOWN_PLAYER">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_LEFTRIGHT_PLAYER">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_ROTATE_HANDTOOL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_MAP_ZOOM_IN">
+    </actionBinding>
+    <actionBinding action="AXIS_MAP_ZOOM_OUT">
+    </actionBinding>
+
+    <actionBinding action="AXIS_BRAKE_RAW_VEHICLE">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_12" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_ACCELERATE_RAW_VEHICLE">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_11" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_STEER_RAW_VEHICLE">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_5" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_5" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_UPDOWN_VEHICLE">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_LOOK_LEFTRIGHT_VEHICLE">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_MAP_SCROLL_UP_DOWN">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_MAP_SCROLL_LEFT_RIGHT">
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+
+    <actionBinding action="AXIS_HYDRAULICATTACHER1">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_HYDRAULICATTACHER2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_ARM">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_ARM2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_4" inputComponent="-" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_4" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="-" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL3">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL4">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_4" inputComponent="-" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_4" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_FRONTLOADER_TOOL5">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+
+    <actionBinding action="AXIS_CRANE_ARM">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_ARM2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_ARM3">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_4" inputComponent="-" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_4" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_ARM4">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_TOOL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_4" inputComponent="-" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_4" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_TOOL2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_TOOL3">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRANE_SUPPORT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+
+    <actionBinding action="AXIS_CUTTER_REEL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="-" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CUTTER_REEL2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+
+    <actionBinding action="AXIS_PIPE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="-" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_PIPE2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+
+    <actionBinding action="AXIS_DOOR">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_DOOR_2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="-" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_DOOR_3">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_DRAWBAR">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_DRAWBAR2">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_SPRAYER_ARM">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_WHEEL_BASE">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 AXIS_3" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="AXIS_CRUISE_CONTROL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_2" inputComponent="+" axisComponent="-" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6 AXIS_2" inputComponent="-" axisComponent="+" />
+    </actionBinding>
+
+    <!-- LOCKED INPUTS -->
+
+    <actionBinding action="SWITCH_HANDTOOL">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_17" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_19" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="DEBUG_PLAYER_UP_DOWN">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5" inputComponent="+" axisComponent="+" />
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_ALT_COMMAND_BUTTON">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_ALT_COMMAND2_BUTTON">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_6" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_ALT_COMMAND3_BUTTON">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_5 BUTTON_6" />
+    </actionBinding>
+
+    <!-- CONSOLE DEBUG COMMANDS -->
+    <actionBinding action="CONSOLE_DEBUG_TOGGLE_FPS">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_17 BUTTON_5 BUTTON_6 BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_TOGGLE_STATS">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_17 BUTTON_5 BUTTON_6 BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_FILLUNIT_NEXT">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_18 BUTTON_5 BUTTON_6 BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_FILLUNIT_INC">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_17 BUTTON_5 BUTTON_6 BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_FILLUNIT_DEC">
+        <binding device="FARM_WHEEL_DEFAULT" input="BUTTON_19 BUTTON_5 BUTTON_6 BUTTON_4" />
+    </actionBinding>
+</inputBinding>

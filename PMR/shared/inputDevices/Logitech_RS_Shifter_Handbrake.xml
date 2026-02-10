@@ -1,0 +1,19 @@
+<deviceMapping backends="directInput">
+    <productKey productId="C278" vendorId="046D" />
+    <productName vendorId="046D">
+        <keyword text="Logitech" />
+        <keyword text="RS" />
+		<keyword text="Shifter" />
+		<keyword text="Handbrake" />
+    </productName>
+    <category>shifter</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+	    <buttonMapping physical="0" logical="7" label="Upshift" /> <!-- UpShift Paddle/R1/RB -->
+        <buttonMapping physical="1" logical="6" label="DownShift" /> <!-- DownShift Paddle/L1/LB -->
+		<buttonMapping physical="2" logical="0" label="Handbrake" /> <!-- Digital Handbrake -->
+    </buttonMappings>
+	
+	<axisMappings>
+	<axisMapping physical="Z" logical="13" scale="1" offset="0" label="HBRK" /> <!-- Handbrake -->
+	</axisMappings>
+</deviceMapping>

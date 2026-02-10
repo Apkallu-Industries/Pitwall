@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="iso-8859-1"?>
+
+<i3D name="vehicleMirror.i3d" version="1.6" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="http://i3d.giants.ch/schema/i3d-1.6.xsd">
+  <Asset>
+    <Export program="GIANTS Editor 64bit" version="10.5.0"/>
+  </Asset>
+
+  <Files>
+    <File fileId="3" filename="$data/shaders/str4_mirrorShader.xml"/>
+  </Files>
+
+
+  <Materials>
+    <Material name="LeftMirrorMat" materialId="9" diffuseColor="0.411765 0.419608 0.168627 1" specularColor="1 1 0" customShaderId="3">
+      <Reflectionmap lodDistanceScaling="1" viewDistanceScaling="1" type="planar" scaling="1" refractiveIndex="10" bumpScale="0.1" shapesObjectMask="4294967295" lightsObjectMask="4294967295"/>
+    </Material>
+  </Materials>
+
+
+  <Shapes externalShapesFile="vehicleMirror.i3d.shapes">
+  </Shapes>
+
+  <Scene>
+    <Shape name="mirrorPlane1" rotation="-90 0 0" scale="0.18 1 0.1" shapeId="1" nodeId="12" castsShadows="false" receiveShadows="false" renderedInEnvmap="false" distanceBlending="false" buildNavMeshMask="0x8" materialIds="9"/>
+  </Scene>
+
+</i3D>

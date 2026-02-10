@@ -1,0 +1,60 @@
+{
+  "2024SeasonPack4": {
+    "header": {
+      "short": "Neue LMGT3-Autos",
+      "title": "Porsche V Aston",
+      "long": "2024 Paket 4"
+    },
+    "content": {
+      "description": "Das <b>4. Saisonpaket 2024</b>&nbsp;ist da mit zwei neuen <b>LMGT3-Anwärtern</b> der legendären Le-Mans-Marken <b>Porsche</b> und <b>Aston Martin</b>. Jetzt verfügbar!"
+    }
+  },
+  "freeLMGT3": {
+    "header": {
+      "title": "KOSTENLOSES LMGT3",
+      "long": "McLaren 720S LMGT3 Evo <br>& Ford Mustang LMGT3"
+    },
+    "content": {
+      "description": "Treten Sie den <b>LMGT3-Rängen</b> bei und laden Sie jetzt <b>zwei KOSTENLOSE LMGT3</b> herunter!"
+    }
+  },
+  "2024Pack5": {
+    "header": {
+      "short": "2 x NEUE LMGT3-AUTOS + LUSAIL!",
+      "title": "Saugmotor",
+      "long": "2024 Paket 5"
+    },
+    "content": {
+      "description": "Das Saisonpaket 2024 5 ist da und enthält die letzten beiden LMGT3s und eine Strecke für die Saison 2024! Jetzt erhältlich!"
+    }
+  },
+  "ELMSPack1": {
+    "header": {
+      "short": "LMP3 Class + Silverstone",
+      "title": "ELMS ist da!",
+      "long": "ELMS-Paket 1"
+    },
+    "content": {
+      "description": "Die <b>European Le Mans Series</b> ist da mit der brandneuen <b>LMP3-Klasse</b> und dem legendären <b>Silverstone International Circuit!</b>"
+    }
+  },
+  "ELMSSeasonPass": {
+    "header": {
+      "title": "Jetzt kaufen und sparen!",
+      "long": "ELMS-Saisonpass"
+    },
+    "content": {
+      "description": "Ihre Schlüssel zum Freischalten von <b>ELMS-Inhalten</b>, sobald diese veröffentlicht werden! <b>3 brandneue Autos</b> und <b>3 atemberaubende Strecken!</b>"
+    }
+  },
+  "ELMSPack2": {
+    "header": {
+      "short": "Ginetta LMP3 + Paul Ricard!",
+      "title": "ELMS Pack 2 jetzt erhältlich! ",
+      "long": "ELMS Paket 2"
+    },
+    "content": {
+      "description": "Ein <b>französischer Klassiker</b> und ein <b>britischer Außenseiter</b>! Das europäische Erlebnis geht weiter mit einem weiteren neuen <b>LMP3-Chassis</b> und einer anspruchsvollen neuen Rennstrecke, die es zu meistern gilt!"
+    }
+  }
+}

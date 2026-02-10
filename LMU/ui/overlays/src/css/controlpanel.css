@@ -1,0 +1,390 @@
+html {
+    font-size: 14px;
+}
+
+:root {
+    --scrollbar-size: 0.75rem;
+    --scrollbar-gap: 1.5rem;
+    --scrollbar-space: calc(var(--scrollbar-gap) + var(--scrollbar-size));
+  }
+  
+  ::-webkit-scrollbar {
+    width: var(--scrollbar-size);
+    height: var(--scrollbar-size);
+    height: 10px;
+  }
+  
+  ::-webkit-scrollbar-button {
+    width: 0;
+    height: 0;
+  }
+  
+  ::-webkit-scrollbar-thumb {
+    background: #777a85;
+    border: 0 none #ffffff;
+    border-radius: 1rem;
+  }
+  
+  ::-webkit-scrollbar-thumb:hover {
+    background: #ffffff;
+  }
+  
+  ::-webkit-scrollbar-track:horizontal {
+    --track-color: hsla(0, 0%, 85%, 0.5);
+  
+    background-image: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 51%,
+      transparent 100%
+    );
+    background-size: 100% 1px;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  
+  ::-webkit-scrollbar-track:vertical {
+    background-image: linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.4) 0%,
+      rgba(255, 255, 255, 0.4) 50%,
+      transparent 51%,
+      transparent 100%
+    );
+    background-size: 1px 100%;
+    background-repeat: no-repeat;
+    background-position: center;
+  }
+  ::-webkit-scrollbar-corner {
+    background: transparent;
+  }
+  
+
+body {
+    width: 100vw;
+    height: 100vh;
+    overflow: hidden;
+    font-family: "Ubuntu";
+    font-size: 1rem;
+    background: radial-gradient(50% 50% at 56% -30%, rgba(66, 127, 195, 0.30) 0%, rgba(66, 127, 195, 0.00) 100%),radial-gradient(50% 50% at 14% 126%, rgba(66, 127, 195, 0.30) 0%, rgba(66, 127, 195, 0.00) 100%),    radial-gradient(50% 50% at 70% 120%, rgba(255, 30, 68, 0.30) 0%, rgba(255, 30, 68, 0.00) 100%),#101223;
+    color: #fff;
+    letter-spacing: 1px;
+}
+
+li {
+    margin-bottom: 0.3rem;
+}
+
+select + select {
+    margin-top: -0.3em;
+}
+
+.control-panel-app body {
+    display: flex;
+    justify-content: flex-start;
+}
+
+.control-panel-left {
+    overflow-y: auto;
+    padding: 2rem 3rem 0;
+    width: 81vw;
+    padding-right: 0;
+}
+
+.control-panel-right {
+    margin-top: 2.5rem;
+    padding-left: 1rem;
+    flex: 1;
+    display: flex;
+    min-width: 19vw;
+    overflow-y: auto;
+}
+
+.lmu-logo img {
+    height: 4.5rem;
+}
+
+.class-filter * {
+    color: white;
+}
+
+.class-filter {
+    display: flex;
+}
+
+.class-filter button {
+    background-color: var(--button-color);
+    color: #fff;
+    font-size: 1.3rem;
+    font-weight: 400;
+    padding: 1.5rem 1rem;
+    line-height: 0;
+    border: 1px solid var(--border-color);
+    opacity: 1;
+    font-family: 'Heebo';
+    border-radius: 0.3rem;
+    display: flex;
+    align-items: center;
+    margin-right: 0.3rem;
+}
+
+.class-filter .circle-toggle {
+    border-color: var(--circle-color) !important;
+}
+
+.class-filter .circle-toggle.visible {
+    background: var(--circle-color) !important;
+}
+
+.session-info {
+    text-align: center;
+    padding: 0.5rem 0 1.5rem;
+    font-size: 1.3em;
+    font-weight: 600;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    margin-bottom: 2rem;
+
+}
+
+.session-timing {
+    flex: 1;
+    font-family: 'Antonio';
+    font-size: 2.5rem;
+}
+
+.session-results-settings .page-controls,
+.season-standings-settings .page-controls,
+.inrace-season-standings-settings .page-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 1.2rem;
+}
+
+.session-results-settings .page-button,
+.season-standings-settings .page-button,
+.inrace-season-standings-settings .page-button {
+    width: initial;
+    padding: 1.5rem 0.9rem;
+    font-size: 1.1rem;
+    flex: 1;
+    justify-content: center;
+    color: #0B5AB8;
+    opacity: 1;
+}
+
+.current-page {
+    width: 4rem;
+    display: block;
+    text-align: center;
+}
+
+.session-results-settings .page-button:not([disabled]):hover,
+.season-standings-settings .page-button:not([disabled]):hover,
+.inrace-season-standings-settings .page-button:not([disabled]):hover {
+    background-color: #000;
+    opacity: 1;
+}
+
+table.camera-control tr.selected, table.camera-control tbody tr:hover {
+    background-color: #000;
+}
+
+button {
+    background: none;
+    border: 0px solid transparent;
+    height: 2.3rem;
+    font-family: "Ubuntu";
+    font-size: 1rem;
+}
+
+.btn-overlay-toggle-no-bg {
+    background: transparent !important;
+    border: none !important;
+    height: unset !important;
+    padding: 0 !important;
+    font-size: 1.2rem !important;
+}
+
+.btn-overlay-toggle:not([disabled]):hover {
+    opacity: 1;
+}
+
+.btn-overlay-toggle.visible {
+    background: #FF1E4433;
+    border-color: #FF1E4480;
+    opacity: 1;
+}
+
+.btn-overlay-toggle.visible:hover {
+    opacity: 0.3;
+}
+
+.replay-event-settings .btn-overlay-toggle.visible:not([disabled]):hover {
+    box-shadow: 6px 0 inset #FF3000;
+}
+
+.overlays {
+    max-width: 20rem;
+    display: flex;
+    flex-direction: column;
+    min-width: 100%;
+}
+
+.overlays .left, .overlays .right {
+    display: flex;
+    flex-direction: column;
+    padding: 0 1rem;
+}
+
+.overlays .right {
+    margin: 0 1rem;
+}
+
+standings-tower-settings, final-results-settings {
+    background: #141414;
+    border-top: none;
+    margin-bottom: 0.5rem;
+}
+
+standings-tower-settings div, final-results-settings div {
+    margin-bottom: 0.5rem;
+}
+
+standings-tower-settings hr {
+    margin: 1rem 0;
+}
+
+standings-tower-settings .auto-cycling-enabled .dynamic-data-input-item {
+    padding-left: 8px;
+}
+
+standings-tower-settings .current-auto-cycle {
+    box-shadow: 6px 0 inset #ff3000;
+}
+
+standings-tower-settings .input-auto-cycle-interval {
+    width: 6rem;
+}
+
+.grouped-list {
+    border: 1px solid #0B5AB880;
+    background-color: #021A3866;
+    border-radius: 0.3rem;
+    padding: 0rem 1rem 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.grouped-list:last-of-type {
+    margin-bottom: 0;
+}
+
+.disabled-group {
+    opacity: 0.3;
+    pointer-events: none;
+}
+
+.auto-cycle {
+    display: flex;
+}
+
+.auto-cycle label:first-of-type {
+    flex: 1;
+}
+
+.replay-event-settings ng-transclude {
+    display: flex;
+    flex-direction: column;
+}
+
+.replay-event-settings .input-seconds-select-camera-wrapper {
+    display: flex;
+    margin-top: 0.7rem;
+}
+
+.replay-event-settings .seconds-to-go-back {
+    width: 6rem;
+}
+
+.replay-event-settings .select-camera {
+    width: initial;
+    flex: 1;
+    margin-left: 0.5rem;
+}
+
+final-results-settings input[type=number] {
+    width: 5rem;
+}
+
+final-results-settings p {
+    margin-bottom: 0.5rem;
+}
+
+final-results-settings ul {
+    margin-left: 0.5rem;
+}
+
+.track-map-settings {
+    padding: 0.5rem;
+    border-top: none;
+}
+
+*:focus {
+    outline: none;
+}
+
+.setting-group-heading {
+    font-family: 'Antonio';
+    font-size: 1.8rem;
+    font-weight: 400;
+    letter-spacing: 0;
+    text-transform: uppercase;
+    margin-bottom: 0.5rem;
+    display: flex;
+    align-items: center;
+
+}
+
+.setting-group-heading .circle-toggle {
+    position: relative;
+    top: 0.15rem;
+}
+
+.panel {
+    margin-bottom: 1rem;
+    min-width: 16vw;
+    max-width: 16vw;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.panel button {
+    background-color: #021A3866;
+    color: #fff;
+    /* text-transform: uppercase; */
+    font-size: 1.3rem;
+    font-weight: 400;
+    width: 100%;
+    padding: 1.5rem 0;
+    line-height: 0;
+    opacity: 0.3;
+    border: 1px solid #0B5AB880;
+    opacity: 1;
+    font-family: 'Heebo';
+    border-radius: 0.3rem;
+}
+
+@media only screen and (max-width: 1080px) {
+    .control-panel-app body {
+        flex-direction: column;
+        justify-content: initial;
+    }
+
+    .control-panel-left {
+        order: 1;
+        margin-top: 2rem;
+    }
+}

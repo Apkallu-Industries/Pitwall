@@ -1,0 +1,2 @@
+C:\Users\danym\OneDrive\Documents\GitHub\DDRE\electron\sidecars\AceSidecar\AceSidecar\bin\Release\net10.0\win-x64\publish\AceSidecar.pdb
+C:\Users\danym\OneDrive\Documents\GitHub\DDRE\electron\sidecars\AceSidecar\AceSidecar\bin\Release\net10.0\win-x64\publish\AceSidecar.exe

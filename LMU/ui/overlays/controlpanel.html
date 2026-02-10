@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="controlPanelApp" class="control-panel-app">
+<head>
+    <meta charset="UTF-8">
+    <script src="src/lib/angular.min.js"></script>
+    <script src="src/lib/lodash.min.js"></script>
+    <script src="src/services/BroadcastService.js"></script>
+    <script src="src/services/ControlPanelService.js"></script>
+    <script src="src/services/SessionService.js"></script>
+    <script src="src/services/StandingsService.js"></script>
+    <script src="src/services/UtilService.js"></script>
+    <script src="src/services/VehicleInfoService.js"></script>
+    <script src="src/controlpanel.js"></script>
+    <script src="src/components/cameracontrol/CameraControl.js"></script>
+    <script src="src/components/inraceseasonstandingssettings/InraceSeasonStandingsSettings.js"></script>
+    <script src="src/components/standingstowersettings/StandingsTowerSettings.js"></script>
+    <script src="src/components/overlaytoggle/OverlayToggle.js"></script>
+    <script src="src/components/replayeventsettings/ReplayEventSettings.js"></script>
+    <script src="src/components/sessionresultssettings/SessionResultsSettings.js"></script>
+    <script src="src/components/seasonstandingssettings/SeasonStandingsSettings.js"></script>
+    <script src="src/components/settinggroup/SettingGroup.js"></script>
+    <script src="src/components/startingordersettings/StartingOrderSettings.js"></script>
+    <link rel="stylesheet" href="src/css/fonts.css">
+    <link rel="stylesheet" href="src/css/app.css">
+    <link rel="stylesheet" href="src/css/ubuntu.css">
+    <link rel="stylesheet" href="src/css/controlpanel.css">
+    <link rel="stylesheet" href="src/components/cameracontrol/_cameracontrol.css">
+    <link rel="stylesheet" href="src/components/overlaytoggle/overlaytoggle.css">
+    <link rel="stylesheet" href="src/components/settinggroup/_settinggroup.css">
+</head>
+<body ng-controller="ControlPanelController as controlPanel" style="padding-right: 2rem">
+<section class="control-panel-left">
+    <div class="session-info">
+        <div class="lmu-logo"><img src="/overlays/images/lmu-logo.svg" /></div>
+        <div class="session-timing">
+            <span ng-bind="controlPanel.sessionInfo.session"></span>
+            <span>-</span>
+            <span ng-bind="controlPanel.getSessionTimeText()"></span>
+        </div>
+        <div class="class-filter">
+            <button ng-show="controlPanel.carClasses.indexOf('Hyper') !== -1" ng-click="controlPanel.toggleClassFilter('Hyper-class')" style="{{'--button-color: #E21E1933; --border-color: #E21E19'}}"><span class="circle-toggle" style="{{'--circle-color: #E21E19'}}" ng-class="{'visible': controlPanel.filteredClasses.indexOf('Hyper-class') !== -1}"></span>Hypercar</button>
+			<button ng-show="controlPanel.carClasses.indexOf('LMP2_ELMS') !== -1" ng-click="controlPanel.toggleClassFilter('LMP2_ELMS-class')" style="{{'--button-color: #00509633; --border-color: #005096'}}"><span class="circle-toggle" style="{{'--circle-color: #005096'}}" ng-class="{'visible': controlPanel.filteredClasses.indexOf('LMP2_ELMS-class') !== -1}"></span>LMP2 (ELMS)</button>
+            <button ng-show="controlPanel.carClasses.indexOf('LMP2') !== -1" ng-click="controlPanel.toggleClassFilter('LMP2-class')" style="{{'--button-color: #00509633; --border-color: #005096'}}"><span class="circle-toggle" style="{{'--circle-color: #005096'}}" ng-class="{'visible': controlPanel.filteredClasses.indexOf('LMP2-class') !== -1}"></span>LMP2</button>
+			<button ng-show="controlPanel.carClasses.indexOf('LMP3') !== -1" ng-click="controlPanel.toggleClassFilter('LMP3-class')" style="{{'--button-color: #411c5233; --border-color: #411c52'}}"><span class="circle-toggle" style="{{'--circle-color: #411c52'}}" ng-class="{'visible': controlPanel.filteredClasses.indexOf('LMP3-class') !== -1}"></span>LMP3</button>
+            <button ng-show="controlPanel.carClasses.indexOf('GTE') !== -1" ng-click="controlPanel.toggleClassFilter('GTE-class')" style="{{'--button-color: #F08C0033; --border-color: #F08C00'}}"><span class="circle-toggle" style="{{'--circle-color: #F08C00'}}" ng-class="{'visible': controlPanel.filteredClasses.indexOf('GTE-class') !== -1}"></span>GTE</button>
+            <button ng-show="controlPanel.carClasses.indexOf('GT3') !== -1" ng-click="controlPanel.toggleClassFilter('GT3-class')" style="{{'--button-color: hsla(143, 100%, 29%, 0.33); --border-color: hsla(143, 100%, 29%, 1)'}}"><span class="circle-toggle" style="{{'--circle-color: hsla(143, 100%, 29%, 1)'}}" ng-class="{'visible': controlPanel.filteredClasses.indexOf('GT3-class') !== -1}"></span>LMGT3</button>
+        </div>
+    </div>
+    <camera-control standings="controlPanel.drivers"
+                    selected-driver="controlPanel.selectedDriver"
+                    select-driver="controlPanel.onSelectDriver(driver)"
+                    select-camera="controlPanel.onSelectCamera(driver, type, trackSideGroup, shouldAdvance)"
+                    session-info="controlPanel.sessionInfo"
+                    remove-columns="['team']"
+                    custom-config="controlPanel.customConfig"
+                    car-classes="controlPanel.carClasses"
+                    current-car-class="controlPanel.overlays.carClass"
+                    standings-history="controlPanel.standingsHistory"
+                    units="controlPanel.displaySettings['GAMEOPT_units'].currentValue"
+                    detailed-pit-state-map="controlPanel.detailedPitStateMap"
+                    filtered-classes="controlPanel.filteredClasses"
+    >
+    </camera-control>
+</section>
+<section class="control-panel-right">
+    <div class="overlays">
+        <div class="left">
+            <div class="panel">
+                <overlay-toggle overlay="controlPanel.overlays.refreshOverlaysPage"
+                                toggle-overlay="controlPanel.refreshOverlaysPage(overlay)"
+                >
+                </overlay-toggle>
+                <div style="margin-top: 0.5rem">
+                <overlay-toggle overlay="controlPanel.overlays.ingamePanels"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                ></overlay-toggle></div>
+            </div>
+            <!-- <setting-group config="controlPanel.getSettingGroup('Config')">
+                <select ng-if="controlPanel.customOverlayFolders.length > 0"
+                        ng-options="folderName for folderName in controlPanel.customOverlayFolders"
+                        ng-model="controlPanel.overlays.selectedCustomOverlay"
+                        ng-change="controlPanel.onSelectCustomOverlay()"
+                >
+                </select>
+                <p ng-if="controlPanel.customOverlayFolders.length === 0" ng-bind="'No custom overlays found'"></p>
+                <overlay-toggle overlay="controlPanel.overlays.ingameOverlay"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+                <overlay-toggle overlay="controlPanel.overlays.ingamePanels"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+                <overlay-toggle overlay="controlPanel.overlays.refreshOverlaysPage"
+                                toggle-overlay="controlPanel.refreshOverlaysPage(overlay)"
+                >
+                </overlay-toggle>
+            </setting-group> -->
+            <setting-group ng-if="controlPanel.configClients.length > 0"
+                           config="controlPanel.getSettingGroup('Clients')"
+            >
+                <select ng-options="client.ip + ':' + client.port for client in controlPanel.configClients"
+                        ng-model="controlPanel.selectedClients"
+                        ng-change="controlPanel.onSelectClients()"
+                        multiple
+                >
+                </select>
+            </setting-group>
+            <setting-group config="controlPanel.getSettingGroup('Timing')">
+                <h2 class="setting-group-heading">Primary Overlay</h2>
+
+                <overlay-toggle overlay="controlPanel.overlays.sessionInfo"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+                <overlay-toggle overlay="controlPanel.overlays.standingsTower"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+                <div class="side-by-side-controls">
+                    <button ng-click="controlPanel.toggleCode80()" class="btn-overlay-toggle" ng-class="{visible: controlPanel.overlays.sessionInfo.settings.code80.enabled}"><span class="circle-toggle" ng-class="{visible: controlPanel.overlays.sessionInfo.settings.code80.enabled}"></span>FCY</button>
+                    <button ng-click="controlPanel.toggleSafetyCar()" class="btn-overlay-toggle" ng-class="{visible: controlPanel.overlays.sessionInfo.settings.safetyCar.enabled}"><span class="circle-toggle" ng-class="{visible: controlPanel.overlays.sessionInfo.settings.safetyCar.enabled}"></span>Safety Car</button>
+
+                    <!-- <label>
+                        <input type="checkbox"
+                               ng-model="controlPanel.overlays.sessionInfo.settings.code80.enabled"
+                               ng-change="controlPanel.toggleCode80()"
+                        >
+                        <span ng-bind="'Code 80'"></span>
+                    </label>
+                    <label>
+                        <input type="checkbox"
+                               ng-model="controlPanel.overlays.sessionInfo.settings.safetyCar.enabled"
+                               ng-change="controlPanel.toggleSafetyCar()"
+                        >
+                        <span ng-bind="'Safety Car'"></span>
+                    </label> -->
+                </div>
+            </setting-group>
+            <setting-group config="controlPanel.getSettingGroup('Data controls')">
+                <h2 class="setting-group-heading">Tower Data</h2>
+
+                <standings-tower-settings drivers="controlPanel.drivers"
+                                          drivers-per-page="controlPanel.overlays.standingsTower.driversPerPage"
+                                          page="controlPanel.overlays.standingsTower.page"
+                                          car-class="controlPanel.overlays.carClass"
+                                          show-name="controlPanel.overlays.standingsTower.showName"
+                                          dynamic-data="controlPanel.overlays.standingsTower.dynamicData"
+                                          hide-field="controlPanel.overlays.standingsTower.hideField"
+                                          entry-data-field="controlPanel.overlays.entryDataField"
+                                          driver-name-type-id="controlPanel.overlays.standingsTower.driverNameTypeId"
+                                          custom-config="controlPanel.customConfig"
+                                          update-settings="controlPanel.onUpdateStandingsTowerSettings(
+                                          driversPerPage,
+                                          page,
+                                          carClass,
+                                          showName,
+                                          dynamicData,
+                                          hideField,
+                                          entryDataField,
+                                          driverNameTypeId
+                                          )"
+                >
+                </standings-tower-settings>
+            </setting-group>
+            <!-- <setting-group config="controlPanel.getSettingGroup('Banner & tower')">
+
+                <overlay-toggle overlay="controlPanel.overlays.standingsTicker"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+                <overlay-toggle overlay="controlPanel.overlays.standingsTower"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+            </setting-group> -->
+            <setting-group config="controlPanel.getSettingGroup('Driver box & qualifying')">
+                <h2 class="setting-group-heading">Detail Panel</h2>
+                
+                <overlay-toggle overlay="controlPanel.overlays.driverInfo"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+                <overlay-toggle overlay="controlPanel.overlays.qualifyingBox"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+            </setting-group>
+            <setting-group config="controlPanel.getSettingGroup('On-board')">
+                <h2 class="setting-group-heading">Onboard Data</h2>
+                <overlay-toggle overlay="controlPanel.overlays.onboardDriverBox"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+
+                <overlay-toggle overlay="controlPanel.overlays.onboardHud"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle>
+            </setting-group>
+            <setting-group config="controlPanel.getSettingGroup('Battle boxes')">
+                <h2 class="setting-group-heading" ng-click="controlPanel.onToggleOverlay(controlPanel.overlays.battleBox.key)">
+                    <span class="circle-toggle" ng-class="{'visible': controlPanel.overlays.battleBox.visible}"></span> <span>1v1 battle</span>
+                </h2>
+
+                <ul class="grouped-list">
+                    <li>
+                        <button class="btn-overlay-toggle-no-bg" ng-click="controlPanel.overlays.battleBox.settings.optionalData = 'lastLapTime'; controlPanel.onChangeDriverModeSetting();">
+                            <span class="circle-toggle" ng-class="{'visible': controlPanel.overlays.battleBox.settings.optionalData === 'lastLapTime'}"></span>
+                            <span>Last lap time</span>
+                        </button>
+                    </li>
+                    <li>
+                        <button class="btn-overlay-toggle-no-bg" ng-click="controlPanel.overlays.battleBox.settings.optionalData = 'bestLapTime'; controlPanel.onChangeDriverModeSetting();">
+                            <span class="circle-toggle" ng-class="{'visible': controlPanel.overlays.battleBox.settings.optionalData === 'bestLapTime'}"></span>
+                            <span>Best lap time</span>
+                        </button>
+                    </li>
+                </ul>
+            </setting-group>
+
+            <setting-group config="controlPanel.getSettingGroup('Starting order')">
+                <h2 class="setting-group-heading" ng-click="controlPanel.onToggleOverlay(controlPanel.overlays.startingOrder.key)"><span class="circle-toggle" ng-class="{'visible': controlPanel.overlays.startingOrder.visible}"></span> <span>Starting Order</span></h2>
+
+                <button class="btn-overlay-toggle set-starting-order-button"
+                style="text-align: center !important; justify-content: center; padding-left: 0;"
+                        ng-click="controlPanel.setStartingOrder()"
+                        ng-class="{ pulsate: controlPanel.shouldPulsateSetStartingOrderButton() }"
+                >
+                    Set starting order
+                </button>
+                <!-- <span ng-bind="controlPanel.startingOrder.length > 0 ? 'Is set' : 'Not set'"></span>
+                <starting-order-settings settings="controlPanel.overlays.startingOrder.settings"
+                                         starting-order="controlPanel.startingOrder"
+                                         update-settings="controlPanel.onUpdateOverlaySettings('startingOrder', settings)"
+                >
+                </starting-order-settings>
+                <overlay-toggle overlay="controlPanel.overlays.startingOrder"
+                                is-disabled="controlPanel.startingOrderToggleIsDisabled()"
+                                toggle-overlay="controlPanel.onToggleOverlay(overlay)"
+                >
+                </overlay-toggle> -->
+            </setting-group>
+
+            <setting-group config="controlPanel.getSettingGroup('Session results')" ng-class="{'disabled-group': controlPanel.isSessionResultsToggleDisabled()}">
+                <h2 class="setting-group-heading" ng-click="controlPanel.onToggleOverlay(controlPanel.overlays.sessionResults.key)"><span class="circle-toggle" ng-class="{'visible': controlPanel.overlays.sessionResults.visible}"></span> <span>Session Results</span></h2>
+
+                <session-results-settings settings="controlPanel.overlays.sessionResults.settings"
+                                          car-classes="controlPanel.carClasses"
+                                          session-results="controlPanel.sessionResults"
+                                          session-names="controlPanel.resultSessionNames"
+                                          update-settings="controlPanel.onUpdateOverlaySettings('sessionResults', settings)"
+                >
+                </session-results-settings>
+            </setting-group>
+
+            <setting-group config="controlPanel.getSettingGroup('Mid-race results')" ng-class="{'disabled-group': controlPanel.midraceResultsButtonIsDisabled()}">
+                <h2 class="setting-group-heading" ng-click="controlPanel.onToggleOverlay(controlPanel.overlays.midraceResults.key)"><span class="circle-toggle" ng-class="{'visible': controlPanel.overlays.midraceResults.visible}"></span><span>Mid Race Results</span></h2>
+
+                <session-results-settings settings="controlPanel.overlays.midraceResults.settings"
+                                          car-classes="controlPanel.carClasses"
+                                          session-results="controlPanel.midraceResults"
+                                          show-session-selection="false"
+                                          update-settings="controlPanel.onUpdateOverlaySettings('midraceResults', settings)"
+                >
+                </session-results-settings>
+            </setting-group>
+        </div>
+    </div>
+</section>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="0183" vendorId="0F0D" />
+    <productName vendorId="0F0D">
+        <keyword text="Hori" />
+        <keyword text="Farming" />
+        <keyword text="Controller" />
+        <keyword text="Panel" />
+    </productName>
+    <category>unknown</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+         
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="S1-X" />
+        <axisMapping physical="Y" logical="1" scale="1" offset="0" label="S1-Y" />
+        <axisMapping physical="Z" logical="2" scale="1" offset="0" label="S1-Z" />
+        <axisMapping physical="RX" logical="3" scale="1" offset="0" label="S2-Y" />
+    </axisMappings>
+</deviceMapping>

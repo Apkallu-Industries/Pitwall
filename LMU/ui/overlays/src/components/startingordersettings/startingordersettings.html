@@ -1,0 +1,6 @@
+<div class="starting-order-settings">
+    <select ng-model="$ctrl.settings.selectedCarClass" ng-change="$ctrl.onSelectedCarClassChanged()">
+        <option value="Mixed">Mixed</option>
+        <option ng-repeat="carClass in $ctrl.carClasses" ng-value="carClass" ng-bind="carClass"></option>
+    </select>
+</div>

@@ -1,0 +1,15 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="A355" vendorId="0483" />
+    <productName vendorId="0483">
+        <keyword text="VRS" />
+        <keyword text="Wheel" />
+		<keyword text="Base" />
+	</productName>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+
+    </buttonMappings>
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" ffbMaxNStrength="20" />
+    </axisMappings>
+</deviceMapping>

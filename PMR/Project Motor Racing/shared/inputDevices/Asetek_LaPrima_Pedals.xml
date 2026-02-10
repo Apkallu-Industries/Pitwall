@@ -1,0 +1,14 @@
+<deviceMapping backends="rawInput;macosXSdl">
+    <productKey productId="F103" vendorId="2433" />
+    <productName vendorId="2433">
+        <keyword text="Asetek" />
+        <keyword text="La Prima" />
+        <keyword text="Pedals" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        <axisMapping physical="X" logical="10" scale="-1" offset="0" label="ACC" /> <!-- Accelerator -->
+        <axisMapping physical="Y" logical="11" scale="-1" offset="0" label="BRK" /> <!-- Brake -->
+        <axisMapping physical="Z" logical="12" scale="-1" offset="0" label="CLT" /> <!-- Clutch -->        
+    </axisMappings>
+</deviceMapping>

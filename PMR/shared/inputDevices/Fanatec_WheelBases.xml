@@ -1,0 +1,193 @@
+<deviceMapping backends="rawInput;macosXSdl" >
+    <productKey productId="0020" vendorId="0EB7" />
+    <productKey productId="0004" vendorId="0EB7" />
+    <productKey productId="0001" vendorId="0EB7" />
+    <productKey productId="038E" vendorId="0EB7" />
+    <productKey productId="0006" vendorId="0EB7" />
+    <productKey productId="0007" vendorId="0EB7" />
+    <productKey productId="0005" vendorId="0EB7" />
+    <productKey productId="0E03" vendorId="0EB7" />
+    <productKey productId="0011" vendorId="0EB7" /> 
+    <productKey productId="0197" vendorId="0EB7" />
+    <productName vendorId="0EB7">
+        <keyword text="Fanatec"/>
+        <keyword text="Wheel"/>
+    </productName>
+    <productName vendorId="0EB7">
+        <keyword text="Fanatec"/>
+        <keyword text="ClubSport"/>
+        <keyword text="Wheel"/>
+        <keyword text="Base"/>
+        <keyword text="V2.5"/>
+    </productName>
+    <productName vendorId="0EB7">
+        <keyword text="Fanatec"/>
+        <keyword text="ClubSport"/>
+        <keyword text="Wheel"/>
+        <keyword text="Base"/>
+        <keyword text="V2"/>
+    </productName>
+    <productName vendorId="0EB7">
+        <keyword text="Fanatec"/>
+        <keyword text="ClubSport"/>
+        <keyword text="Wheel"/>
+        <keyword text="Base"/>
+    </productName>
+    <productName vendorId="0EB7">
+        <keyword text="Fanatec"/>
+        <keyword text="Podium"/>
+        <keyword text="Wheel"/> 
+        <keyword text="Base"/> 
+        <keyword text="DD1"/>
+    </productName>
+    <productName vendorId="0EB7"> 
+        <keyword text="Fanatec"/>
+        <keyword text="Podium"/>
+        <keyword text="Wheel"/>
+        <keyword text="Base"/>
+        <keyword text="DD2"/>
+    </productName>
+    <productName vendorId="0EB7">
+        <keyword text="Fanatec"/>
+        <keyword text="CSL"/>
+        <keyword text="Elite"/> 
+        <keyword text="Wheel"/>
+        <keyword text="Base"/>
+    </productName>
+    <productName vendorId="0EB7">
+        <keyword text="Fanatec"/>
+        <keyword text="CSL"/>
+        <keyword text="Wheel"/>
+        <keyword text="Base"/>
+    </productName>
+    <productName vendorId="0EB7">
+        <keyword text="Fanatec"/>
+        <keyword text="CSR"/>
+        <keyword text="Wheel"/>
+    </productName>
+    <productName vendorId="0EB7">        
+        <keyword text="Porsche"/>
+        <keyword text="Wheel"/>
+    </productName>		
+<category>wheel</category>
+    <category>wheel</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <buttonMappings>
+		<buttonMapping physical="0" logical="0" label="X" /> <!-- Would be equivalent to Square/X -->
+        <buttonMapping physical="1" logical="1" label="A" /> <!-- Would be equivalent to Cross/A -->
+        <buttonMapping physical="2" logical="2" label="B" /> <!-- Would be equivalent to Circle/B -->
+        <buttonMapping physical="3" logical="3" label="Y" /> <!-- Would be equivalent to Triangle/Y -->
+        <buttonMapping physical="4" logical="7" label="UpShift" /> <!-- Right Shift Paddle/R1/RB -->
+        <buttonMapping physical="5" logical="6" label="DownShift" /> <!-- Left Shift Paddle/L1/LB -->
+        <buttonMapping physical="6" logical="5" label="RT" /> <!-- Would be equivalent to R2/RT -->
+        <buttonMapping physical="7" logical="4" label="LT" /> <!-- Would be equivalent to L2/LT -->
+        <buttonMapping physical="8" logical="8" label="Back" /> <!-- Would be equivalent to Create/Back -->
+        <buttonMapping physical="9" logical="9" label="Start" /> <!-- Would be equivalent to Options/Start -->
+        <buttonMapping physical="10" logical="11" label="RS" /> <!-- Button / 2nd FunkySwitch / Would be equivalent to R3/RSB -->
+		<buttonMapping physical="11" logical="10" label="LS" /> <!-- Button / 2nd FunkySwitch / Would be equivalent to L3/LSB -->
+		<buttonMapping physical="12" logical="31" label="GR" /> <!-- Shifter: R  - H-SHIFTER NEEDS TO BE SET TO "MAP SEQUENTIAL SHIFTER TO SHIFTER PADDLES" TO MATCH PHYSICAL BUTTONS -->
+        <buttonMapping physical="13" logical="25" label="G1" />	<!-- Shifter: 1st -->
+		<buttonMapping physical="14" logical="26" label="G2" />	<!-- Shifter: 2nd -->
+		<buttonMapping physical="15" logical="27" label="G3" />	<!-- Shifter: 3rd -->
+		<buttonMapping physical="16" logical="28" label="G4" />	<!-- Shifter: 4th -->
+		<buttonMapping physical="17" logical="29" label="G5" />	<!-- Shifter: 5th -->
+		<buttonMapping physical="18" logical="30" label="G6" /> <!-- Shifter: 6th -->
+        <buttonMapping physical="19" logical="32" label="G7" /> <!-- Shifter: 7th -->
+        <buttonMapping physical="20" logical="12" label="20" /> <!-- 1st Thumb Encoder Increase -->
+		<buttonMapping physical="21" logical="13" label="21" /> <!-- Would be equivalent to PS/Xbox Button -->
+        <buttonMapping physical="22" logical="14" label="22" /> <!-- FunkySwitch: CCW -->
+        <buttonMapping physical="23" logical="15" label="23" /> <!-- FunkySwitch: CW -->
+        <buttonMapping physical="24" logical="20" label="24" /> <!-- FunkySwitch: Push -->
+		<buttonMapping physical="25" logical="21" label="25" /> <!-- Left Joystick: PUSH -->
+        <buttonMapping physical="26" logical="22" label="26" /> <!-- 1st Thumb Encoder Decrease -->
+        <buttonMapping physical="27" logical="111" label="DO NOT USE" /> <!-- Tuning Button - Do NOT use this -->
+        <buttonMapping physical="28" logical="23" label="28" /> <!-- Seq-Shifter Down-shift -->
+        <buttonMapping physical="29" logical="24" label="29" /> <!-- Seq-Shifter Up-shift -->
+        <buttonMapping physical="30" logical="33" label="30" /> <!-- 2nd Toggle Switch -->
+		<buttonMapping physical="31" logical="34" label="31" /> <!-- 1st Toggle Switch Decrease -->
+        <buttonMapping physical="32" logical="35" label="32" /> <!-- 2nd Toggle Switch -->
+		<buttonMapping physical="33" logical="36" label="33" /> <!-- 1st Toggle Switch Increase -->
+        <buttonMapping physical="34" logical="37" label="34" /> <!-- 2nd Thumb Encoder Decrease -->
+        <buttonMapping physical="35" logical="38" label="35" /> <!-- 2nd Thumb Encoder Increase -->
+		<buttonMapping physical="36" logical="39" label="36" /> <!-- 1st Multi-Pos-Switch - Increase / Setting 1 -->
+        <buttonMapping physical="37" logical="40" label="37" /> <!-- 1st Multi-Pos-Switch - Decrease / Setting 2 -->
+        <buttonMapping physical="38" logical="41" label="38" /> <!-- 1st Multi-Pos-Switch - Setting 3 -->
+        <buttonMapping physical="39" logical="42" label="39" /> <!-- 1st Multi-Pos-Switch - Setting 4 -->
+        <buttonMapping physical="40" logical="43" label="40" /> <!-- 1st Multi-Pos-Switch - Setting 5 -->
+        <buttonMapping physical="41" logical="44" label="41" /> <!-- 1st Multi-Pos-Switch - Setting 6 -->
+		<buttonMapping physical="42" logical="45" label="42" /> <!-- 1st Multi-Pos-Switch - Setting 7 -->
+		<buttonMapping physical="43" logical="46" label="43" /> <!-- 1st Multi-Pos-Switch - Setting 8 -->
+        <buttonMapping physical="44" logical="47" label="44" /> <!-- 1st Multi-Pos-Switch - Setting 9 -->
+        <buttonMapping physical="45" logical="48" label="45" /> <!-- 1st Multi-Pos-Switch - Setting 10 -->
+		<buttonMapping physical="46" logical="49" label="46" /> <!-- 1st Multi-Pos-Switch - Setting 11 -->
+        <buttonMapping physical="47" logical="50" label="47" /> <!-- 1st Multi-Pos-Switch - Setting OFF / 12 -->
+        <buttonMapping physical="48" logical="51" label="48" /> <!-- 2nd Multi-Pos-Switch - Increase / Setting 1 -->
+        <buttonMapping physical="49" logical="52" label="49" /> <!-- 2nd Multi-Pos-Switch - Decrease / Setting 2 -->
+        <buttonMapping physical="50" logical="53" label="50" /> <!-- 2nd Multi-Pos-Switch - Setting 3 -->
+        <buttonMapping physical="51" logical="54" label="51" /> <!-- 2nd Multi-Pos-Switch - Setting 4 -->
+		<buttonMapping physical="52" logical="55" label="52" /> <!-- 2nd Multi-Pos-Switch - Setting 5 -->
+		<buttonMapping physical="53" logical="56" label="53" /> <!-- 2nd Multi-Pos-Switch - Setting 6 -->
+        <buttonMapping physical="54" logical="57" label="54" /> <!-- 2nd Multi-Pos-Switch - Setting 7 -->
+        <buttonMapping physical="55" logical="58" label="55" /> <!-- 2nd Multi-Pos-Switch - Setting 8 -->
+		<buttonMapping physical="56" logical="59" label="56" /> <!-- 2nd Multi-Pos-Switch - Setting 9 -->
+        <buttonMapping physical="57" logical="60" label="57" /> <!-- 2nd Multi-Pos-Switch - Setting 10 -->
+        <buttonMapping physical="58" logical="61" label="58" /> <!-- 2nd Multi-Pos-Switch - Setting 11 -->
+        <buttonMapping physical="59" logical="62" label="59" /> <!-- 2nd Multi-Pos-Switch - Setting OFF / 12 -->
+        <buttonMapping physical="60" logical="63" label="60" /> <!-- Left upper APM Paddle -->
+        <buttonMapping physical="61" logical="64" label="61" /> <!-- Right upper APM Paddle -->
+		<buttonMapping physical="62" logical="65" label="62" /> <!-- 2nd FunkySwitch Increase -->
+		<buttonMapping physical="63" logical="66" label="63" /> <!-- 2nd FunkySwitch Decrease -->
+		<buttonMapping physical="64" logical="67" label="64" /> <!-- 3rd Multi-Pos-Switch - Increase / Setting 1 -->
+        <buttonMapping physical="65" logical="68" label="65" /> <!-- 3rd Multi-Pos-Switch - Decrease / Setting 2 -->
+        <buttonMapping physical="66" logical="69" label="66" /> <!-- 3rd Multi-Pos-Switch - Setting 3 -->
+        <buttonMapping physical="67" logical="70" label="67" /> <!-- 3rd Multi-Pos-Switch - Setting 4 -->
+        <buttonMapping physical="68" logical="71" label="68" /> <!-- 3rd Multi-Pos-Switch - Setting 5 -->
+        <buttonMapping physical="69" logical="72" label="69" /> <!-- 3rd Multi-Pos-Switch - Setting 6 -->
+        <buttonMapping physical="70" logical="73" label="70" /> <!-- 3rd Multi-Pos-Switch - Setting 7 -->
+        <buttonMapping physical="71" logical="74" label="71" /> <!-- 3rd Multi-Pos-Switch - Setting 8 -->
+        <buttonMapping physical="72" logical="75" label="72" /> <!-- 3rd Multi-Pos-Switch - Setting 9 -->
+        <buttonMapping physical="73" logical="76" label="73" /> <!-- 3rd Multi-Pos-Switch - Setting 10 -->
+        <buttonMapping physical="74" logical="77" label="74" /> <!-- 3rd Multi-Pos-Switch - Setting 11 -->
+        <buttonMapping physical="75" logical="78" label="75" /> <!-- 3rd Multi-Pos-Switch - Setting OFF / 12 -->
+        <buttonMapping physical="76" logical="79" label="76" /> <!-- 4th Multi-Pos-Switch - Increase / Setting 1 -->
+        <buttonMapping physical="77" logical="80" label="77" /> <!-- 4th Multi-Pos-Switch - Increase / Setting 2 -->
+        <buttonMapping physical="78" logical="81" label="78" /> <!-- 4th Multi-Pos-Switch - Setting 3 -->
+        <buttonMapping physical="79" logical="82" label="79" /> <!-- 4th Multi-Pos-Switch - Setting 4 -->
+        <buttonMapping physical="80" logical="83" label="80" /> <!-- 4th Multi-Pos-Switch - Setting 5 -->
+        <buttonMapping physical="81" logical="84" label="81" /> <!-- 4th Multi-Pos-Switch - Setting 6 -->
+        <buttonMapping physical="82" logical="85" label="82" /> <!-- 4th Multi-Pos-Switch - Setting 7 -->
+        <buttonMapping physical="83" logical="86" label="83" /> <!-- 4th Multi-Pos-Switch - Setting 8 -->
+        <buttonMapping physical="84" logical="87" label="84" /> <!-- 4th Multi-Pos-Switch - Setting 9 -->
+        <buttonMapping physical="85" logical="88" label="85" /> <!-- 4th Multi-Pos-Switch - Setting 10 -->
+        <buttonMapping physical="86" logical="89" label="86" /> <!-- 4th Multi-Pos-Switch - Setting 11 -->
+        <buttonMapping physical="87" logical="90" label="87" /> <!-- 4th Multi-Pos-Switch - Setting OFF / 12 -->
+        <buttonMapping physical="88" logical="91" label="88" /> <!-- 4th D-Pad Push / Button -->
+        <buttonMapping physical="89" logical="92" label="89" /> <!-- 2nd D-Pad Push / Button -->
+        <buttonMapping physical="90" logical="93" label="90" /> <!-- 3rd D-Pad Push / Button -->
+        <buttonMapping physical="91" logical="94" label="91" /> <!-- 5th D-Pad Push / Button -->
+        <buttonMapping physical="92" logical="95" label="92" /> <!-- 4th D-Pad / 5th Thumbnail-Encoder Increase / Right -->
+        <buttonMapping physical="93" logical="96" label="93" /> <!-- 4th D-Pad / 5th Thumbnail-Encoder Decrease / Left -->
+        <buttonMapping physical="94" logical="97" label="94" /> <!-- 4th D-Pad / 3rd Thumbnail-Encoder Decrease / Down -->
+        <buttonMapping physical="95" logical="98" label="95" /> <!-- 4th D-Pad / 3rd Thumbnail-Encoder Increase / Up -->
+        <buttonMapping physical="96" logical="99" label="96" /> <!-- 2nd D-Pad/FunkySwitch Increase / Right -->
+        <buttonMapping physical="97" logical="100" label="97" /> <!-- 2nd D-Pad/FunkySwitch Decrease / Left -->
+        <buttonMapping physical="98" logical="101" label="98" /> <!-- 2nd D-Pad/FunkySwitch Decrease / Down -->
+        <buttonMapping physical="99" logical="102" label="99" /> <!-- 2nd D-Pad/FunkySwitch Increase / Up -->
+        <buttonMapping physical="100" logical="103" label="100" /> <!-- 3rd D-Pad Increase / Right -->
+        <buttonMapping physical="101" logical="104" label="101" /> <!-- 3rd D-Pad Decrease / Left -->
+        <buttonMapping physical="102" logical="105" label="102" /> <!-- 3rd D-Pad Decrease / Down -->
+        <buttonMapping physical="103" logical="106" label="103" /> <!-- 3rd D-Pad Increase / Up -->
+        <buttonMapping physical="104" logical="107" label="104" /> <!-- 5th D-Pad / 6th Thumbnail-Encoder Increase / Right -->
+        <buttonMapping physical="105" logical="108" label="105" /> <!-- 5th D-Pad / 6th Thumbnail-Encoder Decrease / Left -->
+        <buttonMapping physical="106" logical="109" label="106" /> <!-- 5th D-Pad / 4th Thumbnail-Encoder Decrease / Down -->
+        <buttonMapping physical="107" logical="110" label="107" /> <!-- 5th D-Pad / 4th Thumbnail-Encoder Increase / Up -->
+    </buttonMappings>
+	
+    <axisMappings>
+        <axisMapping physical="X" logical="0" scale="1" offset="0" label="X-Axis" /> <!-- Steering Axis -->
+        <axisMapping physical="Z" logical="10" scale="1" offset="0" label="Z-Axis" /> <!-- Pedals via Base - Accelerator -->
+        <axisMapping physical="Rz" logical="11" scale="1" offset="0" label="RZ-Axis" /> <!-- Pedals via Base - Brakes -->
+        <axisMapping physical="Y" logical="12" scale="1" offset="0" label="Y-Axis" /> <!-- Pedals via Base - Clutch -->
+        <axisMapping physical="Ry" logical="1" scale="1" offset="0" label="Wheel Joystick Vertical" /> <!-- Wheel Joystick Up/Down-->
+        <axisMapping physical="Rx" logical="2" scale="1" offset="0" label="Wheel Joystick Horizontal" /> <!-- Wheel Joystick Left/Right-->
+    </axisMappings>
+</deviceMapping>

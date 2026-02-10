@@ -1,0 +1,65 @@
+<div class="starting-order-overlay" ng-show="$ctrl.overlayInfo.visible">
+    <div class="starting-order">
+    <grid-header config="$ctrl.config"
+                   custom-config="$ctrl.customConfig"
+                   overlay-info="$ctrl.overlayInfo"
+                   topic="'Starting order'"
+                   schedule="$ctrl.schedule"
+                   session-info="$ctrl.sessionInfo"
+    >
+    </grid-header>
+    <div class="row-container">
+        <span class="row">Row <span class="row-number" ng-bind="$ctrl.page"></span></span>
+        
+    </div>
+    <ul>
+        <li ng-if="$ctrl.overlayInfo.visible"
+            ng-repeat="driver in $ctrl.startingOrder | carClass:$ctrl.selectedCarClass | limitTo:$ctrl.perPage:$ctrl.getLimitToIndex() track by driver.position"
+            class="list-item entry-info-large"
+            ng-class="{ 'even-position': driver[$ctrl.getPositionProp()] % 2 === 0 }"
+        >
+            <div class="car-image-wrapper">
+                <img ng-src="{{ $ctrl.getCarImageSrc(driver) }}" alt="">
+            </div>
+            <div class="driver-box driver-box-container"
+                 ng-class="[$ctrl.getCssCarClassName(driver.carClass), { 'overlay-show': $ctrl.overlayInfo.visible }]"
+            >
+            <div class="circle-cont">
+                <svg xmlns="http://www.w3.org/2000/svg" version="1.1" width="160px" height="160px">
+                    <defs>
+                        <filter id="glow" x="-5000%" y="-5000%" width="10000%" height="10000%">
+                            <feFlood result="flood" flood-color="#417eff" flood-opacity="1"></feFlood>
+                            <feComposite in="flood" result="mask" in2="SourceGraphic" operator="in"></feComposite>
+                            <feMorphology in="mask" result="dilated" operator="dilate" radius="2"></feMorphology>
+                            <feGaussianBlur in="dilated" result="blurred" stdDeviation="5"></feGaussianBlur>
+                            <feMerge>
+                                <feMergeNode in="blurred"></feMergeNode>
+                                <feMergeNode in="SourceGraphic"></feMergeNode>
+                            </feMerge>
+                        </filter>
+                    </defs>
+                    <circle cx="80" cy="80" r="50"  style="filter:url(#glow)"/>
+                    <circle cx="80" cy="80" r="50" />
+                </svg>
+            </div>
+                <position-field entry="driver" selected-car-class="$ctrl.selectedCarClass"></position-field>
+                <span class="border" ng-style="$ctrl.getBorderLeftStyle(driver)"></span>
+                <entry-data-field config="$ctrl.entryDataField"
+                                  driver="driver"
+                                  cars="$ctrl.cars"
+                                  custom-config="$ctrl.customConfig"
+                                  class="content"
+                >
+                </entry-data-field>
+                <entry-info entry="driver" selected-info="$ctrl.selectedEntryInfo"></entry-info>
+            </div>
+            <div class="overlay-swipe"
+                 ng-class="{ show: $ctrl.overlayInfo.visible }"
+                 ng-style="$ctrl.getSwipeStyle(driver)"
+            >
+            </div>
+        </li>
+    </ul>
+    
+    </div>
+</div>

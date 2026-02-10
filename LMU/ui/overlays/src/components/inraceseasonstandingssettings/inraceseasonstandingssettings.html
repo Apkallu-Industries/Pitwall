@@ -1,0 +1,28 @@
+<div class="inrace-season-standings-settings">
+    <select ng-model="$ctrl.selectedCarClass"
+            ng-change="$ctrl.onSelectedCarClassChanged()"
+    >
+        <option value="Mixed">Mixed</option>
+        <option ng-repeat="carClass in $ctrl.carClasses track by $index"
+                ng-value="carClass"
+                ng-bind="carClass"
+        >
+        </option>
+    </select>
+
+    <div class="page-controls">
+        <button class="page-button"
+                ng-click="$ctrl.selectPreviousPage()"
+                ng-disabled="$ctrl.isPreviousPageButtonDisabled()"
+        >
+            Prev page
+        </button>
+        <span ng-bind="$ctrl.settings.page" class="current-page"></span>
+        <button class="page-button"
+                ng-click="$ctrl.selectNextPage()"
+                ng-disabled="$ctrl.isNextPageButtonDisabled()"
+        >
+            Next page
+        </button>
+    </div>
+</div>

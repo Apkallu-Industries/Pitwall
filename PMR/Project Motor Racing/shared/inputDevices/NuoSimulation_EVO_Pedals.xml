@@ -1,0 +1,19 @@
+<deviceMapping backends="directInput;macosXSdl"> <!-- These pedals require a tool called Dlview for calibration, using rawInput breaks the calibration for the user -->
+    <productKey productId="22d0" vendorId="1dd2" />
+    <productName vendorId="1dd2">
+        <keyword text="Load" />
+        <keyword text="Cell" />
+		<keyword text="Interface" />
+		<keyword text="LC-USB" />
+    </productName>
+	<productName vendorId="1dd2">
+        <keyword text="NuoSimulation" />
+        <keyword text="Evo" />
+    </productName>
+    <category>pedals</category>  <!-- gamepad, wheel, joystick, farmWheel, farmSidePanel -->
+    <axisMappings>
+        <axisMapping physical="RZ" logical="10" scale="-1" offset="0" label="ACC" />
+		<axisMapping physical="RY" logical="11" scale="-1" offset="0" label="BRK" />
+		<axisMapping physical="RX" logical="12" scale="-1" offset="0" label="CLT" />
+    </axisMappings>
+</deviceMapping>

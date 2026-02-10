@@ -1,0 +1,35 @@
+<video ng-if="$ctrl.getBackgroundVideoSrc()" class="countdown-overlay-video" loop>
+    <source ng-src="{{ $ctrl.getBackgroundVideoSrc() }}" type="video/mp4">
+</video>
+
+<img ng-if="$ctrl.getBackgroundImageSrc() && !$ctrl.getBackgroundVideoSrc()"
+     class="countdown-overlay-image"
+     ng-src="{{ $ctrl.getBackgroundImageSrc() }}"
+     alt=""
+>
+
+<div class="countdown-overlay"
+     style="{{
+     '--color-red: ' + $ctrl.seriesColor.r
+     + '; --color-green: ' + $ctrl.seriesColor.g
+     + '; --color-blue: ' + $ctrl.seriesColor.b
+     }}"
+>
+    <div class="countdown-counter-wrapper">
+        <span class="countdown-text" ng-bind="'Stream starting in'"></span>
+        <span class="countdown-value" ng-bind="$ctrl.displayCountdownValue()"></span>
+    </div>
+    <div class="countdown-logos-wrapper">
+        <img class="series-image"
+             ng-src="{{ $ctrl.getSeriesImageSrc() }}"
+             on-src-error="{{ $ctrl.getDefaultSeriesLogoUrl() }}"
+             alt=""
+        >
+        <img ng-repeat="logo in $ctrl.logos track by $index"
+             class="logo-image"
+             ng-src="{{ $ctrl.getLogoImageSrc(logo) }}"
+             on-src-error="disable"
+             alt=""
+        >
+    </div>
+</div>

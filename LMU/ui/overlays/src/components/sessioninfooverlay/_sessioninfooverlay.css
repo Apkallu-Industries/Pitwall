@@ -1,0 +1,190 @@
+:root {
+    --yellow-flag-color: rgb(255, 255, 0);
+    --yellow-box-color: rgb(255, 255, 0);
+}
+
+session-info-overlay {
+    position: relative;
+	top:0;
+	left:0;
+    display: flex;
+    align-self: flex-start;
+    margin-left: 0;
+    margin-right: auto;
+	z-index:999;
+}
+
+.session-title {
+	padding-top: 0.8em;
+    font-size: 1.5em;
+    font-family: 'Antonio';
+    font-weight: 700;
+    text-transform: uppercase;
+    width:25em;
+    opacity: 0.6;
+}
+
+.timing-box {
+    width: 21em;
+    opacity: 1;
+	transition: opacity 400ms;
+	padding-top: 20px;
+    padding-left: 60px;
+	background-image: radial-gradient(at top left, rgba(27,36,63,0.5) 0%, rgba(27,36,63,0) 75%);
+}
+
+.timing-animation {
+    content: '';
+    position: absolute;
+    width: 18em;
+    height: 0.5em;
+    overflow: hidden;
+    background: rgba(255, 255, 255, 0.3);
+    background-size: 350% 100%;
+    transform: translateX(0em) translateY(0.3em);
+    z-index: 1;
+}
+
+.timing-animation::before {
+    content: '';
+    position: absolute;
+    width: 100%;
+    scale: var(--time-remaining-percentage) 100%;
+    transform-origin: left;
+    height: 0.5em;
+    overflow: hidden;
+    background: linear-gradient(90deg, rgba(13, 26, 110,1) 30%, rgba(102,229,255,1) 47%, rgba(255,255,255,1) 50%, rgba(102,229,255,1) 53%, rgba(13, 26, 110,1) 70%);
+    background-size: 350% 100%;
+    transform: translateX(0em) translateY(0em);
+    animation: timing-bar-session 5s linear infinite;
+    z-index: 9999;
+}
+
+@keyframes timing-bar-session {
+    0% {
+        background-position: 0% 0%;
+    }
+    100% {
+        background-position: 100% 0%;
+    }
+}
+
+.timing-box.hide {
+    opacity: 0;
+}
+
+.timing-box .session-info {
+    padding-top: 15px;
+    height: 4em;
+    display: flex;
+    justify-content: space-between;
+    align-items: start;
+    color: var(--timing-bar-color);
+	border-bottom: 2px solid #ffffff;
+}
+
+.timing-box .session-info-text {
+    font-family: 'Antonio';
+    font-size: 2em;
+	font-weight:bold;
+    text-transform: uppercase;
+}
+
+.timing-box .yellow {
+    align-self: center;
+    padding-inline: 0.5rem;
+    border: solid 2px var(--yellow-flag-color);
+    color: var(--yellow-flag-color);
+    font-size: 0.9rem;
+}
+
+@keyframes appear-back {
+    0% {
+        opacity: 1;
+        background-color: #ffffffd2;
+        transform: translate(12.45em, 5em) scaleY(18) scaleX(2.4) skewX(-45deg);
+        clip-path: polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%); 
+    }
+    25% {
+        opacity: 1;
+        background-color: #ffffffd2;
+        transform: translate(12.45em, 5em) scaleY(18) scaleX(2.4) skewX(-45deg);
+        clip-path: polygon(0 0, 100% 0, 100% 120%, 0% 120%);
+    }
+    100% {
+        opacity: 1;
+        background-color: #ffffffd2;
+        transform: translate(12.45em, 5em) scaleY(18) scaleX(2.4) skewX(-45deg);
+        clip-path: polygon(0 0, 100% 0, 100% 120%, 0% 120%);
+    }
+}
+
+@keyframes stable-back {
+    0% {
+        opacity: 1;
+        width: 65%;
+        height: 50%;
+        transform-origin: center;
+        transform: translate(24.6em, 15.1em);
+        border: 4px solid var(--yellow-box-color);
+    }
+    25%{
+        opacity: 1;
+        width: 65%;
+        height: 50%;
+        transform-origin: center;
+        transform: translate(24.6em, 15.1em) scale(1.1);
+        border: 4px solid var(--yellow-box-color);
+    }
+    50% {
+        opacity: 1;
+        width: 65%;
+        height: 50%;
+        transform-origin: center;
+        transform: translate(24.6em, 15.1em);
+        border: 4px solid var(--yellow-box-color);
+    }
+    75%{
+        opacity: 1;
+        width: 65%;
+        height: 50%;
+        transform-origin: center;
+        transform: translate(24.6em, 15.1em) scale(1.1);
+        border: 4px solid var(--yellow-box-color);
+    }
+    100% {
+        opacity: 1;
+        width: 65%;
+        height: 50%;
+        transform-origin: center;
+        transform: translate(24.6em, 15.1em);
+        border: 4px solid var(--yellow-box-color);
+    }
+}
+
+.timing-box .session-info-text-1 {
+    font-size: 40px;
+	font-weight:bold;
+    text-transform: uppercase;
+}
+
+.timing-animation .session-info.checkered {
+    background: repeating-conic-gradient(#000 0% 25%, #eee 0% 50%) 50%/60px 60px;
+    background-size: 1.3em 1.3em;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+    background-clip: content-box;
+    animation: 44s flagwave infinite linear alternate;
+	padding-top:2em;
+    position: relative;
+}
+
+@-webkit-keyframes flagwave {
+
+    0% {
+        background-position: -200px 0px, -200px 0px, -200px 0px,-200px 0px;
+    }
+
+    100% {
+        background-position: 200px 0px, 200px 0px, 200px 0px, 200px 0px;
+    }
+}

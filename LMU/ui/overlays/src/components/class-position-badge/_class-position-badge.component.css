@@ -1,0 +1,19 @@
+class-position-badge {
+    overflow: hidden;
+    max-width: 100%;
+}
+
+class-position-badge .class-pos-text-wrapper {
+    padding: 0.2rem 0.4rem;
+    background-color: var(--cell-bg-color);
+    color: var(--cell-text-color, #fff);
+    border-radius: 2px;
+    border: solid 1px rgba(255, 255, 255, 0.3);
+}
+
+class-position-badge .class-pos-text {
+    display: inline-block;
+    white-space: nowrap;
+    font-size: var(--fs-100);
+    font-weight: 400;
+}

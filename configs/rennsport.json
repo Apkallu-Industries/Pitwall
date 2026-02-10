@@ -1,0 +1,25 @@
+{
+  "adapter": {
+    "type": "udp-multicast",
+    "port": 9000,
+    "pollingRateHz": 100,
+    "rawPassthrough": false,
+    "replayDetection": true,
+    "setupParsing": false
+  },
+  "intelligence": {
+    "enableSessionEngine": true,
+    "enableDriverDna": true,
+    "lapScoringThresholds": {
+      "braking": 70,
+      "rotation": 65,
+      "exit": 75
+    },
+    "incidentTracking": true
+  },
+  "ipc": {
+    "channelPrefix": "rennsport",
+    "broadcastIntervalMs": 10,
+    "debugLogging": false
+  }
+}

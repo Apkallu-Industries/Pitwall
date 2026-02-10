@@ -1,0 +1,42 @@
+.inrace-season-standings-overlay-container.ng-enter .overlay-swipe {
+    animation: inrace-season-standings-overlay-swipe-enable 1s ease 1s forwards;
+}
+
+@keyframes inrace-season-standings-overlay-swipe-enable {
+    from {
+        left: 110%;
+        transform: skewX(-22deg);
+    }
+
+    5% {
+        left: 100%;
+    }
+
+    10% {
+        width: 100%;
+    }
+
+    15% {
+        transform: skewX(-22deg);
+    }
+
+    20% {
+        transform: skewX(0);
+    }
+
+    25% {
+        left: 0;
+    }
+
+    60% {
+        left: 0;
+        transform: skewX(0deg);
+        width: 0
+    }
+
+    to  {
+        left: 0;
+        transform: skewX(0deg);
+        width: 0
+    }
+}

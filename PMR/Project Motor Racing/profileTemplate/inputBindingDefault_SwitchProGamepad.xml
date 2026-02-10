@@ -1,0 +1,309 @@
+<?xml version="1.0" encoding="utf-8" standalone="no" ?>
+<inputBinding version="36" bindingVersion="1" mouseSensitivityScaleX="1" mouseSensitivityScaleY="1">
+
+    <actionBinding action="CAMERA_SWITCH">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="LOOK_BACK_CAMERA" >
+        <binding device="KB_MOUSE_DEFAULT" input="BUTTON_12" />
+    </actionBinding>
+
+	<actionBinding action="DIGIDASH_CYCLE_NEXT" >
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_17" />
+    </actionBinding>
+	
+	<actionBinding action="DIGIDASH_CYCLE_NEXT_SETTINGVALUE" >
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_18" />
+    </actionBinding>
+
+    <actionBinding action="DIGIDASH_NEXT_SETTING" >
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_19" />
+    </actionBinding>
+
+    <actionBinding action="DIGIDASH_CYCLE_PREV_SETTINGVALUE" >
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_20" />
+    </actionBinding>
+
+    <actionBinding action="SKIP_MESSAGE_BOX">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="MENU">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_10" />
+    </actionBinding>
+
+    <actionBinding action="MENU_ACTIVATE">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_1" />
+    </actionBinding>
+
+    <actionBinding action="MENU_ACCEPT">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="MENU_BACK">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="MENU_CANCEL">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_4" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_PREV">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_5" />
+    </actionBinding>
+
+    <actionBinding action="MENU_PAGE_NEXT">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_6" />
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_1">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_11" />
+    </actionBinding>
+
+    <actionBinding action="MENU_EXTRA_2">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_12" />
+    </actionBinding>
+
+    <actionBinding action="MENU_LIST_PAGE_START_GAMEPAD">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_12" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="MENU_LIST_PAGE_END_GAMEPAD">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_11" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="MENU_LIST_PAGE_PREV">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_12" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="MENU_LIST_PAGE_NEXT">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_11" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <!-- AXES  -->
+    <actionBinding action="MENU_AXIS_UP_DOWN">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_17" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_19" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="MENU_AXIS_UP_DOWN_SECONDARY">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="MENU_AXIS_LEFT_RIGHT">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_18" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_20" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="STEER_VEHICLE">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="ACCELERATE_VEHICLE">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_8" />
+    </actionBinding>
+
+    <actionBinding action="BRAKE_VEHICLE">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_7" />
+    </actionBinding>
+
+    <actionBinding action="CLUTCH_VEHICLE">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_5" />
+    </actionBinding>
+
+    <!-- <actionBinding action="HANDBRAKE_VEHICLE">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_6" />
+    </actionBinding>-->
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_UP">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_3" />
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_SHIFT_GEAR_DOWN">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+
+
+    <!-- LOCKED INPUTS -->
+
+
+    <!-- CONSOLE DEBUG COMMANDS -->
+    <actionBinding action="CONSOLE_DEBUG_TOGGLE_FPS">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_17 BUTTON_5 BUTTON_6 BUTTON_2" />
+    </actionBinding>
+
+    <actionBinding action="CONSOLE_DEBUG_TOGGLE_STATS">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_17 BUTTON_5 BUTTON_6 BUTTON_3" />
+    </actionBinding>
+
+	<actionBinding action="PAUSE">
+		<binding device="GAMEPAD_DEFAULT" input="BUTTON_10"/>
+	</actionBinding>
+
+
+    <!-- NEW -->
+    <actionBinding action="VEHICLE_CAMS_LOOK_LEFTRIGHT">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_3" inputComponent="+" axisComponent="+"/>
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_3" inputComponent="-" axisComponent="-"/>
+    </actionBinding>
+
+    <actionBinding action="VEHICLE_CAMS_LOOK_UPDOWN">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="+"/>
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="-"/>
+    </actionBinding>
+
+    <!-- <actionBinding action="VEHICLE_PIT_LIMITER_TOGGLE">
+		<binding device="GAMEPAD_DEFAULT" input="BUTTON_11"/>
+    </actionBinding> -->
+	
+	 <actionBinding action="WIDGETS_MENU_AXIS_UP_DOWN">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+	
+	<!-- FREE CAM START -->
+	<actionBinding action="FREE_CAM_MOVE_FORWARDS_BACKWARDS">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="+" />
+    </actionBinding>
+	
+	<actionBinding action="FREE_CAM_MOVE_SIDE">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="+" />
+    </actionBinding>
+	
+	<actionBinding action="FREE_CAM_MOVE_UPDOWN">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_11" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_12" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+	
+	<actionBinding action="FREE_CAM_LOOK_LEFTRIGHT">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_3" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_3" inputComponent="-" axisComponent="+" />
+    </actionBinding>
+	
+	<actionBinding action="FREE_CAM_LOOK_UPDOWN">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="+" />
+    </actionBinding>
+
+	<actionBinding action="FREE_CAM_LOOK_ROLL">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_11" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_12" axisComponent="+" />
+    </actionBinding>
+	
+    <actionBinding action="FREE_CAM_DEACTIVATE">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_4"/>
+    </actionBinding>
+	
+	<actionBinding action="FREE_CAM_CAMERA_ZOOM_INOUT" >
+	    <binding device="GAMEPAD_DEFAULT" input="BUTTON_5" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_6" inputComponent="+" axisComponent="+" />
+		
+    </actionBinding>
+
+    <actionBinding action="FREE_CAM_CAMERA_SPEED_UPDOWN" >
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_17" inputComponent="+" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_19" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+	<!-- FREE CAM END -->
+	
+	<!--Replay specific actions-->
+	<actionBinding action="REPLAY_SHOW_HUD" >
+		<binding device="GAMEPAD_DEFAULT" input="BUTTON_9" />
+	</actionBinding>
+	
+	<actionBinding action="REPLAY_FREECAM" >
+		<binding device="GAMEPAD_DEFAULT" input="BUTTON_10" />
+	</actionBinding>
+	
+	<actionBinding action="REPLAY_PAUSE_GAMEPAD">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_2" />
+    </actionBinding>
+	
+	<actionBinding action="REPLAY_NEXT_ITEM" >
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_18" />
+    </actionBinding>
+	
+	<actionBinding action="REPLAY_PREV_ITEM" >
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_20" />
+    </actionBinding>
+	
+	<actionBinding action="REPLAY_PREV_HUD_SETTING">
+		<binding device="GAMEPAD_DEFAULT" input="BUTTON_17" />
+    </actionBinding>
+
+    <actionBinding action="REPLAY_NEXT_HUD_SETTING">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_19" />
+    </actionBinding>
+	
+	<actionBinding action="REPLAY_PHOTOMODE" >
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_1" />
+    </actionBinding>
+
+	<actionBinding action="REPLAY_CYCLE_CAMERAS" >
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+	
+	<actionBinding action="REPLAY_CYCLE_DRIVERS" >
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+	<!--Replay actions END-->
+	
+	<actionBinding action="WIDGETS_MENU_SELECT_NEXT">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_6"/>
+    </actionBinding>
+	
+	<actionBinding action="WIDGETS_MENU_SELECT_PREVIOUS">
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_5"/>
+    </actionBinding>
+
+    <actionBinding action="WIDGETS_MENU_AXIS_LEFT_RIGHT">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+    <actionBinding action="FREE_CAM_CAMERA_ROTSPEED_UPDOWN" >
+	    <binding device="GAMEPAD_DEFAULT" input="BUTTON_18" inputComponent="+" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_20" inputComponent="+" axisComponent="-" />
+    </actionBinding>
+
+
+	<!-- COCKPIT SEAT POSITIONING -->
+    <actionBinding action="COCKPIT_SEAT_MOVE_FORWARDS_BACKWARDS">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_2" inputComponent="-" axisComponent="+" />
+    </actionBinding>
+	
+	<actionBinding action="COCKPIT_SEAT_MOVE_SIDE">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="+" axisComponent="+" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_1" inputComponent="-" axisComponent="-" />
+    </actionBinding>
+
+	<actionBinding action="COCKPIT_SEAT_MOVE_UPDOWN">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_11" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_12" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="COCKPIT_SEAT_ZOOM_INOUT" >
+	    <binding device="GAMEPAD_DEFAULT" input="BUTTON_5" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="BUTTON_6" inputComponent="+" axisComponent="+" />
+    </actionBinding>
+
+    <actionBinding action="COCKPIT_SEAT_LOOK_UPDOWN">
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_4" inputComponent="+" axisComponent="-" />
+        <binding device="GAMEPAD_DEFAULT" input="AXIS_4" inputComponent="-" axisComponent="+" />
+    </actionBinding>
+
+
+</inputBinding>

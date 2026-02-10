@@ -1,0 +1,120 @@
+{
+  "detectorVersion": "1.0.0",
+  "lastUpdated": "2026-02-09T00:00:00Z",
+  "configuration": {
+    "curvatureThresholds": {
+      "enter": 0.001,
+      "exit": 0.0002
+    },
+    "speedThresholds": {
+      "deceleration": -1.5,
+      "brakeHoldMs": 80,
+      "turnInThreshold": 0.05
+    },
+    "geometryConstraints": {
+      "mergeGapM": 8.0,
+      "minCornerSamples": 20,
+      "apexStrategy": "minSpeedThenLat"
+    }
+  },
+  "trackSpecificOverrides": {
+    "watkins_glen": {
+      "trackName": "Watkins Glen International",
+      "trackType": "road_course",
+      "overrides": {
+        "curvatureThresholds": {
+          "enter": 0.0012
+        },
+        "speedThresholds": {
+          "deceleration": -2.2
+        }
+      },
+      "reasoning": "Mix of high-speed corners and tight chicanes, heavy braking zones"
+    },
+    "road_america": {
+      "trackName": "Road America",
+      "trackType": "road_course", 
+      "overrides": {
+        "curvatureThresholds": {
+          "enter": 0.0008
+        },
+        "speedThresholds": {
+          "turnInThreshold": 0.03
+        }
+      },
+      "reasoning": "High-speed sweeping corners mixed with tight sections"
+    },
+    "charlotte_roval": {
+      "trackName": "Charlotte Motor Speedway - Roval",
+      "trackType": "road_course",
+      "overrides": {
+        "curvatureThresholds": {
+          "enter": 0.0015,
+          "exit": 0.0005
+        },
+        "geometryConstraints": {
+          "mergeGapM": 6.0
+        }
+      },
+      "reasoning": "Combination of oval banking and tight infield road course sections"
+    },
+    "lime_rock": {
+      "trackName": "Lime Rock Park",
+      "trackType": "road_course",
+      "overrides": {
+        "curvatureThresholds": {
+          "enter": 0.002
+        },
+        "geometryConstraints": {
+          "mergeGapM": 5.0
+        }
+      },
+      "reasoning": "Short track with connected corner sequences"
+    }
+  },
+  "validationMetrics": {
+    "testResults": [
+      {
+        "timestamp": "2026-02-09T00:00:00Z",
+        "testName": "initial_baseline",
+        "f1Score": 0.0,
+        "precision": 0.0,
+        "recall": 0.0,
+        "apexMAE": 999.0,
+        "brakePointMAE": 999.0,
+        "latencyMs": 999.0,
+        "cornersDetected": 0,
+        "cornersExpected": 0
+      }
+    ],
+    "qualityTargets": {
+      "minF1Score": 0.92,
+      "maxLatencyMs": 150,
+      "maxApexMAE": 0.5,
+      "maxBrakePointMAE": 0.2
+    },
+    "regressionSummary": {
+      "lastRunTimestamp": "2026-02-09T00:00:00Z",
+      "filesProcessed": 0,
+      "averageF1": 0.0,
+      "averageLatency": 0.0,
+      "falsePositiveRate": 0.0,
+      "falseNegativeRate": 0.0
+    }
+  },
+  "changelog": [
+    {
+      "timestamp": "2026-02-09T00:00:00Z",
+      "version": "1.0.0",
+      "changes": [
+        "Initial corner detection implementation for iRacing",
+        "Base configuration with default thresholds",
+        "Track-specific overrides for Watkins Glen, Road America, Charlotte Roval, Lime Rock",
+        "iRacing lapfiles directory integration",
+        "OLAP Lap-1 data processing focus"
+      ],
+      "impactSummary": "Baseline implementation ready for iRacing validation",
+      "author": "DDRE Team"
+    }
+  ]
+}

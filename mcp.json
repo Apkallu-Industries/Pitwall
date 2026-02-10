@@ -1,0 +1,14 @@
+{
+  "mcpServers": {
+    "lmstudio-openai": {
+      "type": "openai",
+      "url": "http://100.83.18.29:1234/v1",
+      "apiKey": "${LMSTUDIO_API_KEY}"
+    },
+    "lmstudio-native": {
+      "type": "openai",
+      "url": "http://100.83.18.29:1234/api/v1",
+      "apiKey": "${LMSTUDIO_API_KEY}"
+    }
+  }
+}

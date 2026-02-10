@@ -1,0 +1,80 @@
+{
+  "2024Pack1": {
+    "header": {
+      "short": "两辆Hypercar+一条新赛道（伊莫拉）",
+      "title": "意大利Tifosi",
+      "long": "2024赛季内容包1"
+    },
+    "content": {
+      "description": "<b>2024赛季内容包1</b>现已推出，包含风景如画的<b>伊莫拉赛道</b>，惊艳夺目的<b>兰博基尼SC63</b>以及进化后的2024版<b>标致9X8</b> Hypercar。"
+    }
+  },
+  "2024Pack2": {
+    "header": {
+      "short": "两辆Hypercar+一条新赛道（美洲赛道）",
+      "title": "红、白、蓝之战",
+      "long": "2024赛季内容包2"
+    },
+    "content": {
+      "description": "勒芒精神远渡重洋来到美国，登上<b>美洲赛道（COTA）</b>，拥有法式优雅的<b>Alpine</b>与独立车厂<b>Isotta Fraschini</b>将同场亮相。"
+    }
+  },
+  "2024SeasonPack4": {
+    "header": {
+      "short": "全新LMGT3赛车！",
+      "title": "保时捷对阵阿斯顿·马丁",
+      "long": "2024赛季内容包4"
+    },
+    "content": {
+      "description": "<b>2024赛季第4个内容包</b>&nbsp;现已推出，包含两款全新的<b>LMGT3赛车，</b>分别来自传奇勒芒品牌<b>保时捷</b>与<b>阿斯顿·马丁</b>。现已推出！"
+    }
+  },
+  "freeLMGT3": {
+    "header": {
+      "title": "免费LMGT3",
+      "long": "迈凯伦720S LMGT3 Evo<br>和福特Mustang LMGT3"
+    },
+    "content": {
+      "description": "立即下载<b>两辆免费的LMGT3</b>，加入<b>LMGT3阵营</b>！"
+    }
+  },
+  "2024Pack5": {
+    "header": {
+      "short": "两辆全新LMGT3赛车+卢塞尔赛道！",
+      "title": "自然吸气",
+      "long": "2024赛季内容包5"
+    },
+    "content": {
+      "description": "<b>2024赛季第5个内容包</b>现已推出，包含最后<b>2款LMGT3赛车</b>以及<b>1条全新赛道</b>，完美补全2024赛季！<b>现已推出！</b>"
+    }
+  },
+  "ELMSPack1": {
+    "header": {
+      "short": "LMP3组别+银石",
+      "title": "ELMS现已到来！",
+      "long": "ELMS内容包1"
+    },
+    "content": {
+      "description": "<b>欧洲勒芒系列赛</b>现已到来，包含全新的<b>LMP3组别</b>以及标志性的<b>银石国际赛道！</b>"
+    }
+  },
+  "ELMSSeasonPass": {
+    "header": {
+      "title": "立即购买并享受优惠！",
+      "long": "ELMS季票"
+    },
+    "content": {
+      "description": "当新的<b>ELMS内容</b>发售后，即可立刻解锁它们，包含<b>3辆全新赛车</b>以及<b>3条惊艳的赛道！</b>"
+    }
+  },
+  "ELMSPack2": {
+    "header": {
+      "short": "Ginetta LMP3 + Paul Ricard!",
+      "title": "ELMS Pack 2 现已推出!",
+      "long": "ELMS 套装 2"
+    },
+    "content": {
+      "description": "法国经典与英国黑马！ 欧洲的征程仍在继续，我们将迎来另一款全新的 LMP3 底盘，以及一条充满挑战的新赛道！"
+    }
+  }
+}

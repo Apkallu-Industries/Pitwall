@@ -1,0 +1,34 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "Cathedral Driver DNA Schema",
+  "description": "Personalization tokens that override engineering defaults based on driver style.",
+  "type": "object",
+  "properties": {
+    "rotation_preference": {
+      "type": "string",
+      "enum": ["stable", "balanced", "rotate"],
+      "description": "stable = prefers understeer/stability; rotate = prefers loose rear/oversteer."
+    },
+    "braking_style": {
+      "type": "string",
+      "enum": ["early_linear", "late_trail"],
+      "description": "early_linear = avoids fork-braking instability; late_trail = needs strong front-end authority."
+    },
+    "curb_aggression": {
+      "type": "string",
+      "enum": ["avoid", "moderate", "aggressive"],
+      "description": "aggressive = needs high bump compliance and softer springs."
+    },
+    "stability_bias": {
+      "type": "string",
+      "enum": ["conservative", "aggressive"],
+      "description": "conservative = high aero stability baseline; aggressive = minimal drag/maximum yaw."
+    },
+    "compliance_preference": {
+      "type": "string",
+      "enum": ["stiff", "soft"],
+      "description": "stiff = aerodynamic platform priority; soft = mechanical grip/compliance priority."
+    }
+  },
+  "required": ["rotation_preference", "braking_style", "curb_aggression"]
+}

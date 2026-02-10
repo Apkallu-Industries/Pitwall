@@ -1,0 +1,250 @@
+{
+  "name": "ddre-desktop",
+  "private": true,
+  "version": "1.0.0",
+  "description": "",
+  "author": "Dany",
+  "type": "module",
+  "main": "electron-entry.js",
+  "scripts": {
+    "dev": "vite",
+    "desktop": "npm run dev:desktop",
+    "desktop:debug": "concurrently -k -n VITE,ELECTRON -c cyan,magenta \"vite --host 0.0.0.0 --port 5173 --strictPort\" \"wait-on http://127.0.0.1:5173 && cross-env NODE_ENV=development VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron . --debug\"",
+    "dev:desktop": "concurrently -k -n VITE,ELECTRON -c cyan,magenta \"vite --host 0.0.0.0 --port 5173 --strictPort\" \"wait-on http://127.0.0.1:5173 && cross-env NODE_ENV=development VITE_DEV_SERVER_URL=http://127.0.0.1:5173 electron .\"",
+    "build": "npm run lint:sovereignty && vite build",
+    "build:desktop": "npm run lint:sovereignty && vite build",
+    "build:main": "npm run lint:sovereignty && node scripts/obfuscate.js",
+    "release": "npm run lint:sovereignty && npm run build && npm run build:main && electron-builder --win",
+    "release:debug": "npm run lint:sovereignty && npm run build && npm run build:main && electron-builder --win --config.extraMetadata.debug=true",
+    "lint:sovereignty": "node scripts/verify-sovereignty.cjs",
+    "detect:sims": "node scripts/detect-sims.cjs",
+    "release:clean": "node -e \"['dist', 'release', 'out-obf'].forEach(d => { try { fs.rmSync(d, { recursive: true, force: true }); } catch(e) { console.error(`Failed to delete ${d}: ${e.message}`); } })\"",
+    "license:gen": "node scripts/license-tool.js gen",
+    "license:list": "node scripts/license-tool.js list",
+    "lint": "eslint .",
+    "preview": "vite preview",
+    "extract:lapfiles": "node iRacing/extract-lapfiles.cjs",
+    "extract:lapfiles:all": "node iRacing/extract-lapfiles.cjs --all",
+    "test": "node --test tests/**/*.test.js",
+    "test:corner-detection": "node test-corner-detection-minimal.cjs",
+    "test:corner-unit": "node --test tests/corner-detection/unit-tests.test.js",
+    "test:corner-perf": "node test-corner-detection-minimal.cjs --perf",
+    "test:corner-iracing": "node test-corner-detection-minimal.cjs",
+    "sprint1:check": "node scripts/sprint1-readiness-check.cjs"
+  },
+  "dependencies": {
+    "@hookform/resolvers": "^4.1.2",
+    "@lmstudio/sdk": "^1.5.0",
+    "@radix-ui/react-accordion": "^1.2.3",
+    "@radix-ui/react-alert-dialog": "^1.1.6",
+    "@radix-ui/react-aspect-ratio": "^1.1.2",
+    "@radix-ui/react-avatar": "^1.1.3",
+    "@radix-ui/react-checkbox": "^1.1.4",
+    "@radix-ui/react-collapsible": "^1.1.3",
+    "@radix-ui/react-context-menu": "^2.2.6",
+    "@radix-ui/react-dialog": "^1.1.6",
+    "@radix-ui/react-dropdown-menu": "^2.1.6",
+    "@radix-ui/react-hover-card": "^1.1.6",
+    "@radix-ui/react-label": "^2.1.2",
+    "@radix-ui/react-menubar": "^1.1.6",
+    "@radix-ui/react-navigation-menu": "^1.2.5",
+    "@radix-ui/react-popover": "^1.1.6",
+    "@radix-ui/react-progress": "^1.1.2",
+    "@radix-ui/react-radio-group": "^1.2.3",
+    "@radix-ui/react-scroll-area": "^1.2.3",
+    "@radix-ui/react-select": "^2.1.6",
+    "@radix-ui/react-separator": "^1.1.2",
+    "@radix-ui/react-slider": "^1.2.3",
+    "@radix-ui/react-slot": "^1.1.2",
+    "@radix-ui/react-switch": "^1.1.3",
+    "@radix-ui/react-tabs": "^1.1.3",
+    "@radix-ui/react-toggle": "^1.1.2",
+    "@radix-ui/react-toggle-group": "^1.1.2",
+    "@radix-ui/react-tooltip": "^1.1.8",
+    "@tanstack/react-query": "^5.90.12",
+    "axios": "^1.13.5",
+    "class-variance-authority": "^0.7.1",
+    "clsx": "^2.1.1",
+    "cmdk": "^1.0.0",
+    "cors": "^2.8.5",
+    "date-fns": "^3.6.0",
+    "discord.js": "^13.17.1",
+    "dotenv": "^17.2.3",
+    "electron-log": "^5.4.3",
+    "embla-carousel-react": "^8.5.2",
+    "express": "^4.21.2",
+    "express-session": "^1.18.2",
+    "framer-motion": "^12.4.7",
+    "input-otp": "^1.4.2",
+    "js-yaml": "^4.1.1",
+    "jspdf": "^4.1.0",
+    "koffi": "^2.15.0",
+    "lucide-react": "^0.475.0",
+    "moment": "^2.29.4",
+    "mongodb": "^7.0.0",
+    "mongoose": "^9.0.2",
+    "next-themes": "^0.4.4",
+    "node-machine-id": "^1.1.12",
+    "passport": "^0.7.0",
+    "passport-steam": "^1.0.18",
+    "react": "^18.2.0",
+    "react-day-picker": "^8.10.1",
+    "react-dom": "^18.2.0",
+    "react-hook-form": "^7.54.2",
+    "react-markdown": "^9.0.0",
+    "react-resizable-panels": "^2.1.7",
+    "react-router-dom": "^7.2.0",
+    "recharts": "^2.15.1",
+    "sonner": "^2.0.1",
+    "systeminformation": "^5.30.0",
+    "tailwind-merge": "^3.0.2",
+    "tailwindcss-animate": "^1.0.7",
+    "uplot": "^1.6.32",
+    "uuid": "^13.0.0",
+    "vaul": "^1.1.2",
+    "ws": "^8.18.3",
+    "zod": "^3.24.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.19.0",
+    "@flydotio/dockerfile": "^0.2.1",
+    "@types/express": "^5.0.6",
+    "@types/node": "^22.13.5",
+    "@types/react": "^18.2.66",
+    "@types/react-dom": "^18.2.22",
+    "@vitejs/plugin-react": "^4.3.4",
+    "ajv": "^8.17.1",
+    "autoprefixer": "^10.4.20",
+    "concurrently": "^9.2.1",
+    "cross-env": "^7.0.3",
+    "electron": "^35.7.5",
+    "electron-builder": "^26.0.12",
+    "electron-rebuild": "^3.2.9",
+    "eslint": "^9.19.0",
+    "eslint-plugin-react": "^7.37.4",
+    "eslint-plugin-react-hooks": "^5.0.0",
+    "eslint-plugin-react-refresh": "^0.4.18",
+    "globals": "^15.14.0",
+    "javascript-obfuscator": "^5.1.0",
+    "postcss": "^8.5.3",
+    "tailwindcss": "^3.4.17",
+    "vite": "^6.1.0",
+    "vite-plugin-javascript-obfuscator": "^3.1.0",
+    "vitest": "^4.0.18",
+    "wait-on": "^8.0.5"
+  },
+  "build": {
+    "appId": "com.blacknet.ddre",
+    "productName": "DDRE",
+    "copyright": "2024",
+    "directories": {
+      "output": "release"
+    },
+    "npmRebuild": false,
+    "files": [
+      {
+        "from": "out-obf/dist",
+        "to": "dist"
+      },
+      {
+        "from": "out-obf/electron",
+        "to": "electron"
+      },
+      {
+        "from": "out-obf/backend",
+        "to": "backend"
+      },
+      {
+        "from": "out-obf/ACC",
+        "to": "ACC"
+      },
+      {
+        "from": "out-obf/ACE",
+        "to": "ACE"
+      },
+      {
+        "from": "out-obf/iRacing",
+        "to": "iRacing"
+      },
+      {
+        "from": "out-obf/LMU",
+        "to": "LMU"
+      },
+      {
+        "from": "out-obf/PMR",
+        "to": "PMR"
+      },
+      {
+        "from": "out-obf/Rennsport",
+        "to": "Rennsport"
+      },
+      {
+        "from": "out-obf/Game_Template",
+        "to": "Game_Template"
+      },
+      {
+        "from": "out-obf/AMS2",
+        "to": "AMS2"
+      },
+      {
+        "from": "out-obf/BeamNG",
+        "to": "BeamNG"
+      },
+      {
+        "from": "out-obf/R3E",
+        "to": "R3E"
+      },
+      {
+        "from": "out-obf/rFactor",
+        "to": "rFactor"
+      },
+      {
+        "from": "out-obf/rfactor2",
+        "to": "rfactor2"
+      },
+      {
+        "from": "out-obf/apps",
+        "to": "apps"
+      },
+      {
+        "from": "out-obf/shared",
+        "to": "shared"
+      },
+      "package.json",
+      "electron-entry.js"
+    ],
+    "asarUnpack": [
+      "backend/**/*"
+    ],
+    "win": {
+      "forceCodeSigning": false,
+      "icon": "assets/game-icons/DDRE.ico",
+      "target": [
+        "nsis",
+        "portable"
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "artifactName": "${productName}-Setup-${version}.${ext}"
+    },
+    "portable": {
+      "artifactName": "${productName}-Portable-${version}.${ext}"
+    },
+    "extraResources": [
+      {
+        "from": "assets",
+        "to": "assets",
+        "filter": [
+          "**/*"
+        ]
+      },
+      {
+        "from": "config/steam-config.json",
+        "to": "config/steam-config.json"
+      }
+    ]
+  }
+}
